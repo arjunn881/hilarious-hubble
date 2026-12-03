@@ -1,0 +1,159 @@
+---
+/**
+ * StickyBottomAd.astro
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Non-intrusive, mobile-only (<= 768px) sticky bottom Adsterra 320x50 banner.
+ *
+ * Technical & Policy Safeguards:
+ *   • Mobile-Only Script Execution: Adsterra `atOptions` +
+ *     `https://bauval.org/22/f32928dccb7828141d330c2a45375a29`
+ *     are injected strictly when `window.matchMedia('(max-width: 768px)').matches`
+ *     is true — zero wasted requests and zero viewability distortion on desktop.
+ *   • Dynamic Footer Clearance: Sets `document.body.style.paddingBottom` to the
+ *     exact rendered `offsetHeight` of the sticky bar on mobile so footer links,
+ *     language switcher, and legal links stay 100% visible and tappable.
+ *   • Non-Overlapping Stacking Context: Positioned at `z-index: 40`, below the
+ *     sticky header (`z-50`), mobile drawer (`z-50`), and Ctrl+K SearchModal (`z-50`).
+ *   • Dismissible Close Button (`×`): Hides the sticky bar and immediately resets
+ *     `document.body.style.paddingBottom = '0px'`.
+ *   • Localhost Dev Placeholder: Displays a `1px dashed #cbd5e1` preview outline
+ *     inside the 320x50 slot when `import.meta.env.DEV` is true.
+ *   • Uses `<script is:inline>` so Astro never hoists or bundles it into `<head>`.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+const isDev = import.meta.env.DEV;
+---
+
+<aside
+  id="bop-sticky-bottom-ad"
+  class="no-print"
+  aria-label="Advertisement"
+  data-bop-dev={isDev ? "true" : "false"}
+  style="display: none; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 40; padding-top: 4px; padding-bottom: env(safe-area-inset-bottom, 6px); background: #ffffff; border-top: 1px solid #e5e7eb; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);"
+>
+  <div style="width: 320px; max-width: 100%; height: 18px; margin: 0 auto 2px auto; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box;">
+    <span style="font-size: 9px; line-height: 1; font-weight: 600; color: #94a3b8; letter-spacing: 0.05em; text-transform: uppercase; user-select: none;">
+      ADVERTISEMENT
+    </span>
+    <button
+      type="button"
+      id="bop-sticky-ad-close"
+      aria-label="Close advertisement"
+      style="width: 20px; height: 20px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #64748b; font-size: 16px; line-height: 1; cursor: pointer;"
+    >
+      &times;
+    </button>
+  </div>
+
+  <div
+    id="adsterra-mobile-slot"
+    style={
+      isDev
+        ? "width: 320px; max-width: 100%; height: 50px; margin: 0 auto; overflow: hidden; border: 1px dashed #cbd5e1; box-sizing: border-box; display: flex; align-items: center; justify-content: center;"
+        : "width: 320px; max-width: 100%; height: 50px; margin: 0 auto; overflow: hidden;"
+    }
+  >
+    {isDev && (
+      <span style="font-size: 10px; font-family: monospace; color: #94a3b8; pointer-events: none; user-select: none;">
+        Adsterra 320&times;50 (localhost preview)
+      </span>
+    )}
+  </div>
+</aside>
+
+<style is:global>
+  @media (min-width: 769px) {
+    #bop-sticky-bottom-ad {
+      display: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var mq = window.matchMedia("(max-width: 768px)");
+    var bar = document.getElementById("bop-sticky-bottom-ad");
+    var slot = document.getElementById("adsterra-mobile-slot");
+    var closeBtn = document.getElementById("bop-sticky-ad-close");
+    if (!bar || !slot) return;
+
+    var isDevMode = bar.getAttribute("data-bop-dev") === "true";
+
+    function collapseStickyBar() {
+      bar.dataset.bopDismissed = "true";
+      bar.style.display = "none";
+      if (document.body) {
+        document.body.style.paddingBottom = "0px";
+      }
+    }
+
+    function syncBodyPadding() {
+      if (!document.body) return;
+      if (bar.dataset.bopDismissed === "true" || !mq.matches) {
+        bar.style.display = "none";
+        document.body.style.paddingBottom = "0px";
+      } else {
+        bar.style.display = "block";
+        document.body.style.paddingBottom = bar.offsetHeight + "px";
+      }
+    }
+
+    function ensureAdInjected() {
+      if (!mq.matches || bar.dataset.bopDismissed === "true") return;
+      if (slot.dataset.bopAdLoaded === "true") return;
+      slot.dataset.bopAdLoaded = "true";
+
+      window.atOptions = {
+        key: "f32928dccb7828141d330c2a45375a29",
+        format: "iframe",
+        height: 50,
+        width: 320,
+        params: {},
+      };
+
+      var adScript = document.createElement("script");
+      adScript.type = "text/javascript";
+      adScript.setAttribute("data-cfasync", "false");
+      adScript.src = "https://bauval.org/22/f32928dccb7828141d330c2a45375a29";
+      adScript.addEventListener("error", function () {
+        if (!isDevMode) collapseStickyBar();
+      });
+      adScript.addEventListener("load", function () {
+        if (!isDevMode) {
+          window.setTimeout(function () {
+            if (!slot.querySelector("iframe")) collapseStickyBar();
+          }, 5000);
+        }
+      });
+      slot.appendChild(adScript);
+    }
+
+    if (mq.matches) {
+      syncBodyPadding();
+      ensureAdInjected();
+    } else {
+      syncBodyPadding();
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", collapseStickyBar);
+    }
+
+    if (typeof window.__bopStickyMqCleanup === "function") {
+      window.__bopStickyMqCleanup();
+    }
+
+    var onViewportChange = function () {
+      syncBodyPadding();
+      if (mq.matches) ensureAdInjected();
+    };
+
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onViewportChange);
+      window.__bopStickyMqCleanup = function () {
+        mq.removeEventListener("change", onViewportChange);
+      };
+    }
+  })();
+</script>

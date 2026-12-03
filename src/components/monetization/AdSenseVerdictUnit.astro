@@ -81,6 +81,17 @@ const {
     if (unit) unit.dataset.bopAdCollapsed = "true";
   }
 
+  function uncollapseUnitFor(ins: HTMLElement): void {
+    const unit = ins.closest<HTMLElement>("[data-bop-ad-unit]");
+    if (unit) delete unit.dataset.bopAdCollapsed;
+  }
+
+  function hasRenderedCreative(ins: HTMLElement): boolean {
+    if (ins.getAttribute("data-ad-status") === "filled") return true;
+    const frame = ins.querySelector<HTMLIFrameElement>("iframe");
+    return Boolean(frame && frame.offsetHeight > 0);
+  }
+
   function observeUnfilled(ins: HTMLElement): void {
     if (ins.getAttribute("data-ad-status") === "unfilled") {
       collapseUnitFor(ins);
@@ -92,12 +103,16 @@ const {
     const observer = new MutationObserver(() => {
       if (ins.getAttribute("data-ad-status") === "unfilled") {
         collapseUnitFor(ins);
-        observer.disconnect();
-      } else if (ins.getAttribute("data-ad-status") === "filled") {
+      } else if (hasRenderedCreative(ins)) {
+        uncollapseUnitFor(ins);
         observer.disconnect();
       }
     });
-    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+    observer.observe(ins, {
+      attributes: true,
+      attributeFilter: ["data-ad-status"],
+      childList: true,
+    });
   }
 
   function pushVerdictAds(): void {

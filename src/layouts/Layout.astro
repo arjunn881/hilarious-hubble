@@ -4,6 +4,7 @@ import SearchModal from "../components/SearchModal.astro";
 import TSAUpdatesBanner from "../components/TSAUpdatesBanner.astro";
 import AmazonGeoRouter from "../components/monetization/AmazonGeoRouter.astro";
 import MonetagAds from "../components/monetization/MonetagAds.astro";
+import StickyBottomAd from "../components/StickyBottomAd.astro";
 import { ClientRouter } from "astro:transitions";
 import {
   getAlternateLinks,
@@ -102,14 +103,19 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
   class="scroll-smooth max-w-full overflow-x-clip"
 >
   <head>
-    <!-- Vendor error/warning guards and Google AdSense initialization -->
+    <!-- Third-party runtime compatibility guards (top window only; AdSense untouched) -->
     <script is:inline>
       (function () {
         function patchPerformanceObserver(targetWin) {
           try {
-            if (targetWin.PerformanceObserver && targetWin.PerformanceObserver.prototype) {
+            if (
+              targetWin.PerformanceObserver &&
+              targetWin.PerformanceObserver.prototype
+            ) {
               var origObserve = targetWin.PerformanceObserver.prototype.observe;
-              targetWin.PerformanceObserver.prototype.observe = function (options) {
+              targetWin.PerformanceObserver.prototype.observe = function (
+                options,
+              ) {
                 if (options && options.entryTypes && options.buffered) {
                   // W3C Performance Timeline spec prohibits 'buffered: true' when 'entryTypes' is used.
                   // Split into individual type calls with buffered: true, or remove buffered flag.
@@ -153,8 +159,6 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
             s.indexOf("chunk.bkbau") !== -1 ||
             s.indexOf("emrldtp") !== -1 ||
             s.indexOf("ntc0nje2") !== -1 ||
-            s.indexOf("doubleclick") !== -1 ||
-            s.indexOf("googlesyndication") !== -1 ||
             s.indexOf("nap5k") !== -1 ||
             s.indexOf("5gvci") !== -1 ||
             s.indexOf("tpwdg") !== -1 ||
@@ -171,7 +175,8 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
 
             var prevOnError = w.onerror;
             w.onerror = function (msg, src, line, col, err) {
-              var m = (msg || "") + " " + (err && err.message ? err.message : "");
+              var m =
+                (msg || "") + " " + (err && err.message ? err.message : "");
               var s = (src || "") + " " + (err && err.stack ? err.stack : "");
               if (isVendorError(m, s)) {
                 return true; // Suppress console error in DevTools
@@ -183,15 +188,21 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
             w.addEventListener(
               "error",
               function (e) {
-                var m = (e.message || "") + " " + (e.error && e.error.message ? e.error.message : "");
-                var s = (e.filename || "") + " " + (e.error && e.error.stack ? e.error.stack : "");
+                var m =
+                  (e.message || "") +
+                  " " +
+                  (e.error && e.error.message ? e.error.message : "");
+                var s =
+                  (e.filename || "") +
+                  " " +
+                  (e.error && e.error.stack ? e.error.stack : "");
                 if (isVendorError(m, s)) {
                   e.preventDefault();
                   e.stopImmediatePropagation();
                   return true;
                 }
               },
-              true
+              true,
             );
 
             if (w.console) {
@@ -204,7 +215,8 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
                     if (typeof arg === "string") {
                       str += " " + arg;
                     } else if (arg && typeof arg === "object") {
-                      str += " " + (arg.message || "") + " " + (arg.stack || "");
+                      str +=
+                        " " + (arg.message || "") + " " + (arg.stack || "");
                     }
                   }
                   if (isVendorError(str, str)) {
@@ -220,43 +232,23 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
         // 1. Guard current top window
         guardWindow(window);
 
-        // 2. Intercept dynamically created child iframes (used by AdSense / video ads like outstream.min.js)
-        try {
-          var desc = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "contentWindow");
-          if (desc && desc.get) {
-            var origGet = desc.get;
-            Object.defineProperty(HTMLIFrameElement.prototype, "contentWindow", {
-              get: function () {
-                var win = origGet.call(this);
-                if (win) guardWindow(win);
-                return win;
-              },
-              configurable: true,
-              enumerable: true,
-            });
-          }
-        } catch (e) {}
-
-        // 3. Delete third-party vendor console.log spam (e.g. Travelpayouts [tp] telemetry, Monetag locked)
+        // 2. Delete third-party vendor console.log spam (e.g. Travelpayouts [tp] telemetry, Monetag locked)
         var _log = console.log;
         console.log = function () {
           if (
             arguments[0] &&
-            (
-              (typeof arguments[0] === "string" && (
-                arguments[0].indexOf("[tp]") !== -1 ||
+            ((typeof arguments[0] === "string" &&
+              (arguments[0].indexOf("[tp]") !== -1 ||
                 arguments[0].indexOf("locked") !== -1 ||
-                arguments[0].indexOf("BasicSubscriptions") !== -1
-              )) ||
-              arguments[0] === "locked"
-            )
+                arguments[0].indexOf("BasicSubscriptions") !== -1)) ||
+              arguments[0] === "locked")
           ) {
             return;
           }
           _log.apply(console, arguments);
         };
 
-        // 4. Suppress harmless vendor warnings (Astro ClientRouter, PerformanceObserver buffered flag)
+        // 3. Suppress harmless vendor warnings (Astro ClientRouter, PerformanceObserver buffered flag)
         var _warn = console.warn;
         console.warn = function () {
           if (arguments[0] && typeof arguments[0] === "string") {
@@ -271,43 +263,25 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
           _warn.apply(console, arguments);
         };
 
-        // 5. Intercept Travelpayouts adblock probe to eliminate DoubleClick 400 Bad Request
-        if (typeof window.fetch === "function") {
-          var _fetch = window.fetch;
-          window.fetch = function (resource, init) {
-            try {
-              var url = typeof resource === "string" ? resource : (resource && resource.url) || "";
-              if (url.indexOf("securepubads.g.doubleclick.net/gampad/ads") !== -1) {
-                return Promise.resolve(new Response("", { status: 200, statusText: "OK" }));
-              }
-            } catch (e) {}
-            return _fetch.apply(this, arguments);
-          };
-        }
-
-        // 6. Suppress unhandled promise rejections from third-party vendor scripts
+        // 4. Suppress unhandled promise rejections from non-AdSense third-party vendor scripts
         window.addEventListener("unhandledrejection", function (e) {
           if (
-            e.reason && (
-              (e.reason.message && (
-                e.reason.message.indexOf("securepubads") !== -1 ||
-                e.reason.message.indexOf("chunk.BkBAu") !== -1 ||
+            e.reason &&
+            ((e.reason.message &&
+              (e.reason.message.indexOf("chunk.BkBAu") !== -1 ||
                 e.reason.message.indexOf("emrldtp") !== -1 ||
                 e.reason.message.indexOf("lima_error") !== -1 ||
                 e.reason.message.indexOf("nap5k") !== -1 ||
                 e.reason.message.indexOf("5gvci") !== -1 ||
                 e.reason.message.indexOf("ServiceWorker") !== -1 ||
-                e.reason.message.indexOf("bad HTTP response code") !== -1
-              )) ||
-              (e.reason.stack && (
-                e.reason.stack.indexOf("chunk.BkBAu") !== -1 ||
-                e.reason.stack.indexOf("NTc0NjE2") !== -1 ||
-                e.reason.stack.indexOf("emrldtp") !== -1 ||
-                e.reason.stack.indexOf("outstream") !== -1 ||
-                e.reason.stack.indexOf("nap5k") !== -1 ||
-                e.reason.stack.indexOf("5gvci") !== -1
-              ))
-            )
+                e.reason.message.indexOf("bad HTTP response code") !== -1)) ||
+              (e.reason.stack &&
+                (e.reason.stack.indexOf("chunk.BkBAu") !== -1 ||
+                  e.reason.stack.indexOf("NTc0NjE2") !== -1 ||
+                  e.reason.stack.indexOf("emrldtp") !== -1 ||
+                  e.reason.stack.indexOf("outstream") !== -1 ||
+                  e.reason.stack.indexOf("nap5k") !== -1 ||
+                  e.reason.stack.indexOf("5gvci") !== -1)))
           ) {
             e.preventDefault();
             return true;
@@ -325,7 +299,9 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
               try {
                 var p = _origPerm.apply(window.Notification, arguments);
                 if (p && typeof p.catch === "function") {
-                  return p.catch(function () { return "denied"; });
+                  return p.catch(function () {
+                    return "denied";
+                  });
                 }
                 return p;
               } catch (e) {
@@ -337,12 +313,17 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
 
         // 8. Catch and swallow serviceWorker registration errors from ad networks
         try {
-          if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+          if (
+            typeof navigator !== "undefined" &&
+            "serviceWorker" in navigator
+          ) {
             var _origSwReg = navigator.serviceWorker.register;
             navigator.serviceWorker.register = function () {
-              return _origSwReg.apply(navigator.serviceWorker, arguments).catch(function () {
-                return null;
-              });
+              return _origSwReg
+                .apply(navigator.serviceWorker, arguments)
+                .catch(function () {
+                  return null;
+                });
             };
           }
         } catch (e) {}
@@ -364,15 +345,27 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Impact.com affiliate network site verification -->
-    <meta name="impact-site-verification" value="25afa774-0ba9-436d-b7e3-04ac0707b283" />
+    <meta
+      name="impact-site-verification"
+      value="25afa774-0ba9-436d-b7e3-04ac0707b283"
+    />
     <!-- Travelpayouts script -->
-    <script is:inline nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+    <script
+      is:inline
+      nowprocket
+      data-noptimize="1"
+      data-cfasync="false"
+      data-wpfc-render="false"
+      seraph-accel-crit="1"
+      data-no-defer="1"
+      data-cmp-ab="2"
+    >
       (function () {
-          var script = document.createElement("script");
-          script.async = 1;
-          script.setAttribute("data-cmp-ab","2");
-          script.src = 'https://emrldtp.cc/NTc0NjE2.js?t=574616';
-          document.head.appendChild(script);
+        var script = document.createElement("script");
+        script.async = 1;
+        script.setAttribute("data-cmp-ab", "2");
+        script.src = "https://emrldtp.cc/NTc0NjE2.js?t=574616";
+        document.head.appendChild(script);
       })();
     </script>
     <meta
@@ -394,7 +387,11 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
     <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8894580285912422" crossorigin="anonymous"></script>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8894580285912422"
+      crossorigin="anonymous"
+    ></script>
     <!-- Monetag Ads (Zone 12298359 active; push notification Zone 11738017 removed) -->
     <MonetagAds />
 
@@ -404,11 +401,9 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     <!-- ═══════════════════════════════════════════════════════
          HREFLANG — reciprocal, self-referencing, with x-default
     ═══════════════════════════════════════════════════════ -->
-    {
-      alternateLinks.map((alt) => (
-        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
-      ))
-    }
+    {alternateLinks.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -446,15 +441,20 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     <link rel="canonical" href={finalCanonicalURL} />
     <meta
       name="robots"
-      content={typeof noIndex === "string"
-        ? noIndex
-        : noIndex
-          ? "noindex, nofollow"
-          : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
+      content={
+        typeof noIndex === "string"
+          ? noIndex
+          : noIndex
+            ? "noindex, nofollow"
+            : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      }
     />
     <!-- Enforce noindex on Cloudflare Pages (*.pages.dev) preview domains -->
     <script is:inline>
-      if (typeof window !== "undefined" && window.location.hostname.endsWith(".pages.dev")) {
+      if (
+        typeof window !== "undefined" &&
+        window.location.hostname.endsWith(".pages.dev")
+      ) {
         var el = document.querySelector('meta[name="robots"]');
         if (el) el.setAttribute("content", "noindex, nofollow");
       }
@@ -473,11 +473,9 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="BringOnPlane" />
     <meta property="og:locale" content={meta.ogLocale} />
-    {
-      ogLocaleAlternates.map((alt) => (
-        <meta property="og:locale:alternate" content={alt} />
-      ))
-    }
+    {ogLocaleAlternates.map((alt) => (
+      <meta property="og:locale:alternate" content={alt} />
+    ))}
     <meta property="og:url" content={finalCanonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -522,10 +520,15 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     />
 
     <!-- IndexNow key hint — signals to Bing/Yandex where the key file is hosted -->
-    <link rel="indexnow-key" href="https://bringonplane.com/fc30209b4bdec22414ec2b19f4f9ef43.txt" />
+    <link
+      rel="indexnow-key"
+      href="https://bringonplane.com/fc30209b4bdec22414ec2b19f4f9ef43.txt"
+    />
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYTY68WGKQ"
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-PYTY68WGKQ"
     ></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -565,7 +568,6 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
         ],
       })}
     />
-
     <!-- SoftwareApplication schema: signals to Google this is an interactive tool -->
     <script
       type="application/ld+json"
@@ -609,111 +611,100 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
         },
       })}
     />
-
     <!-- SiteLinksSearchBox: one canonical English-root entry only.
          Do NOT use localeHomeUrl here — emitting one per locale causes Google
          to crawl /<lang>/?q={search_term_string} as indexable pages. -->
     {lang === "en" && (
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "BringOnPlane",
-        alternateName: ["Bring On Plane", "BringOnPlane.com", "bringonplane"],
-        url: "https://bringonplane.com/",
-      })}
-    />
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "BringOnPlane",
+          alternateName: ["Bring On Plane", "BringOnPlane.com", "bringonplane"],
+          url: "https://bringonplane.com/",
+        })}
+      />
     )}
 
     <!-- Speakable: marks content for Google Assistant / voice search extraction -->
-    {
-      speakableSummary && (
-        <script
-          type="application/ld+json"
-          is:inline
-          set:html={JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: title,
-            speakable: {
-              "@type": "SpeakableSpecification",
-              cssSelector: [".speakable-hero", ".speakable-answer", "h1"],
-            },
-            inLanguage: meta.hreflang,
-            url: finalCanonicalURL,
-          })}
-        />
-      )
-    }
+    {speakableSummary && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: title,
+          speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: [".speakable-hero", ".speakable-answer", "h1"],
+          },
+          inLanguage: meta.hreflang,
+          url: finalCanonicalURL,
+        })}
+      />
+    )}
 
     <!-- BreadcrumbList in <head> for crawlers that don't parse body JSON-LD -->
-    {
-      breadcrumbItems && breadcrumbItems.length > 1 && (
-        <script
-          type="application/ld+json"
-          is:inline
-          set:html={JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: breadcrumbItems.map((crumb, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              name: crumb.label,
-              ...(crumb.href
-                ? { item: getCanonicalUrl(crumb.href, lang) }
-                : {}),
-            })),
-          })}
-        />
-      )
-    }
+    {breadcrumbItems && breadcrumbItems.length > 1 && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: breadcrumbItems.map((crumb, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: crumb.label,
+            ...(crumb.href ? { item: getCanonicalUrl(crumb.href, lang) } : {}),
+          })),
+        })}
+      />
+    )}
 
     <!-- WebPage JSON-LD: locale-aware page entity for non-English pages.
          Gives Google a structured signal linking page URL → language → name.
          Boosts i18n ranking for /de/, /es/, /fr/, /it/, /ja/, /ko/, /pt/. -->
-    {
-      lang !== "en" && (
-        <script
-          type="application/ld+json"
-          is:inline
-          set:html={JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: title,
-            description: description,
-            url: finalCanonicalURL,
-            inLanguage: meta.hreflang,
-            isPartOf: {
-              "@type": "WebSite",
-              name: "BringOnPlane",
-              url: "https://bringonplane.com",
-              description: t("site.blurb"),
+    {lang !== "en" && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: title,
+          description: description,
+          url: finalCanonicalURL,
+          inLanguage: meta.hreflang,
+          isPartOf: {
+            "@type": "WebSite",
+            name: "BringOnPlane",
+            url: "https://bringonplane.com",
+            description: t("site.blurb"),
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "BringOnPlane",
+            url: "https://bringonplane.com",
+            logo: {
+              "@type": "ImageObject",
+              url: "https://bringonplane.com/logo.png",
             },
-            publisher: {
-              "@type": "Organization",
-              name: "BringOnPlane",
-              url: "https://bringonplane.com",
-              logo: {
-                "@type": "ImageObject",
-                url: "https://bringonplane.com/logo.png",
-              },
-            },
-            potentialAction: {
-              "@type": "ReadAction",
-              target: finalCanonicalURL,
-            },
-          })}
-        />
-      )
-    }
+          },
+          potentialAction: {
+            "@type": "ReadAction",
+            target: finalCanonicalURL,
+          },
+        })}
+      />
+    )}
 
     <slot name="head" />
   </head>
-  <body
-    class="min-h-screen flex flex-col bg-canvas-soft text-ink font-sans selection:bg-primary selection:text-on-primary max-w-full relative"
-  >
+  <body class="min-h-screen flex flex-col bg-canvas-soft text-ink font-sans selection:bg-primary selection:text-on-primary max-w-full relative">
     <!-- Skip to content link for accessibility -->
     <a
       href="#main-content"
@@ -742,22 +733,24 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
           // Show India-specific amazon.in blocks (arjunanayak-21)
           var indiaEls = document.querySelectorAll('[data-india-only="true"]');
           for (var i = 0; i < indiaEls.length; i++) {
-            indiaEls[i].style.display = '';
+            indiaEls[i].style.display = "";
           }
           // Hide global amazon.com blocks (bringonplane-20) for India visitors
-          var globalEls = document.querySelectorAll('[data-global-amazon="true"]');
+          var globalEls = document.querySelectorAll(
+            '[data-global-amazon="true"]',
+          );
           for (var j = 0; j < globalEls.length; j++) {
-            globalEls[j].style.display = 'none';
+            globalEls[j].style.display = "none";
           }
         }
 
         function isIndia() {
           try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Calcutta' || tz === 'Asia/Kolkata') return true;
+            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+            if (tz === "Asia/Calcutta" || tz === "Asia/Kolkata") return true;
           } catch (e) {}
           try {
-            var langs = navigator.languages || [navigator.language || ''];
+            var langs = navigator.languages || [navigator.language || ""];
             for (var i = 0; i < langs.length; i++) {
               if (/[-_]IN\b/i.test(langs[i])) return true;
             }
@@ -771,17 +764,18 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
           }
         }
 
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', checkAndApply);
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", checkAndApply);
         } else {
           checkAndApply();
         }
         if (!window.__bopIndiaGeoBound) {
           window.__bopIndiaGeoBound = true;
-          document.addEventListener('astro:after-swap', checkAndApply);
-          document.addEventListener('astro:page-load', checkAndApply);
+          document.addEventListener("astro:after-swap", checkAndApply);
+          document.addEventListener("astro:page-load", checkAndApply);
         }
       })();
     </script>
+    <StickyBottomAd />
   </body>
 </html>
