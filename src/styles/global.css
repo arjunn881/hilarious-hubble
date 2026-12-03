@@ -383,3 +383,104 @@ body {
   overflow-x: clip;
 }
 
+/* ═════════════════════════════════════════════════════════════════════
+   PRINTABLE CHECKLIST & DOCUMENT EXPORT (@media print)
+   Ink-friendly black & white output with crisp empty checkboxes
+   ═════════════════════════════════════════════════════════════════════ */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0.6in 0.5in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+  }
+
+  header,
+  footer,
+  nav,
+  aside,
+  .no-print,
+  #search-modal,
+  #mobile-menu,
+  #mobile-menu-backdrop {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-only-inline {
+    display: inline-block !important;
+  }
+
+  input.print-hide-cb[type="checkbox"] {
+    display: none !important;
+  }
+
+  .checklist-print-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
+
+  .checklist-category-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    margin-bottom: 12px !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}
+
+/* ── Markdown status icons (build-time rehype SVG replacements) ───────────── */
+.bop-status-icon {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+.bop-status-icon--allowed {
+  color: #059669;
+}
+
+.bop-status-icon--prohibited {
+  color: #dc2626;
+}
+
+.bop-status-icon--warning {
+  color: #d97706;
+}
+
+.dark .bop-status-icon--allowed {
+  color: #34d399;
+}
+
+.dark .bop-status-icon--prohibited {
+  color: #f87171;
+}
+
+.dark .bop-status-icon--warning {
+  color: #fbbf24;
+}
+

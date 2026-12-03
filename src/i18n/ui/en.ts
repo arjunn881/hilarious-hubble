@@ -43,7 +43,7 @@ export const en = {
   // ── Navigation ────────────────────────────────────────────────────────────
   'nav.home': 'Home',
   'nav.searchItems': 'Search Items',
-  'nav.packingAssistant': 'Packing Assistant',
+  'nav.packingAssistant': 'Packing Checklist',
   'nav.travelGuides': 'Travel Guides',
   'nav.faq': 'FAQ',
   'nav.about': 'About',
@@ -900,7 +900,7 @@ export const en = {
   'tsaRules.prohib8': 'Radioactive materials (except approved medical devices)',
   'tsaRules.toolIntro': 'BringOnPlane’s free TSA checker covers 210+ items with instant verdicts. Here’s how to use it:',
   'tsaRules.step1': 'Go to the homepage and type any item into the search bar — for example: razor, power bank, shampoo bar.',
-  'tsaRules.step2': 'Read the instant color-coded verdict: ✓ green = allowed, ⚠ amber = restricted or conditional, ✗ red = prohibited.',
+  'tsaRules.step2': 'Read the instant color-coded verdict: green = allowed, amber = restricted or conditional, red = prohibited.',
   'tsaRules.step3': 'Select {label} for exact size limits, airline variations and international customs notes.',
 
   // ── Static pages ──────────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { getAllItems } from "../../lib/items";
@@ -202,10 +203,10 @@ const rule311 = [
 ];
 
 /** Verdict chips for the battery table — mark and colour stay language-neutral. */
-const YES = { mark: "✓", label: t("status.allowed"), tone: "text-emerald-700 dark:text-emerald-400" };
-const NO = { mark: "✗", label: t("status.prohibited"), tone: "text-red-700 dark:text-red-400" };
-const CABIN_ONLY = { mark: "✓", label: t("tsaRules.carryOnOnly"), tone: "text-emerald-700 dark:text-emerald-400" };
-const ASK_AIRLINE = { mark: "⚠", label: t("tsaRules.airlineApproval"), tone: "text-amber-700 dark:text-amber-400" };
+const YES = { icon: "check" as const, label: t("status.allowed"), tone: "text-emerald-700 dark:text-emerald-400" };
+const NO = { icon: "cross" as const, label: t("status.prohibited"), tone: "text-red-700 dark:text-red-400" };
+const CABIN_ONLY = { icon: "check" as const, label: t("tsaRules.carryOnOnly"), tone: "text-emerald-700 dark:text-emerald-400" };
+const ASK_AIRLINE = { icon: "alert" as const, label: t("tsaRules.airlineApproval"), tone: "text-amber-700 dark:text-amber-400" };
 
 /** Battery reference rows, in the order they are shown. */
 const batteryRows = [
@@ -359,6 +360,9 @@ const toolSteps = [
 
     <!-- Travel Services Affiliate Strip -->
     <TravelServicesBar slug="tsa-rules" />
+
+    <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+    <AdSenseVerdictUnit />
 
     <!-- ══ 2026 Regulatory Updates Callout ══════════════════════════════════ -->
     <section
@@ -582,10 +586,10 @@ const toolSteps = [
                         >{row.type}</td
                       >
                       <td class={`px-4 py-3 font-semibold ${row.carry.tone}`}
-                        >{row.carry.mark} {row.carry.label}</td
+                        ><span class="inline-flex items-center gap-1.5">{row.carry.icon === "check" ? <CheckCircle2 class="w-4 h-4 shrink-0" aria-hidden="true" /> : row.carry.icon === "cross" ? <XCircle class="w-4 h-4 shrink-0" aria-hidden="true" /> : <AlertCircle class="w-4 h-4 shrink-0" aria-hidden="true" />}<span>{row.carry.label}</span></span></td
                       >
                       <td class={`px-4 py-3 font-semibold ${row.checked.tone}`}
-                        >{row.checked.mark} {row.checked.label}</td
+                        ><span class="inline-flex items-center gap-1.5">{row.checked.icon === "check" ? <CheckCircle2 class="w-4 h-4 shrink-0" aria-hidden="true" /> : row.checked.icon === "cross" ? <XCircle class="w-4 h-4 shrink-0" aria-hidden="true" /> : <AlertCircle class="w-4 h-4 shrink-0" aria-hidden="true" />}<span>{row.checked.label}</span></span></td
                       >
                     </tr>
                   ))}

@@ -11,6 +11,7 @@
  */
 
 import { POPULAR_AIRPORTS } from "../data/popularAirports";
+import { Zap } from "@lucide/astro";
 
 interface Props {
   defaultDestination?: string;
@@ -131,7 +132,7 @@ if (defaultDestination) {
         rel="noopener noreferrer nofollow sponsored"
         class="text-xs text-link hover:underline font-medium inline-flex items-center gap-1"
       >
-        <span>⚡ Need flights in 72h? Kiwi Last-Minute Deals &rarr;</span>
+        <span class="inline-flex items-center gap-1"><Zap class="w-3.5 h-3.5 text-amber-500 flex-shrink-0" aria-hidden="true" /> Need flights in 72h? Kiwi Last-Minute Deals &rarr;</span>
       </a>
     </div>
   </form>

@@ -1,0 +1,157 @@
+---
+/**
+ * AdSenseVerdictUnit.astro
+ * ─────────────────────────────────────────────────────────────────────────────
+ * High-viewability, CLS-safe manual Google AdSense 300x250 display ad unit
+ * (`BOP_Mobile_Verdict_300x250`) placed directly below the Quick Answer verdict
+ * box and aliases row on `/items/[slug]`.
+ *
+ * Technical Guarantees:
+ *   • Relies on the global AdSense script already loaded once in Layout.astro <head>
+ *     (ca-pub-8894580285912422) — never duplicates <script async src="...">.
+ *   • Fixed 300x250 <ins> inside reserved container geometry (min-height: 274px
+ *     outer container, min-height: 250px slot wrapper, 24px vertical margin)
+ *     prevents Cumulative Layout Shift (CLS) and accidental thumb taps.
+ *   • WeakSet + dataset + AdSense status guard executes adsbygoogle.push({})
+ *     strictly once per mounted <ins> across initial loads and View Transitions.
+ *   • SSR-safe (browser guards keep execution strictly client-side).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+interface Props {
+  adClient?: string;
+  adSlot?: string;
+  unitName?: string;
+}
+
+const {
+  adClient = "ca-pub-8894580285912422",
+  adSlot = "3768100321",
+  unitName = "BOP_Mobile_Verdict_300x250",
+} = Astro.props;
+---
+
+<aside
+  class="no-print w-full max-w-full my-6 mx-auto flex flex-col items-center justify-start overflow-x-clip"
+  style="min-height: 274px; margin: 24px auto;"
+  aria-label="Advertisement"
+  data-bop-ad-unit={unitName}
+>
+  <p
+    class="w-full text-center uppercase font-medium select-none mb-2"
+    style="font-size: 10px; line-height: 16px; color: #94a3b8; letter-spacing: 0.05em;"
+    aria-hidden="true"
+  >
+    Advertisement
+  </p>
+
+  <div
+    class="w-[300px] max-w-full flex items-center justify-center mx-auto overflow-hidden"
+    style="min-height: 250px; height: 250px;"
+  >
+    <ins
+      class="adsbygoogle"
+      style="display:inline-block;width:300px;height:250px"
+      data-ad-client={adClient}
+      data-ad-slot={adSlot}
+    ></ins>
+  </div>
+</aside>
+
+<style is:global>
+  [data-bop-ad-unit]:has(ins[data-ad-status="unfilled"]),
+  [data-bop-ad-unit][data-bop-ad-collapsed="true"] {
+    display: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+</style>
+
+<script>
+  type AdSenseWindow = Window & {
+    adsbygoogle?: Array<Record<string, unknown>> & { loaded?: boolean };
+    __bopVerdictAdListenerBound?: boolean;
+  };
+
+  const pushedAdNodes = new WeakSet<Element>();
+  const observedAdNodes = new WeakSet<Element>();
+
+  function collapseUnitFor(ins: HTMLElement): void {
+    const unit = ins.closest<HTMLElement>("[data-bop-ad-unit]");
+    if (unit) unit.dataset.bopAdCollapsed = "true";
+  }
+
+  function observeUnfilled(ins: HTMLElement): void {
+    if (ins.getAttribute("data-ad-status") === "unfilled") {
+      collapseUnitFor(ins);
+      return;
+    }
+    if (observedAdNodes.has(ins) || typeof MutationObserver === "undefined") return;
+    observedAdNodes.add(ins);
+
+    const observer = new MutationObserver(() => {
+      if (ins.getAttribute("data-ad-status") === "unfilled") {
+        collapseUnitFor(ins);
+        observer.disconnect();
+      } else if (ins.getAttribute("data-ad-status") === "filled") {
+        observer.disconnect();
+      }
+    });
+    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+  }
+
+  function pushVerdictAds(): void {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+
+    const adWindow = window as AdSenseWindow;
+    const adNodes = document.querySelectorAll<HTMLElement>(
+      '[data-bop-ad-unit] ins.adsbygoogle'
+    );
+
+    const adScript = document.querySelector<HTMLScriptElement>(
+      'script[src*="adsbygoogle.js"]'
+    );
+    if (adScript && !adScript.dataset.bopErrorWatched) {
+      adScript.dataset.bopErrorWatched = "true";
+      adScript.addEventListener("error", () => {
+        document
+          .querySelectorAll<HTMLElement>('[data-bop-ad-unit]')
+          .forEach((unit) => {
+            unit.dataset.bopAdCollapsed = "true";
+          });
+      });
+    }
+
+    adNodes.forEach((ins) => {
+      if (!document.body.contains(ins)) return;
+      observeUnfilled(ins);
+
+      if (pushedAdNodes.has(ins)) return;
+      if (ins.dataset.bopAdPushed === "true") return;
+      if (ins.getAttribute("data-adsbygoogle-status")) return;
+
+      pushedAdNodes.add(ins);
+      ins.dataset.bopAdPushed = "true";
+
+      try {
+        (adWindow.adsbygoogle = (adWindow.adsbygoogle || []) as AdSenseWindow["adsbygoogle"]!).push({});
+      } catch {
+        // Ignore duplicate-push or blocked third-party ad network errors
+      }
+    });
+  }
+
+  if (typeof window !== "undefined" && typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", pushVerdictAds, { once: true });
+    } else {
+      pushVerdictAds();
+    }
+
+    const adWindow = window as AdSenseWindow;
+    if (!adWindow.__bopVerdictAdListenerBound) {
+      adWindow.__bopVerdictAdListenerBound = true;
+      document.addEventListener("astro:page-load", pushVerdictAds);
+    }
+  }
+</script>

@@ -9,6 +9,7 @@ import EEATBanner from "../../../components/seo/EEATBanner.astro";
 import AmazonAffiliateBox from "../../../components/AmazonAffiliateBox.astro";
 import ChecklistAddon from "../../../components/monetization/ChecklistAddon.astro";
 import TravelServicesBar from "../../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
 import { getRelatedCategories, POPULAR_AIRLINES } from "../../../lib/relatedEngine";
 import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../../i18n/utils";
@@ -266,6 +267,9 @@ const localizedKeywords = t('guide.keywords', {
       </div>
     )}
 
+    <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+    <AdSenseVerdictUnit />
+
     <!-- Compiled HTML content from Markdown -->
     <article class="article-content max-w-none">
       <Content />
@@ -486,6 +490,9 @@ const localizedKeywords = t('guide.keywords', {
   }
   .article-content blockquote p {
     margin-bottom: 0 !important;
+  }
+  .article-content blockquote p + p {
+    margin-top: 0.65rem;
   }
 
   /* Pre / Code styling */

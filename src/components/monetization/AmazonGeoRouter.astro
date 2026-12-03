@@ -2,17 +2,16 @@
 /**
  * AmazonGeoRouter.astro
  * ─────────────────────────────────────────────────────────────────────────────
- * Client-side regional Amazon affiliate router.
- *
- * Defaults:
- *   • USA & International: amazon.com with tag bringonplane-20
- *   • India: amazon.in with tag arjunanayak-21
+ * Client-side regional Amazon affiliate router supporting:
+ *   • India: amazon.in with existing India Store ID (arjunanayak-21)
+ *   • All Other Countries: amazon.com with bringonplane-20 so Amazon OneLink
+ *     Global Earning (US, UK, CA, DE, FR, IT, ES, NL, PL, SE & linked stores)
+ *     routes and attributes every country's affiliate program automatically.
  *
  * Characteristics:
- *   • Pure client-side via browser timezone (Asia/Kolkata) + locale (IN).
- *   • Zero external network requests, zero latency, no tracking/cookies.
- *   • Listens to 'astro:after-swap' for seamless ClientRouter transitions.
- *   • Server-rendered HTML always defaults to amazon.com (safe for global crawlers).
+ *   • Pure client-side detection via timezone + navigator locales (zero external calls).
+ *   • Runs on initial load, astro:after-swap, and astro:page-load without duplicate listeners.
+ *   • Server-rendered HTML defaults to amazon.com + bringonplane-20 for OneLink + crawlers.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 import {
@@ -33,38 +32,39 @@ import {
   }}
 >
   (function () {
+    function isIndiaVisitor() {
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") return true;
+      } catch (e) {}
+
+      try {
+        var langs = navigator.languages || [navigator.language || ""];
+        for (var i = 0; i < langs.length; i++) {
+          if (/[-_]IN\b/i.test(langs[i])) return true;
+        }
+      } catch (e) {}
+
+      return false;
+    }
+
     function routeAffiliateLinks() {
       try {
-        var tz = "";
-        try {
-          tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-        } catch (e) {}
-
-        var isIndia = tz === "Asia/Kolkata" || tz === "Asia/Calcutta";
-        if (!isIndia) {
-          var langs = navigator.languages || [navigator.language || ""];
-          for (var i = 0; i < langs.length; i++) {
-            if (/[-_]IN\b/i.test(langs[i])) {
-              isIndia = true;
-              break;
-            }
-          }
-        }
-
+        var isIndia = isIndiaVisitor();
         var targetDomain = isIndia ? inDomain : usDomain;
         var targetTag = isIndia ? inTag : usTag;
 
         var links = document.querySelectorAll('a[href*="amazon."]');
-        links.forEach(function (link) {
+        for (var i = 0; i < links.length; i++) {
           try {
-            var url = new URL(link.href);
+            var url = new URL(links[i].href);
             if (url.hostname.indexOf("amazon.") !== -1) {
               url.hostname = "www." + targetDomain;
               url.searchParams.set("tag", targetTag);
-              link.href = url.toString();
+              links[i].href = url.toString();
             }
           } catch (err) {}
-        });
+        }
       } catch (err) {}
     }
 
@@ -73,6 +73,11 @@ import {
     } else {
       routeAffiliateLinks();
     }
-    document.addEventListener("astro:after-swap", routeAffiliateLinks);
+
+    if (!window.__bopAmazonGeoRouterBound) {
+      window.__bopAmazonGeoRouterBound = true;
+      document.addEventListener("astro:after-swap", routeAffiliateLinks);
+      document.addEventListener("astro:page-load", routeAffiliateLinks);
+    }
   })();
 </script>

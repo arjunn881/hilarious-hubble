@@ -903,7 +903,7 @@ export const de = {
   'tsaRules.prohib8': 'Radioaktive Stoffe (außer zugelassene Medizinprodukte)',
   'tsaRules.toolIntro': 'Der kostenlose Checker von BringOnPlane deckt über 210 Gegenstände ab und antwortet sofort. So nutzt du ihn:',
   'tsaRules.step1': 'Öffne die Startseite und tippe einen Gegenstand in die Suche: Rasierer, Powerbank, festes Shampoo.',
-  'tsaRules.step2': 'Lies das farbige Ergebnis: ✓ Grün = erlaubt, ⚠ Gelb = eingeschränkt oder mit Bedingungen, ✗ Rot = verboten.',
+  'tsaRules.step2': 'Lies das farbige Ergebnis: Grün = erlaubt, Gelb = eingeschränkt oder mit Bedingungen, Rot = verboten.',
   'tsaRules.step3': 'Wähle {label} für genaue Mengengrenzen, Unterschiede je Airline und Hinweise zum Zoll im Ausland.',
 
   // ── Static pages ──────────────────────────────────────────────────────────

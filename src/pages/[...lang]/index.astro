@@ -186,14 +186,6 @@ function getStatusLabel(status: RuleStatus | string) {
   return t('status.unknown');
 }
 
-/** Marker glyph paired with a status label — language-neutral. */
-function getStatusGlyph(status: RuleStatus | string) {
-  const s = status?.toUpperCase();
-  if (s === 'ALLOWED') return '✓';
-  if (s === 'NOT_ALLOWED' || s === 'PROHIBITED') return '✗';
-  return '!';
-}
-
 /**
  * Locale payload for the two client scripts below. Both are TypeScript modules,
  * so `define:vars` is unavailable (it implies `is:inline`) — the strings travel
@@ -1213,13 +1205,13 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
           <span>{t("home.verdictsLabel")}</span>
         </span>
         <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-600/30 dark:border-emerald-400/40 text-emerald-950 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5 backdrop-blur-xs">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span> ✓ {t("status.allowed")}
+          <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" aria-hidden="true" /> {t("status.allowed")}
         </span>
         <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 border border-amber-600/30 dark:border-amber-400/40 text-amber-950 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 backdrop-blur-xs">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span> ⚠ {t("status.restricted")}
+          <AlertCircle class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 flex-shrink-0" aria-hidden="true" /> {t("status.restricted")}
         </span>
         <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 dark:bg-rose-500/20 border border-rose-600/30 dark:border-rose-400/40 text-rose-950 dark:text-rose-300 text-xs font-bold flex items-center gap-1.5 backdrop-blur-xs">
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-600 dark:bg-rose-400"></span> ✗ {t("status.prohibited")}
+          <XCircle class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 flex-shrink-0" aria-hidden="true" /> {t("status.prohibited")}
         </span>
       </div>
 
@@ -1729,7 +1721,14 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
                     ]}
                     title={getStatusLabel(item.carryOn)}
                   >
-                    {getStatusGlyph(item.carryOn)} {t("item.carryAbbr")}
+                    {item.carryOn === 'ALLOWED' ? (
+                      <CheckCircle2 class="w-3 h-3 shrink-0" aria-hidden="true" />
+                    ) : item.carryOn === 'NOT_ALLOWED' ? (
+                      <XCircle class="w-3 h-3 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <AlertCircle class="w-3 h-3 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{t("item.carryAbbr")}</span>
                   </span>
                   <span
                     class:list={[
@@ -1740,7 +1739,14 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
                     ]}
                     title={getStatusLabel(item.checked)}
                   >
-                    {getStatusGlyph(item.checked)} {t("item.checkedAbbr")}
+                    {item.checked === 'ALLOWED' ? (
+                      <CheckCircle2 class="w-3 h-3 shrink-0" aria-hidden="true" />
+                    ) : item.checked === 'NOT_ALLOWED' ? (
+                      <XCircle class="w-3 h-3 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <AlertCircle class="w-3 h-3 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{t("item.checkedAbbr")}</span>
                   </span>
                 </div>
               </div>

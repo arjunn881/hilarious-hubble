@@ -9,6 +9,7 @@ import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "
 import { getItemName } from "../../../../i18n/items";
 import { getCategoryName } from "../../../../i18n/categories";
 import TravelServicesBar from "../../../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../../../components/monetization/AdSenseVerdictUnit.astro";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   /**
@@ -108,6 +109,9 @@ function statusLabel(status: 'ALLOWED' | 'NOT_ALLOWED' | 'RESTRICTED' | 'UNKNOWN
 
     <!-- Travel Services Affiliate Strip -->
     <TravelServicesBar slug={`catalogue-p${page.currentPage}`} />
+
+    <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+    <AdSenseVerdictUnit />
 
     <!-- Paginated Items Listing Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">

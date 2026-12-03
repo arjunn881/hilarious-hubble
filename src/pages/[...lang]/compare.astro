@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { getAllItems } from "../../lib/items";
@@ -110,6 +111,9 @@ const canonicalPath = translatePath("/compare/");
 
     <!-- Travel Services Affiliate Strip -->
     <TravelServicesBar slug="compare" />
+
+    <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+    <AdSenseVerdictUnit />
 
     <!-- Dropdown Selector Controls -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 select-none">

@@ -213,7 +213,7 @@ export const KEYWORD_CTAs: KeywordCta[] = [
       "soap", "toothpaste", "sunscreen", "moisturizer", "toner", "perfume",
       "cologne", "fragrance", "mouthwash", "sanitizer", "spray",
     ],
-    label: "🛒 Buy TSA-Approved Travel Bottle Kits on Amazon",
+    label: "Buy TSA-Approved Travel Bottle Kits on Amazon",
     amazonSearch: "tsa approved travel bottles set leak proof silicone 3.4 oz 100ml",
     why: "Transfers your product into a cabin-safe 100 ml bottle that clears the TSA 3-1-1 rule every time.",
     badge: "TSA Essential",
@@ -224,7 +224,7 @@ export const KEYWORD_CTAs: KeywordCta[] = [
       "overweight", "heavy", "luggage", "suitcase", "baggage", "bag",
       "duffel", "duffle", "backpack", "trolley", "scale",
     ],
-    label: "🛒 Get a Digital Luggage Scale on Amazon to Avoid Fees",
+    label: "Get a Digital Luggage Scale on Amazon to Avoid Fees",
     amazonSearch: "portable digital luggage scale travel weight accurate 50kg",
     why: "Weigh your bag before the airport and avoid surprise overweight fees at the check-in counter.",
     badge: "Must-Have",
@@ -235,7 +235,7 @@ export const KEYWORD_CTAs: KeywordCta[] = [
       "power bank", "charger", "laptop", "tablet", "camera", "drone",
       "battery", "electronic", "gadget", "cable", "adapter",
     ],
-    label: "🛒 Shop Airline-Safe Power Banks on Amazon",
+    label: "Shop Airline-Safe Power Banks on Amazon",
     amazonSearch: "airline approved power bank portable charger carry on under 100wh",
     why: "FAA-compliant power banks (under 100Wh) must travel in carry-on — find safe, certified options.",
     badge: "Airline Safe",
@@ -243,7 +243,7 @@ export const KEYWORD_CTAs: KeywordCta[] = [
   // ── Sharp / Tools ────────────────────────────────────────────────────────
   {
     matchTerms: ["knife", "scissors", "razor", "blade", "tool", "sharp"],
-    label: "🛒 Shop TSA-Compliant Travel Tool Sets on Amazon",
+    label: "Shop TSA-Compliant Travel Tool Sets on Amazon",
     amazonSearch: "tsa compliant travel multi-tool keychain safety kit",
     why: "Keep tools that comply with TSA blade-length rules — skip the checkpoint confiscation.",
     badge: "Travel Safe",
@@ -251,7 +251,7 @@ export const KEYWORD_CTAs: KeywordCta[] = [
   // ── Medicine / Health ────────────────────────────────────────────────────
   {
     matchTerms: ["medicine", "medication", "pill", "tablet", "prescription", "health", "first aid"],
-    label: "🛒 Shop Compact Travel Pill Organizers on Amazon",
+    label: "Shop Compact Travel Pill Organizers on Amazon",
     amazonSearch: "travel pill organizer moisture proof compact case 7 day",
     why: "Keep prescriptions organised, dry, and accessible at security checkpoints.",
     badge: "Travel Pick",

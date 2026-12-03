@@ -33,6 +33,7 @@ import {
 import EEATBanner from "../../../../components/seo/EEATBanner.astro";
 import ChecklistAddon from "../../../../components/monetization/ChecklistAddon.astro";
 import TravelServicesBar from "../../../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../../../components/monetization/AdSenseVerdictUnit.astro";
 import Breadcrumbs from "../../../../components/seo/Breadcrumbs.astro";
 import RelatedLinksWidget from "../../../../components/seo/RelatedLinksWidget.astro";
 import AirlineCountrySelector from "../../../../components/AirlineCountrySelector.astro";
@@ -345,6 +346,9 @@ const articleSchema = {
           <span class="text-mute">Also known as:</span> {item.aliases.join(", ")}
         </p>
       )}
+
+      <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+      <AdSenseVerdictUnit />
 
       <!-- Travel Services Affiliate Strip -->
       <TravelServicesBar slug={`${item.slug}-${airline.slug}`} />

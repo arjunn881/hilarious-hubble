@@ -8,7 +8,8 @@ import { getKiwiAffiliateUrl, buildAffiliateUrl } from "../../utils/getContextua
 import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX } from "../../components/monetization/AffiliateConfig";
 import TopFlightSearchBar from "../../components/TopFlightSearchBar.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
-import { Plane, Compass, Shield, Wifi, Luggage, Car, Clock, Sparkles, AlertCircle, CheckCircle2 } from "@lucide/astro";
+import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
+import { Plane, Compass, Shield, Wifi, Luggage, Car, Clock, Sparkles, AlertCircle, CheckCircle2, Zap, Globe } from "@lucide/astro";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -93,6 +94,9 @@ const breadcrumbs = [
       <TravelServicesBar slug="flights" />
     </div>
 
+    {/* ── Manual AdSense 300x250 Verdict Unit (CLS-safe) ── */}
+    <AdSenseVerdictUnit />
+
     {/* ── SECTION 1: FLIGHT SEARCH & ROUTE PARTNERS ── */}
     <section class="mb-12" aria-labelledby="heading-flight-options">
       <div class="mb-5 flex items-center justify-between border-b border-hairline pb-3">
@@ -110,7 +114,7 @@ const breadcrumbs = [
         <div class="flex flex-col justify-between p-5 rounded-xl border border-hairline bg-canvas hover:border-link/40 hover:shadow-sm transition-all group">
           <div>
             <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm mb-3">
-              ✈️
+              <Plane class="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">Kiwi.com</h3>
             <p class="text-xs text-body leading-relaxed mb-4">
@@ -132,7 +136,7 @@ const breadcrumbs = [
         <div class="flex flex-col justify-between p-5 rounded-xl border border-hairline bg-canvas hover:border-link/40 hover:shadow-sm transition-all group">
           <div>
             <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-sm mb-3">
-              ⚡
+              <Zap class="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">Last-Minute Flights</h3>
             <p class="text-xs text-body leading-relaxed mb-4">
@@ -154,7 +158,7 @@ const breadcrumbs = [
         <div class="flex flex-col justify-between p-5 rounded-xl border border-hairline bg-canvas hover:border-link/40 hover:shadow-sm transition-all group">
           <div>
             <div class="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-sm mb-3">
-              🌐
+              <Globe class="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">Country to Country</h3>
             <p class="text-xs text-body leading-relaxed mb-4">
@@ -176,7 +180,7 @@ const breadcrumbs = [
         <div class="flex flex-col justify-between p-5 rounded-xl border border-hairline bg-canvas hover:border-link/40 hover:shadow-sm transition-all group">
           <div>
             <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm mb-3">
-              🌏
+              <Compass class="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">Trip.com</h3>
             <p class="text-xs text-body leading-relaxed mb-4">

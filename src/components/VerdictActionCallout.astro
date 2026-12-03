@@ -17,6 +17,7 @@
 
 import { buildAffiliateUrl, getKiwiAffiliateUrl } from "../utils/getContextualAffiliates";
 import { AFFILIATE_MATRIX } from "./monetization/AffiliateConfig";
+import { CheckCircle2, AlertTriangle } from "@lucide/astro";
 
 interface Props {
   carryOnStatus: "ALLOWED" | "NOT_ALLOWED" | "RESTRICTED" | "UNKNOWN";
@@ -58,8 +59,9 @@ const isRestricted  = carryOnStatus === "NOT_ALLOWED" || carryOnStatus === "REST
     {isAllowed && (
       <>
         {/* Status label */}
-        <span class="font-medium text-link-deep">
-          ✅ Allowed in carry-on.
+        <span class="font-medium text-link-deep inline-flex items-center gap-1.5">
+          <CheckCircle2 class="w-4 h-4 text-link-deep flex-shrink-0" aria-hidden="true" />
+          Allowed in carry-on.
         </span>
 
         {/* Copy */}
@@ -91,8 +93,9 @@ const isRestricted  = carryOnStatus === "NOT_ALLOWED" || carryOnStatus === "REST
     {isRestricted && (
       <>
         {/* Status label */}
-        <span class="font-medium text-warning-deep">
-          ⚠ Restricted in cabin.
+        <span class="font-medium text-warning-deep inline-flex items-center gap-1.5">
+          <AlertTriangle class="w-4 h-4 text-warning-deep flex-shrink-0" aria-hidden="true" />
+          Restricted in cabin.
         </span>
 
         {/* Copy */}

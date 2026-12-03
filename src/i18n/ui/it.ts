@@ -903,7 +903,7 @@ export const it = {
   'tsaRules.prohib8': 'Materiali radioattivi (tranne i dispositivi medici approvati)',
   'tsaRules.toolIntro': 'Il controllo gratuito di BringOnPlane copre oltre 210 articoli con risposta immediata. Ecco come si usa:',
   'tsaRules.step1': 'Apri la home page e scrivi un articolo nella barra di ricerca: rasoio, power bank, shampoo solido.',
-  'tsaRules.step2': 'Leggi il verdetto immediato a colori: ✓ verde = consentito, ⚠ giallo = limitato o con condizioni, ✗ rosso = vietato.',
+  'tsaRules.step2': 'Leggi il verdetto immediato a colori: verde = consentito, giallo = limitato o con condizioni, rosso = vietato.',
   'tsaRules.step3': 'Tocca {label} per i limiti esatti di formato, le differenze fra compagnie e le note doganali per l’estero.',
 
   // ── Static pages ──────────────────────────────────────────────────────────

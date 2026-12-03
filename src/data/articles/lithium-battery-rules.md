@@ -1,8 +1,8 @@
-﻿---
+---
 title: "Lithium Battery Safety Rules on Planes: TSA & FAA Guidelines (2026)"
 description: "Complete guide to TSA and FAA lithium battery regulations: Watt-hour (Wh) capacity limits for power banks, laptops, vape batteries, and checked bag prohibitions."
 category: "Electronics"
-lastUpdated: "2026-11-14"
+lastUpdated: "2026-12-03"
 isMedical: false
 isLegal: true
 ---
@@ -18,21 +18,25 @@ Lithium-ion and lithium-metal batteries power almost every portable electronic d
 ## The Golden Rule: Carry-On Only for Spare Batteries & [Power Banks](/items/portable-charger/)
 
 * **Spare Lithium Batteries (Loose Batteries):** Must be packed in **CARRY-ON BAGGAGE ONLY**. They are strictly **prohibited in checked luggage**.
-* **Power Banks & [Portable Chargers](/items/battery-pack/):** Power banks are classified as spare lithium-ion batteries and **must always travel in your carry-on or personal item**. Never place a [portable charger](/items/portable-charger/) in a checked bag.
+* **Power Banks & [Portable Chargers](/items/battery-pack/):** Power banks must always travel in your carry-on or personal item and are strictly prohibited in checked bags. International aviation rules limit passengers to 2 power banks per person and prohibit charging them in flight, while US domestic flights allow reasonable personal quantities unless restricted by your airline.
 * **Batteries Installed in Devices:** Devices with securely installed batteries (e.g. laptops, tablets, electric toothbrushes, cameras) are permitted in both carry-on and checked bags, though carry-on is strongly encouraged.
 
 ---
 
 ## Watt-Hour (Wh) Capacity Limits
 
-TSA and FAA regulations categorize lithium-ion batteries according to their **Watt-hour (Wh)** capacity:
+TSA and FAA regulations (alongside international ICAO Technical Instructions Addendum No. 1 and IATA guidelines effective 27 March 2026) categorize lithium-ion batteries according to their **Watt-hour (Wh)** capacity:
 
 | Battery Size / Type | Wh Rating | Carry-On Allowed | Checked Bag Allowed | Quantity Limit |
 | :--- | :--- | :--- | :--- | :--- |
 | **Standard Consumer Devices** (Phones, Laptops, Earbuds, Cameras) | Under 100 Wh | **YES** | **YES** (installed in device) | Reasonable personal quantity |
-| **Standard Power Banks** (Up to ~27,000 mAh at 3.7V) | Up to 100 Wh | **YES** | **NO (Prohibited)** | Up to 20 spare units |
+| **Standard Power Banks** (Up to ~27,000 mAh at 3.7V) | Up to 100 Wh | **YES** (Do not recharge on board) | **NO (Prohibited)** | • **International (ICAO/IATA):** Max 2 power banks per person<br>• **US Domestic (FAA/TSA):** Personal use quantity (up to 20 spare batteries total; airline limits may apply) |
 | **Medium Capacity Batteries** (Extended camera rigs, large drone packs) | 101 Wh – 160 Wh | **YES** (with airline approval) | **NO (Prohibited)** | Maximum 2 spare batteries |
 | **Large Industrial Batteries** (Electric bikes, large power stations) | Over 160 Wh | **NO (Prohibited)** | **NO (Prohibited)** | Dangerous Goods Freight only |
+
+> **2026 Power Bank Rule Update (ICAO / IATA vs. FAA)**
+>
+> Under international aviation rules (ICAO Technical Instructions & IATA guidelines), power banks are regulated separately from standard spare lithium batteries. Passengers on international flights are strictly limited to a maximum of 2 power banks per person and are prohibited from recharging them during the flight. While the FAA does not enforce a strict two-unit cap on US domestic flights for power banks under 100 Wh (allowing reasonable personal quantities up to 20 total spare batteries), individual US and international airlines frequently enforce the two-unit limit.
 
 ---
 

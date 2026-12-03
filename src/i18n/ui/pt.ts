@@ -904,7 +904,7 @@ export const pt = {
   'tsaRules.prohib8': 'Materiais radioativos (exceto dispositivos médicos aprovados)',
   'tsaRules.toolIntro': 'O verificador gratuito do BringOnPlane cobre mais de 210 itens com resposta na hora. Veja como usar:',
   'tsaRules.step1': 'Abra a página inicial e digite qualquer item na busca: navalha, power bank, xampu em barra.',
-  'tsaRules.step2': 'Leia o resultado imediato por cor: ✓ verde = permitido, ⚠ amarelo = restrito ou com condições, ✗ vermelho = proibido.',
+  'tsaRules.step2': 'Leia o resultado imediato por cor: verde = permitido, amarelo = restrito ou com condições, vermelho = proibido.',
   'tsaRules.step3': 'Toque em {label} para ver os limites exatos de tamanho, as diferenças entre companhias e as observações de alfândega no exterior.',
 
   // ── Static pages ──────────────────────────────────────────────────────────

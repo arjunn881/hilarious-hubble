@@ -7,6 +7,7 @@ import EEATBanner from "../../../components/seo/EEATBanner.astro";
 import RelatedLinksWidget from "../../../components/seo/RelatedLinksWidget.astro";
 import ChecklistAddon from "../../../components/monetization/ChecklistAddon.astro";
 import TravelServicesBar from "../../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
 import { 
   ArrowLeft, Sparkles, ClipboardCheck, AlertTriangle, ShieldCheck, 
   CheckCircle2, XCircle, AlertCircle, FileText, ChevronDown, Calendar, 
@@ -460,6 +461,9 @@ const seoKeywords = lang === 'en'
           {template.quickAnswer}
         </p>
       </div>
+
+      <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+      <AdSenseVerdictUnit />
 
       <!-- Above-the-fold sponsored travel services bar -->
       <TravelServicesBar slug={slug} />

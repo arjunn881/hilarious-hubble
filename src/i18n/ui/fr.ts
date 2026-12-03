@@ -904,7 +904,7 @@ export const fr = {
   'tsaRules.prohib8': 'Matières radioactives (sauf dispositifs médicaux approuvés)',
   'tsaRules.toolIntro': 'Le vérificateur gratuit de BringOnPlane couvre plus de 210 articles avec un verdict immédiat. Voici comment l’utiliser :',
   'tsaRules.step1': 'Ouvrez la page d’accueil et saisissez un article dans la barre de recherche : rasoir, batterie externe, shampooing solide.',
-  'tsaRules.step2': 'Lisez le verdict immédiat par couleur : ✓ vert = autorisé, ⚠ orange = restreint ou sous conditions, ✗ rouge = interdit.',
+  'tsaRules.step2': 'Lisez le verdict immédiat par couleur : vert = autorisé, orange = restreint ou sous conditions, rouge = interdit.',
   'tsaRules.step3': 'Sélectionnez {label} pour connaître les limites exactes, les variations par compagnie et les remarques douanières à l’international.',
 
   // ── Static pages ──────────────────────────────────────────────────────────

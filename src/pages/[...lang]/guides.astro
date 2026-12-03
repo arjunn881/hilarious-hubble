@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { ArrowLeft, BookOpen, Calendar } from "@lucide/astro";
@@ -70,6 +71,9 @@ const sortedPosts = Object.entries(posts)
 
     <!-- Travel Services Affiliate Strip -->
     <TravelServicesBar slug="guides" />
+
+    <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+    <AdSenseVerdictUnit />
 
     <!-- Articles Grid -->
     <div class="space-y-6">

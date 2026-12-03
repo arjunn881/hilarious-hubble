@@ -2,7 +2,9 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
 import { defaultLang, langCodes, localeMeta, prefixedLangs } from './src/i18n/config';
+import { satteriStatusIconsPlugin } from './src/lib/rehypeStatusIcons.mjs';
 
 const SITE = 'https://bringonplane.com';
 
@@ -168,6 +170,11 @@ export default defineConfig({
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'hover'
+  },
+  markdown: {
+    processor: satteri({
+      hastPlugins: [satteriStatusIconsPlugin],
+    }),
   },
   build: {
     concurrency: 1,

@@ -776,7 +776,11 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
         } else {
           checkAndApply();
         }
-        document.addEventListener('astro:after-swap', checkAndApply);
+        if (!window.__bopIndiaGeoBound) {
+          window.__bopIndiaGeoBound = true;
+          document.addEventListener('astro:after-swap', checkAndApply);
+          document.addEventListener('astro:page-load', checkAndApply);
+        }
       })();
     </script>
   </body>

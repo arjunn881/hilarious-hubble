@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import { ArrowLeft, HelpCircle, ChevronDown, Package } from "@lucide/astro";
 import ChecklistAddon from "../../components/monetization/ChecklistAddon.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
 import { langParams, localeMeta, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
 import type { UIKey } from "../../i18n/ui";
@@ -179,7 +180,7 @@ const categories = [
       },
       {
         q: "Can someone pack scissors AND a vape pen in a checked bag?",
-        a: "For a checked (hold) bag: scissors of any size are allowed in checked baggage with no restriction. However, a vape pen, e-cigarette, or any device with a lithium battery is strictly PROHIBITED in checked baggage — vapes must travel in carry-on only. So the answer is: scissors ✅ yes in checked bag; vape pen ❌ no in checked bag. If you want both items, pack your scissors in checked luggage and your vape in your carry-on bag."
+        a: "For a checked (hold) bag: scissors of any size are allowed in checked baggage with no restriction. However, a vape pen, e-cigarette, or any device with a lithium battery is strictly PROHIBITED in checked baggage — vapes must travel in carry-on only. So the answer is: scissors — allowed in checked bag; vape pen — prohibited in checked bag. If you want both items, pack your scissors in checked luggage and your vape in your carry-on bag."
       },
       {
         q: "Can I bring raw cones (rolling papers/pre-rolled cones) on a plane?",
@@ -822,6 +823,9 @@ const faqSchema = {
 
       <!-- Above-the-fold sponsored travel services bar -->
       <TravelServicesBar slug="faq" />
+
+      <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+      <AdSenseVerdictUnit />
 
       {categories.map((cat, catIdx) => (
         <section id={`cat-${cat.id}`} class="scroll-mt-20">

@@ -15,6 +15,7 @@ import { getItemName } from "../../../i18n/items";
 import { categorySlug, getCategoryName } from "../../../i18n/categories";
 import { indexArticleOverlay, pickArticle } from "../../../i18n/prose/articles";
 import TravelServicesBar from "../../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
 
 export async function getStaticPaths() {
   const items = getAllItems();
@@ -205,6 +206,9 @@ const categoryFaqs = cp?.faqs ?? getCategoryFAQs(categoryName);
 
     <!-- Travel Services Affiliate Strip -->
     <TravelServicesBar slug={canonicalSlug} />
+
+    <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
+    <AdSenseVerdictUnit />
 
     <!-- Statistics Grid -->
     <div class="grid grid-cols-3 gap-4 mb-10 select-none">

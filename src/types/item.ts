@@ -93,4 +93,14 @@ export interface TSAItem {
     editor: string;
     version: string;
   };
+  restrictionType?: string;
+  customNote?: string;
+  affiliateLinks?: {
+    title: string;
+    search?: string;
+    url?: string;
+    asin?: string;
+    why: string;
+    badge?: string | null;
+  }[];
 }
