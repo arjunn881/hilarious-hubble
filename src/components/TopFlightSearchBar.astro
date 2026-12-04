@@ -498,18 +498,14 @@ if (cleanDestParam) {
         scriptInjected = true;
         hideOfflineState();
 
-        var isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
-        var initialSrc = tpSrc;
-        if (isLocal && tpSrc.indexOf("/api/tp/") === 0) {
-          triedDirectFallback = true;
-          initialSrc = tpSrc.replace(/^\/api\/tp/, "https://tpwdg.com");
-        }
-
+        // Always attempt the first-party `/api/tp/` reverse proxy first (works in
+        // Cloudflare Pages production AND `wrangler pages dev` localhost), falling back
+        // via `error` listener to `https://tpwdg.com` only if Functions aren't mounted.
         var s = document.createElement("script");
         s.id = "sitewide-tpwdg-script";
         s.async = true;
         s.charset = "utf-8";
-        s.src = initialSrc;
+        s.src = tpSrc;
         bindScriptListeners(s);
         tpContainer.appendChild(s);
 

@@ -8,6 +8,16 @@
  *   1. Interactive Flights Search Form (`promo_id=3414`) inside `.search-form-box`
  *   2. Live Flight Deals / Search Results (`promo_id=4478`) inside `.results-widget-box`
  *
+ * Adblocker & Offline Resilience:
+ *   • Primary load uses BringOnPlane's first-party Cloudflare Pages proxy
+ *     (`/api/tp/content`) with one direct `https://tpwdg.com/content` retry if
+ *     running without Pages Functions (e.g. `astro dev` / `astro preview`).
+ *   • Monitors hydration & computed visibility; if blocked by uBlock / Brave /
+ *     AdGuard (`onerror`, cosmetic CSS hiding, or non-hydration timeout) or offline,
+ *     smoothly collapses the empty placeholder and reveals static, zero-adblock
+ *     route fare cards powered by verified regional `kiwi.tpk.lu` & `trip.tpk.lu`
+ *     links.
+ *
  * Destination Resolution Order:
  *   1. Explicit `destination` prop
  *   2. `?to=<IATA>` query param (read SSR via `Astro.url.searchParams` AND client-side
@@ -18,23 +28,32 @@
  *
  * Layout & AdSense Safety:
  *   - Separate isolated containers prevent `<tp-cascoon>` / `#widget-holder` collisions.
- *   - Reserved `min-height: 180px` (form) and `min-height: 360px` (results) prevent CLS.
+ *   - Compact skeleton loader (`min-height: 220px`) while attempting live load; collapses
+ *     completely when fallback is active so no 360px white gap ever renders.
  *   - Mobile horizontal scroll wrapper (`min-width: 680px`) prevents viewport overflow.
  *   - Outer `mt-8 mb-8` guarantees >= 32px spacing from Google AdSense units.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import { useTranslatedPath, type Lang } from "../i18n/utils";
+import { KIWI_AFFILIATE_LINKS, HOTEL_PARTNERS } from "./monetization/AffiliateConfig";
+import { buildTpUrl, TP_SHORT_LINKS } from "../data/countryEssentials";
+
 interface Props {
   origin?: string;
   destination?: string;
   showSearchForm?: boolean;
+  lang?: Lang;
 }
 
 const {
   origin = "",
   destination = "",
   showSearchForm = true,
+  lang = "en",
 } = Astro.props;
+
+const translatePath = useTranslatedPath(lang);
 
 const IATA_TO_CITY: Record<string, string> = {
   SIN: "Singapore",
@@ -54,49 +73,57 @@ const IATA_TO_CITY: Record<string, string> = {
   YYZ: "Toronto",
 };
 
-const COUNTRY_ROUTE_MAP: Record<string, { toName: string; heading: string }> = {
-  singapore: { toName: "Singapore", heading: "Live Flight Deals to Singapore" },
-  japan: { toName: "Tokyo", heading: "Live Flight Deals to Japan" },
-  "south-korea": { toName: "Seoul", heading: "Live Flight Deals to South Korea" },
-  korea: { toName: "Seoul", heading: "Live Flight Deals to South Korea" },
-  "united-states": { toName: "New York", heading: "Live Flight Deals to the United States" },
-  usa: { toName: "New York", heading: "Live Flight Deals to the United States" },
-  "united-kingdom": { toName: "London", heading: "Live Flight Deals to the United Kingdom" },
-  uk: { toName: "London", heading: "Live Flight Deals to the United Kingdom" },
-  germany: { toName: "Berlin", heading: "Live Flight Deals to Germany" },
-  netherlands: { toName: "Amsterdam", heading: "Live Flight Deals to the Netherlands" },
-  france: { toName: "Paris", heading: "Live Flight Deals to France" },
-  italy: { toName: "Rome", heading: "Live Flight Deals to Italy" },
-  canada: { toName: "Toronto", heading: "Live Flight Deals to Canada" },
-  thailand: { toName: "Bangkok", heading: "Live Flight Deals to Thailand" },
-  uae: { toName: "Dubai", heading: "Live Flight Deals to the UAE" },
-  australia: { toName: "Sydney", heading: "Live Flight Deals to Australia" },
-  india: { toName: "New Delhi", heading: "Live Flight Deals to India" },
-  malaysia: { toName: "Kuala Lumpur", heading: "Live Flight Deals to Malaysia" },
+const CITY_TO_IATA: Record<string, string> = Object.fromEntries(
+  Object.entries(IATA_TO_CITY).map(([code, city]) => [city.toLowerCase(), code])
+);
+
+const COUNTRY_ROUTE_MAP: Record<string, { toName: string; iata: string; heading: string }> = {
+  singapore: { toName: "Singapore", iata: "SIN", heading: "Live Flight Deals to Singapore" },
+  japan: { toName: "Tokyo", iata: "TYO", heading: "Live Flight Deals to Japan" },
+  "south-korea": { toName: "Seoul", iata: "SEL", heading: "Live Flight Deals to South Korea" },
+  korea: { toName: "Seoul", iata: "SEL", heading: "Live Flight Deals to South Korea" },
+  "united-states": { toName: "New York", iata: "NYC", heading: "Live Flight Deals to the United States" },
+  usa: { toName: "New York", iata: "NYC", heading: "Live Flight Deals to the United States" },
+  "united-kingdom": { toName: "London", iata: "LON", heading: "Live Flight Deals to the United Kingdom" },
+  uk: { toName: "London", iata: "LON", heading: "Live Flight Deals to the United Kingdom" },
+  germany: { toName: "Berlin", iata: "BER", heading: "Live Flight Deals to Germany" },
+  netherlands: { toName: "Amsterdam", iata: "AMS", heading: "Live Flight Deals to the Netherlands" },
+  france: { toName: "Paris", iata: "PAR", heading: "Live Flight Deals to France" },
+  italy: { toName: "Rome", iata: "ROM", heading: "Live Flight Deals to Italy" },
+  canada: { toName: "Toronto", iata: "YYZ", heading: "Live Flight Deals to Canada" },
+  thailand: { toName: "Bangkok", iata: "BKK", heading: "Live Flight Deals to Thailand" },
+  uae: { toName: "Dubai", iata: "DXB", heading: "Live Flight Deals to the UAE" },
+  australia: { toName: "Sydney", iata: "SYD", heading: "Live Flight Deals to Australia" },
+  india: { toName: "New Delhi", iata: "DEL", heading: "Live Flight Deals to India" },
+  malaysia: { toName: "Kuala Lumpur", iata: "KUL", heading: "Live Flight Deals to Malaysia" },
 };
 
 const pathname = Astro.url?.pathname || "/";
 const ssrToParam = (Astro.url?.searchParams?.get("to") || "").trim();
 
-function resolveInitialConfig(): { toName: string; heading: string } {
+function resolveInitialConfig(): { toName: string; iata: string; heading: string } {
   const explicitDest = destination.trim();
   if (explicitDest) {
-    const iataCity = IATA_TO_CITY[explicitDest.toUpperCase()];
+    const upper = explicitDest.toUpperCase();
+    const iataCity = IATA_TO_CITY[upper];
     if (iataCity) {
-      return { toName: iataCity, heading: `Live Flight Deals to ${iataCity}` };
+      return { toName: iataCity, iata: upper, heading: `Live Flight Deals to ${iataCity}` };
     }
     const mapped = COUNTRY_ROUTE_MAP[explicitDest.toLowerCase()];
     if (mapped) return mapped;
     return {
       toName: explicitDest,
+      iata: CITY_TO_IATA[explicitDest.toLowerCase()] || "",
       heading: `Live Flight Deals to ${explicitDest}`,
     };
   }
 
   if (ssrToParam) {
-    const mappedCity = IATA_TO_CITY[ssrToParam.toUpperCase()] || ssrToParam;
+    const upper = ssrToParam.toUpperCase();
+    const mappedCity = IATA_TO_CITY[upper] || ssrToParam;
     return {
       toName: mappedCity,
+      iata: IATA_TO_CITY[upper] ? upper : (CITY_TO_IATA[mappedCity.toLowerCase()] || ""),
       heading: `Live Flight Deals to ${mappedCity}`,
     };
   }
@@ -137,26 +164,107 @@ function resolveInitialConfig(): { toName: string; heading: string } {
 
   return {
     toName: "",
+    iata: "",
     heading: "Popular International Flight Deals",
   };
 }
 
 const resolvedOrigin = origin.trim();
-const { toName: resolvedDestination, heading } = resolveInitialConfig();
+const { toName: resolvedDestination, iata: resolvedIata, heading } = resolveInitialConfig();
+
+// Map active page language to localized Travelpayouts widget locale & Kiwi affiliate link
+const tpLocaleMap: Record<string, { locale: string; currency: string; kiwiBase: string }> = {
+  en: { locale: "en", currency: "usd", kiwiBase: KIWI_AFFILIATE_LINKS.US },
+  es: { locale: "es", currency: "eur", kiwiBase: KIWI_AFFILIATE_LINKS.ES },
+  fr: { locale: "fr", currency: "eur", kiwiBase: KIWI_AFFILIATE_LINKS.FR },
+  de: { locale: "de", currency: "eur", kiwiBase: KIWI_AFFILIATE_LINKS.DE },
+  it: { locale: "it", currency: "eur", kiwiBase: KIWI_AFFILIATE_LINKS.IT },
+  pt: { locale: "pt", currency: "brl", kiwiBase: KIWI_AFFILIATE_LINKS.BR },
+  ja: { locale: "ja", currency: "jpy", kiwiBase: KIWI_AFFILIATE_LINKS.default },
+  ko: { locale: "ko", currency: "krw", kiwiBase: KIWI_AFFILIATE_LINKS.default },
+};
+
+const activeTpProfile = tpLocaleMap[lang] || tpLocaleMap.en;
 
 // Widget 1: Interactive Flights Search Form (promo_id=3414)
-const searchFormUrl =
-  "https://tpwdg.com/content?currency=usd&trs=574616&shmarker=778331.flights_search_form&locale=en&stops=any&show_hotels=true&powered_by=true&border_radius=8&plain=true&color_button=%23003ea9&color_button_text=%23ffffff&promo_id=3414&campaign_id=111";
+const searchFormQuery = `currency=${activeTpProfile.currency}&trs=574616&shmarker=778331.flights_search_form&locale=${activeTpProfile.locale}&stops=any&show_hotels=true&powered_by=true&border_radius=8&plain=true&color_button=%23003ea9&color_button_text=%23ffffff&promo_id=3414&campaign_id=111`;
+const searchFormProxyUrl = `/api/tp/content?${searchFormQuery}`;
+const searchFormDirectUrl = `https://tpwdg.com/content?${searchFormQuery}`;
 
 // Widget 2: Base URL for Live Search Results / Deals Widget (promo_id=4478)
-const resultsBaseUrl =
-  "https://tpwdg.com/content?currency=usd&trs=574616&shmarker=778331.flights_deals_list&powered_by=true&locale=en&stops=-1&show_header=false&limit=3&primary_color=196ff0&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478";
+const resultsQuery = `currency=${activeTpProfile.currency}&trs=574616&shmarker=778331.flights_deals_list&powered_by=true&locale=${activeTpProfile.locale}&stops=-1&show_header=false&limit=3&primary_color=196ff0&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478`;
+const resultsProxyBaseUrl = `/api/tp/content?${resultsQuery}`;
+const resultsDirectBaseUrl = `https://tpwdg.com/content?${resultsQuery}`;
+
+function buildKiwiDestinationUrl(city: string, subId: string): string {
+  const baseWithSub = buildTpUrl(activeTpProfile.kiwiBase, subId);
+  return city ? `${baseWithSub}&search=${encodeURIComponent(city)}` : baseWithSub;
+}
+
+const spotlightSubPrefix = (resolvedDestination || "global")
+  .toLowerCase()
+  .replace(/[^a-z0-9]/g, "_");
+const spotlightFlightsUrl = buildKiwiDestinationUrl(
+  resolvedDestination,
+  `fsw_deals_${spotlightSubPrefix}_kiwi`
+);
+const spotlightHotelsUrl = buildTpUrl(
+  HOTEL_PARTNERS.tripCom.url || TP_SHORT_LINKS.trip,
+  `fsw_deals_${spotlightSubPrefix}_trip`
+);
+
+const FALLBACK_CORRIDORS = [
+  {
+    city: "Singapore",
+    iata: "SIN",
+    airports: "Changi Airport (SIN)",
+    note: "Asia-Pacific hub · Compare multi-airline connections",
+    guideSlug: "cheap-flights-to-singapore",
+  },
+  {
+    city: "Tokyo",
+    iata: "TYO",
+    airports: "Haneda & Narita (HND · NRT)",
+    note: "Japan gateways · Pair airfare with JR express passes",
+    guideSlug: "cheap-flights-to-tokyo",
+  },
+  {
+    city: "London",
+    iata: "LON",
+    airports: "Heathrow & Gatwick (LHR · LGW)",
+    note: "Strict 100ml security & low-cost UK bag tiers",
+    guideSlug: "cheap-flights-to-london",
+  },
+  {
+    city: "New York",
+    iata: "NYC",
+    airports: "JFK, Newark & LaGuardia",
+    note: "TSA REAL ID rules & transatlantic fare deals",
+    guideSlug: "cheap-flights-to-new-york",
+  },
+  {
+    city: "Dubai",
+    iata: "DXB",
+    airports: "Dubai International (DXB · DWC)",
+    note: "Long-haul transfer hub · Check strict Rx & customs rules",
+    guideSlug: "cheap-flights-to-dubai",
+  },
+  {
+    city: "Seoul",
+    iata: "SEL",
+    airports: "Incheon & Gimpo (ICN · GMP)",
+    note: "KOCA cabin power bank rules & AREX express rail",
+    guideSlug: "cheap-flights-to-seoul",
+  },
+];
 ---
 
 <section
   class="no-print mt-8 mb-8 rounded-xl border border-hairline bg-canvas p-4 sm:p-6 shadow-xs"
   aria-label={heading}
   data-bop-dual-flight-widget="true"
+  data-kiwi-default-base={activeTpProfile.kiwiBase}
+  data-trip-base={HOTEL_PARTNERS.tripCom.url || TP_SHORT_LINKS.trip}
 >
   <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
     <h2
@@ -179,30 +287,166 @@ const resultsBaseUrl =
       </svg>
       <span data-fsw-heading-text="true">{heading}</span>
     </h2>
-    <span class="text-[11px] font-mono text-mute">Powered by Travelpayouts · Kiwi</span>
+    <span data-fsw-powered-label="true" class="text-[11px] font-mono text-mute">
+      Powered by Travelpayouts · Kiwi
+    </span>
   </div>
 
   {showSearchForm && (
     <div
       class="search-form-box w-full relative mb-6 overflow-visible"
-      style="min-height: 180px;"
-    >
-      <script is:inline async src={searchFormUrl} charset="utf-8"></script>
-    </div>
+      data-fsw-search-box="true"
+      data-proxy-src={searchFormProxyUrl}
+      data-direct-src={searchFormDirectUrl}
+      style="min-height: 120px;"
+    ></div>
   )}
 
-  <div
-    class="w-full"
-    style="overflow-x: auto; -webkit-overflow-scrolling: touch;"
-  >
+  {/* Live Travelpayouts Deals Widget Shell (auto-collapses cleanly when blocked or offline) */}
+  <div data-fsw-live-wrapper="true" class="w-full">
     <div
-      class="results-widget-box relative"
-      data-fsw-results="true"
-      data-base-src={resultsBaseUrl}
-      data-default-to={resolvedDestination}
-      data-from={resolvedOrigin}
-      style="min-width: 680px; min-height: 360px;"
-    ></div>
+      data-fsw-skeleton="true"
+      class="w-full rounded-lg border border-hairline bg-canvas-soft p-4 animate-pulse mb-2"
+      style="min-height: 220px;"
+      aria-hidden="true"
+    >
+      <div class="h-3.5 w-48 rounded bg-slate-200 dark:bg-slate-700 mb-4"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="h-24 rounded-md bg-slate-200/80 dark:bg-slate-800"></div>
+        <div class="h-24 rounded-md bg-slate-200/80 dark:bg-slate-800"></div>
+        <div class="h-24 rounded-md bg-slate-200/80 dark:bg-slate-800"></div>
+      </div>
+      <p class="mt-3 text-xs font-mono text-mute">
+        Loading live multi-airline flight deals...
+      </p>
+    </div>
+
+    <div
+      class="w-full"
+      style="overflow-x: auto; -webkit-overflow-scrolling: touch;"
+    >
+      <div
+        class="results-widget-box relative"
+        data-fsw-results="true"
+        data-proxy-src={resultsProxyBaseUrl}
+        data-base-src={resultsDirectBaseUrl}
+        data-default-to={resolvedDestination}
+        data-default-iata={resolvedIata}
+        data-from={resolvedOrigin}
+        style="min-width: 680px;"
+      ></div>
+    </div>
+  </div>
+
+  {/* Zero-Adblock Static Destination Fares Directory (revealed automatically if TP widget is blocked or offline) */}
+  <div data-fsw-fallback="true" class="hidden w-full">
+    <div
+      data-fsw-fallback-spotlight="true"
+      class:list={[
+        "rounded-lg border border-link/25 bg-canvas-soft/90 dark:bg-slate-800/70 p-4 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4",
+        !resolvedDestination && "hidden",
+      ]}
+    >
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 mb-1">
+          <span
+            data-fsw-spotlight-iata="true"
+            class:list={[
+              "px-2 py-0.5 rounded bg-link-bg-soft text-link-deep font-mono text-[11px] font-bold tracking-wider uppercase",
+              !resolvedIata && "hidden",
+            ]}
+          >
+            {resolvedIata || "INTL"}
+          </span>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-link font-semibold">
+            Verified Route Fare Finder
+          </span>
+        </div>
+        <p data-fsw-spotlight-title="true" class="text-sm font-bold text-ink">
+          {resolvedDestination
+            ? `Compare Multi-Carrier Flights to ${resolvedDestination}${resolvedIata ? ` (${resolvedIata})` : ""}`
+            : "Compare Multi-Carrier International Flights"}
+        </p>
+        <p class="text-xs text-body mt-0.5">
+          Check low-cost baggage fees, cabin power bank limits, and live fares before booking Basic Economy.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+        <a
+          href={spotlightFlightsUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          data-fsw-spotlight-flights="true"
+          class="inline-flex items-center px-3.5 py-2 rounded-lg bg-link hover:bg-link-deep text-white text-xs font-semibold transition-colors shadow-xs whitespace-nowrap"
+        >
+          {resolvedDestination ? `Search Fares to ${resolvedDestination} →` : "Search All Fares on Kiwi.com →"}
+        </a>
+        <a
+          href={spotlightHotelsUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          data-fsw-spotlight-hotels="true"
+          class="inline-flex items-center px-3 py-2 rounded-lg bg-canvas border border-hairline hover:border-link text-ink hover:text-link text-xs font-medium transition-colors whitespace-nowrap"
+        >
+          {resolvedDestination ? `${resolvedDestination} Hotels (Trip.com) →` : "Airport Hotels (Trip.com) →"}
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {FALLBACK_CORRIDORS.map((corridor) => {
+        const kiwiHref = buildKiwiDestinationUrl(
+          corridor.city,
+          `fsw_grid_${corridor.iata.toLowerCase()}_kiwi`
+        );
+        return (
+          <div class="rounded-lg border border-hairline bg-canvas p-3.5 hover:border-link/45 transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-bold text-sm text-ink">{corridor.city}</span>
+                <span class="px-2 py-0.5 rounded bg-canvas-soft-2 border border-hairline font-mono text-[11px] font-bold text-ink">
+                  {corridor.iata}
+                </span>
+              </div>
+              <p class="text-[11px] font-mono text-mute">{corridor.airports}</p>
+              <p class="text-xs text-body mt-1 leading-snug">{corridor.note}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-hairline">
+              <a
+                href={kiwiHref}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="text-xs font-semibold text-link hover:text-link-deep hover:underline whitespace-nowrap"
+              >
+                Compare Fares →
+              </a>
+              <a
+                href={translatePath(`/flights/${corridor.guideSlug}/`)}
+                data-astro-reload
+                class="text-[11px] font-medium text-mute hover:text-ink transition-colors whitespace-nowrap"
+              >
+                Rules &amp; Hotels
+              </a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="mt-3 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] text-mute">
+      <span data-fsw-fallback-status="true" class="font-mono">
+        Instant fare directory · Optimized for privacy &amp; offline browsing
+      </span>
+      <a
+        href={buildTpUrl(activeTpProfile.kiwiBase, "fsw_fallback_all_routes")}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class="font-semibold text-link hover:underline whitespace-nowrap"
+      >
+        Open Full Kiwi.com Fare Finder →
+      </a>
+    </div>
   </div>
 </section>
 
@@ -226,6 +470,127 @@ const resultsBaseUrl =
       YYZ: "Toronto",
     };
 
+    var KIWI_GEO_MAP = {
+      us: "https://kiwi.tpk.lu/PRoNbR8A",
+      en: "https://kiwi.tpk.lu/PRoNbR8A",
+      gb: "https://kiwi.tpk.lu/zdAwHpk4",
+      uk: "https://kiwi.tpk.lu/zdAwHpk4",
+      in: "https://kiwi.tpk.lu/suZfzffW",
+      cz: "https://kiwi.tpk.lu/4JJAeyYQ",
+      fi: "https://kiwi.tpk.lu/j9t7bFL8",
+      it: "https://kiwi.tpk.lu/3cbh2gXF",
+      dk: "https://kiwi.tpk.lu/k5RXUFYd",
+      da: "https://kiwi.tpk.lu/k5RXUFYd",
+      de: "https://kiwi.tpk.lu/FNBUJmy6",
+      nl: "https://kiwi.tpk.lu/U42dntOs",
+      pl: "https://kiwi.tpk.lu/bIz4CwgC",
+      br: "https://kiwi.tpk.lu/xF6eey3B",
+      pt: "https://kiwi.tpk.lu/xF6eey3B",
+      es: "https://kiwi.tpk.lu/tBWe6mTP",
+      fr: "https://kiwi.tpk.lu/47KJwXAa",
+    };
+
+    function resolveRegionalKiwiBase(fallbackBase) {
+      try {
+        var raw = (navigator.language || "").toLowerCase();
+        var parts = raw.split("-");
+        return KIWI_GEO_MAP[parts[1]] || KIWI_GEO_MAP[parts[0]] || fallbackBase || "https://kiwi.tpk.lu/PRoNbR8A";
+      } catch (e) {
+        return fallbackBase || "https://kiwi.tpk.lu/PRoNbR8A";
+      }
+    }
+
+    function appendQueryParams(baseUrl, fromName, destName) {
+      var out = baseUrl;
+      if (fromName) out += "&from_name=" + encodeURIComponent(fromName);
+      if (destName) out += "&to_name=" + encodeURIComponent(destName);
+      return out;
+    }
+
+    function isNodeVisible(el) {
+      if (!el || typeof window.getComputedStyle !== "function") return false;
+      var style = window.getComputedStyle(el);
+      if (!style || style.display === "none" || style.visibility === "hidden" || style.opacity === "0") {
+        return false;
+      }
+      var rect = el.getBoundingClientRect();
+      return rect.height >= 40 && rect.width >= 100;
+    }
+
+    function hasHydratedResults(box) {
+      if (!box) return false;
+      var holder = box.querySelector("#widget-holder, tp-cascoon, tp-widget");
+      var iframe = box.querySelector("iframe");
+      var hasTarget = Boolean(
+        (holder && isNodeVisible(holder)) ||
+          (iframe && isNodeVisible(iframe))
+      );
+      if (!hasTarget) {
+        var linksOrControls = box.querySelectorAll("a, button, input, iframe");
+        if (linksOrControls.length > 0 && isNodeVisible(box)) {
+          hasTarget = true;
+        }
+      }
+      return hasTarget;
+    }
+
+    function hasHydratedSearchForm(searchBox) {
+      if (!searchBox) return false;
+      var el = searchBox.querySelector("tp-cascoon, tp-widget, iframe, form");
+      if (!el) return false;
+      return isNodeVisible(el) || Boolean(el.shadowRoot && el.shadowRoot.querySelector("input, button, form"));
+    }
+
+    function updateFallbackSpotlight(section, urlTo, resolvedDest) {
+      if (!resolvedDest) return;
+      var spotlight = section.querySelector('[data-fsw-fallback-spotlight="true"]');
+      if (!spotlight) return;
+      spotlight.classList.remove("hidden");
+
+      var cleanIata = urlTo && urlTo.length <= 4 ? urlTo.toUpperCase() : "";
+      var iataEl = spotlight.querySelector('[data-fsw-spotlight-iata="true"]');
+      if (iataEl) {
+        if (cleanIata) {
+          iataEl.textContent = cleanIata;
+          iataEl.classList.remove("hidden");
+        }
+      }
+
+      var titleEl = spotlight.querySelector('[data-fsw-spotlight-title="true"]');
+      if (titleEl) {
+        titleEl.textContent =
+          "Compare Multi-Carrier Flights to " +
+          resolvedDest +
+          (cleanIata ? " (" + cleanIata + ")" : "");
+      }
+
+      var subSlug = resolvedDest.toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 32);
+      var kiwiBase = resolveRegionalKiwiBase(section.getAttribute("data-kiwi-default-base"));
+      var tripBase = section.getAttribute("data-trip-base") || "https://trip.tpk.lu/mHFQmo30";
+
+      var flightsBtn = spotlight.querySelector('[data-fsw-spotlight-flights="true"]');
+      if (flightsBtn) {
+        flightsBtn.textContent = "Search Fares to " + resolvedDest + " \u2192";
+        flightsBtn.setAttribute(
+          "href",
+          kiwiBase +
+            "?sub_id=" +
+            encodeURIComponent("fsw_deals_" + subSlug + "_kiwi") +
+            "&search=" +
+            encodeURIComponent(resolvedDest)
+        );
+      }
+
+      var hotelsBtn = spotlight.querySelector('[data-fsw-spotlight-hotels="true"]');
+      if (hotelsBtn) {
+        hotelsBtn.textContent = resolvedDest + " Hotels (Trip.com) \u2192";
+        hotelsBtn.setAttribute(
+          "href",
+          tripBase + "?sub_id=" + encodeURIComponent("fsw_deals_" + subSlug + "_trip")
+        );
+      }
+    }
+
     function mountDealsWidgets() {
       var widgets = document.querySelectorAll('[data-bop-dual-flight-widget="true"]');
       if (!widgets || widgets.length === 0) return;
@@ -236,42 +601,182 @@ const resultsBaseUrl =
       } catch (e) {}
 
       for (var i = 0; i < widgets.length; i++) {
-        var section = widgets[i];
-        var box = section.querySelector('[data-fsw-results="true"]');
-        if (!box || box.getAttribute("data-fsw-mounted") === "true") continue;
-        box.setAttribute("data-fsw-mounted", "true");
+        (function (section) {
+          var box = section.querySelector('[data-fsw-results="true"]');
+          if (!box || box.getAttribute("data-fsw-mounted") === "true") return;
+          box.setAttribute("data-fsw-mounted", "true");
 
-        var baseSrc = box.getAttribute("data-base-src") || "";
-        var defaultTo = (box.getAttribute("data-default-to") || "").trim();
-        var fromName = (box.getAttribute("data-from") || "").trim();
+          var liveWrapper = section.querySelector('[data-fsw-live-wrapper="true"]');
+          var skeleton = section.querySelector('[data-fsw-skeleton="true"]');
+          var fallbackEl = section.querySelector('[data-fsw-fallback="true"]');
+          var poweredLabel = section.querySelector('[data-fsw-powered-label="true"]');
+          var searchBox = section.querySelector('[data-fsw-search-box="true"]');
 
-        var resolvedDest = "";
-        if (urlTo) {
-          resolvedDest = IATA_MAP[urlTo.toUpperCase()] || urlTo;
-        } else if (defaultTo) {
-          resolvedDest = IATA_MAP[defaultTo.toUpperCase()] || defaultTo;
-        }
+          var proxyBase = box.getAttribute("data-proxy-src") || "";
+          var directBase = box.getAttribute("data-base-src") || "";
+          var defaultTo = (box.getAttribute("data-default-to") || "").trim();
+          var fromName = (box.getAttribute("data-from") || "").trim();
 
-        if (urlTo && resolvedDest) {
-          var nextHeading = "Live Flight Deals to " + resolvedDest;
-          var hText = section.querySelector('[data-fsw-heading-text="true"]');
-          if (hText) hText.textContent = nextHeading;
-          section.setAttribute("aria-label", nextHeading);
-        }
+          var resolvedDest = "";
+          if (urlTo) {
+            resolvedDest = IATA_MAP[urlTo.toUpperCase()] || urlTo;
+          } else if (defaultTo) {
+            resolvedDest = IATA_MAP[defaultTo.toUpperCase()] || defaultTo;
+          }
 
-        var scriptSrc = baseSrc;
-        if (fromName) {
-          scriptSrc += "&from_name=" + encodeURIComponent(fromName);
-        }
-        if (resolvedDest) {
-          scriptSrc += "&to_name=" + encodeURIComponent(resolvedDest);
-        }
+          if (urlTo && resolvedDest) {
+            var nextHeading = "Live Flight Deals to " + resolvedDest;
+            var hText = section.querySelector('[data-fsw-heading-text="true"]');
+            if (hText) hText.textContent = nextHeading;
+            section.setAttribute("aria-label", nextHeading);
+            updateFallbackSpotlight(section, urlTo, resolvedDest);
+          }
 
-        var s = document.createElement("script");
-        s.async = true;
-        s.charset = "utf-8";
-        s.src = scriptSrc;
-        box.appendChild(s);
+          // Optional search form widget cleanup if mounted and blocked
+          if (searchBox && !searchBox.getAttribute("data-fsw-sf-mounted")) {
+            searchBox.setAttribute("data-fsw-sf-mounted", "true");
+            var sfProxy = searchBox.getAttribute("data-proxy-src") || "";
+            var sfDirect = searchBox.getAttribute("data-direct-src") || "";
+            var sfTriedDirect = false;
+
+            var loadSearchForm = function (srcUrl) {
+              var sfScript = document.createElement("script");
+              sfScript.async = true;
+              sfScript.charset = "utf-8";
+              sfScript.src = srcUrl;
+              sfScript.addEventListener("error", function () {
+                if (!sfTriedDirect && sfDirect && srcUrl !== sfDirect) {
+                  sfTriedDirect = true;
+                  loadSearchForm(sfDirect);
+                } else {
+                  searchBox.style.display = "none";
+                  searchBox.style.minHeight = "0px";
+                }
+              });
+              searchBox.appendChild(sfScript);
+            };
+
+            if (navigator.onLine) {
+              loadSearchForm(sfProxy || sfDirect);
+              window.setTimeout(function () {
+                if (document.body.contains(searchBox) && !hasHydratedSearchForm(searchBox)) {
+                  searchBox.style.display = "none";
+                  searchBox.style.minHeight = "0px";
+                }
+              }, 2600);
+            } else {
+              searchBox.style.display = "none";
+              searchBox.style.minHeight = "0px";
+            }
+          }
+
+          var hydrated = false;
+          var fallbackActive = false;
+          var fallbackTimer = null;
+          var triedDirect = false;
+          var observer = null;
+
+          function clearTimers() {
+            if (fallbackTimer) {
+              clearTimeout(fallbackTimer);
+              fallbackTimer = null;
+            }
+          }
+
+          function activateFallback(reason) {
+            if (hydrated || fallbackActive || !document.body.contains(section)) return;
+            fallbackActive = true;
+            clearTimers();
+            if (observer) observer.disconnect();
+            if (skeleton) skeleton.classList.add("hidden");
+            if (liveWrapper) liveWrapper.classList.add("hidden");
+            box.classList.add("hidden");
+            box.style.minHeight = "0px";
+            if (fallbackEl) fallbackEl.classList.remove("hidden");
+            if (poweredLabel) poweredLabel.textContent = "Kiwi.com · Trip.com Partner Links";
+            var statusEl = section.querySelector('[data-fsw-fallback-status="true"]');
+            if (statusEl && reason === "offline") {
+              statusEl.textContent = "Offline mode · Connect to the internet for live ticket prices";
+            }
+          }
+
+          function markHydrated() {
+            if (hydrated || !document.body.contains(section)) return;
+            hydrated = true;
+            fallbackActive = false;
+            clearTimers();
+            if (observer) observer.disconnect();
+            if (skeleton) skeleton.classList.add("hidden");
+            if (fallbackEl) fallbackEl.classList.add("hidden");
+            if (liveWrapper) liveWrapper.classList.remove("hidden");
+            box.classList.remove("hidden");
+            if (poweredLabel) poweredLabel.textContent = "Powered by Travelpayouts · Kiwi";
+          }
+
+          function checkResultsNow() {
+            if (hydrated || !document.body.contains(section)) return;
+            if (hasHydratedResults(box)) {
+              markHydrated();
+            }
+          }
+
+          if (!navigator.onLine) {
+            activateFallback("offline");
+            return;
+          }
+
+          if (typeof MutationObserver !== "undefined") {
+            observer = new MutationObserver(checkResultsNow);
+            observer.observe(box, { childList: true, subtree: true, attributes: true });
+          }
+
+          function loadResultsScript(base) {
+            var scriptSrc = appendQueryParams(base, fromName, resolvedDest);
+            var s = document.createElement("script");
+            s.async = true;
+            s.charset = "utf-8";
+            s.src = scriptSrc;
+
+            s.addEventListener("error", function () {
+              if (!navigator.onLine) {
+                activateFallback("offline");
+                return;
+              }
+              if (!triedDirect && directBase && base !== directBase) {
+                triedDirect = true;
+                loadResultsScript(directBase);
+                return;
+              }
+              activateFallback("blocked");
+            });
+
+            s.addEventListener("load", function () {
+              window.setTimeout(checkResultsNow, 150);
+              window.setTimeout(checkResultsNow, 700);
+              window.setTimeout(function () {
+                checkResultsNow();
+                if (!hydrated) {
+                  if (!triedDirect && directBase && base !== directBase) {
+                    triedDirect = true;
+                    loadResultsScript(directBase);
+                  } else {
+                    activateFallback("blocked");
+                  }
+                }
+              }, 1600);
+            });
+
+            box.appendChild(s);
+          }
+
+          // Safety ceiling so blocked / throttled embeds never stall on skeleton
+          fallbackTimer = window.setTimeout(function () {
+            checkResultsNow();
+            if (!hydrated) activateFallback("timeout");
+          }, 3000);
+
+          loadResultsScript(proxyBase || directBase);
+        })(widgets[i]);
       }
     }
 
@@ -286,6 +791,8 @@ const resultsBaseUrl =
 <style is:global>
   [data-bop-dual-flight-widget] .search-form-box tp-cascoon,
   [data-bop-dual-flight-widget] .results-widget-box #widget-holder,
+  [data-bop-dual-flight-widget] .results-widget-box tp-cascoon,
+  [data-bop-dual-flight-widget] .results-widget-box tp-widget,
   [data-bop-dual-flight-widget] .results-widget-box iframe {
     display: block !important;
     width: 100% !important;
