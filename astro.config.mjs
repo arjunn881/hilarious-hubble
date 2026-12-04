@@ -56,7 +56,10 @@ function getPriority(url) {
   if (path === '/' || path === '') return 1.0;
 
   // Core hub pages
-  if (['/faq', '/about', '/contact', '/checklist', '/compare', '/guides', '/tsa-rules'].includes(path)) return 0.9;
+  if (['/faq', '/about', '/contact', '/checklist', '/compare', '/guides', '/tsa-rules', '/flights'].includes(path)) return 0.9;
+
+  // Programmatic flight hubs (airlines & destinations)
+  if (path.startsWith('/flights/')) return 0.8;
 
   // Top-level content hubs
   if (['/airlines', '/countries'].includes(path)) return 0.85;
@@ -92,8 +95,8 @@ function getChangefreq(url) {
 
   if (path === '/' || path === '') return ChangeFreqEnum.DAILY;
   if (path.startsWith('/items/') && !path.includes('/page/')) return ChangeFreqEnum.WEEKLY;
-  if (path.includes('/items/page/')) return ChangeFreqEnum.WEEKLY;
-  if (['/faq', '/guides', '/airlines', '/countries', '/tsa-rules'].includes(path)) return ChangeFreqEnum.WEEKLY;
+  if (path.includes('/items/page/') || path.startsWith('/flights/')) return ChangeFreqEnum.WEEKLY;
+  if (['/faq', '/guides', '/airlines', '/countries', '/tsa-rules', '/flights'].includes(path)) return ChangeFreqEnum.WEEKLY;
   if (['/about', '/contact', '/privacy-policy', '/terms', '/disclaimer'].includes(path)) return ChangeFreqEnum.MONTHLY;
   if (path.startsWith('/guide/')) return ChangeFreqEnum.MONTHLY;
   if (path.startsWith('/packing-list/')) return ChangeFreqEnum.WEEKLY;

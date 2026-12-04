@@ -10,6 +10,8 @@ import { categorySlug, getCategoryName } from "../../i18n/categories";
 import { indexArticleOverlay, pickArticle } from "../../i18n/prose/articles";
 import ChecklistAddon from "../../components/monetization/ChecklistAddon.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
+import OfflineInstallPrompt from "../../components/OfflineInstallPrompt.astro";
+import AirlineSizeChecker from "../../components/AirlineSizeChecker.astro";
 import type { UIKey } from "../../i18n/ui";
 import type { RuleStatus } from "../../types/item";
 import {
@@ -1546,6 +1548,9 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         </a>
       </div>
 
+      <!-- Contextual Inline PWA Install Prompt (reveals at >=2 starred or >=3 checklist items) -->
+      <OfflineInstallPrompt context="dashboard" lang={lang} />
+
       <!-- Favorites and Recents dynamic list split -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-200 dark:border-slate-800">
         <!-- Starred items box -->
@@ -2148,6 +2153,11 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         </div>
       </div>
 
+      <!-- Interactive Airline Carry-On Size & Weight Checker (Homepage Widget) -->
+      <div class="mb-8">
+        <AirlineSizeChecker variant="homepage" lang={lang} />
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Card 1 -->
         <a href={translatePath("/items/laptop-charger/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
@@ -2422,11 +2432,14 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
   renderRecents();
   setupFaq();
 
-  // Support View Transitions swapping
-  document.addEventListener("astro:after-swap", () => {
+  // Support View Transitions swapping & storage changes
+  document.addEventListener("astro:page-load", () => {
     renderFavorites();
     renderRecents();
     setupFaq();
+  });
+  window.addEventListener("bop:storageupdated", () => {
+    renderFavorites();
   });
 </script>
 

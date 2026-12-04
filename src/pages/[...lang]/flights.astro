@@ -2,14 +2,20 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import { langParams, resolveLang } from "../../i18n/config";
+import { langParams, localeMeta, resolveLang } from "../../i18n/config";
 import { useTranslations, useTranslatedPath, getCanonicalUrl, type Lang } from "../../i18n/utils";
+import { flightsI18n } from "../../i18n/flights";
+import { FLIGHT_AIRLINES_PSEO, FLIGHT_DESTINATIONS_PSEO } from "../../data/flightProgrammatic";
 import { getKiwiAffiliateUrl, buildAffiliateUrl } from "../../utils/getContextualAffiliates";
-import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX } from "../../components/monetization/AffiliateConfig";
+import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX, HOTEL_PARTNERS } from "../../components/monetization/AffiliateConfig";
 import TopFlightSearchBar from "../../components/TopFlightSearchBar.astro";
-import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
+import FlightSearchWidget from "../../components/FlightSearchWidget.astro";
+import DestinationEssentials from "../../components/DestinationEssentials.astro";
 import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
-import { Plane, Compass, Shield, Wifi, Luggage, Car, Clock, Sparkles, AlertCircle, CheckCircle2, Zap, Globe } from "@lucide/astro";
+import {
+  Plane, Compass, Shield, Wifi, Luggage, Car, Clock, Sparkles, Building2,
+  CheckCircle2, Zap, Globe, BadgeCheck, MapPin
+} from "@lucide/astro";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -18,98 +24,237 @@ export function getStaticPaths() {
 const lang: Lang = resolveLang(Astro.params.lang);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
-const currentYear = new Date().getFullYear();
+const f = flightsI18n[lang] || flightsI18n.en;
+const meta = localeMeta[lang];
+
 const currentUrl = getCanonicalUrl("/flights/", lang);
+const homeUrl = getCanonicalUrl("/", lang);
 
-const pageTitle = t("flights.title") || "Search & Compare Cheap Flight Tickets | BringOnPlane";
-const pageDescription = t("flights.description") || "Compare cheap flights across 800+ airlines with live fares, baggage rules, and travel utilities.";
-
-// Sourced affiliate URLs with tracking
-const kiwiFlightUrl = buildAffiliateUrl(getKiwiAffiliateUrl(lang), { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
+// Region-aware Kiwi / Klook / Yesim partner URLs with tracking
+const kiwiFlightUrl = buildAffiliateUrl(getKiwiAffiliateUrl(lang), { slug: "flights_hub", slot: "footer_card", region: lang === "en" ? "NA" : lang === "ja" || lang === "ko" ? "ASIA" : "EU" });
 const kiwiLastMinuteUrl = buildAffiliateUrl(KIWI_AFFILIATE_LINKS.lastMinute, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
 const kiwiCountryUrl = buildAffiliateUrl(KIWI_AFFILIATE_LINKS.countryToCountry, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
-const tripFlightOffer = AFFILIATE_MATRIX.find(o => o.id === "trip_flights")!;
-const tripFlightUrl = buildAffiliateUrl(tripFlightOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "ASIA" });
-const yesimOffer = AFFILIATE_MATRIX.find(o => o.id === "yesim")!;
+const yesimOffer = AFFILIATE_MATRIX.find((o) => o.id === "yesim")!;
 const yesimUrl = buildAffiliateUrl(yesimOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
-const klookOffer = AFFILIATE_MATRIX.find(o => o.id === "klook")!;
+const klookOffer = AFFILIATE_MATRIX.find((o) => o.id === "klook")!;
 const klookUrl = buildAffiliateUrl(klookOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
-const storageOffer = AFFILIATE_MATRIX.find(o => o.id === "radical_storage")!;
+const storageOffer = AFFILIATE_MATRIX.find((o) => o.id === "radical_storage")!;
 const storageUrl = buildAffiliateUrl(storageOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
-const airhelpOffer = AFFILIATE_MATRIX.find(o => o.id === "airhelp")!;
+const airhelpOffer = AFFILIATE_MATRIX.find((o) => o.id === "airhelp")!;
 const airhelpUrl = buildAffiliateUrl(airhelpOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
-const insuranceOffer = AFFILIATE_MATRIX.find(o => o.category === "INSURANCE" || o.id === "klook_insurance" || o.id === "ekta")!;
+const insuranceOffer = AFFILIATE_MATRIX.find((o) => o.category === "INSURANCE" || o.id === "klook_insurance")!;
 const insuranceUrl = buildAffiliateUrl(insuranceOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
-const kiwitaxiOffer = AFFILIATE_MATRIX.find(o => o.id === "kiwitaxi")!;
+const kiwitaxiOffer = AFFILIATE_MATRIX.find((o) => o.id === "kiwitaxi")!;
 const kiwitaxiUrl = buildAffiliateUrl(kiwitaxiOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
+const tripHotelUrl = buildAffiliateUrl(HOTEL_PARTNERS.tripCom.url, {
+  slug: "flights_hub_hotels",
+  slot: "footer_card",
+  region: lang === "en" ? "NA" : lang === "ja" || lang === "ko" ? "ASIA" : "EU",
+});
 
-// Structured Data Breadcrumbs
+// Breadcrumb schema in <head> is generated automatically by Layout.astro via breadcrumbItems
 const breadcrumbs = [
-  { label: t("nav.home") || "Home", href: translatePath("/") },
-  { label: t("nav.flights") || "Book Flights", href: currentUrl },
+  { label: t("crumb.home"), href: "/" },
+  { label: f.crumbLabel },
 ];
+
+const graphSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": currentUrl,
+      url: currentUrl,
+      name: f.metaTitle,
+      description: f.metaDescription,
+      inLanguage: meta.hreflang,
+      dateModified: "2026-12-04",
+      isPartOf: {
+        "@type": "WebSite",
+        name: "BringOnPlane",
+        url: homeUrl,
+      },
+    },
+    {
+      "@type": "FAQPage",
+      inLanguage: meta.hreflang,
+      mainEntity: f.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
+        },
+      })),
+    },
+    {
+      "@type": "ItemList",
+      name: f.sec1Heading,
+      inLanguage: meta.hreflang,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Kiwi.com", url: kiwiFlightUrl },
+        { "@type": "ListItem", position: 2, name: "Radical Storage", url: storageUrl },
+        { "@type": "ListItem", position: 3, name: "Kiwitaxi", url: kiwitaxiUrl },
+        { "@type": "ListItem", position: 4, name: "Klook", url: klookUrl },
+        { "@type": "ListItem", position: 5, name: "Yesim", url: yesimUrl },
+        { "@type": "ListItem", position: 6, name: "AirHelp", url: airhelpUrl },
+        { "@type": "ListItem", position: 7, name: "Trip.com Hotels", url: tripHotelUrl },
+      ],
+    },
+  ],
+};
+
+function getFeeToneClass(tone: "low" | "medium" | "high") {
+  if (tone === "low") {
+    return "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800";
+  }
+  if (tone === "high") {
+    return "bg-error-soft text-error-deep border-error/30";
+  }
+  return "bg-warning-soft text-warning-deep border-warning/30";
+}
 ---
 
 <Layout
-  title={pageTitle}
-  description={pageDescription}
+  title={f.metaTitle}
+  description={f.metaDescription}
+  keywords={f.keywords}
   canonicalURL={currentUrl}
   type="website"
   lang={lang}
   breadcrumbItems={breadcrumbs}
   hideTopFlightSearch={true}
 >
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(graphSchema)} />
+
   <Header slot="header" lang={lang} />
 
   <div class="max-w-[1200px] w-full mx-auto px-4 md:px-6 py-8">
-    
     {/* ── Breadcrumb Navigation ── */}
-    <nav class="flex items-center gap-2 text-xs text-mute mb-6" aria-label="Breadcrumb">
-      <a href={translatePath("/")} class="hover:text-ink transition-colors">{t("nav.home") || "Home"}</a>
+    <nav class="flex items-center gap-2 text-xs text-mute mb-6" aria-label={t("a11y.breadcrumb")}>
+      <a href={translatePath("/")} class="hover:text-ink transition-colors">{t("crumb.home")}</a>
       <span>/</span>
-      <span class="text-ink font-medium" aria-current="page">{t("nav.flights") || "Book Flights"}</span>
+      <span class="text-ink font-medium" aria-current="page">{f.crumbLabel}</span>
     </nav>
 
-    {/* ── Page Hero Header ── */}
+    {/* ── Page Hero Header + GEO Verification Signal ── */}
     <header class="mb-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-xs font-semibold mb-3">
-        <Sparkles class="w-3.5 h-3.5" />
-        <span>Flight Booking &amp; Baggage Safety Hub</span>
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-xs font-semibold">
+          <Sparkles class="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{f.heroBadge}</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold">
+          <BadgeCheck class="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{f.geoVerifiedBadge}</span>
+        </span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-3">
-        Search, Compare &amp; Book Cheap Flights
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-3 text-balance">
+        {f.h1}
       </h1>
       <p class="text-base text-body max-w-3xl leading-relaxed">
-        Find the lowest fares across 800+ international carriers, view real-time airline baggage policies, and arrange travel essentials before heading to the airport.
+        {f.intro}
       </p>
     </header>
 
-    {/* ── Kiwi / Travelpayouts Flight Search Widget (Immediately below Page Heading) ── */}
+    {/* ── Kiwi / Travelpayouts Flight Search Widget (CLS < 0.05, Deferred, Offline-Safe) ── */}
     <div class="mb-6 w-full">
       <TopFlightSearchBar lang={lang} embedded={true} />
     </div>
 
-    <!-- Travel Services Affiliate Strip -->
-    <div class="mb-10 w-full">
-      <TravelServicesBar slug="flights" />
+    {/* ── Zero-JS Destination Essentials Card (Kiwi, Klook, Yesim, Kiwitaxi, Radical Storage) ── */}
+    <div class="mb-8 w-full">
+      <DestinationEssentials lang={lang} />
     </div>
 
     {/* ── Manual AdSense 300x250 Verdict Unit (CLS-safe) ── */}
     <AdSenseVerdictUnit />
+
+    {/* ── Live International Flight Deals Widget (promo_id=4478; primary search bar is above) ── */}
+    <FlightSearchWidget showSearchForm={false} />
+
+    {/* ── PRE-BOOKING AIRLINE CARRY-ON COMPARISON TABLE (OFFLINE-READY) ── */}
+    <section
+      id="airline-comparison-table"
+      class="mb-12 bg-canvas border border-hairline rounded-xl p-5 sm:p-6 shadow-xs scroll-mt-24"
+      aria-labelledby="heading-baggage-compare-table"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-4 border-b border-hairline">
+        <div>
+          <h2 id="heading-baggage-compare-table" class="text-lg sm:text-xl font-bold text-ink tracking-tight">
+            {f.compareTableHeading}
+          </h2>
+          <p class="text-xs text-body mt-1">{f.compareTableSub}</p>
+        </div>
+        <a
+          href={translatePath("/airlines/")}
+          class="text-xs font-semibold text-link hover:underline whitespace-nowrap"
+        >
+          {t("airlineChecker.viewAllLink")} &rarr;
+        </a>
+      </div>
+
+      <div class="overflow-x-auto border border-hairline rounded-lg">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr class="bg-canvas-soft border-b border-hairline text-[11px] font-mono uppercase tracking-wider text-mute">
+              <th class="py-3 px-3.5">{f.thAirline}</th>
+              <th class="py-3 px-3.5">{f.thPersonalItem}</th>
+              <th class="py-3 px-3.5">{f.thCarryOn}</th>
+              <th class="py-3 px-3.5">{f.thFeeRisk}</th>
+              <th class="py-3 px-3.5 text-right">{f.thAction}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline text-xs">
+            {f.airlineRows.map((row) => (
+              <tr class="hover:bg-canvas-soft/60 transition-colors">
+                <td class="py-3 px-3.5">
+                  <a
+                    href={translatePath(`/flights/${row.slug}-baggage-and-tickets/`)}
+                    data-astro-reload
+                    class="font-semibold text-ink hover:text-link hover:underline block"
+                  >
+                    {row.name}
+                  </a>
+                  <span class="text-[10px] font-mono text-mute">{row.regionTag}</span>
+                </td>
+                <td class="py-3 px-3.5 text-body">{row.personalItem}</td>
+                <td class="py-3 px-3.5 font-mono text-ink font-medium">{row.carryOn}</td>
+                <td class="py-3 px-3.5">
+                  <span class:list={["inline-block px-2 py-0.5 rounded-md border text-[11px] font-medium leading-snug", getFeeToneClass(row.feeTone)]}>
+                    {row.feeRisk}
+                  </span>
+                </td>
+                <td class="py-3 px-3.5 text-right whitespace-nowrap">
+                  <button
+                    type="button"
+                    data-compare-fares-btn
+                    class="inline-flex items-center px-2.5 py-1.5 rounded-md bg-link-bg-soft hover:bg-link text-link-deep hover:text-white border border-link/25 text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    {f.compareFaresCta}
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     {/* ── SECTION 1: FLIGHT SEARCH & ROUTE PARTNERS ── */}
     <section class="mb-12" aria-labelledby="heading-flight-options">
       <div class="mb-5 flex items-center justify-between border-b border-hairline pb-3">
         <div>
           <h2 id="heading-flight-options" class="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
-            <Plane class="w-5 h-5 text-link" />
-            Airline Ticket Comparison &amp; Exclusive Deals
+            <Plane class="w-5 h-5 text-link" aria-hidden="true" />
+            {f.sec1Heading}
           </h2>
-          <p class="text-xs text-mute mt-1">Multi-carrier combinations, last-minute bargains, and regional routes.</p>
+          <p class="text-xs text-mute mt-1">{f.sec1Sub}</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Kiwi Flights */}
         <div class="flex flex-col justify-between p-5 rounded-xl border border-hairline bg-canvas hover:border-link/40 hover:shadow-sm transition-all group">
           <div>
@@ -117,17 +262,15 @@ const breadcrumbs = [
               <Plane class="w-5 h-5" aria-hidden="true" />
             </div>
             <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">Kiwi.com</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Unique virtual interlining finds hidden connecting fares across airlines that do not typically cooperate.
-            </p>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.kiwiDesc}</p>
           </div>
           <a
             href={kiwiFlightUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-link hover:bg-link-deep text-white text-xs font-semibold transition-colors"
           >
-            <span>Search on Kiwi.com</span>
+            <span>{f.partners.kiwiCta}</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -138,18 +281,16 @@ const breadcrumbs = [
             <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-sm mb-3">
               <Zap class="w-5 h-5" aria-hidden="true" />
             </div>
-            <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">Last-Minute Flights</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Need to depart in the next 72 hours? Find unsold carrier inventory and spontaneous discounted seats.
-            </p>
+            <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">{f.partners.lastMinTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.lastMinDesc}</p>
           </div>
           <a
             href={kiwiLastMinuteUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors"
           >
-            <span>Check 72h Deals</span>
+            <span>{f.partners.lastMinCta}</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -160,40 +301,16 @@ const breadcrumbs = [
             <div class="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-sm mb-3">
               <Globe class="w-5 h-5" aria-hidden="true" />
             </div>
-            <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">Country to Country</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Explore open routes between any two countries with flexible airport pairings and international transfers.
-            </p>
+            <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">{f.partners.countryTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.countryDesc}</p>
           </div>
           <a
             href={kiwiCountryUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-hairline hover:bg-canvas-soft text-ink text-xs font-semibold transition-colors"
           >
-            <span>Explore Routes</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-        </div>
-
-        {/* Trip.com Flights */}
-        <div class="flex flex-col justify-between p-5 rounded-xl border border-hairline bg-canvas hover:border-link/40 hover:shadow-sm transition-all group">
-          <div>
-            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm mb-3">
-              <Compass class="w-5 h-5" aria-hidden="true" />
-            </div>
-            <h3 class="text-base font-bold text-ink mb-1 group-hover:text-link transition-colors">Trip.com</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Live airline pricing across Asia, Europe, and international flag carriers with instant electronic ticketing.
-            </p>
-          </div>
-          <a
-            href={tripFlightUrl}
-            target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
-            class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-hairline hover:bg-canvas-soft text-ink text-xs font-semibold transition-colors"
-          >
-            <span>Search on Trip.com</span>
+            <span>{f.partners.countryCta}</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -205,36 +322,34 @@ const breadcrumbs = [
       <div class="mb-5 flex items-center justify-between border-b border-hairline pb-3">
         <div>
           <h2 id="heading-airport-services" class="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
-            <Luggage class="w-5 h-5 text-amber-600 dark:text-amber-400" />
-            Airport &amp; Baggage Utilities
+            <Luggage class="w-5 h-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            {f.sec2Heading}
           </h2>
-          <p class="text-xs text-mute mt-1">Store bags before check-in, pre-book private taxis, and grab train passes.</p>
+          <p class="text-xs text-mute mt-1">{f.sec2Sub}</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Radical Storage */}
         <div class="p-6 rounded-xl border border-hairline bg-canvas hover:shadow-sm transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="p-2.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                <Luggage class="w-5 h-5" />
+                <Luggage class="w-5 h-5" aria-hidden="true" />
               </span>
-              <span class="text-xs font-mono text-mute">500+ Cities</span>
+              <span class="text-xs font-mono text-mute">{f.partners.storageBadge}</span>
             </div>
-            <h3 class="text-base font-bold text-ink mb-1.5">Radical Storage</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Store oversized items or luggage safely near airports and transit hubs if your flight departs late or your item cannot fly in the cabin.
-            </p>
+            <h3 class="text-base font-bold text-ink mb-1.5">{f.partners.storageTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.storageDesc}</p>
           </div>
           <a
             href={storageUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors"
           >
-            <span>Book Luggage Storage</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>{f.partners.storageCta}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
 
@@ -243,113 +358,128 @@ const breadcrumbs = [
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="p-2.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
-                <Car class="w-5 h-5" />
+                <Car class="w-5 h-5" aria-hidden="true" />
               </span>
-              <span class="text-xs font-mono text-mute">100+ Countries</span>
+              <span class="text-xs font-mono text-mute">{f.partners.taxiBadge}</span>
             </div>
-            <h3 class="text-base font-bold text-ink mb-1.5">Kiwitaxi Airport Transfers</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Pre-booked private airport taxi with a driver holding your name tag at arrivals. Fixed upfront rates with no surge pricing.
-            </p>
+            <h3 class="text-base font-bold text-ink mb-1.5">{f.partners.taxiTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.taxiDesc}</p>
           </div>
           <a
             href={kiwitaxiUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition-colors"
           >
-            <span>Pre-Book Airport Taxi</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>{f.partners.taxiCta}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
 
-        {/* Klook Trains & Passes */}
+        {/* Klook Rail Passes */}
         <div class="p-6 rounded-xl border border-hairline bg-canvas hover:shadow-sm transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="p-2.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
-                <Compass class="w-5 h-5" />
+                <Compass class="w-5 h-5" aria-hidden="true" />
               </span>
-              <span class="text-xs font-mono text-mute">Trains &amp; Metro</span>
+              <span class="text-xs font-mono text-mute">{f.partners.klookBadge}</span>
             </div>
-            <h3 class="text-base font-bold text-ink mb-1.5">Klook Rail Passes</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Skip airport ticket queues. Book discounted airport express rail tickets, regional train passes, and travel experiences in advance.
-            </p>
+            <h3 class="text-base font-bold text-ink mb-1.5">{f.partners.klookTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.klookDesc}</p>
           </div>
           <a
             href={klookUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition-colors"
           >
-            <span>Get Airport Train Passes</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>{f.partners.klookCta}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+
+        {/* Trip.com Airport & City Hotels */}
+        <div class="p-6 rounded-xl border border-hairline bg-canvas hover:shadow-sm transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                <Building2 class="w-5 h-5" aria-hidden="true" />
+              </span>
+              <span class="text-xs font-mono text-mute">{f.partners.tripHotelBadge}</span>
+            </div>
+            <h3 class="text-base font-bold text-ink mb-1.5">{f.partners.tripHotelTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.tripHotelDesc}</p>
+          </div>
+          <a
+            href={tripHotelUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors"
+          >
+            <span>{f.partners.tripHotelCta}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
       </div>
     </section>
 
     {/* ── SECTION 3: TRAVELER PROTECTION & CONNECTIVITY ── */}
-    <section class="mb-14" aria-labelledby="heading-protection-services">
+    <section class="mb-12" aria-labelledby="heading-protection-services">
       <div class="mb-5 flex items-center justify-between border-b border-hairline pb-3">
         <div>
           <h2 id="heading-protection-services" class="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
-            <Shield class="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            Travel Protection &amp; Mobile Connectivity
+            <Shield class="w-5 h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            {f.sec3Heading}
           </h2>
-          <p class="text-xs text-mute mt-1">Data connection on landing, medical insurance, and delayed flight claims.</p>
+          <p class="text-xs text-mute mt-1">{f.sec3Sub}</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Yesim eSIM */}
         <div class="p-6 rounded-xl border border-hairline bg-canvas hover:shadow-sm transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="p-2.5 rounded-lg bg-link/10 text-link">
-                <Wifi class="w-5 h-5" />
+                <Wifi class="w-5 h-5" aria-hidden="true" />
               </span>
-              <span class="text-xs font-mono text-mute">160+ Countries</span>
+              <span class="text-xs font-mono text-mute">{f.partners.esimBadge}</span>
             </div>
-            <h3 class="text-base font-bold text-ink mb-1.5">Yesim Travel eSIM</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Activate high-speed cellular data directly on your smartphone before boarding. Zero roaming fees and instant connection upon landing.
-            </p>
+            <h3 class="text-base font-bold text-ink mb-1.5">{f.partners.esimTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.esimDesc}</p>
           </div>
           <a
             href={yesimUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-link hover:bg-link-deep text-white text-xs font-semibold transition-colors"
           >
-            <span>Activate Travel eSIM</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>{f.partners.esimCta}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
 
-        {/* Klook Travel Insurance */}
+        {/* Klook Insurance */}
         <div class="p-6 rounded-xl border border-hairline bg-canvas hover:shadow-sm transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <Shield class="w-5 h-5" />
+                <Shield class="w-5 h-5" aria-hidden="true" />
               </span>
-              <span class="text-xs font-mono text-mute">Instant Policy</span>
+              <span class="text-xs font-mono text-mute">{f.partners.insBadge}</span>
             </div>
-            <h3 class="text-base font-bold text-ink mb-1.5">Klook Travel Insurance</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Comprehensive emergency medical protection, lost baggage insurance, and trip cancellation policies for seamless international travel.
-            </p>
+            <h3 class="text-base font-bold text-ink mb-1.5">{f.partners.insTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.insDesc}</p>
           </div>
           <a
             href={insuranceUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
           >
-            <span>Get Travel Insurance</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>{f.partners.insCta}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
 
@@ -358,23 +488,21 @@ const breadcrumbs = [
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <Clock class="w-5 h-5" />
+                <Clock class="w-5 h-5" aria-hidden="true" />
               </span>
-              <span class="text-xs font-mono text-mute">Up to $650 / €600</span>
+              <span class="text-xs font-mono text-mute">{f.partners.airhelpBadge}</span>
             </div>
-            <h3 class="text-base font-bold text-ink mb-1.5">AirHelp Flight Compensation</h3>
-            <p class="text-xs text-body leading-relaxed mb-4">
-              Flight delayed over 3 hours or cancelled? AirHelp verifies passenger compensation rights under EU 261 / US regulations in 2 minutes for free.
-            </p>
+            <h3 class="text-base font-bold text-ink mb-1.5">{f.partners.airhelpTitle}</h3>
+            <p class="text-xs text-body leading-relaxed mb-4">{f.partners.airhelpDesc}</p>
           </div>
           <a
             href={airhelpUrl}
             target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
+            rel="nofollow sponsored noopener noreferrer"
             class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
           >
-            <span>Check Delay Claim</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>{f.partners.airhelpCta}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
       </div>
@@ -383,41 +511,117 @@ const breadcrumbs = [
     {/* ── SECTION 4: SMART BAGGAGE & FLIGHT BOOKING GUIDE (EEAT CONTENT) ── */}
     <section class="bg-canvas border border-hairline rounded-xl p-6 sm:p-8 shadow-xs mb-10">
       <h2 class="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-4 flex items-center gap-2">
-        <CheckCircle2 class="w-6 h-6 text-link flex-shrink-0" />
-        Important Baggage Checks Before You Book Tickets
+        <CheckCircle2 class="w-6 h-6 text-link flex-shrink-0" aria-hidden="true" />
+        {f.eeatHeading}
       </h2>
 
       <div class="space-y-4 text-sm text-body leading-relaxed">
         <div class="p-4 rounded-lg bg-canvas-soft border border-hairline">
-          <h3 class="font-bold text-ink mb-1 flex items-center gap-2">
-            <span>1. Basic Economy vs Main Cabin Baggage Rights</span>
-          </h3>
-          <p>
-            Many ultra-low-cost carriers (Spirit, Frontier, Ryanair, Wizz Air) and transatlantic Basic Economy fares only include a small <strong>personal item</strong> that fits under the seat. Overhead carry-on roller bags require an additional fee when booking or at the gate.
-          </p>
+          <h3 class="font-bold text-ink mb-1">{f.eeat1Title}</h3>
+          <p>{f.eeat1Body}</p>
         </div>
 
         <div class="p-4 rounded-lg bg-canvas-soft border border-hairline">
-          <h3 class="font-bold text-ink mb-1 flex items-center gap-2">
-            <span>2. Lithium Batteries, Power Banks &amp; Vape Devices</span>
-          </h3>
-          <p>
-            Under FAA and ICAO regulations, standalone lithium-ion batteries and power banks are <strong>strictly prohibited in checked baggage</strong>. They must travel inside your carry-on luggage (up to 100Wh freely, or 100–160Wh with airline approval).
-          </p>
+          <h3 class="font-bold text-ink mb-1">{f.eeat2Title}</h3>
+          <p>{f.eeat2Body}</p>
         </div>
 
         <div class="p-4 rounded-lg bg-canvas-soft border border-hairline">
-          <h3 class="font-bold text-ink mb-1 flex items-center gap-2">
-            <span>3. Virtual Interlining &amp; Baggage Transfers</span>
-          </h3>
-          <p>
-            When booking split-ticket connections on Kiwi.com across non-partner airlines, checked bags are typically not transferred automatically between flights. You may need to collect your bags at the layover airport and re-check them through security.
-          </p>
+          <h3 class="font-bold text-ink mb-1">{f.eeat3Title}</h3>
+          <p>{f.eeat3Body}</p>
         </div>
       </div>
     </section>
 
+    {/* ── SECTION 5: AEO / GEO DIRECT-ANSWER FAQS (<details>/<summary>) ── */}
+    <section class="mb-12" aria-labelledby="heading-flights-faqs">
+      <div class="mb-5 border-b border-hairline pb-3">
+        <h2 id="heading-flights-faqs" class="text-xl sm:text-2xl font-bold text-ink tracking-tight">
+          {f.faqHeading}
+        </h2>
+        <p class="text-xs text-mute mt-1">{f.faqSub}</p>
+      </div>
+
+      <div class="space-y-3">
+        {f.faqs.map((faq, idx) => (
+          <details class="group bg-canvas border border-hairline rounded-xl p-4 sm:p-5 transition-all" open={idx === 0}>
+            <summary class="flex items-center justify-between gap-4 font-semibold text-sm text-ink cursor-pointer list-none">
+              <span>{faq.q}</span>
+              <span class="transition-transform group-open:rotate-180 text-mute text-xs flex-shrink-0">&#9660;</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-3">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {/* ── SECTION 6: PROGRAMMATIC SEO DIRECTORY (25 AIRLINES + 15 DESTINATION HUBS) ── */}
+    <section class="mb-10 space-y-8">
+      <div class="bg-canvas border border-hairline rounded-xl p-5 sm:p-6 shadow-xs">
+        <h2 class="text-base sm:text-lg font-bold text-ink mb-1 flex items-center gap-2">
+          <Plane class="w-4 h-4 text-link" aria-hidden="true" />
+          {f.airlinesHubHeading}
+        </h2>
+        <p class="text-xs text-body mb-4">{f.airlinesHubSub}</p>
+        <div class="flex flex-wrap gap-2">
+          {FLIGHT_AIRLINES_PSEO.map((al) => (
+            <a
+              href={translatePath(`/flights/${al.slug}-baggage-and-tickets/`)}
+              data-astro-reload
+              class="px-3 py-1.5 rounded-lg bg-canvas-soft hover:bg-link-bg-soft border border-hairline hover:border-link/40 text-xs font-medium text-ink hover:text-link-deep transition-colors"
+            >
+              {al.name} ({al.code})
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-canvas border border-hairline rounded-xl p-5 sm:p-6 shadow-xs">
+        <h2 class="text-base sm:text-lg font-bold text-ink mb-1 flex items-center gap-2">
+          <MapPin class="w-4 h-4 text-link" aria-hidden="true" />
+          {f.destinationsHubHeading}
+        </h2>
+        <p class="text-xs text-body mb-4">{f.destinationsHubSub}</p>
+        <div class="flex flex-wrap gap-2">
+          {FLIGHT_DESTINATIONS_PSEO.map((hub) => (
+            <a
+              href={translatePath(`/flights/cheap-flights-to-${hub.slug}/`)}
+              data-astro-reload
+              class="px-3 py-1.5 rounded-lg bg-canvas-soft hover:bg-link-bg-soft border border-hairline hover:border-link/40 text-xs font-medium text-ink hover:text-link-deep transition-colors"
+            >
+              {hub.cityNames[lang] || hub.city} ({hub.airportCodes})
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   </div>
 
   <Footer slot="footer" lang={lang} />
 </Layout>
+
+<script is:inline>
+  (function () {
+    function bindCompareBtns() {
+      document.querySelectorAll("[data-compare-fares-btn]").forEach(function (btn) {
+        if (btn.getAttribute("data-bound") === "true") return;
+        btn.setAttribute("data-bound", "true");
+        btn.addEventListener("click", function () {
+          if (typeof window.__bopFocusFlightSearch === "function") {
+            window.__bopFocusFlightSearch();
+          } else {
+            var anchor = document.getElementById("flights-widget-anchor");
+            if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+    }
+    bindCompareBtns();
+    if (!window.__bopCompareBtnsBound) {
+      window.__bopCompareBtnsBound = true;
+      document.addEventListener("astro:page-load", bindCompareBtns);
+    }
+  })();
+</script>

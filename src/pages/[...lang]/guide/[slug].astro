@@ -8,7 +8,7 @@ import RelatedLinksWidget from "../../../components/seo/RelatedLinksWidget.astro
 import EEATBanner from "../../../components/seo/EEATBanner.astro";
 import AmazonAffiliateBox from "../../../components/AmazonAffiliateBox.astro";
 import ChecklistAddon from "../../../components/monetization/ChecklistAddon.astro";
-import TravelServicesBar from "../../../components/monetization/TravelServicesBar.astro";
+import DestinationEssentials from "../../../components/DestinationEssentials.astro";
 import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
 import { getRelatedCategories, POPULAR_AIRLINES } from "../../../lib/relatedEngine";
 import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
@@ -249,9 +249,6 @@ const localizedKeywords = t('guide.keywords', {
       <EEATBanner lastUpdated={lastUpdated} isMedical={isMedical} isLegal={isLegal} lang={lang} />
     </div>
 
-    <!-- Above-the-fold sponsored travel services bar -->
-    <TravelServicesBar slug={slug} />
-
     <!-- Featured Hero Image (Google Discover / High-Res Visual Hook) -->
     {post.frontmatter.image && (
       <div class="mb-8 rounded-xl overflow-hidden border border-hairline shadow-level-1 bg-canvas-soft-2 aspect-[16/9] max-h-[520px]">
@@ -269,6 +266,9 @@ const localizedKeywords = t('guide.keywords', {
 
     <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
     <AdSenseVerdictUnit />
+
+    <!-- Zero-JS Destination Essentials card (32px vertical clearance) -->
+    <DestinationEssentials lang={lang} />
 
     <!-- Compiled HTML content from Markdown -->
     <article class="article-content max-w-none">

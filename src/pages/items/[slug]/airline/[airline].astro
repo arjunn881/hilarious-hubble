@@ -32,8 +32,10 @@ import {
 } from "../../../../lib/contentGenerator";
 import EEATBanner from "../../../../components/seo/EEATBanner.astro";
 import ChecklistAddon from "../../../../components/monetization/ChecklistAddon.astro";
-import TravelServicesBar from "../../../../components/monetization/TravelServicesBar.astro";
+import DestinationEssentials from "../../../../components/DestinationEssentials.astro";
+import AffiliateRecommendationCard from "../../../../components/monetization/AffiliateRecommendationCard.astro";
 import AdSenseVerdictUnit from "../../../../components/monetization/AdSenseVerdictUnit.astro";
+import DutyFreeReminderCard from "../../../../components/DutyFreeReminderCard.astro";
 import Breadcrumbs from "../../../../components/seo/Breadcrumbs.astro";
 import RelatedLinksWidget from "../../../../components/seo/RelatedLinksWidget.astro";
 import AirlineCountrySelector from "../../../../components/AirlineCountrySelector.astro";
@@ -350,47 +352,91 @@ const articleSchema = {
       <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
       <AdSenseVerdictUnit />
 
-      <!-- Travel Services Affiliate Strip -->
-      <TravelServicesBar slug={`${item.slug}-${airline.slug}`} />
+      <!-- Zero-JS Destination Essentials card (32px vertical clearance) -->
+      <DestinationEssentials />
 
-      <!-- Action buttons -->
-      <div class="flex flex-wrap items-center gap-3 mt-6 select-none">
-        <button 
-          type="button" 
-          id="btn-favorite" 
-          class="inline-flex items-center gap-2 px-3 h-8 text-xs font-medium text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-sm shadow-sm transition-all cursor-pointer"
-        >
-          <svg width="14" height="14" class="w-3.5 h-3.5 text-mute" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-          </svg>
-          <span>Favorite</span>
-        </button>
+      <script
+        type="application/json"
+        id="item-runtime-config"
+        is:inline
+        set:html={JSON.stringify({
+          itemData: {
+            slug: item.slug,
+            name: item.name,
+            rawCategory: item.category,
+            carryOn: item.carryOn.status,
+            checked: item.checkedBag.status,
+          },
+          i18n: { checklistUrl: "/checklist/" },
+        }).replace(/</g, "\\u003c")}
+      />
 
+      <!-- High-Visibility Checkpoint & Gate Access Action Bar -->
+      <div class="flex flex-wrap items-center gap-2.5 mt-6 select-none">
         <button 
           type="button" 
           id="btn-checklist-add" 
-          class="inline-flex items-center gap-2 px-3 h-8 text-xs font-medium text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-sm shadow-sm transition-all cursor-pointer"
+          class="inline-flex items-center gap-2 px-3.5 h-9 text-xs font-semibold text-white bg-link hover:bg-link-deep border border-link rounded-md shadow-xs transition-all cursor-pointer"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
-            <path d="M12 6v12M6 12h12"/>
+            <path d="M12 8v8M8 12h8"/>
           </svg>
-          <span>Add to Checklist</span>
+          <span id="checklist-add-label">Save to Airport Checklist</span>
         </button>
+
+        <a
+          href="/checklist/"
+          id="btn-view-checklist"
+          class="hidden inline-flex items-center gap-1.5 px-3 h-9 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 hover:border-emerald-400 rounded-md transition-all"
+        >
+          <span>View Saved List &rarr;</span>
+        </a>
+
+        <button 
+          type="button" 
+          id="btn-favorite" 
+          class="inline-flex items-center gap-2 px-3.5 h-9 text-xs font-semibold text-ink bg-canvas border border-hairline-strong hover:border-amber-500 rounded-md shadow-xs transition-all cursor-pointer"
+        >
+          <svg width="14" height="14" id="star-icon" class="w-3.5 h-3.5 text-mute transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span id="favorite-label">Star Item for Gate Access</span>
+        </button>
+
+        <a
+          href="/#traveler-dashboard"
+          id="btn-view-starred"
+          class="hidden inline-flex items-center gap-1 px-2.5 h-9 text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 hover:border-amber-400 rounded-md transition-all"
+        >
+          <span>View Gate List &rarr;</span>
+        </a>
 
         <button 
           type="button" 
           id="btn-share-link" 
-          class="inline-flex items-center gap-2 px-3 h-8 text-xs font-medium text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-sm shadow-sm transition-all cursor-pointer"
+          class="inline-flex items-center gap-2 px-3 h-9 text-xs font-medium text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-md shadow-xs transition-all cursor-pointer relative"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-mute" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
           </svg>
           <span>Share Link</span>
+          <span id="share-toast" class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-[10px] font-mono font-medium text-on-primary bg-ink rounded shadow-level-3 opacity-0 transition-opacity pointer-events-none whitespace-nowrap">
+            Copied link!
+          </span>
         </button>
       </div>
     </header>
+
+    <!-- Exact-Item Amazon Affiliate Recommendation (Directly after Verdict) -->
+    <AffiliateRecommendationCard
+      category={item.category}
+      slug={item.slug}
+      itemName={item.name}
+      keywords={item.keywords}
+      affiliateLinks={item.affiliateLinks}
+    />
 
     <!-- "What is [item]?" Detailed Description matching reference image -->
     <section class="mt-10 mb-10">
@@ -442,6 +488,9 @@ const articleSchema = {
       </div>
 
     </div>
+
+    <!-- Return-Flight & Duty-Free Reminder Card (Liquids, Food, Personal Care, Electronics) -->
+    <DutyFreeReminderCard category={item.category} context="item" lang="en" />
 
     <!-- Interactive Airline & Country Baggage Selector Widget -->
     <AirlineCountrySelector 
@@ -520,22 +569,143 @@ const articleSchema = {
 </Layout>
 
 <script>
-  document.querySelectorAll(".faq-header-btn").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      const targetId = (e.currentTarget as HTMLElement).getAttribute("data-target") || "";
-      const body = document.getElementById(targetId);
-      const icon = (e.currentTarget as HTMLElement).querySelector("svg");
-      
-      if (body) {
-        const isHidden = body.classList.contains("hidden");
-        if (isHidden) {
-          body.classList.remove("hidden");
-          if (icon) icon.classList.add("rotate-180");
-        } else {
-          body.classList.add("hidden");
-          if (icon) icon.classList.remove("rotate-180");
+  import {
+    addItemToActiveChecklist,
+    removeItemFromActiveChecklist,
+    isItemInActiveChecklist,
+    getFavorites,
+    emitStorageUpdated,
+    FAVORITES_KEY,
+  } from "../../../../lib/checklistStore";
+
+  function bindAirlineItemPage() {
+    document.querySelectorAll(".faq-header-btn").forEach((btn) => {
+      if ((btn as HTMLElement).dataset.bopFaqBound === "true") return;
+      (btn as HTMLElement).dataset.bopFaqBound = "true";
+      btn.addEventListener("click", (e) => {
+        const targetId = (e.currentTarget as HTMLElement).getAttribute("data-target") || "";
+        const body = document.getElementById(targetId);
+        const icon = (e.currentTarget as HTMLElement).querySelector("svg");
+        if (body) {
+          const isHidden = body.classList.contains("hidden");
+          body.classList.toggle("hidden", !isHidden);
+          if (icon) icon.classList.toggle("rotate-180", isHidden);
         }
-      }
+      });
     });
-  });
+
+    const cfgEl = document.getElementById("item-runtime-config");
+    if (!cfgEl) return;
+    let itemData: any = {};
+    try {
+      itemData = JSON.parse(cfgEl.textContent || "{}").itemData || {};
+    } catch {
+      return;
+    }
+
+    const currentSlug = String(itemData.slug || "").trim().toLowerCase();
+    if (!currentSlug) return;
+
+    const btnFavorite = document.getElementById("btn-favorite");
+    const starIcon = document.getElementById("star-icon");
+    const favoriteLabel = document.getElementById("favorite-label");
+    const btnViewStarred = document.getElementById("btn-view-starred");
+    const btnChecklistAdd = document.getElementById("btn-checklist-add");
+    const checklistAddLabel = document.getElementById("checklist-add-label");
+    const btnViewChecklist = document.getElementById("btn-view-checklist");
+    const btnShareLink = document.getElementById("btn-share-link");
+    const shareToast = document.getElementById("share-toast");
+
+    const updateFavoriteUI = () => {
+      const isFavorite = getFavorites().includes(currentSlug);
+      if (isFavorite) {
+        starIcon?.setAttribute("fill", "currentColor");
+        starIcon?.classList.remove("text-mute");
+        starIcon?.classList.add("text-amber-500");
+        btnFavorite?.classList.add("border-amber-400", "bg-amber-50/70", "dark:bg-amber-950/30");
+        if (favoriteLabel) favoriteLabel.textContent = "Starred for Gate Access";
+        btnViewStarred?.classList.remove("hidden");
+      } else {
+        starIcon?.setAttribute("fill", "none");
+        starIcon?.classList.remove("text-amber-500");
+        starIcon?.classList.add("text-mute");
+        btnFavorite?.classList.remove("border-amber-400", "bg-amber-50/70", "dark:bg-amber-950/30");
+        if (favoriteLabel) favoriteLabel.textContent = "Star Item for Gate Access";
+        btnViewStarred?.classList.add("hidden");
+      }
+    };
+    updateFavoriteUI();
+
+    if (btnFavorite && btnFavorite.dataset.bopBound !== "true") {
+      btnFavorite.dataset.bopBound = "true";
+      btnFavorite.addEventListener("click", () => {
+        let favorites = getFavorites();
+        const isFavorite = !favorites.includes(currentSlug);
+        favorites = isFavorite ? [...favorites, currentSlug] : favorites.filter((s) => s !== currentSlug);
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+        emitStorageUpdated();
+        updateFavoriteUI();
+      });
+    }
+
+    const updateChecklistUI = () => {
+      const inChecklist = isItemInActiveChecklist(currentSlug);
+      if (inChecklist) {
+        if (checklistAddLabel) checklistAddLabel.textContent = "Saved to Airport Checklist";
+        btnChecklistAdd?.classList.remove("bg-link", "hover:bg-link-deep", "border-link");
+        btnChecklistAdd?.classList.add("bg-emerald-600", "hover:bg-emerald-700", "border-emerald-600");
+        btnViewChecklist?.classList.remove("hidden");
+      } else {
+        if (checklistAddLabel) checklistAddLabel.textContent = "Save to Airport Checklist";
+        btnChecklistAdd?.classList.remove("bg-emerald-600", "hover:bg-emerald-700", "border-emerald-600");
+        btnChecklistAdd?.classList.add("bg-link", "hover:bg-link-deep", "border-link");
+        btnViewChecklist?.classList.add("hidden");
+      }
+    };
+    updateChecklistUI();
+
+    if (btnChecklistAdd && btnChecklistAdd.dataset.bopBound !== "true") {
+      btnChecklistAdd.dataset.bopBound = "true";
+      btnChecklistAdd.addEventListener("click", () => {
+        if (isItemInActiveChecklist(currentSlug)) {
+          removeItemFromActiveChecklist(currentSlug);
+        } else {
+          addItemToActiveChecklist({
+            slug: currentSlug,
+            name: String(itemData.name || currentSlug),
+            category: String(itemData.rawCategory || "Essentials"),
+            carryOn: String(itemData.carryOn || "UNKNOWN"),
+            checked: String(itemData.checked || "UNKNOWN"),
+          });
+        }
+        updateChecklistUI();
+      });
+    }
+
+    if (btnShareLink && btnShareLink.dataset.bopBound !== "true") {
+      btnShareLink.dataset.bopBound = "true";
+      btnShareLink.addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            shareToast?.classList.remove("opacity-0");
+            shareToast?.classList.add("opacity-100");
+            setTimeout(() => {
+              shareToast?.classList.remove("opacity-100");
+              shareToast?.classList.add("opacity-0");
+            }, 2000);
+          });
+        }
+      });
+    }
+  }
+
+  bindAirlineItemPage();
+  if (!(window as any).__bopAirlineItemBound) {
+    (window as any).__bopAirlineItemBound = true;
+    document.addEventListener("astro:page-load", bindAirlineItemPage);
+    window.addEventListener("bop:storageupdated", bindAirlineItemPage);
+    window.addEventListener("pageshow", (ev) => {
+      if ((ev as PageTransitionEvent).persisted) bindAirlineItemPage();
+    });
+  }
 </script>

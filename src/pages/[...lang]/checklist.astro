@@ -8,11 +8,13 @@ import RelatedLinksWidget from "../../components/seo/RelatedLinksWidget.astro";
 import ChecklistAddon from "../../components/monetization/ChecklistAddon.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
 import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
+import OfflineInstallPrompt from "../../components/OfflineInstallPrompt.astro";
 import { AMAZON_TAG, AMAZON_DOMAIN } from "../../components/monetization/AffiliateConfig";
 import {
-  Trash2, Plus, Printer, Share2, ClipboardList, AlertTriangle,
+  Trash2, Plus, Minus, Printer, Share2, ClipboardList, AlertTriangle,
   ShieldCheck, Sparkles, FileText, ChevronDown, Plane, BadgeCheck,
-  Globe, MessageCircle, RotateCcw, ExternalLink, Check, Luggage, Sun, Briefcase
+  Globe, MessageCircle, RotateCcw, ExternalLink, Check, Luggage, Sun, Briefcase,
+  Baby, ShieldAlert, CalendarPlus, FolderPlus, Pencil
 } from "@lucide/astro";
 import { langParams, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
@@ -146,7 +148,7 @@ function buildAmazonSearchUrl(query: string): string {
 }
 
 const checklistConfig = {
-  indexUrl: lang === "en" ? "/search-index.json" : `/search-index-${lang}.json`,
+  indexUrl: "/search-index.json",
   itemBasePath: translatePath("/items/"),
   statuses: {
     ALLOWED: t("status.allowed"),
@@ -213,19 +215,95 @@ const checklistConfig = {
     >
       <div class="flex items-center gap-2 text-xs font-medium text-link-deep">
         <Share2 class="w-4 h-4 flex-shrink-0" />
-        <span>Viewing a shared checklist — Edit to customize yours</span>
+        <span id="shared-checklist-banner-text">{t("chk.sharedBanner")}</span>
       </div>
       <button
         type="button"
         id="btn-save-shared-list"
         class="px-3 py-1.5 text-xs font-semibold rounded-md bg-link text-white hover:bg-link-deep transition-colors cursor-pointer"
       >
-        Save to My List
+        {t("chk.saveToMyTrips")}
       </button>
     </div>
 
+    <!-- Saved Trip Profiles Bar (`localStorage` Multi-Trip Hub) -->
+    <section
+      id="trip-profiles-bar"
+      class="mb-4 bg-canvas border border-hairline rounded-xl p-3.5 sm:p-4 shadow-xs no-print"
+      aria-label={t("chk.tripProfiles")}
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-mute">
+            {t("chk.tripProfiles")}
+          </span>
+          <span
+            id="active-trip-badge"
+            class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-link-bg-soft text-link-deep border border-link/25"
+          >
+            Default Trip
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            id="btn-new-trip"
+            class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold text-link-deep bg-link-bg-soft/70 hover:bg-link-bg-soft border border-link/25 rounded-md transition-colors cursor-pointer"
+          >
+            <FolderPlus class="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{t("chk.newTrip")}</span>
+          </button>
+          <button
+            type="button"
+            id="btn-rename-trip"
+            class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-medium text-ink bg-canvas-soft hover:bg-canvas-soft-2 border border-hairline rounded-md transition-colors cursor-pointer"
+          >
+            <Pencil class="w-3 h-3" aria-hidden="true" />
+            <span>{t("chk.renameTrip")}</span>
+          </button>
+          <button
+            type="button"
+            id="btn-delete-trip"
+            class="inline-flex items-center gap-1 h-7 px-2.5 text-[11px] font-medium text-error-deep bg-error-soft/70 hover:bg-error-soft border border-error/25 rounded-md transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <Trash2 class="w-3 h-3" aria-hidden="true" />
+            <span>{t("chk.deleteTripShort")}</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="trip-profiles-tabs" class="flex flex-wrap items-center gap-2"></div>
+
+      <!-- Inline New/Rename Trip Form (no blocking modals or mobile overlay) -->
+      <form id="trip-editor-inline" class="hidden mt-3 pt-3 border-t border-hairline flex flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          id="trip-editor-input"
+          maxlength="48"
+          placeholder={t("chk.tripNamePlaceholder")}
+          class="flex-1 h-9 px-3 bg-canvas border border-hairline-strong rounded-md text-xs text-ink outline-none focus:border-link"
+        />
+        <div class="flex items-center gap-2">
+          <button
+            type="submit"
+            class="h-9 px-3.5 bg-link hover:bg-link-deep text-white text-xs font-semibold rounded-md transition-colors cursor-pointer"
+          >
+            {t("chk.saveTripName")}
+          </button>
+          <button
+            type="button"
+            id="btn-cancel-trip-editor"
+            class="h-9 px-3 bg-canvas-soft hover:bg-canvas-soft-2 text-ink text-xs font-medium border border-hairline rounded-md transition-colors cursor-pointer"
+          >
+            {t("search.close")}
+          </button>
+        </div>
+      </form>
+    </section>
+
     <!-- Sticky Packing Progress Bar + Actions -->
-    <div class="sticky top-[4.25rem] z-20 mb-5 bg-canvas/95 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-level-2 no-print">
+    <div class="sticky top-[4.25rem] z-20 mb-4 bg-canvas/95 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-level-2 no-print">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-2.5">
         <div class="flex items-center gap-3 flex-wrap">
           <span class="text-sm font-bold text-ink" id="progress-summary-text">
@@ -244,7 +322,7 @@ const checklistConfig = {
             class="relative inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-ink bg-canvas border border-hairline hover:border-link hover:text-link rounded-md transition-all cursor-pointer"
           >
             <Share2 class="w-3.5 h-3.5" />
-            <span>Copy Share Link</span>
+            <span>{t("chk.shareList")}</span>
             <span
               id="copy-share-toast"
               class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-0.5 text-[10px] font-mono font-semibold text-white bg-ink rounded shadow-sm opacity-0 pointer-events-none transition-opacity whitespace-nowrap"
@@ -295,12 +373,120 @@ const checklistConfig = {
       </div>
     </div>
 
+    <!-- Pre-Flight Habit Loop: 24h Airport Security Reminder (.ics + Google Calendar) -->
+    <section
+      id="flight-reminder-card"
+      class="mb-4 bg-canvas border border-hairline rounded-xl p-3.5 sm:p-4 shadow-xs no-print"
+      aria-label={t("chk.reminderHeading")}
+    >
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-warning-soft text-warning-deep border border-warning/25 flex items-center justify-center flex-shrink-0">
+            <CalendarPlus class="w-4 h-4" aria-hidden="true" />
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-ink">{t("chk.reminderHeading")}</p>
+            <p id="flight-reminder-status" class="text-[11px] text-body">
+              {t("chk.reminderSub")}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-[11px] font-mono text-mute">
+            <span>{t("chk.flightDateLabel")}</span>
+            <input
+              type="date"
+              id="chk-flight-date"
+              class="h-8 px-2 bg-canvas border border-hairline rounded-md text-xs text-ink outline-none focus:border-link"
+            />
+          </label>
+          <input
+            type="time"
+            id="chk-flight-time"
+            value="09:00"
+            aria-label={t("chk.flightTimeLabel")}
+            class="h-8 px-2 bg-canvas border border-hairline rounded-md text-xs text-ink outline-none focus:border-link"
+          />
+          <button
+            type="button"
+            id="btn-download-ics"
+            class="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold rounded-md bg-primary hover:bg-ink text-on-primary transition-colors cursor-pointer"
+          >
+            <CalendarPlus class="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{t("chk.addReminderBtn")}</span>
+          </button>
+          <a
+            id="btn-google-cal"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 h-8 px-2.5 text-xs font-medium text-link-deep bg-link-bg-soft/70 hover:bg-link-bg-soft border border-link/25 rounded-md transition-colors"
+          >
+            <span>Google Calendar</span>
+            <ExternalLink class="w-3 h-3" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Airport-Day Quick Mode Toggle (TSA Security Line Filter) -->
+    <section
+      id="airport-security-mode-bar"
+      class="mb-4 bg-canvas border border-hairline rounded-xl p-3.5 sm:p-4 shadow-xs no-print"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-link-bg-soft text-link-deep border border-link/25 flex items-center justify-center flex-shrink-0 mt-0.5 sm:mt-0">
+            <ShieldAlert class="w-4 h-4" aria-hidden="true" />
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs sm:text-sm font-semibold text-ink">
+                {t("chk.airportModeTitle")}
+              </span>
+              <span
+                id="airport-mode-count-pill"
+                class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-warning-soft text-warning-deep border border-warning/30"
+              >
+                0 pull-out items
+              </span>
+            </div>
+            <p class="text-[11px] text-body mt-0.5">
+              {t("chk.airportModeDesc")}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-toggle-airport-mode"
+          role="switch"
+          aria-checked="false"
+          class="inline-flex items-center justify-between gap-2.5 h-9 px-3 rounded-lg border border-hairline bg-canvas-soft hover:border-link transition-colors cursor-pointer flex-shrink-0 self-start sm:self-center"
+        >
+          <span id="airport-mode-state-label" class="text-xs font-semibold text-ink">
+            {t("chk.airportModeOff")}
+          </span>
+          <span
+            id="airport-mode-track"
+            class="w-9 h-5 rounded-full bg-slate-300 dark:bg-slate-700 relative transition-colors flex-shrink-0"
+          >
+            <span
+              id="airport-mode-thumb"
+              class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-xs transition-transform"
+            ></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
     <!-- 1-Click Starter Presets + Search & Custom Item Add -->
     <section class="bg-canvas border border-hairline rounded-xl p-4 sm:p-5 shadow-xs mb-6 no-print">
       <!-- Starter Presets Row -->
       <div class="flex flex-wrap items-center gap-2 pb-4 mb-4 border-b border-hairline">
         <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-mute mr-1">
-          1-Click Starter Presets:
+          {t("chk.starterTemplatesLabel")}
         </span>
         <button type="button" data-preset="weekend" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
           <Luggage class="w-3.5 h-3.5 text-link" aria-hidden="true" />
@@ -309,6 +495,10 @@ const checklistConfig = {
         <button type="button" data-preset="international" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
           <Globe class="w-3.5 h-3.5 text-link" aria-hidden="true" />
           <span>International Flight</span>
+        </button>
+        <button type="button" data-preset="baby" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
+          <Baby class="w-3.5 h-3.5 text-link" aria-hidden="true" />
+          <span>Traveling with Baby</span>
         </button>
         <button type="button" data-preset="beach" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
           <Sun class="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
@@ -350,18 +540,23 @@ const checklistConfig = {
 
         <button
           type="submit"
+          id="checklist-add-submit"
           class="h-10 px-4 bg-primary hover:bg-ink text-on-primary text-xs sm:text-sm font-semibold rounded-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shadow-xs"
         >
           <Plus class="w-4 h-4" />
           <span>Add Item</span>
         </button>
       </form>
+      <p id="checklist-add-feedback" class="hidden mt-2 text-xs font-medium text-link-deep" role="status"></p>
     </section>
 
     <!-- Main Interactive Category-Grouped Checklist -->
-    <section id="checklist-groups-container" class="flex flex-col gap-5 mb-8" aria-live="polite">
+    <section id="checklist-groups-container" class="flex flex-col gap-5 mb-4" aria-live="polite">
       <!-- Populated client-side by TypeScript controller -->
     </section>
+
+    <!-- Inline PWA Install Prompt (shows once >=3 checklist items or >=2 starred items) -->
+    <OfflineInstallPrompt context="checklist" lang={lang} />
 
     <!-- Subtle Monetization: Missing Travel Essentials? (Amazon OneLink + India Geo-Routed) -->
     <section class="mb-10 bg-canvas border border-hairline rounded-xl p-5 shadow-xs no-print" aria-label="Missing travel essentials">
@@ -555,87 +750,25 @@ const checklistConfig = {
 </Layout>
 
 <script>
-  type GroupKey = "Documents" | "Electronics" | "Liquids / Toiletries" | "Clothing" | "Essentials";
-  type RuleStatus = "ALLOWED" | "NOT_ALLOWED" | "RESTRICTED" | "UNKNOWN";
-
-  interface SearchIndexEntry {
-    id: string;
-    slug: string;
-    name: string;
-    category: string;
-    categorySlug?: string;
-    aliases: string[];
-    keywords: string[];
-    carryOn: RuleStatus;
-    checked: RuleStatus;
-  }
-
-  interface ChecklistItemState {
-    slug?: string;
-    name: string;
-    category: GroupKey;
-    custom?: boolean;
-    checked: boolean;
-  }
-
-  interface StoredChecklist {
-    items: ChecklistItemState[];
-    cleared?: boolean;
-  }
-
-  const STORAGE_KEY = "bop_packing_checklist";
-  const LEGACY_KEY = "traveler_checklist";
-  const GROUP_ORDER: GroupKey[] = [
-    "Documents",
-    "Electronics",
-    "Liquids / Toiletries",
-    "Clothing",
-    "Essentials",
-  ];
-
-  const LIQUID_SLUGS = new Set([
-    "sunscreen", "shampoo", "conditioner", "toothpaste", "perfume", "cologne",
-    "lotion", "deodorant", "hand-sanitizer", "mouthwash", "shaving-cream",
-    "beard-oil", "baby-lotion", "hair-gel", "hair-spray", "liquid-medicine",
-    "contact-lens-solution", "eye-drops", "cough-syrup", "bug-spray",
-    "aerosol-insect-repellent", "makeup", "mascara", "lipstick", "nail-polish",
-  ]);
-
-  const CLOTHING_SLUGS = new Set([
-    "suit", "wedding-dress", "shoes", "sneakers", "boots", "high-heels",
-    "belt", "umbrella", "bicycle-helmet",
-  ]);
-
-  const STARTER_PRESETS: Record<string, { slugs: string[]; custom: Array<{ name: string; category: GroupKey }> }> = {
-    weekend: {
-      slugs: ["passport", "laptop", "phone-charger", "power-bank", "sunscreen", "toothpaste", "deodorant", "headphones", "shoes"],
-      custom: [
-        { name: "T-Shirts & Tops (3x)", category: "Clothing" },
-        { name: "Underwear & Socks (3x)", category: "Clothing" },
-      ],
-    },
-    international: {
-      slugs: ["passport", "boarding-pass", "travel-insurance", "drivers-license", "laptop", "phone-charger", "power-bank", "headphones", "prescription-pills", "toothpaste", "deodorant", "water-bottle"],
-      custom: [
-        { name: "Universal Plug Adapter", category: "Electronics" },
-        { name: "Extra Change of Clothes", category: "Clothing" },
-      ],
-    },
-    beach: {
-      slugs: ["passport", "sunscreen", "lotion", "water-bottle", "camera", "power-bank", "phone-charger", "shoes"],
-      custom: [
-        { name: "Swimsuit (2x)", category: "Clothing" },
-        { name: "Sunglasses & Hat", category: "Clothing" },
-        { name: "Quick-Dry Beach Towel", category: "Essentials" },
-      ],
-    },
-    business: {
-      slugs: ["passport", "boarding-pass", "laptop", "laptop-charger", "power-bank", "headphones", "suit", "shoes", "cologne", "deodorant"],
-      custom: [
-        { name: "Button-Down Shirts (3x)", category: "Clothing" },
-      ],
-    },
-  };
+  import {
+    loadTripStore,
+    saveTripStore,
+    getActiveTrip,
+    buildPresetItems,
+    buildShareQueryString,
+    parseFromSearchParams,
+    getAirportSecurityAction,
+    buildFlightReminderCalendar,
+    normalizeGroup,
+    clampQty,
+    GROUP_ORDER,
+    LIQUID_SLUGS,
+    STARTER_PRESETS,
+    type GroupKey,
+    type SearchIndexEntry,
+    type ChecklistItemState,
+    type TripStore,
+  } from "../../lib/checklistStore";
 
   let cachedIndex: SearchIndexEntry[] | null = null;
   let cachedIndexUrl = "";
@@ -663,50 +796,7 @@ const checklistConfig = {
       .replace(/'/g, "&#39;");
   }
 
-  function normalizeGroup(rawCat: string | undefined, slug?: string): GroupKey {
-    if (slug && CLOTHING_SLUGS.has(slug)) return "Clothing";
-    const c = (rawCat || "").toLowerCase().trim();
-    if (c === "documents" || c === "document") return "Documents";
-    if (c === "electronics" || c === "electronic" || c === "tech") return "Electronics";
-    if (
-      c === "liquids / toiletries" ||
-      c === "liquids" ||
-      c === "personal care" ||
-      c === "personal-care" ||
-      c === "beauty" ||
-      c === "medicine" ||
-      c === "health"
-    ) {
-      return "Liquids / Toiletries";
-    }
-    if (c === "clothing") return "Clothing";
-    return "Essentials";
-  }
-
-  function formatSlugFallbackName(slug: string): string {
-    return slug
-      .split("-")
-      .filter(Boolean)
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
-  }
-
-  function customKey(name: string): string {
-    return "c:" + name.trim().toLowerCase();
-  }
-
   function getStatusBadge(entry: ChecklistItemState, dbMap: Map<string, SearchIndexEntry>): { label: string; cls: string; isAlert: boolean } {
-    if (!entry.slug || entry.custom) {
-      const db = entry.slug ? dbMap.get(entry.slug) : undefined;
-      if (!db) {
-        return {
-          label: "Custom Item",
-          cls: "bg-canvas-soft-2 text-mute border-hairline",
-          isAlert: false,
-        };
-      }
-    }
-
     const db = entry.slug ? dbMap.get(entry.slug) : undefined;
     if (!db) {
       return {
@@ -766,7 +856,13 @@ const checklistConfig = {
     };
   }
 
-  async function initChecklistApp() {
+  function defaultTomorrowDateIso(): string {
+    const d = new Date(Date.now() + 48 * 3600 * 1000);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function hydrateAndBindChecklist() {
     const groupsContainer = document.getElementById("checklist-groups-container");
     if (!groupsContainer || groupsContainer.dataset.initialized === "true") return;
     groupsContainer.dataset.initialized = "true";
@@ -792,38 +888,58 @@ const checklistConfig = {
       });
     });
 
-    // Load database index
-    if (!cachedIndex || cachedIndexUrl !== indexUrl) {
-      try {
-        let res = await fetch(indexUrl);
-        if (!res.ok && indexUrl !== "/search-index.json") {
-          res = await fetch("/search-index.json");
-        }
-        if (res.ok) {
-          cachedIndex = await res.json();
-          cachedIndexUrl = indexUrl;
-        }
-      } catch (err) {
-        console.error("[checklist] Search index fetch error:", err);
-      }
-    }
-
-    const dbList: SearchIndexEntry[] = cachedIndex || [];
+    const dbList: SearchIndexEntry[] = cachedIndex ? [...cachedIndex] : [];
     const dbMap = new Map<string, SearchIndexEntry>();
     dbList.forEach((entry) => dbMap.set(entry.slug, entry));
 
     // DOM Elements
     const sharedBanner = document.getElementById("shared-checklist-banner");
+    const sharedBannerText = document.getElementById("shared-checklist-banner-text");
     const btnSaveShared = document.getElementById("btn-save-shared-list");
+    const tripTabsContainer = document.getElementById("trip-profiles-tabs");
+    const activeTripBadge = document.getElementById("active-trip-badge");
+    const btnNewTrip = document.getElementById("btn-new-trip");
+    const btnRenameTrip = document.getElementById("btn-rename-trip");
+    const btnDeleteTrip = document.getElementById("btn-delete-trip") as HTMLButtonElement | null;
+    const tripEditorForm = document.getElementById("trip-editor-inline") as HTMLFormElement | null;
+    const tripEditorInput = document.getElementById("trip-editor-input") as HTMLInputElement | null;
+    const btnCancelTripEditor = document.getElementById("btn-cancel-trip-editor");
+
     const progressText = document.getElementById("progress-summary-text");
     const progressFill = document.getElementById("progress-bar-fill");
     const tsaAlertPill = document.getElementById("tsa-alert-pill");
     const printDateEl = document.getElementById("print-meta-date");
 
+    const flightDateInput = document.getElementById("chk-flight-date") as HTMLInputElement | null;
+    const flightTimeInput = document.getElementById("chk-flight-time") as HTMLInputElement | null;
+    const btnDownloadIcs = document.getElementById("btn-download-ics");
+    const btnGoogleCal = document.getElementById("btn-google-cal") as HTMLAnchorElement | null;
+    const flightReminderStatus = document.getElementById("flight-reminder-status");
+
+    const btnToggleAirportMode = document.getElementById("btn-toggle-airport-mode");
+    const airportModeStateLabel = document.getElementById("airport-mode-state-label");
+    const airportModeTrack = document.getElementById("airport-mode-track");
+    const airportModeThumb = document.getElementById("airport-mode-thumb");
+    const airportModeCountPill = document.getElementById("airport-mode-count-pill");
+
     const addForm = document.getElementById("checklist-add-form") as HTMLFormElement | null;
     const searchInput = document.getElementById("checklist-search-input") as HTMLInputElement | null;
     const catSelect = document.getElementById("checklist-category-select") as HTMLSelectElement | null;
     const autocompleteBox = document.getElementById("checklist-autocomplete");
+    const addFeedback = document.getElementById("checklist-add-feedback");
+    let feedbackTimer: number | null = null;
+
+    function showFeedback(msg: string, isWarn = false) {
+      if (!addFeedback) return;
+      addFeedback.textContent = msg;
+      addFeedback.classList.remove("hidden", "text-link-deep", "text-warning-deep", "text-emerald-700", "dark:text-emerald-300");
+      addFeedback.classList.add(isWarn ? "text-warning-deep" : "text-emerald-700");
+      if (!isWarn) addFeedback.classList.add("dark:text-emerald-300");
+      if (feedbackTimer) window.clearTimeout(feedbackTimer);
+      feedbackTimer = window.setTimeout(() => {
+        addFeedback.classList.add("hidden");
+      }, 3200);
+    }
 
     const btnCopyShare = document.getElementById("btn-copy-share");
     const copyToast = document.getElementById("copy-share-toast");
@@ -839,219 +955,222 @@ const checklistConfig = {
       });
     }
 
+    let store: TripStore = loadTripStore();
     let items: ChecklistItemState[] = [];
     let isViewingShared = false;
+    let sharedTripName = "Shared Trip";
+    let airportModeActive = false;
+    let editorMode: "create" | "rename" | null = null;
     let selectedMatch: SearchIndexEntry | null = null;
 
-    function buildPresetItems(presetKey: string): ChecklistItemState[] {
-      const preset = STARTER_PRESETS[presetKey] || STARTER_PRESETS.weekend;
-      const list: ChecklistItemState[] = [];
-      preset.slugs.forEach((slug) => {
-        const db = dbMap.get(slug);
-        list.push({
-          slug,
-          name: db ? db.name : formatSlugFallbackName(slug),
-          category: normalizeGroup(db?.category, slug),
-          custom: false,
-          checked: false,
-        });
-      });
-      preset.custom.forEach((c) => {
-        list.push({
-          name: c.name,
-          category: c.category,
+    function hydrateDbNames(list: ChecklistItemState[]): ChecklistItemState[] {
+      return list.map((it) => {
+        if (it.slug && !it.custom) {
+          const db = dbMap.get(it.slug);
+          return {
+            slug: it.slug,
+            name: db ? db.name : it.name,
+            category: normalizeGroup(db?.categorySlug || db?.category || it.category, it.slug),
+            custom: false,
+            checked: Boolean(it.checked),
+            qty: clampQty(it.qty),
+          };
+        }
+        return {
+          name: it.name,
+          category: normalizeGroup(it.category),
           custom: true,
-          checked: false,
-        });
+          checked: Boolean(it.checked),
+          qty: clampQty(it.qty),
+        };
       });
-      return list;
     }
 
-    function buildShareQueryString(): string {
-      const dbSlugs = items.filter((i) => i.slug && !i.custom).map((i) => i.slug as string);
-      const checkedTokens: string[] = [];
-      const customTokens: string[] = [];
-
-      items.forEach((i) => {
-        if (i.slug && !i.custom) {
-          if (i.checked) checkedTokens.push(i.slug);
-        } else {
-          customTokens.push(`${i.name}|${i.category}`);
-          if (i.checked) checkedTokens.push(customKey(i.name));
-        }
-      });
-
-      const params = new URLSearchParams();
-      if (dbSlugs.length > 0) params.set("items", dbSlugs.join(","));
-      if (customTokens.length > 0) params.set("custom", customTokens.join(","));
-      if (checkedTokens.length > 0) params.set("checked", checkedTokens.join(","));
-
-      const qs = params.toString();
-      return qs ? `?${qs}` : "";
+    function getCurrentTripName(): string {
+      return isViewingShared ? sharedTripName : getActiveTrip(store).name;
     }
 
     function getShareUrl(): string {
-      return `${window.location.origin}${window.location.pathname}${buildShareQueryString()}`;
+      const qs = buildShareQueryString(items, getCurrentTripName());
+      return `${window.location.origin}${window.location.pathname}${qs}`;
     }
 
+    function syncReminderControls(): void {
+      const trip = getActiveTrip(store);
+      if (flightDateInput && !flightDateInput.value) {
+        flightDateInput.value = trip.flightDate || defaultTomorrowDateIso();
+      }
+      if (flightTimeInput && trip.flightTime) {
+        flightTimeInput.value = trip.flightTime;
+      }
+
+      const cal = buildFlightReminderCalendar({
+        flightDate: flightDateInput?.value || defaultTomorrowDateIso(),
+        flightTime: flightTimeInput?.value || "09:00",
+        tripName: getCurrentTripName(),
+        items,
+        dbMap,
+        shareUrl: getShareUrl(),
+      });
+
+      if (btnGoogleCal) {
+        btnGoogleCal.href = cal.googleCalendarUrl;
+      }
+      if (flightReminderStatus) {
+        const alertCount = items.filter((it) => Boolean(getAirportSecurityAction(it, it.slug ? dbMap.get(it.slug) : undefined))).length;
+        flightReminderStatus.textContent = `Reminder set 24h before flight (${cal.reminderDateLabel}) · ${alertCount} checkpoint item${alertCount === 1 ? "" : "s"}`;
+      }
+    }
+
+    let internalStoreWrite = false;
+
     function syncUrlAndStorage(persistToStorage = true) {
-      const qs = buildShareQueryString();
-      const newUrl = `${window.location.pathname}${qs}`;
-      window.history.replaceState(null, "", newUrl);
+      const shareUrl = getShareUrl();
 
       if (btnWhatsApp) {
-        const shareUrl = `${window.location.origin}${newUrl}`;
-        const msg = `Check out my TSA-verified flight packing checklist on BringOnPlane:\n${shareUrl}`;
+        const msg = `Check out my TSA-verified flight packing checklist (${getCurrentTripName()}) on BringOnPlane:\n${shareUrl}`;
         btnWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       }
 
       if (persistToStorage) {
-        const payload: StoredChecklist = {
-          items,
-          cleared: items.length === 0,
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        const active = getActiveTrip(store);
+        active.items = hydrateDbNames(items);
+        active.updatedAt = new Date().toISOString();
+        if (flightDateInput?.value) active.flightDate = flightDateInput.value;
+        if (flightTimeInput?.value) active.flightTime = flightTimeInput.value;
+        internalStoreWrite = true;
+        saveTripStore(store);
+        internalStoreWrite = false;
         isViewingShared = false;
         sharedBanner?.classList.add("hidden");
+        // Keep active local checklist URL clean so Back/Reload always reads live localStorage instead of a stale ?items= snapshot
+        if (window.location.search) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
       }
+
+      syncReminderControls();
     }
 
-    function parseFromUrl(): ChecklistItemState[] | null {
-      const params = new URLSearchParams(window.location.search);
-      const itemsParam = params.get("items");
-      const customParam = params.get("custom");
-      const checkedParam = params.get("checked");
-
-      if (!itemsParam && !customParam) return null;
-
-      const checkedSet = new Set(
-        (checkedParam || "")
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean)
-      );
-
-      const loaded: ChecklistItemState[] = [];
-      const seenSlugs = new Set<string>();
-
-      if (itemsParam) {
-        itemsParam.split(",").forEach((raw) => {
-          const slug = raw.trim().toLowerCase();
-          if (!slug || seenSlugs.has(slug)) return;
-          seenSlugs.add(slug);
-          const db = dbMap.get(slug);
-          loaded.push({
-            slug,
-            name: db ? db.name : formatSlugFallbackName(slug),
-            category: normalizeGroup(db?.category, slug),
-            custom: false,
-            checked: checkedSet.has(slug),
-          });
-        });
+    function renderTripProfiles(): void {
+      const active = getActiveTrip(store);
+      if (activeTripBadge) {
+        activeTripBadge.textContent = isViewingShared ? `${sharedTripName} (Shared Preview)` : active.name;
       }
-
-      if (customParam) {
-        customParam.split(",").forEach((raw) => {
-          const idx = raw.lastIndexOf("|");
-          const name = (idx > 0 ? raw.slice(0, idx) : raw).trim();
-          const rawCat = idx > 0 ? raw.slice(idx + 1).trim() : "Essentials";
-          if (!name) return;
-          loaded.push({
-            name,
-            category: normalizeGroup(rawCat),
-            custom: true,
-            checked: checkedSet.has(customKey(name)),
-          });
-        });
+      if (btnDeleteTrip) {
+        btnDeleteTrip.disabled = store.trips.length <= 1;
       }
+      if (!tripTabsContainer) return;
 
-      return loaded;
+      tripTabsContainer.innerHTML = store.trips
+        .map((trip) => {
+          const isActive = !isViewingShared && trip.id === store.activeTripId;
+          const baseCls = isActive
+            ? "bg-primary text-on-primary border-primary shadow-xs"
+            : "bg-canvas-soft text-ink border-hairline hover:border-link";
+          return `
+            <button
+              type="button"
+              data-trip-id="${escapeHtml(trip.id)}"
+              class="trip-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${baseCls}"
+            >
+              <span>${escapeHtml(trip.name)}</span>
+              <span class="text-[10px] font-mono ${isActive ? "opacity-80" : "text-mute"}">(${trip.items.length})</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      tripTabsContainer.querySelectorAll(".trip-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = (btn as HTMLElement).getAttribute("data-trip-id");
+          if (!id) return;
+          isViewingShared = false;
+          sharedBanner?.classList.add("hidden");
+          store.activeTripId = id;
+          const next = getActiveTrip(store);
+          items = hydrateDbNames(next.items);
+          if (flightDateInput) flightDateInput.value = next.flightDate || defaultTomorrowDateIso();
+          if (flightTimeInput) flightTimeInput.value = next.flightTime || "09:00";
+          saveTripStore(store);
+          syncUrlAndStorage(false);
+          renderTripProfiles();
+          renderChecklist();
+        });
+      });
+    }
+
+    function syncAirportModeUI(): void {
+      if (btnToggleAirportMode) {
+        btnToggleAirportMode.setAttribute("aria-checked", airportModeActive ? "true" : "false");
+        btnToggleAirportMode.classList.toggle("border-link", airportModeActive);
+        btnToggleAirportMode.classList.toggle("bg-link-bg-soft", airportModeActive);
+      }
+      if (airportModeStateLabel) {
+        airportModeStateLabel.textContent = airportModeActive ? "ON — Pull-Out Items" : "Off — All Items";
+      }
+      if (airportModeTrack) {
+        airportModeTrack.classList.toggle("bg-link", airportModeActive);
+        airportModeTrack.classList.toggle("bg-slate-300", !airportModeActive);
+        airportModeTrack.classList.toggle("dark:bg-slate-700", !airportModeActive);
+      }
+      if (airportModeThumb) {
+        airportModeThumb.classList.toggle("translate-x-4", airportModeActive);
+      }
     }
 
     function loadInitialState() {
-      const fromUrl = parseFromUrl();
+      store = loadTripStore();
+      const fromUrl = parseFromSearchParams(window.location.search, dbMap);
       if (fromUrl !== null) {
-        items = fromUrl;
+        items = hydrateDbNames(fromUrl.items);
         isViewingShared = true;
+        sharedTripName = fromUrl.tripName;
+        if (sharedBannerText) {
+          sharedBannerText.textContent = `Viewing shared packing list (${fromUrl.tripName}) — Save to customize locally`;
+        }
         sharedBanner?.classList.remove("hidden");
+        if (flightDateInput) flightDateInput.value = defaultTomorrowDateIso();
         if (btnWhatsApp) {
           const shareUrl = getShareUrl();
           btnWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(`Check out my TSA-verified flight packing checklist on BringOnPlane:\n${shareUrl}`)}`;
         }
+        syncReminderControls();
         return;
       }
 
-      // Check localStorage (`bop_packing_checklist`)
-      let stored: StoredChecklist | null = null;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) stored = JSON.parse(raw);
-      } catch {}
-
-      if (stored && Array.isArray(stored.items)) {
-        // Hydrate DB names/groups cleanly
-        items = stored.items.map((it) => {
-          if (it.slug && !it.custom) {
-            const db = dbMap.get(it.slug);
-            return {
-              slug: it.slug,
-              name: db ? db.name : it.name,
-              category: normalizeGroup(db?.category || it.category, it.slug),
-              custom: false,
-              checked: Boolean(it.checked),
-            };
-          }
-          return {
-            name: it.name,
-            category: normalizeGroup(it.category),
-            custom: true,
-            checked: Boolean(it.checked),
-          };
-        });
-      } else {
-        // First visit -> start with Weekend Carry-On preset so user never hits an empty screen
-        items = buildPresetItems("weekend");
+      const active = getActiveTrip(store);
+      items = hydrateDbNames(active.items);
+      active.items = items;
+      if (flightDateInput) {
+        flightDateInput.value = active.flightDate || defaultTomorrowDateIso();
       }
-
-      // Merge any items added via item pages' legacy traveler_checklist key
-      try {
-        const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || "[]");
-        if (Array.isArray(legacy) && legacy.length > 0 && !(stored && stored.cleared)) {
-          legacy.forEach((leg: any) => {
-            if (!leg || !leg.id) return;
-            if (!items.some((x) => x.slug === leg.id)) {
-              const db = dbMap.get(leg.id);
-              items.push({
-                slug: leg.id,
-                name: db ? db.name : leg.name,
-                category: normalizeGroup(db?.category || leg.category, leg.id),
-                custom: false,
-                checked: Boolean(leg.checkedOff),
-              });
-            }
-          });
-        }
-      } catch {}
-
+      if (flightTimeInput) {
+        flightTimeInput.value = active.flightTime || "09:00";
+      }
       syncUrlAndStorage(true);
     }
 
     function renderChecklist() {
-      const total = items.length;
-      const packed = items.filter((i) => i.checked).length;
-      const pct = total > 0 ? Math.round((packed / total) * 100) : 0;
+      const totalUnits = items.reduce((acc, i) => acc + clampQty(i.qty), 0);
+      const packedItems = items.filter((i) => i.checked).length;
+      const pct = items.length > 0 ? Math.round((packedItems / items.length) * 100) : 0;
 
       if (progressText) {
-        progressText.textContent = `${packed} of ${total} items packed — ${pct}%`;
+        progressText.textContent = `${packedItems} of ${items.length} items packed (${totalUnits} total units) — ${pct}%`;
       }
       if (progressFill) {
         progressFill.style.width = `${pct}%`;
       }
 
       let alertCount = 0;
+      let securityPullCount = 0;
       items.forEach((it) => {
         if (getStatusBadge(it, dbMap).isAlert) alertCount++;
+        const db = it.slug ? dbMap.get(it.slug) : undefined;
+        if (getAirportSecurityAction(it, db)) securityPullCount++;
       });
+
       if (tsaAlertPill) {
         if (alertCount > 0) {
           tsaAlertPill.textContent = `${alertCount} TSA rule alert${alertCount > 1 ? "s" : ""}`;
@@ -1061,54 +1180,134 @@ const checklistConfig = {
         }
       }
 
+      if (airportModeCountPill) {
+        airportModeCountPill.textContent = `${securityPullCount} pull-out item${securityPullCount === 1 ? "" : "s"}`;
+      }
+
+      syncAirportModeUI();
+      renderTripProfiles();
+
       if (items.length === 0) {
         groupsContainer!.innerHTML = `
-          <div class="bg-canvas border border-hairline rounded-xl p-10 text-center">
-            <p class="text-sm font-semibold text-ink mb-1">Your packing checklist is empty</p>
-            <p class="text-xs text-body">Click a 1-click starter preset above or search any item to begin.</p>
+          <div class="bg-canvas border border-hairline rounded-xl p-7 sm:p-10 text-center">
+            <p class="text-base font-semibold text-ink mb-1">Start your TSA-verified packing checklist</p>
+            <p class="text-xs text-body max-w-md mx-auto mb-5">Pick a 1-click starter template below or search 210+ items to auto-check 3-1-1 liquids and lithium battery rules.</p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button type="button" data-empty-preset="weekend" class="empty-preset-btn px-3.5 py-2 text-xs font-semibold rounded-lg bg-link text-white hover:bg-link-deep transition-colors cursor-pointer">
+                + Weekend Carry-On
+              </button>
+              <button type="button" data-empty-preset="international" class="empty-preset-btn px-3.5 py-2 text-xs font-semibold rounded-lg bg-canvas-soft text-ink border border-hairline hover:border-link transition-colors cursor-pointer">
+                + International Flight
+              </button>
+              <button type="button" data-empty-preset="baby" class="empty-preset-btn px-3.5 py-2 text-xs font-semibold rounded-lg bg-canvas-soft text-ink border border-hairline hover:border-link transition-colors cursor-pointer">
+                + Traveling with Baby
+              </button>
+            </div>
           </div>
         `;
+        groupsContainer!.querySelectorAll(".empty-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = (btn as HTMLElement).getAttribute("data-empty-preset") || "weekend";
+            items = buildPresetItems(key, dbMap);
+            syncUrlAndStorage(true);
+            renderChecklist();
+          });
+        });
         return;
       }
 
-      const grouped = new Map<GroupKey, Array<{ entry: ChecklistItemState; index: number }>>();
-      GROUP_ORDER.forEach((g) => grouped.set(g, []));
+      const visibleEntries: Array<{
+        entry: ChecklistItemState;
+        index: number;
+        secAction: ReturnType<typeof getAirportSecurityAction>;
+      }> = [];
 
       items.forEach((entry, index) => {
-        const g = normalizeGroup(entry.category, entry.slug);
-        grouped.get(g)!.push({ entry, index });
+        const db = entry.slug ? dbMap.get(entry.slug) : undefined;
+        const secAction = getAirportSecurityAction(entry, db);
+        if (airportModeActive && !secAction) return;
+        visibleEntries.push({ entry, index, secAction });
+      });
+
+      if (airportModeActive && visibleEntries.length === 0) {
+        groupsContainer!.innerHTML = `
+          <div class="bg-canvas border border-link/30 rounded-xl p-8 text-center">
+            <p class="text-sm font-semibold text-ink mb-1">No checkpoint pull-out items flagged in "${escapeHtml(getCurrentTripName())}"</p>
+            <p class="text-xs text-body mb-4">No 3-1-1 liquids, laptops/tablets, spare lithium power banks, or medically exempt liquids matched among your ${items.length} saved item${items.length === 1 ? "" : "s"}.</p>
+            <button type="button" id="btn-exit-airport-mode" class="px-4 py-2 text-xs font-semibold rounded-lg bg-link text-white hover:bg-link-deep transition-colors cursor-pointer">
+              Show All ${items.length} Saved Item${items.length === 1 ? "" : "s"}
+            </button>
+          </div>
+        `;
+        document.getElementById("btn-exit-airport-mode")?.addEventListener("click", () => {
+          airportModeActive = false;
+          renderChecklist();
+        });
+        return;
+      }
+
+      const grouped = new Map<
+        GroupKey,
+        Array<{ entry: ChecklistItemState; index: number; secAction: ReturnType<typeof getAirportSecurityAction> }>
+      >();
+      GROUP_ORDER.forEach((g) => grouped.set(g, []));
+      visibleEntries.forEach((item) => {
+        const g = normalizeGroup(item.entry.category, item.entry.slug);
+        grouped.get(g)!.push(item);
       });
 
       const sectionsHtml: string[] = [];
+      if (airportModeActive) {
+        sectionsHtml.push(`
+          <div class="px-4 py-3 rounded-xl bg-link-bg-soft border border-link/30 text-xs text-link-deep font-medium">
+            <strong>Airport Security Line Filter Active:</strong> Showing ${visibleEntries.length} item${visibleEntries.length === 1 ? "" : "s"} requiring checkpoint action (3-1-1 liquids, laptops/tablets, power banks, or medical/baby liquids).
+          </div>
+        `);
+      }
+
       GROUP_ORDER.forEach((groupName) => {
         const list = grouped.get(groupName) || [];
         if (list.length === 0) return;
 
         const groupPacked = list.filter((x) => x.entry.checked).length;
         const rowsHtml = list
-          .map(({ entry, index }) => {
+          .map(({ entry, index, secAction }) => {
             const badge = getStatusBadge(entry, dbMap);
+            const qty = clampQty(entry.qty);
             const ruleLink =
               entry.slug && !entry.custom
-                ? `<a href="${escapeHtml(itemBasePath + entry.slug + "/")}" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center gap-0.5 text-[11px] font-mono font-medium text-link hover:underline ml-2 whitespace-nowrap">Rule ↗</a>`
+                ? `<a href="${escapeHtml(itemBasePath + entry.slug + "/")}" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center gap-0.5 text-[11px] font-mono font-medium text-link hover:underline whitespace-nowrap">Rule ↗</a>`
+                : "";
+            const securityNoteHtml =
+              airportModeActive && secAction
+                ? `<p class="mt-1 text-[11px] text-link-deep leading-snug"><span class="font-mono font-bold uppercase text-[9px] px-1.5 py-0.5 rounded bg-link-bg-soft border border-link/25 mr-1.5">${escapeHtml(secAction.badge)}</span>${escapeHtml(secAction.reminder)}</p>`
                 : "";
 
             return `
-              <div class="checklist-print-row flex items-center justify-between gap-3 px-4 py-3 border-b border-hairline last:border-b-0 hover:bg-canvas-soft/60 transition-colors">
-                <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
-                  <span class="print-only-inline hidden w-3.5 h-3.5 border border-black rounded-[2px] flex-shrink-0 select-none" aria-hidden="true"></span>
+              <div class="checklist-print-row flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 py-3 border-b border-hairline last:border-b-0 hover:bg-canvas-soft/60 transition-colors">
+                <label class="flex items-start gap-3 min-w-0 flex-1 cursor-pointer">
+                  <span class="print-only-inline hidden w-3.5 h-3.5 border border-black rounded-[2px] flex-shrink-0 select-none mt-0.5" aria-hidden="true"></span>
                   <input
                     type="checkbox"
-                    class="chk-item-cb print-hide-cb w-4 h-4 rounded border-hairline-strong text-link focus:ring-link cursor-pointer flex-shrink-0"
+                    class="chk-item-cb print-hide-cb w-4 h-4 mt-0.5 rounded border-hairline-strong text-link focus:ring-link cursor-pointer flex-shrink-0"
                     data-idx="${index}"
                     ${entry.checked ? "checked" : ""}
                   />
-                  <span class="text-sm font-medium ${entry.checked ? "line-through text-mute" : "text-ink"} truncate">
-                    ${escapeHtml(entry.name)}
-                  </span>
+                  <div class="min-w-0 flex-1">
+                    <span class="block text-sm font-medium ${entry.checked ? "line-through text-mute" : "text-ink"} truncate">
+                      ${escapeHtml(entry.name)}${qty > 1 ? ` <span class="font-mono text-xs text-mute">&times;${qty}</span>` : ""}
+                    </span>
+                    ${securityNoteHtml}
+                  </div>
                 </label>
 
-                <div class="flex items-center gap-2 flex-shrink-0">
+                <div class="flex flex-wrap items-center gap-2 flex-shrink-0 pl-7 sm:pl-0">
+                  <div class="no-print inline-flex items-center border border-hairline rounded-md bg-canvas-soft overflow-hidden" aria-label="Quantity controls">
+                    <button type="button" class="chk-qty-dec px-1.5 py-1 text-[11px] font-mono text-ink hover:bg-canvas-soft-2 cursor-pointer" data-idx="${index}" aria-label="Decrease quantity for ${escapeHtml(entry.name)}">-</button>
+                    <span class="px-1.5 text-[11px] font-mono font-semibold text-ink min-w-[20px] text-center">${qty}</span>
+                    <button type="button" class="chk-qty-inc px-1.5 py-1 text-[11px] font-mono text-ink hover:bg-canvas-soft-2 cursor-pointer" data-idx="${index}" aria-label="Increase quantity for ${escapeHtml(entry.name)}">+</button>
+                  </div>
+
                   <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${badge.cls} whitespace-nowrap">
                     ${escapeHtml(badge.label)}
                   </span>
@@ -1146,14 +1345,36 @@ const checklistConfig = {
 
       groupsContainer!.innerHTML = sectionsHtml.join("");
 
-      // Bind row checkboxes & remove buttons
       groupsContainer!.querySelectorAll(".chk-item-cb").forEach((cb) => {
         cb.addEventListener("change", (e) => {
           const input = e.currentTarget as HTMLInputElement;
           const idx = parseInt(input.getAttribute("data-idx") || "-1", 10);
           if (idx >= 0 && items[idx]) {
             items[idx].checked = input.checked;
-            syncUrlAndStorage(true);
+            syncUrlAndStorage(!isViewingShared);
+            renderChecklist();
+          }
+        });
+      });
+
+      groupsContainer!.querySelectorAll(".chk-qty-dec").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const idx = parseInt((e.currentTarget as HTMLElement).getAttribute("data-idx") || "-1", 10);
+          if (idx >= 0 && items[idx]) {
+            const nextQty = clampQty((items[idx].qty || 1) - 1);
+            items[idx].qty = nextQty;
+            syncUrlAndStorage(!isViewingShared);
+            renderChecklist();
+          }
+        });
+      });
+
+      groupsContainer!.querySelectorAll(".chk-qty-inc").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const idx = parseInt((e.currentTarget as HTMLElement).getAttribute("data-idx") || "-1", 10);
+          if (idx >= 0 && items[idx]) {
+            items[idx].qty = clampQty((items[idx].qty || 1) + 1);
+            syncUrlAndStorage(!isViewingShared);
             renderChecklist();
           }
         });
@@ -1164,7 +1385,7 @@ const checklistConfig = {
           const idx = parseInt((e.currentTarget as HTMLElement).getAttribute("data-idx") || "-1", 10);
           if (idx >= 0 && items[idx]) {
             items.splice(idx, 1);
-            syncUrlAndStorage(true);
+            syncUrlAndStorage(!isViewingShared);
             renderChecklist();
           }
         });
@@ -1173,23 +1394,41 @@ const checklistConfig = {
 
     function addDatabaseOrCustomItem(rawName: string, overrideGroup?: GroupKey) {
       const cleanName = rawName.trim();
-      if (!cleanName) return;
+      if (!cleanName) {
+        searchInput?.focus();
+        showFeedback("Type an item name above (e.g., Power Bank, Laptop) or pick a 1-click template.", true);
+        return;
+      }
 
+      const cleanLower = cleanName.toLowerCase();
       const match =
         selectedMatch ||
-        dbList.find((x) => x.name.toLowerCase() === cleanName.toLowerCase()) ||
-        dbList.find((x) => x.slug === cleanName.toLowerCase().replace(/\s+/g, "-"));
+        dbList.find((x) => x.name.toLowerCase() === cleanLower) ||
+        dbList.find((x) => x.slug === cleanLower.replace(/\s+/g, "-")) ||
+        dbList.find((x) => (x.aliases || []).some((a) => a.toLowerCase() === cleanLower));
+
+      let addedDisplayName = cleanName;
+      let addedEntry: ChecklistItemState;
+      let matchedDb: SearchIndexEntry | undefined;
 
       if (match) {
-        if (!items.some((x) => x.slug === match.slug)) {
-          const group = normalizeGroup(match.category, match.slug);
-          items.push({
+        addedDisplayName = match.name;
+        matchedDb = match;
+        const existing = items.find((x) => x.slug === match.slug);
+        if (existing) {
+          existing.qty = clampQty((existing.qty || 1) + 1);
+          addedEntry = existing;
+        } else {
+          const group = normalizeGroup(match.categorySlug || match.category, match.slug);
+          addedEntry = {
             slug: match.slug,
             name: match.name,
             category: group,
             custom: false,
             checked: false,
-          });
+            qty: 1,
+          };
+          items.push(addedEntry);
           trackGA4("checklist_item_added", {
             item_name: match.name,
             item_slug: match.slug,
@@ -1198,14 +1437,20 @@ const checklistConfig = {
           });
         }
       } else {
-        if (!items.some((x) => x.name.toLowerCase() === cleanName.toLowerCase())) {
+        const existing = items.find((x) => x.name.toLowerCase() === cleanLower);
+        if (existing) {
+          existing.qty = clampQty((existing.qty || 1) + 1);
+          addedEntry = existing;
+        } else {
           const group = overrideGroup || (catSelect?.value as GroupKey) || "Essentials";
-          items.push({
+          addedEntry = {
             name: cleanName,
             category: group,
             custom: true,
             checked: false,
-          });
+            qty: 1,
+          };
+          items.push(addedEntry);
           trackGA4("checklist_item_added", {
             item_name: cleanName,
             item_slug: "",
@@ -1215,12 +1460,144 @@ const checklistConfig = {
         }
       }
 
+      // If Airport Security filter would hide the newly added item, switch back to All Items so the user sees it immediately
+      let switchedToAll = false;
+      if (airportModeActive && !getAirportSecurityAction(addedEntry, matchedDb)) {
+        airportModeActive = false;
+        switchedToAll = true;
+      }
+
       selectedMatch = null;
       if (searchInput) searchInput.value = "";
       autocompleteBox?.classList.add("hidden");
       syncUrlAndStorage(true);
       renderChecklist();
+      showFeedback(
+        switchedToAll
+          ? `Added "${addedDisplayName}" to ${getCurrentTripName()} (showing all items).`
+          : `Added "${addedDisplayName}" to ${getCurrentTripName()}.`
+      );
     }
+
+    // Trip Profile Actions (New / Rename / Delete)
+    function openTripEditor(mode: "create" | "rename") {
+      editorMode = mode;
+      if (!tripEditorForm || !tripEditorInput) return;
+      tripEditorInput.value = mode === "rename" ? getActiveTrip(store).name : "";
+      tripEditorForm.classList.remove("hidden");
+      tripEditorInput.focus();
+    }
+
+    btnNewTrip?.addEventListener("click", () => openTripEditor("create"));
+    btnRenameTrip?.addEventListener("click", () => openTripEditor("rename"));
+    btnCancelTripEditor?.addEventListener("click", () => {
+      editorMode = null;
+      tripEditorForm?.classList.add("hidden");
+    });
+
+    tripEditorForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cleanName = (tripEditorInput?.value || "").trim();
+      if (!cleanName) return;
+
+      if (editorMode === "create") {
+        const id = `trip-${Date.now()}`;
+        store.trips.push({
+          id,
+          name: cleanName,
+          items: [],
+          flightDate: defaultTomorrowDateIso(),
+          flightTime: "09:00",
+          updatedAt: new Date().toISOString(),
+        });
+        store.activeTripId = id;
+        items = [];
+        isViewingShared = false;
+        if (flightDateInput) flightDateInput.value = defaultTomorrowDateIso();
+      } else if (editorMode === "rename") {
+        const active = getActiveTrip(store);
+        active.name = cleanName;
+        active.updatedAt = new Date().toISOString();
+      }
+
+      editorMode = null;
+      tripEditorForm.classList.add("hidden");
+      syncUrlAndStorage(true);
+      renderChecklist();
+    });
+
+    btnDeleteTrip?.addEventListener("click", () => {
+      if (store.trips.length <= 1) return;
+      const active = getActiveTrip(store);
+      if (!confirm(`Delete trip "${active.name}" and its checklist?`)) return;
+      store.trips = store.trips.filter((t) => t.id !== active.id);
+      store.activeTripId = store.trips[0].id;
+      const next = getActiveTrip(store);
+      items = hydrateDbNames(next.items);
+      if (flightDateInput) flightDateInput.value = next.flightDate || defaultTomorrowDateIso();
+      saveTripStore(store);
+      syncUrlAndStorage(false);
+      renderChecklist();
+    });
+
+    // Save shared list -> clones as a dedicated Trip Profile in localStorage
+    btnSaveShared?.addEventListener("click", () => {
+      const clonedName = sharedTripName && sharedTripName !== "Default Trip" ? sharedTripName : `Shared Trip (${store.trips.length + 1})`;
+      const newId = `trip-${Date.now()}`;
+      store.trips.push({
+        id: newId,
+        name: clonedName,
+        items: hydrateDbNames(items),
+        flightDate: flightDateInput?.value || defaultTomorrowDateIso(),
+        flightTime: flightTimeInput?.value || "09:00",
+        updatedAt: new Date().toISOString(),
+      });
+      store.activeTripId = newId;
+      isViewingShared = false;
+      syncUrlAndStorage(true);
+      renderChecklist();
+    });
+
+    // Airport-Day Quick Mode toggle
+    btnToggleAirportMode?.addEventListener("click", () => {
+      airportModeActive = !airportModeActive;
+      renderChecklist();
+    });
+
+    // Flight Date / Time + Pre-Flight .ics download
+    flightDateInput?.addEventListener("change", () => {
+      syncUrlAndStorage(!isViewingShared);
+    });
+    flightTimeInput?.addEventListener("change", () => {
+      syncUrlAndStorage(!isViewingShared);
+    });
+
+    btnDownloadIcs?.addEventListener("click", () => {
+      const selectedDate = flightDateInput?.value || defaultTomorrowDateIso();
+      const cal = buildFlightReminderCalendar({
+        flightDate: selectedDate,
+        flightTime: flightTimeInput?.value || "09:00",
+        tripName: getCurrentTripName(),
+        items,
+        dbMap,
+        shareUrl: getShareUrl(),
+      });
+
+      const blob = new Blob([cal.icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "bringonplane-airport-reminder.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      trackGA4("flight_reminder_downloaded", {
+        trip_name: getCurrentTripName(),
+        item_count: items.length,
+      });
+    });
 
     // Autocomplete typing
     searchInput?.addEventListener("input", () => {
@@ -1248,7 +1625,7 @@ const checklistConfig = {
 
       autocompleteBox.innerHTML = matches
         .map((m) => {
-          const grp = normalizeGroup(m.category, m.slug);
+          const grp = normalizeGroup(m.categorySlug || m.category, m.slug);
           return `
             <button
               type="button"
@@ -1284,20 +1661,28 @@ const checklistConfig = {
       }
     });
 
-    // 1-Click Presets
+    // 1-Click Starter Templates
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-preset") || "weekend";
-        items = buildPresetItems(key);
+        airportModeActive = false;
+        items = buildPresetItems(key, dbMap);
+        if (isViewingShared) {
+          const newId = `trip-${Date.now()}`;
+          store.trips.push({
+            id: newId,
+            name: STARTER_PRESETS[key]?.label || "New Trip",
+            items,
+            flightDate: flightDateInput?.value || defaultTomorrowDateIso(),
+            flightTime: flightTimeInput?.value || "09:00",
+            updatedAt: new Date().toISOString(),
+          });
+          store.activeTripId = newId;
+          isViewingShared = false;
+        }
         syncUrlAndStorage(true);
         renderChecklist();
       });
-    });
-
-    // Save shared list button
-    btnSaveShared?.addEventListener("click", () => {
-      syncUrlAndStorage(true);
-      renderChecklist();
     });
 
     // Copy Share Link
@@ -1336,10 +1721,10 @@ const checklistConfig = {
       window.print();
     });
 
-    // Reset / Clear All
+    // Reset / Clear Active Trip
     btnReset?.addEventListener("click", () => {
       if (items.length === 0) return;
-      if (confirm("Clear all items from your packing checklist?")) {
+      if (confirm(`Clear all items from "${getCurrentTripName()}"?`)) {
         items = [];
         syncUrlAndStorage(true);
         renderChecklist();
@@ -1360,11 +1745,73 @@ const checklistConfig = {
 
     loadInitialState();
     renderChecklist();
+
+    // Hydrate 210+ item metadata asynchronously so UI & + Add Item never block on fetch
+    const hydrateSearchIndex = async () => {
+      if (!cachedIndex || cachedIndexUrl !== indexUrl) {
+        try {
+          let res = await fetch(indexUrl);
+          if (!res.ok && indexUrl !== "/search-index.json") {
+            res = await fetch("/search-index.json");
+          }
+          if (res.ok) {
+            cachedIndex = await res.json();
+            cachedIndexUrl = indexUrl;
+          }
+        } catch (err) {
+          console.error("[checklist] Search index fetch error:", err);
+        }
+      }
+      if (cachedIndex && dbList.length === 0) {
+        cachedIndex.forEach((entry) => {
+          dbList.push(entry);
+          dbMap.set(entry.slug, entry);
+        });
+        // Upgrade any recently added custom item whose name matches a real DB entry
+        let upgraded = false;
+        items = items.map((it) => {
+          if (it.custom) {
+            const found = dbList.find(
+              (x) => x.name.toLowerCase() === it.name.trim().toLowerCase() || x.slug === it.name.trim().toLowerCase().replace(/\s+/g, "-")
+            );
+            if (found) {
+              upgraded = true;
+              return {
+                slug: found.slug,
+                name: found.name,
+                category: normalizeGroup(found.categorySlug || found.category, found.slug),
+                custom: false,
+                checked: Boolean(it.checked),
+                qty: clampQty(it.qty),
+              };
+            }
+          }
+          return it;
+        });
+        items = hydrateDbNames(items);
+        if (upgraded && !isViewingShared) syncUrlAndStorage(true);
+        if (document.body.contains(groupsContainer)) renderChecklist();
+      }
+    };
+    hydrateSearchIndex();
+
+    window.addEventListener("bop:storageupdated", () => {
+      if (internalStoreWrite || !document.body.contains(groupsContainer) || isViewingShared) return;
+      loadInitialState();
+      renderChecklist();
+    });
+
+    window.addEventListener("pageshow", (ev) => {
+      if ((ev as PageTransitionEvent).persisted && document.body.contains(groupsContainer)) {
+        loadInitialState();
+        renderChecklist();
+      }
+    });
   }
 
-  initChecklistApp();
+  hydrateAndBindChecklist();
   if (!(window as any).__bopChecklistSwapBound) {
     (window as any).__bopChecklistSwapBound = true;
-    document.addEventListener("astro:page-load", initChecklistApp);
+    document.addEventListener("astro:page-load", hydrateAndBindChecklist);
   }
 </script>

@@ -1,0 +1,139 @@
+---
+/**
+ * DestinationEssentials.astro
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Zero-JS Static Geo-Contextual Travelpayouts Component.
+ *
+ * Renders 100% pure static HTML + `<a>` deep links at build time (0 KB client JS)
+ * so adblockers cannot delay, hide, or strip any affiliate CTA.
+ *
+ * Route Resolution:
+ *   1. Uses explicit `countrySlug` prop when supplied.
+ *   2. Otherwise automatically inspects `Astro.url.pathname` via
+ *      `/\/country\/([a-z0-9-]+)/i` (matches `/country/singapore/` and
+ *      `/items/cigarettes/country/singapore/`).
+ *   3. Maps top 10 countries (with `usa` -> `united-states`, `uk` -> `united-kingdom`,
+ *      `korea` -> `south-korea`), Title-Cases unlisted countries dynamically,
+ *      or renders `DEFAULT_DESTINATION` on generic routes.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+import { type Lang } from "../i18n/config";
+import { resolveDestinationConfig } from "../data/countryEssentials";
+
+interface Props {
+  countrySlug?: string;
+  lang?: Lang;
+}
+
+const { countrySlug = "", lang = "en" } = Astro.props;
+
+const pathname = Astro.url?.pathname || "/";
+const match = pathname.match(/\/country\/([a-z0-9-]+)/i);
+const detectedSlug = (countrySlug || match?.[1] || "").toLowerCase();
+
+const config = resolveDestinationConfig(detectedSlug);
+const esimLabel = config.esimButtonLabel || `${config.countryName} eSIM →`;
+
+// Preserve active locale prefix when navigating internally to `/flights/?to=<IATA>`
+const localizedFlightsHref =
+  lang && lang !== "en" && config.flightsUrl.startsWith("/")
+    ? `/${lang}${config.flightsUrl}`
+    : config.flightsUrl;
+---
+
+<aside
+  data-destination-essentials="true"
+  data-country-slug={detectedSlug || "global"}
+  aria-label="Travel tools and services"
+  class="no-print my-8 rounded-[12px] border border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-xs"
+>
+  <div class="flex items-start gap-3">
+    <span
+      class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 bg-[#eff6ff] dark:bg-blue-950/60 border border-blue-200/70 dark:border-blue-800/70"
+      aria-hidden="true"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#2563eb"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+      </svg>
+    </span>
+
+    <div class="flex-1 min-w-0">
+      <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2563eb] dark:text-blue-400 mb-1">
+        DESTINATION ESSENTIALS
+      </div>
+
+      <p class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug mb-3 text-pretty">
+        {config.headline}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href={config.primaryCta.url}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="inline-flex items-center px-3.5 py-2 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-semibold transition-colors shadow-xs whitespace-nowrap"
+        >
+          {config.primaryCta.label}
+        </a>
+
+        <a
+          href={config.hotelCta.url}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="inline-flex items-center px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-[#2563eb] text-slate-800 dark:text-slate-100 hover:text-[#1d4ed8] text-xs font-medium transition-colors whitespace-nowrap"
+        >
+          {config.hotelCta.label}
+        </a>
+
+        <a
+          href={config.esimUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="inline-flex items-center px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-[#2563eb] text-slate-800 dark:text-slate-100 hover:text-[#1d4ed8] text-xs font-medium transition-colors whitespace-nowrap"
+        >
+          {esimLabel}
+        </a>
+
+        <a
+          href={config.transferUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="inline-flex items-center px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-[#2563eb] text-slate-800 dark:text-slate-100 hover:text-[#1d4ed8] text-xs font-medium transition-colors whitespace-nowrap"
+        >
+          Airport Pickups &rarr;
+        </a>
+
+        <a
+          href={config.storageUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="inline-flex items-center px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-[#2563eb] text-slate-800 dark:text-slate-100 hover:text-[#1d4ed8] text-xs font-medium transition-colors whitespace-nowrap"
+        >
+          Luggage Storage &rarr;
+        </a>
+
+        <a
+          href={localizedFlightsHref}
+          data-astro-reload
+          class="inline-flex items-center px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-[#2563eb] text-slate-800 dark:text-slate-100 hover:text-[#1d4ed8] text-xs font-medium transition-colors whitespace-nowrap"
+        >
+          Compare Flights &rarr;
+        </a>
+      </div>
+
+      <p class="mt-2.5 text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
+        Partner links · Booking through our verified travel partners supports BringOnPlane at no extra cost.
+      </p>
+    </div>
+  </div>
+</aside>

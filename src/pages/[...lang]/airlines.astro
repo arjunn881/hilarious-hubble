@@ -22,6 +22,7 @@ import {
 } from "../../i18n/utils";
 import { getItemName } from "../../i18n/items";
 import BagPromoBanner from "../../components/monetization/BagPromoBanner.astro";
+import AirlineSizeChecker from "../../components/AirlineSizeChecker.astro";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -336,6 +337,54 @@ const airlines = [
       "Lithium battery packs strictly carry-on. Electric toothbrushes and shavers permitted in cabin and checked luggage.",
     liquidRule: "CATSA 3-1-1 liquid rules in effect.",
   },
+  {
+    slug: "indigo",
+    name: "IndiGo",
+    carryOnDim: "55 x 35 x 25 cm (total dimensions ≤ 115 cm / 45 in)",
+    carryOnWeight: "7 kg (15.4 lbs) + 1 personal item up to 3 kg",
+    checkedWeight: "15 kg (Domestic) / 20–30 kg (International)",
+    personalItem: "40 x 30 x 15 cm (laptop backpack or handbag ≤ 3 kg)",
+    batteryPolicy:
+      "BCAS regulations strictly prohibit power banks, portable chargers, e-cigarettes, and loose lithium batteries in checked hold luggage.",
+    liquidRule:
+      "Standard 100ml container limit applies in carry-on for all Indian domestic and international departures.",
+    specialPolicies: [
+      {
+        topic: "Power Banks & Smart Luggage",
+        detail:
+          "Power banks up to 100Wh allowed strictly in cabin baggage. Check-in luggage containing loose lithium cells will be intercepted.",
+      },
+      {
+        topic: "Dry Snacks & Spices",
+        detail:
+          "Dry packaged snacks allowed in cabin; pickles, chutneys, oils, and dry spices over 100ml must be packed securely in checked baggage.",
+      },
+    ],
+  },
+  {
+    slug: "air-india",
+    name: "Air India",
+    carryOnDim: "55 x 40 x 20 cm (21.6 x 15.7 x 7.8 in)",
+    carryOnWeight: "7 kg Economy (10 kg Premium Economy / Business)",
+    checkedWeight: "15–25 kg (Domestic) / 23–46 kg (International)",
+    personalItem: "40 x 30 x 15 cm up to 3 kg (fitting under seat)",
+    batteryPolicy:
+      "Lithium power banks, spare batteries, and vapes are strictly cabin-only (≤100Wh standard, max 2 spares).",
+    liquidRule:
+      "100ml per container limit in a 1-liter clear resealable bag for international and domestic cabin screening.",
+    specialPolicies: [
+      {
+        topic: "Checked Coconut & Liquids",
+        detail:
+          "Dry whole coconuts and ghee/oil leaks are restricted at Indian airport security; pack sealed jars in checked hold only.",
+      },
+      {
+        topic: "Musical Instruments & Sports",
+        detail:
+          "Small musical instruments may travel in cabin if within dimension allowance or with an extra seat.",
+      },
+    ],
+  },
 ];
 
 const essentialItems = [
@@ -446,6 +495,11 @@ const airlineFaqs = [
 
     <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
     <AdSenseVerdictUnit />
+
+    <!-- Interactive Carry-On Size & Weight Checker -->
+    <div class="mb-10">
+      <AirlineSizeChecker variant="hub" lang={lang} />
+    </div>
 
     <!-- Quick Item Shortcut Links -->
     <div class="mb-10 p-5 bg-canvas border border-hairline rounded-md shadow-xs">

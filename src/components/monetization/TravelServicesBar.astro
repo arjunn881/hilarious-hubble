@@ -18,9 +18,10 @@ import { buildAffiliateUrl } from "../../utils/getContextualAffiliates";
 
 interface Props {
   slug?: string;
+  labelFlights?: string;
 }
 
-const { slug = "travel" } = Astro.props;
+const { slug = "travel", labelFlights = "Compare flights" } = Astro.props;
 
 const kiwiOffer = AFFILIATE_MATRIX.find((o) => o.id === "kiwi_flights")!;
 const yesimOffer = AFFILIATE_MATRIX.find((o) => o.id === "yesim")!;
@@ -52,7 +53,7 @@ const storageUrl = buildAffiliateUrl(storageOffer.baseUrl, { slug, slot: "pill",
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
         </svg>
-        Compare flights
+        {labelFlights}
       </a>
 
       {/* 2. Travel eSIM */}
@@ -135,20 +136,16 @@ const storageUrl = buildAffiliateUrl(storageOffer.baseUrl, { slug, slot: "pill",
       var country = parts[1] || "";
 
       var asiaLangs = ["ko", "ja", "zh", "th", "vi", "ms", "id", "tl"];
+      var isAsia = asiaLangs.indexOf(lang) !== -1;
 
-      // If East/SE Asia (excluding India which has Kiwi INR portal) -> Trip.com
-      if (asiaLangs.indexOf(lang) !== -1 && country !== "in") {
-        var subId = "ASIA_" + slug + "_pill";
-        pill.href = "https://tp.media/r?marker=778331.BringonPlane&trs=574616&p=5543&u=https%3A%2F%2Fwww.trip.com%2F&sub_id=" + encodeURIComponent(subId);
-        return;
-      }
-
-      // Geo-route to localized Kiwi link
+      // Geo-route all regions (including Asia) to localized Kiwi links with tracking sub_id
       var kiwiBase = kiwiGeoMap[country] || kiwiGeoMap[lang];
       if (kiwiBase) {
-        var region = (country === "us" || country === "ca") ? "NA" : (country === "in" ? "ASIA" : "EU");
+        var region = (country === "us" || country === "ca") ? "NA" : (isAsia || country === "in" ? "ASIA" : "EU");
         var subId = region + "_" + slug + "_pill";
         pill.href = kiwiBase + "?sub_id=" + encodeURIComponent(subId);
+      } else if (isAsia) {
+        pill.href = "https://kiwi.tpk.lu/PRoNbR8A?sub_id=" + encodeURIComponent("ASIA_" + slug + "_pill");
       }
     } catch (_) {}
   })();

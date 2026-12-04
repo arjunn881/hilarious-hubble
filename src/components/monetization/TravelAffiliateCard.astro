@@ -1,0 +1,512 @@
+---
+/**
+ * TravelAffiliateCard.astro
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Unified High-CTR "Destination Essentials" card consolidating ALL verified
+ * Travelpayouts affiliate links in a single native verdict-style component:
+ *   1. Kiwi.com (`kiwi.tpk.lu/...`)              — Flight fare comparison (Asia + Global)
+ *   2. Klook (`klook.tpk.lu/sp5LYIRr`)           — Rail passes, airport express & attractions
+ *   3. Yesim (`yesim.tpk.lu/nSZQQkYX`)           — Prepaid travel eSIM (Asia + 160+ countries)
+ *   4. Kiwitaxi (`kiwitaxi.tpk.lu/lTXByX4t`)     — Fixed-fare private airport pickups
+ *   5. Radical Storage (`radicalstorage.tpk.lu/7bh3hKRs`) — Luggage storage near airports/hubs
+ *
+ * Dual Switching Logic:
+ *   - Country routes (`/country/singapore/`, `/country/japan/`, `/country/south-korea/`):
+ *     locked (`data-geo-locked="true"`) with destination-tailored micro-copy & links.
+ *   - General routes: dynamically swaps via `Intl.DateTimeFormat().resolvedOptions().timeZone`
+ *     between Singapore / Japan / Korea / Asia and US / UK / Europe / Global.
+ *
+ * All partner links carry `rel="nofollow sponsored noopener noreferrer"`.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+import { type Lang } from "../../i18n/config";
+import {
+  KLOOK_YESIM_LINKS,
+  KIWI_AFFILIATE_LINKS,
+  AIRPORT_PARTNERS,
+} from "./AffiliateConfig";
+import { getKiwiAffiliateUrl, buildAffiliateUrl } from "../../utils/getContextualAffiliates";
+
+interface Props {
+  countrySlug?: string;
+  countryName?: string;
+  slug?: string;
+  lang?: Lang;
+  placement?: "country" | "item" | "guide";
+}
+
+interface CardLink {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary";
+}
+
+interface CardVariant {
+  mode: "singapore" | "japan" | "korea" | "asia" | "western";
+  locked: boolean;
+  eyebrow: string;
+  microCopy: string;
+  disclosure: string;
+  links: CardLink[];
+}
+
+const {
+  countrySlug: propCountrySlug = "",
+  countryName = "",
+  slug = "destination-essentials",
+  lang = "en",
+  placement = "item",
+} = Astro.props;
+
+const pathname = Astro.url?.pathname || "/";
+
+function detectCountryFromContext(): "singapore" | "japan" | "korea" | "other" {
+  const pathCountryMatch = pathname.match(/\/country\/([a-z-]+)(?:\/|$)/i);
+  const candidate = (propCountrySlug || pathCountryMatch?.[1] || "").toLowerCase();
+
+  if (candidate === "singapore" || candidate === "sg") return "singapore";
+  if (candidate === "japan" || candidate === "jp") return "japan";
+  if (candidate === "south-korea" || candidate === "korea" || candidate === "kr") return "korea";
+
+  const lowerPath = pathname.toLowerCase();
+  if (lowerPath.includes("singapore") || lowerPath.includes("changi")) return "singapore";
+  if (lowerPath.includes("japan") || lowerPath.includes("tokyo") || lowerPath.includes("narita") || lowerPath.includes("haneda")) return "japan";
+  if (lowerPath.includes("south-korea") || lowerPath.includes("korea") || lowerPath.includes("seoul") || lowerPath.includes("incheon")) return "korea";
+
+  return "other";
+}
+
+const detectedCountry = detectCountryFromContext();
+
+const COPY_I18N: Record<
+  Lang,
+  {
+    eyebrow: string;
+    disclosure: string;
+    flightsLabel: string;
+    storageLabel: string;
+    sgCopy: string;
+    sgLinks: [string, string, string];
+    jpCopy: string;
+    jpLinks: [string, string, string];
+    krCopy: string;
+    krLinks: [string, string, string];
+    asiaCopy: string;
+    asiaLinks: [string, string, string];
+    westCopy: string;
+    westLinks: [string, string, string];
+  }
+> = {
+  en: {
+    eyebrow: "Destination Essentials",
+    disclosure: "Partner links · Booking via Kiwi, Klook, Yesim, Kiwitaxi, or Radical Storage supports BringOnPlane at no extra cost.",
+    flightsLabel: "Compare Flights",
+    storageLabel: "Luggage Storage",
+    sgCopy: "Flying into Singapore? Grab Klook Changi & Tourist Passes, Yesim SG eSIM, Kiwitaxi pickups, or compare flights before takeoff →",
+    sgLinks: ["Klook Singapore & Tourist Pass", "Yesim Singapore eSIM", "Changi Pickups (Kiwitaxi)"],
+    jpCopy: "Heading to Japan? Book Shinkansen & Narita/Haneda Express on Klook, Yesim Japan eSIM, pickups, or compare fares before takeoff →",
+    jpLinks: ["Klook Shinkansen & Rail", "Yesim Japan eSIM", "Narita / Haneda Pickups"],
+    krCopy: "Landing at Incheon? Pre-book AREX Express & T-money on Klook, Yesim Korea eSIM, pickups, or compare flights before arrival →",
+    krLinks: ["Klook AREX & T-money", "Yesim Korea eSIM", "Incheon Pickups (Kiwitaxi)"],
+    asiaCopy: "Flying across Asia? Pre-book Klook trains & passes, activate a Yesim Asia eSIM, arrange pickups, or compare flights →",
+    asiaLinks: ["Klook Trains & Passes", "Yesim Asia eSIM", "Kiwitaxi Pickups"],
+    westCopy: "Flying internationally? Compare Kiwi flights, activate a Yesim eSIM, reserve Klook rail passes, airport taxis, or luggage storage →",
+    westLinks: ["Compare Kiwi Flights", "Yesim Travel eSIM", "Klook Trains & Passes"],
+  },
+  es: {
+    eyebrow: "Esenciales de Destino",
+    disclosure: "Enlaces de socios (Kiwi, Klook, Yesim, Kiwitaxi, Radical Storage) · Sin costo adicional para ti.",
+    flightsLabel: "Comparar Vuelos",
+    storageLabel: "Consigna de Equipaje",
+    sgCopy: "¿Vuelas a Singapur? Reserva pases en Klook, eSIM Yesim, traslados Kiwitaxi o compara vuelos antes de despegar →",
+    sgLinks: ["Klook Pases Singapur", "Yesim eSIM Singapur", "Traslados Changi (Kiwitaxi)"],
+    jpCopy: "¿Viajas a Japón? Reserva Shinkansen y Narita Express en Klook, eSIM Yesim Japón o traslados Kiwitaxi →",
+    jpLinks: ["Klook Trenes y Shinkansen", "Yesim eSIM Japón", "Traslados Narita / Haneda"],
+    krCopy: "¿Aterrizas en Incheon? Compra AREX Express y T-money en Klook, eSIM Yesim Corea o traslado privado en Kiwitaxi →",
+    krLinks: ["Klook Pases AREX / T-money", "Yesim eSIM Corea", "Traslados Incheon (Kiwitaxi)"],
+    asiaCopy: "¿Viajas por Asia? Reserva trenes en Klook, activa tu eSIM Yesim Asia, traslados Kiwitaxi o compara vuelos →",
+    asiaLinks: ["Klook Trenes y Pases", "Yesim eSIM Asia", "Traslados Kiwitaxi"],
+    westCopy: "¿Vuelo internacional? Compara vuelos Kiwi, activa tu eSIM Yesim, reserva trenes Klook, taxis o guarda equipaje →",
+    westLinks: ["Comparar Vuelos Kiwi", "eSIM Viaje Yesim", "Klook Trenes y Pases"],
+  },
+  ja: {
+    eyebrow: "渡航先の必須ツール",
+    disclosure: "提携リンク（Kiwi / Klook / Yesim / Kiwitaxi / Radical Storage）· 追加費用なしで予約できます。",
+    flightsLabel: "航空券を比較",
+    storageLabel: "手荷物預かり",
+    sgCopy: "シンガポールへ渡航予定ですか？Klookのツーリストパス・Yesim eSIM・チャンギ空港送迎・格安航空券を搭乗前に準備 →",
+    sgLinks: ["Klook ツーリストパス", "Yesim シンガポールeSIM", "チャンギ送迎 (Kiwitaxi)"],
+    jpCopy: "日本旅行の準備はお済みですか？Klookの新幹線・成田/羽田アクセス切符、Yesim日本eSIM、空港送迎を事前予約 →",
+    jpLinks: ["Klook 新幹線・鉄道パス", "Yesim 日本eSIM", "成田・羽田送迎 (Kiwitaxi)"],
+    krCopy: "仁川空港へ到着予定ですか？KlookのAREX直通・T-money、Yesim韓国eSIM、定額空港送迎を事前購入 →",
+    krLinks: ["Klook AREX・T-money", "Yesim 韓国eSIM", "仁川空港送迎 (Kiwitaxi)"],
+    asiaCopy: "アジア方面へのご旅行ですか？Klookで鉄道・観光パスを予約し、Yesimのアジア向けeSIMや送迎・航空券を確認 →",
+    asiaLinks: ["Klook 鉄道・観光パス", "Yesim アジアeSIM", "空港送迎 (Kiwitaxi)"],
+    westCopy: "海外渡航の準備はお済みですか？Kiwiで航空券を比較し、Yesim eSIM・Klook鉄道パス・空港送迎・荷物預かりを活用 →",
+    westLinks: ["Kiwiで航空券比較", "Yesim トラベルeSIM", "Klook 鉄道・観光パス"],
+  },
+  fr: {
+    eyebrow: "Essentiels à l'Arrivée",
+    disclosure: "Liens partenaires (Kiwi, Klook, Yesim, Kiwitaxi, Radical Storage) · Aucun surcoût pour le voyageur.",
+    flightsLabel: "Comparer les Vols",
+    storageLabel: "Consigne Bagages",
+    sgCopy: "Vol vers Singapour ? Réservez vos pass Klook à Changi, votre eSIM Yesim, transfert Kiwitaxi ou comparez les vols →",
+    sgLinks: ["Pass Klook Singapour", "eSIM Yesim Singapour", "Transferts Changi (Kiwitaxi)"],
+    jpCopy: "Cap sur le Japon ? Réservez Shinkansen & Narita Express sur Klook, eSIM Yesim Japon ou transfert Kiwitaxi →",
+    jpLinks: ["Klook Trains & Shinkansen", "eSIM Yesim Japon", "Transferts Narita / Haneda"],
+    krCopy: "Arrivée à Incheon ? Prenez AREX Express & T-money sur Klook, votre eSIM Yesim Corée ou chauffeur Kiwitaxi →",
+    krLinks: ["Klook AREX & T-money", "eSIM Yesim Corée", "Transferts Incheon (Kiwitaxi)"],
+    asiaCopy: "Voyage en Asie ? Réservez trains express Klook, activez votre eSIM Yesim Asie, transfert ou comparez vos vols →",
+    asiaLinks: ["Klook Trains & Pass", "eSIM Yesim Asie", "Transferts Kiwitaxi"],
+    westCopy: "Vol international ? Comparez les vols Kiwi, activez une eSIM Yesim, réservez trains Klook, transferts ou consignes →",
+    westLinks: ["Comparer les Vols Kiwi", "eSIM Voyage Yesim", "Klook Trains & Pass"],
+  },
+  de: {
+    eyebrow: "Reise-Essentials am Zielort",
+    disclosure: "Partner-Links (Kiwi, Klook, Yesim, Kiwitaxi, Radical Storage) · Keine Mehrkosten für Reisende.",
+    flightsLabel: "Flüge vergleichen",
+    storageLabel: "Gepäckaufbewahrung",
+    sgCopy: "Flug nach Singapur? Klook Tourist Pass, Yesim Singapur eSIM, Kiwitaxi Transfer oder Flugpreise vor Abflug prüfen →",
+    sgLinks: ["Klook Singapur Pässe", "Yesim Singapur eSIM", "Changi Transfer (Kiwitaxi)"],
+    jpCopy: "Reise nach Japan? Shinkansen & Narita Express über Klook, Yesim Japan eSIM oder Kiwitaxi Transfer buchen →",
+    jpLinks: ["Klook Shinkansen & Bahn", "Yesim Japan eSIM", "Narita / Haneda Transfers"],
+    krCopy: "Ankunft in Incheon? AREX Express & T-money bei Klook, Yesim Korea eSIM oder Kiwitaxi Flughafentransfer vorab sichern →",
+    krLinks: ["Klook AREX & T-money", "Yesim Korea eSIM", "Incheon Transfer (Kiwitaxi)"],
+    asiaCopy: "Unterwegs in Asien? Klook Schnellzüge buchen, Yesim Asien eSIM aktivieren, Transfers oder Flüge vergleichen →",
+    asiaLinks: ["Klook Bahn & Pässe", "Yesim Asien eSIM", "Kiwitaxi Transfer"],
+    westCopy: "International unterwegs? Kiwi-Flüge vergleichen, Yesim eSIM aktivieren, Klook Bahnpässe, Transfer oder Gepäcklagerung sichern →",
+    westLinks: ["Kiwi Flüge vergleichen", "Yesim Reise-eSIM", "Klook Bahn & Pässe"],
+  },
+  pt: {
+    eyebrow: "Essenciais do Destino",
+    disclosure: "Links de parceiros (Kiwi, Klook, Yesim, Kiwitaxi, Radical Storage) · Sem custo adicional.",
+    flightsLabel: "Comparar Voos",
+    storageLabel: "Guarda-Volumes",
+    sgCopy: "Voando para Singapura? Garanta passes Klook de Changi, eSIM Yesim, traslado Kiwitaxi ou compare voos antes do embarque →",
+    sgLinks: ["Klook Passes Singapura", "Yesim eSIM Singapura", "Traslados Changi (Kiwitaxi)"],
+    jpCopy: "Indo para o Japão? Reserve Shinkansen e Narita Express na Klook, eSIM Yesim Japão ou traslados Kiwitaxi →",
+    jpLinks: ["Klook Shinkansen e Trens", "Yesim eSIM Japão", "Traslados Narita / Haneda"],
+    krCopy: "Chegando a Incheon? Compre AREX Express e T-money na Klook, eSIM Yesim Coreia ou traslado Kiwitaxi →",
+    krLinks: ["Klook AREX e T-money", "Yesim eSIM Coreia", "Traslados Incheon (Kiwitaxi)"],
+    asiaCopy: "Viajando pela Ásia? Reserve trens na Klook, ative seu eSIM Yesim Ásia, traslado Kiwitaxi ou compare voos →",
+    asiaLinks: ["Klook Trens e Passes", "Yesim eSIM Ásia", "Traslados Kiwitaxi"],
+    westCopy: "Voo internacional? Compare voos na Kiwi, ative eSIM Yesim, reserve trens Klook, táxi privado ou guarda-volumes →",
+    westLinks: ["Comparar Voos Kiwi", "eSIM de Viagem Yesim", "Klook Trens e Passes"],
+  },
+  ko: {
+    eyebrow: "목적지 필수 준비물",
+    disclosure: "파트너 제휴 링크(Kiwi·Klook·Yesim·Kiwitaxi·Radical Storage) · 추가 비용 없이 이용 가능합니다.",
+    flightsLabel: "항공권 비교",
+    storageLabel: "수하물 보관소",
+    sgCopy: "싱가포르로 출발하시나요? Klook 창이공항·투어리스트 패스, Yesim eSIM, Kiwitaxi 픽업 및 항공권을 미리 확인하세요 →",
+    sgLinks: ["Klook 싱가포르 패스", "Yesim 싱가포르 eSIM", "창이공항 픽업 (Kiwitaxi)"],
+    jpCopy: "일본 여행을 준비 중이신가요? Klook 신칸센·나리타/하네다 특급 패스, Yesim 일본 eSIM, 공항 픽업을 미리 예약하세요 →",
+    jpLinks: ["Klook 신칸센·공항 철도", "Yesim 일본 eSIM", "나리타·하네다 픽업"],
+    krCopy: "인천공항 이용 예정이신가요? Klook AREX 직통열차·티머니, Yesim 한국 eSIM, Kiwitaxi 공항 픽업을 간편 예약하세요 →",
+    krLinks: ["Klook AREX · 티머니", "Yesim 한국 eSIM", "인천공항 픽업 (Kiwitaxi)"],
+    asiaCopy: "아시아 여행 시 Klook 공항 철도·교통 패스와 Yesim 아시아 eSIM, Kiwitaxi 픽업 및 최저가 항공권을 확인하세요 →",
+    asiaLinks: ["Klook 철도·교통 패스", "Yesim 아시아 eSIM", "Kiwitaxi 공항 픽업"],
+    westCopy: "해외 출국 전 Kiwi 최저가 항공권 비교, Yesim 여행자 eSIM 개통, Klook 철도 패스·공항 픽업·짐 보관을 준비하세요 →",
+    westLinks: ["Kiwi 항공권 비교", "Yesim 여행용 eSIM", "Klook 철도·교통 패스"],
+  },
+  it: {
+    eyebrow: "Essenziali a Destinazione",
+    disclosure: "Link partner (Kiwi, Klook, Yesim, Kiwitaxi, Radical Storage) · Nessun sovrapprezzo.",
+    flightsLabel: "Confronta Voli",
+    storageLabel: "Deposito Bagagli",
+    sgCopy: "In volo verso Singapore? Prenota pass Klook a Changi, eSIM Yesim, transfer Kiwitaxi o confronta i voli prima di partire →",
+    sgLinks: ["Pass Klook Singapore", "Yesim eSIM Singapore", "Transfer Changi (Kiwitaxi)"],
+    jpCopy: "Diretto in Giappone? Prenota Shinkansen e Narita Express su Klook, eSIM Yesim Giappone o transfer Kiwitaxi →",
+    jpLinks: ["Klook Shinkansen & Treni", "Yesim eSIM Giappone", "Transfer Narita / Haneda"],
+    krCopy: "Atterri a Incheon? Prenota AREX Express e T-money su Klook, eSIM Yesim Corea o transfer Kiwitaxi →",
+    krLinks: ["Klook AREX & T-money", "Yesim eSIM Corea", "Transfer Incheon (Kiwitaxi)"],
+    asiaCopy: "Viaggi in Asia? Prenota treni su Klook, attiva eSIM Yesim Asia, transfer Kiwitaxi o confronta voli →",
+    asiaLinks: ["Klook Treni & Pass", "Yesim eSIM Asia", "Transfer Kiwitaxi"],
+    westCopy: "Volo internazionale? Confronta voli Kiwi, attiva eSIM Yesim, prenota treni Klook, transfer aeroportuali o deposito bagagli →",
+    westLinks: ["Confronta Voli Kiwi", "eSIM Viaggio Yesim", "Klook Treni & Pass"],
+  },
+};
+
+const copy = COPY_I18N[lang] || COPY_I18N.en;
+
+const flightsCompareUrl = buildAffiliateUrl(getKiwiAffiliateUrl(lang), {
+  slug: `${slug}_${placement}`,
+  slot: "inline_verdict",
+  region: lang === "en" ? "NA" : lang === "ja" || lang === "ko" ? "ASIA" : "EU",
+});
+
+const storageUrl = buildAffiliateUrl(AIRPORT_PARTNERS.radicalStorage.url, {
+  slug: `${slug}_${placement}`,
+  slot: "inline_verdict",
+  region: "GLOBAL",
+});
+
+const pickupDefaultUrl = buildAffiliateUrl(AIRPORT_PARTNERS.kiwitaxi.url, {
+  slug: `${slug}_${placement}`,
+  slot: "inline_verdict",
+  region: "GLOBAL",
+});
+
+function buildVariant(): CardVariant {
+  if (detectedCountry === "singapore") {
+    return {
+      mode: "singapore",
+      locked: true,
+      eyebrow: countryName ? `${copy.eyebrow} · ${countryName}` : copy.eyebrow,
+      microCopy: copy.sgCopy,
+      disclosure: copy.disclosure,
+      links: [
+        { label: copy.sgLinks[0], href: KLOOK_YESIM_LINKS.singaporePasses, variant: "primary" },
+        { label: copy.sgLinks[1], href: KLOOK_YESIM_LINKS.singaporeEsim, variant: "secondary" },
+        { label: copy.sgLinks[2], href: KLOOK_YESIM_LINKS.singaporeTransfers, variant: "secondary" },
+        { label: copy.flightsLabel, href: flightsCompareUrl, variant: "secondary" },
+        { label: copy.storageLabel, href: storageUrl, variant: "secondary" },
+      ],
+    };
+  }
+  if (detectedCountry === "japan") {
+    return {
+      mode: "japan",
+      locked: true,
+      eyebrow: countryName ? `${copy.eyebrow} · ${countryName}` : copy.eyebrow,
+      microCopy: copy.jpCopy,
+      disclosure: copy.disclosure,
+      links: [
+        { label: copy.jpLinks[0], href: KLOOK_YESIM_LINKS.japanRail, variant: "primary" },
+        { label: copy.jpLinks[1], href: KLOOK_YESIM_LINKS.japanEsim, variant: "secondary" },
+        { label: copy.jpLinks[2], href: KLOOK_YESIM_LINKS.japanTransfers, variant: "secondary" },
+        { label: copy.flightsLabel, href: flightsCompareUrl, variant: "secondary" },
+        { label: copy.storageLabel, href: storageUrl, variant: "secondary" },
+      ],
+    };
+  }
+  if (detectedCountry === "korea") {
+    return {
+      mode: "korea",
+      locked: true,
+      eyebrow: countryName ? `${copy.eyebrow} · ${countryName}` : copy.eyebrow,
+      microCopy: copy.krCopy,
+      disclosure: copy.disclosure,
+      links: [
+        { label: copy.krLinks[0], href: KLOOK_YESIM_LINKS.koreaArex, variant: "primary" },
+        { label: copy.krLinks[1], href: KLOOK_YESIM_LINKS.koreaEsim, variant: "secondary" },
+        { label: copy.krLinks[2], href: KLOOK_YESIM_LINKS.koreaTransfers, variant: "secondary" },
+        { label: copy.flightsLabel, href: flightsCompareUrl, variant: "secondary" },
+        { label: copy.storageLabel, href: storageUrl, variant: "secondary" },
+      ],
+    };
+  }
+
+  return {
+    mode: "western",
+    locked: false,
+    eyebrow: countryName ? `${copy.eyebrow} · ${countryName}` : copy.eyebrow,
+    microCopy: copy.westCopy,
+    disclosure: copy.disclosure,
+    links: [
+      { label: copy.westLinks[0], href: flightsCompareUrl, variant: "primary" },
+      { label: copy.westLinks[1], href: KLOOK_YESIM_LINKS.westEsim, variant: "secondary" },
+      { label: copy.westLinks[2], href: KLOOK_YESIM_LINKS.westPasses, variant: "secondary" },
+      { label: copy.asiaLinks[2], href: pickupDefaultUrl, variant: "secondary" },
+      { label: copy.storageLabel, href: storageUrl, variant: "secondary" },
+    ],
+  };
+}
+
+const variant = buildVariant();
+
+const clientPayload = {
+  copy,
+  partnerLinks: KLOOK_YESIM_LINKS,
+  pickupDefaultUrl,
+  storageUrl,
+  kiwiMap: {
+    US: KIWI_AFFILIATE_LINKS.US,
+    GB: KIWI_AFFILIATE_LINKS.GB,
+    DE: KIWI_AFFILIATE_LINKS.DE,
+    FR: KIWI_AFFILIATE_LINKS.FR,
+    ES: KIWI_AFFILIATE_LINKS.ES,
+    IT: KIWI_AFFILIATE_LINKS.IT,
+    BR: KIWI_AFFILIATE_LINKS.BR,
+    IN: KIWI_AFFILIATE_LINKS.IN,
+    default: KIWI_AFFILIATE_LINKS.default,
+  },
+};
+---
+
+<aside
+  data-travel-affiliate-card="true"
+  data-geo-locked={variant.locked ? "true" : "false"}
+  data-mode={variant.mode}
+  data-slug={slug}
+  data-country={detectedCountry}
+  aria-label="Travel tools and services"
+  class="no-print my-5 rounded-lg border border-hairline bg-canvas-soft p-4 shadow-xs transition-colors"
+>
+  <div class="flex items-start gap-3">
+    <span
+      class="w-8 h-8 rounded-md bg-link-bg-soft border border-link/20 text-link flex items-center justify-center flex-shrink-0 mt-0.5"
+      aria-hidden="true"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+      </svg>
+    </span>
+
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-link">
+          {variant.eyebrow}
+        </span>
+      </div>
+
+      <p
+        data-tac-microcopy="true"
+        class="text-xs sm:text-sm font-medium text-ink leading-snug mb-3 text-pretty"
+      >
+        {variant.microCopy}
+      </p>
+
+      <div data-tac-actions="true" class="flex flex-wrap items-center gap-2">
+        {variant.links.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            data-tac-link="true"
+            class={
+              link.variant === "primary"
+                ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-link hover:bg-link-deep text-white text-xs font-semibold transition-colors shadow-xs whitespace-nowrap"
+                : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-canvas border border-hairline hover:border-link/40 hover:bg-link-bg-soft text-ink hover:text-link-deep text-xs font-medium transition-colors whitespace-nowrap"
+            }
+          >
+            <span>{link.label}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        ))}
+      </div>
+
+      <p class="mt-2.5 text-[10px] text-mute leading-normal">
+        {variant.disclosure}
+      </p>
+    </div>
+  </div>
+</aside>
+
+<script is:inline define:vars={{ clientPayload }}>
+  (function () {
+    function applyRegionalTravelCards() {
+      var cards = document.querySelectorAll('[data-travel-affiliate-card="true"]');
+      if (!cards || cards.length === 0) return;
+
+      var tz = "";
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      } catch (e) {}
+
+      var c = clientPayload.copy;
+      var pl = clientPayload.partnerLinks;
+      var km = clientPayload.kiwiMap;
+
+      function resolveKiwiByTimezone(timezone, slug) {
+        var base = km.default;
+        var region = "GLOBAL";
+        if (/^Europe\/London/i.test(timezone)) { base = km.GB; region = "EU"; }
+        else if (/^Europe\/Berlin/i.test(timezone)) { base = km.DE; region = "EU"; }
+        else if (/^Europe\/Paris/i.test(timezone)) { base = km.FR; region = "EU"; }
+        else if (/^Europe\/Madrid/i.test(timezone)) { base = km.ES; region = "EU"; }
+        else if (/^Europe\/Rome/i.test(timezone)) { base = km.IT; region = "EU"; }
+        else if (/^America\/Sao_Paulo/i.test(timezone)) { base = km.BR; region = "GLOBAL"; }
+        else if (/^Asia\/Kolkata|^Asia\/Calcutta/i.test(timezone)) { base = km.IN; region = "ASIA"; }
+        else if (/^Asia\//i.test(timezone)) { base = km.default; region = "ASIA"; }
+        else if (/^America\//i.test(timezone)) { base = km.US; region = "NA"; }
+        var sep = base.indexOf("?") === -1 ? "?" : "&";
+        return base + sep + "sub_id=" + encodeURIComponent(region + "_" + slug);
+      }
+
+      function setCardLinks(container, specs) {
+        var links = container.querySelectorAll('[data-tac-link="true"]');
+        for (var i = 0; i < links.length && i < specs.length; i++) {
+          var anchor = links[i];
+          anchor.setAttribute("href", specs[i].href);
+          anchor.setAttribute("rel", "nofollow sponsored noopener noreferrer");
+          var span = anchor.querySelector("span");
+          if (span) span.textContent = specs[i].label;
+        }
+      }
+
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var slug = card.getAttribute("data-slug") || "item";
+        var trackedKiwi = resolveKiwiByTimezone(tz, slug);
+
+        if (card.getAttribute("data-geo-locked") === "true") continue;
+        if (card.getAttribute("data-tz-applied") === tz && tz) continue;
+        card.setAttribute("data-tz-applied", tz || "default");
+
+        var msgEl = card.querySelector('[data-tac-microcopy="true"]');
+        if (!msgEl) continue;
+
+        if (/^Asia\/Singapore/i.test(tz)) {
+          card.setAttribute("data-mode", "singapore");
+          msgEl.textContent = c.sgCopy;
+          setCardLinks(card, [
+            { label: c.sgLinks[0], href: pl.singaporePasses },
+            { label: c.sgLinks[1], href: pl.singaporeEsim },
+            { label: c.sgLinks[2], href: pl.singaporeTransfers },
+            { label: c.flightsLabel, href: trackedKiwi },
+            { label: c.storageLabel, href: clientPayload.storageUrl },
+          ]);
+        } else if (/^Asia\/Tokyo/i.test(tz)) {
+          card.setAttribute("data-mode", "japan");
+          msgEl.textContent = c.jpCopy;
+          setCardLinks(card, [
+            { label: c.jpLinks[0], href: pl.japanRail },
+            { label: c.jpLinks[1], href: pl.japanEsim },
+            { label: c.jpLinks[2], href: pl.japanTransfers },
+            { label: c.flightsLabel, href: trackedKiwi },
+            { label: c.storageLabel, href: clientPayload.storageUrl },
+          ]);
+        } else if (/^Asia\/Seoul/i.test(tz)) {
+          card.setAttribute("data-mode", "korea");
+          msgEl.textContent = c.krCopy;
+          setCardLinks(card, [
+            { label: c.krLinks[0], href: pl.koreaArex },
+            { label: c.krLinks[1], href: pl.koreaEsim },
+            { label: c.krLinks[2], href: pl.koreaTransfers },
+            { label: c.flightsLabel, href: trackedKiwi },
+            { label: c.storageLabel, href: clientPayload.storageUrl },
+          ]);
+        } else if (/^Asia\//i.test(tz)) {
+          card.setAttribute("data-mode", "asia");
+          msgEl.textContent = c.asiaCopy;
+          setCardLinks(card, [
+            { label: c.asiaLinks[0], href: pl.asiaPasses },
+            { label: c.asiaLinks[1], href: pl.asiaEsim },
+            { label: c.asiaLinks[2], href: pl.asiaTransfers },
+            { label: c.flightsLabel, href: trackedKiwi },
+            { label: c.storageLabel, href: clientPayload.storageUrl },
+          ]);
+        } else {
+          card.setAttribute("data-mode", "western");
+          msgEl.textContent = c.westCopy;
+          setCardLinks(card, [
+            { label: c.westLinks[0], href: trackedKiwi },
+            { label: c.westLinks[1], href: pl.westEsim },
+            { label: c.westLinks[2], href: pl.westPasses },
+            { label: c.asiaLinks[2], href: clientPayload.pickupDefaultUrl },
+            { label: c.storageLabel, href: clientPayload.storageUrl },
+          ]);
+        }
+      }
+    }
+
+    applyRegionalTravelCards();
+    if (!window.__bopTravelCardBound) {
+      window.__bopTravelCardBound = true;
+      document.addEventListener("astro:page-load", applyRegionalTravelCards);
+      document.addEventListener("astro:after-swap", applyRegionalTravelCards);
+    }
+  })();
+</script>

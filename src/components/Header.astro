@@ -112,6 +112,7 @@ const policyLinks = [
         navLinks.map((link) => (
           <a
             href={link.href}
+            data-astro-reload={link.isHot ? true : undefined}
             class={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 whitespace-nowrap ${
               link.isHot
                 ? transparent
@@ -258,6 +259,7 @@ const policyLinks = [
           navLinks.map((link) => (
             <a
               href={link.href}
+              data-astro-reload={link.isHot ? true : undefined}
               class={`mobile-nav-link flex items-center justify-between px-3.5 py-3 text-sm sm:text-base font-semibold rounded-xl transition-all ${
                 link.isHot
                   ? 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-blue-950/40 font-bold'

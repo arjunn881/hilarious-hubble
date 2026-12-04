@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/tp/:path*",
+      "mountPath": "/api/tp",
+      "method": "",
+      "module": [
+        "api/tp/[[path]].js:onRequest"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

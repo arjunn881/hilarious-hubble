@@ -2,31 +2,44 @@
 /**
  * TopFlightSearchBar.astro
  * ─────────────────────────────────────────────────────────────────────────────
- * Sitewide Kiwi.com Flight Search Form (Mounted on every page via Layout.astro).
+ * Sitewide & Embedded Kiwi.com / Travelpayouts Flight Search Form.
  *
- * 1. Primary: Official Travelpayouts Kiwi Flights Search Form
- *    (promo_id=3414, marker: 778331.BringonPlane, border_radius: 7, button: #0041a9).
- * 2. Pixel-Perfect Native Fallback: Single-row layout matching the official
- *    Travelpayouts Flights Search Form UI 1:1 — From | To | Departure | Return |
- *    Passengers | Search with IATA badge, full airport autocomplete dropdown,
- *    "Show hotels" checkbox, and "Powered by travelpayouts" attribution.
- *    Activates only when tpwdg.com is blocked by an adblocker.
+ * When `embedded={true}` (used on `/[lang]/flights/` and programmatic routes):
+ *   • Passes active 8-language locale (`en`, `es`, `ja`, `fr`, `de`, `pt`, `ko`, `it`)
+ *     and regional currency (`usd`, `eur`, `brl`, `jpy`, `krw`).
+ *   • Reserves explicit height (`min-h-[360px] md:min-h-[220px]`) with a localized
+ *     skeleton placeholder to keep CLS < 0.05.
+ *   • Defers Travelpayouts script injection until interaction (`pointerover` /
+ *     `focusin`) or 2.5s idle timeout so LCP stays fast.
+ *   • Checks `navigator.onLine` and shows a localized Offline Card pointing to
+ *     the Airline Carry-On Table and Offline Checklist when in Airplane Mode,
+ *     automatically restoring the live widget when `online` fires.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
+import { useTranslatedPath, type Lang } from "../i18n/utils";
+import { flightsI18n } from "../i18n/flights";
 import { POPULAR_AIRPORTS } from "../data/popularAirports";
 
 interface Props {
   lang?: Lang;
   embedded?: boolean;
+  defaultDestination?: string;
+  anchorId?: string;
 }
 
-const { lang = "en", embedded = false } = Astro.props;
-const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
+const {
+  lang = "en",
+  embedded = false,
+  defaultDestination = "",
+  anchorId = embedded ? "flights-widget-anchor" : undefined,
+} = Astro.props;
 
-// Localized currency & locale mapping
+const translatePath = useTranslatedPath(lang);
+const f = flightsI18n[lang] || flightsI18n.en;
+const wui = f.widgetUi;
+
+// Localized currency & full 8-language locale mapping
 const currencyMap: Record<string, string> = {
   en: "usd",
   es: "eur",
@@ -39,57 +52,125 @@ const currencyMap: Record<string, string> = {
 };
 
 const currency = currencyMap[lang] || "usd";
-const supportedLocales = ["en", "es", "fr", "de", "it", "pt"];
+const supportedLocales = ["en", "es", "ja", "fr", "de", "pt", "ko", "it"];
 const locale = supportedLocales.includes(lang) ? lang : "en";
 
-// Official Travelpayouts Kiwi Flights Search Form URL
-const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shmarker=778331.BringonPlane&locale=${locale}&stops=any&show_hotels=true&powered_by=true&border_radius=7&plain=true&color_button=%230041a9&color_button_text=%23ffffff&promo_id=3414&campaign_id=111`;
+// First-party proxied Travelpayouts Kiwi Flights Search Form URL (`/api/tp/content` -> Cloudflare Pages Functions -> tpwdg.com)
+const cleanDestParam = defaultDestination.replace(/\s*\([^)]*\)\s*/g, "").trim();
+let widgetSrc = `/api/tp/content?currency=${currency}&trs=574616&shmarker=778331.BringonPlane&locale=${locale}&stops=any&show_hotels=true&powered_by=true&border_radius=7&plain=true&color_button=%230041a9&color_button_text=%23ffffff&promo_id=3414&campaign_id=111`;
+if (cleanDestParam) {
+  widgetSrc += `&to_name=${encodeURIComponent(cleanDestParam)}`;
+}
 ---
 
 <section
+  id={anchorId}
+  data-bop-flight-bar={embedded ? "embedded" : "sitewide"}
+  data-tp-src={widgetSrc}
+  data-tp-embedded={embedded ? "true" : "false"}
+  data-tp-lang={lang}
   class={embedded
-    ? "no-print w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-5 shadow-sm relative z-20 mb-8"
+    ? "no-print w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-5 shadow-sm relative z-20 scroll-mt-24"
     : "no-print w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-2.5 px-3 sm:px-6 relative z-30"}
-  aria-label="Flight Search"
+  aria-label={wui.searchTitle}
 >
   <div class={embedded ? "w-full" : "max-w-[1200px] mx-auto"}>
+    {embedded ? (
+      /* Embedded Reserved-Height Shell (`min-h-[360px]` mobile, `min-h-[320px]` desktop -> zero jump when widget loads) */
+      <div
+        id="flights-widget-shell"
+        class="relative w-full min-h-[360px] md:min-h-[320px] flex flex-col justify-center overflow-visible"
+      >
+        {/* Localized Skeleton Loader (visible until widget injects, fallback reveals, or offline triggers) */}
+        <div
+          id="sitewide-tp-skeleton"
+          class="w-full rounded-lg border border-hairline bg-canvas-soft p-4 animate-pulse"
+          aria-hidden="true"
+        >
+          <div class="h-3.5 w-44 rounded bg-slate-200 dark:bg-slate-700 mb-3"></div>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-2">
+            <div class="h-11 rounded-md bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-11 rounded-md bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-11 rounded-md bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-11 rounded-md bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-11 rounded-md bg-blue-200 dark:bg-blue-900/50"></div>
+          </div>
+          <p class="mt-3 text-xs font-mono text-mute">{f.widgetSkeletonText}</p>
+        </div>
 
-    {/* ── Official Travelpayouts Kiwi Widget Container ── */}
-    <div id="sitewide-tp-widget" class="w-full relative min-h-[80px] overflow-visible">
-      <script
-        is:inline
-        async
-        src={widgetSrc}
-        charset="utf-8"
-        id="sitewide-tpwdg-script"
-      ></script>
-    </div>
+        {/* Official Travelpayouts Container (dynamically populated after interaction or 2.5s idle) */}
+        <div id="sitewide-tp-widget" class="w-full relative overflow-visible"></div>
 
-    {/* ── Pixel-Perfect Native Fallback — matches Travelpayouts promo_id=3414 single-row layout ── */}
-    <div
-      id="sitewide-native-fallback-card"
-      class="hidden w-full"
-    >
-      {/* Header label — matches "✈ Search Flights (Kiwi.com)" heading on flights page */}
+        {/* Offline Airplane-Mode Fallback Card (navigator.onLine === false) */}
+        <div
+          id="flights-offline-card"
+          class="hidden rounded-xl border border-warning/35 bg-warning-soft/50 dark:bg-slate-800/80 p-5"
+          role="status"
+        >
+          <div class="flex items-start gap-3">
+            <span class="w-9 h-9 rounded-lg bg-canvas border border-warning/30 text-warning-deep flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="2" y1="2" x2="22" y2="22" />
+                <path d="M8.5 16.5a5 5 0 0 1 7 0" />
+                <path d="M2 8.82a15 15 0 0 1 4.17-2.65" />
+                <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" />
+                <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68" />
+                <path d="M5 12.86a10 10 0 0 1 5.17-2.89" />
+                <circle cx="12" cy="20" r="1" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <h3 class="text-sm font-bold text-ink">{f.offlineTitle}</h3>
+              <p class="text-xs text-body leading-relaxed mt-1">{f.offlineBody}</p>
+              <div class="flex flex-wrap items-center gap-2.5 mt-3">
+                <a
+                  href="#airline-comparison-table"
+                  class="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-link text-white text-xs font-semibold hover:bg-link-deep transition-colors"
+                >
+                  {f.offlineTableBtn} &darr;
+                </a>
+                <a
+                  href={translatePath("/checklist/")}
+                  class="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-canvas border border-hairline text-ink text-xs font-semibold hover:border-link transition-colors"
+                >
+                  {f.offlineChecklistBtn} &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    ) : (
+      /* Slim Top Header Flight Bar (loaded non-blockingly on standard pages) */
+      <div id="sitewide-tp-widget" class="w-full relative min-h-[80px] overflow-visible">
+        <script
+          is:inline
+          async
+          src={widgetSrc}
+          charset="utf-8"
+          id="sitewide-tpwdg-script"
+        ></script>
+      </div>
+    )}
+
+    {/* ── Localized Native Search Form Fallback (shown if tpwdg.com is blocked while online) ── */}
+    <div id="sitewide-native-fallback-card" class="hidden w-full">
       <div class="flex items-center gap-1.5 mb-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wide uppercase select-none">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21 4 19 2c-2-2-4-2-5.5-.5L10 5 1.8 6.2a1 1 0 0 0-.5 1.7l2.8 2.8-1.9 5.5a1 1 0 0 0 1.4 1.2L8 15.5l2.8 2.8a1 1 0 0 0 1.7-.5z"/></svg>
-        Search Flights
+        {wui.searchTitle}
         <span class="font-normal normal-case text-slate-400">(Kiwi.com)</span>
       </div>
 
       <form id="sitewide-native-flight-form" novalidate>
-
-        {/* ── Single row: From | To | Departure | Return | Passengers | Search ── */}
         <div class="flex flex-wrap lg:flex-nowrap items-stretch gap-1.5">
-
-          {/* FROM — City or airport with IATA badge */}
+          {/* FROM */}
           <div class="relative flex-1 min-w-[140px] flex items-center h-11 bg-[#f2f4f7] dark:bg-slate-800/90 border border-transparent focus-within:border-blue-600 focus-within:bg-white dark:focus-within:bg-slate-900 rounded-[6px] px-3 transition-all">
             <div class="flex flex-col flex-1 overflow-hidden">
-              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">Departure</span>
+              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">{wui.departureLabel}</span>
               <input
                 id="sitewide-origin"
                 type="text"
-                placeholder="Departure City or Airport"
+                placeholder={wui.departurePlaceholder}
                 autocomplete="off"
                 class="w-full bg-transparent text-[13px] font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none pr-8 truncate"
               />
@@ -98,21 +179,21 @@ const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shm
               id="sitewide-origin-iata"
               class="absolute right-2.5 font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500 tracking-wider pointer-events-none uppercase"
             ></span>
-            {/* Autocomplete Dropdown */}
             <div
               id="sitewide-origin-dropdown"
               class="hidden absolute left-0 right-0 top-[calc(100%+4px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-xl max-h-56 overflow-y-auto z-50"
             ></div>
           </div>
 
-          {/* TO — Destination with IATA badge */}
+          {/* TO */}
           <div class="relative flex-1 min-w-[140px] flex items-center h-11 bg-[#f2f4f7] dark:bg-slate-800/90 border border-transparent focus-within:border-blue-600 focus-within:bg-white dark:focus-within:bg-slate-900 rounded-[6px] px-3 transition-all">
             <div class="flex flex-col flex-1 overflow-hidden">
-              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">Destination</span>
+              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">{wui.destinationLabel}</span>
               <input
                 id="sitewide-dest"
                 type="text"
-                placeholder="Destination City or Airport"
+                value={defaultDestination}
+                placeholder={wui.destinationPlaceholder}
                 autocomplete="off"
                 class="w-full bg-transparent text-[13px] font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none pr-8 truncate"
               />
@@ -121,7 +202,6 @@ const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shm
               id="sitewide-dest-iata"
               class="absolute right-2.5 font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500 tracking-wider pointer-events-none uppercase"
             ></span>
-            {/* Autocomplete Dropdown */}
             <div
               id="sitewide-dest-dropdown"
               class="hidden absolute left-0 right-0 top-[calc(100%+4px)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-xl max-h-56 overflow-y-auto z-50"
@@ -131,11 +211,11 @@ const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shm
           {/* DEPARTURE DATE */}
           <div class="relative flex items-center h-11 bg-[#f2f4f7] dark:bg-slate-800/90 border border-transparent focus-within:border-blue-600 focus-within:bg-white dark:focus-within:bg-slate-900 rounded-[6px] px-3 transition-all min-w-[120px]">
             <div class="flex flex-col flex-1">
-              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">Departure</span>
+              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">{wui.departureLabel}</span>
               <input
                 id="sitewide-depart-date"
                 type="date"
-                aria-label="Departure date"
+                aria-label={wui.departureLabel}
                 class="w-full bg-transparent text-[13px] font-medium text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer"
               />
             </div>
@@ -144,12 +224,12 @@ const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shm
           {/* RETURN DATE */}
           <div class="relative flex items-center h-11 bg-[#f2f4f7] dark:bg-slate-800/90 border border-transparent focus-within:border-blue-600 focus-within:bg-white dark:focus-within:bg-slate-900 rounded-[6px] px-3 transition-all min-w-[110px]">
             <div class="flex flex-col flex-1">
-              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">Return</span>
+              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">{wui.returnLabel}</span>
               <input
                 id="sitewide-return-date"
                 type="date"
-                aria-label="Return date"
-                placeholder="No return"
+                aria-label={wui.returnLabel}
+                placeholder={wui.noReturnPlaceholder}
                 class="w-full bg-transparent text-[13px] font-medium text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer"
               />
             </div>
@@ -158,16 +238,16 @@ const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shm
           {/* PASSENGERS */}
           <div class="relative flex items-center h-11 bg-[#f2f4f7] dark:bg-slate-800/90 border border-transparent focus-within:border-blue-600 focus-within:bg-white dark:focus-within:bg-slate-900 rounded-[6px] px-3 transition-all min-w-[110px]">
             <div class="flex flex-col flex-1">
-              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">Passengers</span>
+              <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wide leading-none mb-0.5">{wui.passengersLabel}</span>
               <select
                 id="sitewide-passengers"
-                aria-label="Number of passengers"
+                aria-label={wui.passengersLabel}
                 class="w-full bg-transparent text-[13px] font-medium text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer appearance-none pr-4"
               >
-                <option value="1">1 passenger</option>
-                <option value="2">2 passengers</option>
-                <option value="3">3 passengers</option>
-                <option value="4">4 passengers</option>
+                <option value="1">{wui.passengerSingular}</option>
+                <option value="2">{wui.passengerPlural.replace("{n}", "2")}</option>
+                <option value="3">{wui.passengerPlural.replace("{n}", "3")}</option>
+                <option value="4">{wui.passengerPlural.replace("{n}", "4")}</option>
               </select>
             </div>
             <span class="absolute right-2 text-slate-400 pointer-events-none">
@@ -180,12 +260,10 @@ const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shm
             type="submit"
             class="h-11 px-5 rounded-[6px] bg-[#0041a9] hover:bg-[#003487] active:bg-[#002766] font-semibold text-white text-sm flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            Search
+            {wui.searchBtn}
           </button>
-
         </div>
 
-        {/* Sub-row: Show hotels checkbox + Powered by */}
         <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
           <label class="flex items-center gap-1.5 cursor-pointer select-none">
             <input
@@ -194,31 +272,26 @@ const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shm
               checked
               class="w-3.5 h-3.5 accent-blue-700 rounded border-slate-300"
             />
-            <span>Show hotels</span>
+            <span>{wui.showHotels}</span>
           </label>
           <span class="text-[10px] text-slate-400 dark:text-slate-500">
             Powered by <strong class="font-semibold text-slate-600 dark:text-slate-300">travelpayouts</strong>
           </span>
         </div>
-
       </form>
     </div>
 
-    {/* Airport database serialized for instant client-side autocomplete */}
     <script id="sitewide-airports-json" type="application/json" set:html={JSON.stringify(POPULAR_AIRPORTS)} />
-
   </div>
 </section>
 
 <style is:global>
-  /* Ensure tp-cascoon widget fills the container */
   tp-cascoon,
   tp-widget {
     display: block !important;
     width: 100% !important;
     min-height: 70px !important;
   }
-  /* Autocomplete dropdown row */
   #sitewide-origin-dropdown > div,
   #sitewide-dest-dropdown > div {
     display: flex;
@@ -241,256 +314,455 @@ const widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shm
 
 <script is:inline>
   (function () {
-    var nativeCard = document.getElementById("sitewide-native-fallback-card");
-    var nativeForm = document.getElementById("sitewide-native-flight-form");
-    var tpContainer = document.getElementById("sitewide-tp-widget");
-    var tpScript = document.getElementById("sitewide-tpwdg-script");
+    function mountFlightBar(root) {
+      if (!root || root.getAttribute("data-fbar-mounted") === "true") return;
+      root.setAttribute("data-fbar-mounted", "true");
 
-    var widgetLoaded = false;
-    var fallbackShown = false;
+      var isEmbedded = root.getAttribute("data-tp-embedded") === "true";
+      var tpSrc = root.getAttribute("data-tp-src") || "";
+      var activeLang = root.getAttribute("data-tp-lang") || "en";
 
-    function showFallback() {
-      if (fallbackShown || widgetLoaded) return;
-      fallbackShown = true;
-      if (nativeCard) {
-        nativeCard.classList.remove("hidden");
-        nativeCard.style.display = "block";
+      var nativeCard = root.querySelector("#sitewide-native-fallback-card");
+      var nativeForm = root.querySelector("#sitewide-native-flight-form");
+      var widgetShell = root.querySelector("#flights-widget-shell");
+      var tpContainer = root.querySelector("#sitewide-tp-widget");
+      var tpSkeleton = root.querySelector("#sitewide-tp-skeleton");
+      var offlineCard = root.querySelector("#flights-offline-card");
+      var tpScript = root.querySelector("#sitewide-tpwdg-script");
+
+      var widgetLoaded = false;
+      var fallbackShown = false;
+      var scriptInjected = !isEmbedded;
+      var fallbackTimer = null;
+
+      function collapseShellMinHeight() {
+        if (!widgetShell) return;
+        widgetShell.style.minHeight = "0px";
+        widgetShell.classList.remove("min-h-[360px]", "md:min-h-[320px]");
       }
-      // Shrink the TP container so it doesn't leave a blank gap
-      if (tpContainer) {
-        tpContainer.style.minHeight = "0";
-        tpContainer.style.display = "none";
+
+      function hideSkeleton() {
+        if (tpSkeleton) tpSkeleton.classList.add("hidden");
       }
-    }
 
-    function markWidgetLoaded() {
-      if (widgetLoaded) return;
-      widgetLoaded = true;
-      if (nativeCard) {
-        nativeCard.classList.add("hidden");
-        nativeCard.style.display = "none";
+      function clearFallbackTimer() {
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
       }
-      // Disconnect the observer once loaded
-      if (observer) observer.disconnect();
-    }
 
-    // Robust check: looks for tp-cascoon, tp-widget, or any child appended by tpwdg
-    function checkTpLoaded() {
-      if (widgetLoaded) return;
-      var cascoon = document.querySelector("tp-cascoon");
-      var tpWidget = document.querySelector("tp-widget");
-      var anyChild = tpContainer && tpContainer.children.length > 0;
-      var anyIframe = tpContainer && tpContainer.querySelector("iframe, canvas, div[class*='tp']");
-
-      if (
-        (cascoon && (cascoon.children.length > 0 || (cascoon.shadowRoot && cascoon.shadowRoot.children.length > 0))) ||
-        tpWidget ||
-        anyIframe ||
-        anyChild
-      ) {
-        markWidgetLoaded();
+      function showOfflineState() {
+        clearFallbackTimer();
+        hideSkeleton();
+        collapseShellMinHeight();
+        if (widgetShell) widgetShell.style.display = "";
+        if (nativeCard) {
+          nativeCard.classList.add("hidden");
+          nativeCard.style.display = "none";
+        }
+        if (tpContainer) {
+          tpContainer.style.display = "none";
+        }
+        if (offlineCard) {
+          offlineCard.classList.remove("hidden");
+        }
       }
-    }
 
-    // Set today's date as default departure
-    var departInput = document.getElementById("sitewide-depart-date");
-    if (departInput && !departInput.value) {
-      try {
-        var today = new Date().toISOString().split("T")[0];
-        departInput.min = today;
-        departInput.value = today;
-      } catch (e) {}
-    }
+      function hideOfflineState() {
+        if (offlineCard) offlineCard.classList.add("hidden");
+        if (tpContainer) tpContainer.style.display = "";
+      }
 
-    // ── Airport Autocomplete ─────────────────────────────────────────────────
-    var airports = [];
-    try {
-      var dataScript = document.getElementById("sitewide-airports-json");
-      if (dataScript) airports = JSON.parse(dataScript.textContent || "[]");
-    } catch (e) {}
-
-    function setupAutocomplete(inputId, dropdownId, badgeId) {
-      var input = document.getElementById(inputId);
-      var dropdown = document.getElementById(dropdownId);
-      var badge = document.getElementById(badgeId);
-      if (!input || !dropdown) return;
-
-      function renderItems(list) {
-        if (!list || list.length === 0) {
-          dropdown.classList.add("hidden");
+      function showFallback() {
+        if (!document.body.contains(root)) return;
+        if (isEmbedded && !navigator.onLine) {
+          showOfflineState();
           return;
         }
-        dropdown.innerHTML = list.slice(0, 7).map(function (apt) {
-          return (
-            '<div data-city="' + apt.city + '" data-code="' + apt.code + '">' +
-            '<div>' +
-            '<div style="font-size:13px;font-weight:600;color:#1e293b">' + apt.city + '</div>' +
-            '<div style="font-size:11px;color:#94a3b8">' + apt.name + ', ' + apt.country + '</div>' +
-            '</div>' +
-            '<span style="font-family:monospace;font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:0.08em">' + apt.code + '</span>' +
-            '</div>'
-          );
-        }).join("");
-        dropdown.classList.remove("hidden");
+        if (fallbackShown || widgetLoaded) return;
+        fallbackShown = true;
+        clearFallbackTimer();
+        hideSkeleton();
+        collapseShellMinHeight();
+        if (widgetShell) {
+          widgetShell.style.display = "none";
+        }
+        if (nativeCard) {
+          nativeCard.classList.remove("hidden");
+          nativeCard.style.display = "block";
+        }
+        if (tpContainer) {
+          tpContainer.innerHTML = "";
+          tpContainer.style.minHeight = "0";
+          tpContainer.style.display = "none";
+        }
       }
 
-      function filterAirports(query) {
-        var q = (query || "").trim().toLowerCase();
-        if (!q) {
-          return airports.filter(function (a) {
-            return ["BOM", "DEL", "BBI", "DXB", "LHR", "JFK", "SIN", "BKK"].indexOf(a.code) !== -1;
-          });
+      function markWidgetLoaded() {
+        if (widgetLoaded) return;
+        widgetLoaded = true;
+        fallbackShown = false;
+        clearFallbackTimer();
+        hideSkeleton();
+        hideOfflineState();
+        collapseShellMinHeight();
+        if (widgetShell) widgetShell.style.display = "";
+        if (nativeCard) {
+          nativeCard.classList.add("hidden");
+          nativeCard.style.display = "none";
         }
-        return airports.filter(function (a) {
-          return (
-            a.city.toLowerCase().indexOf(q) !== -1 ||
-            a.code.toLowerCase().indexOf(q) !== -1 ||
-            a.name.toLowerCase().indexOf(q) !== -1 ||
-            a.country.toLowerCase().indexOf(q) !== -1
-          );
+        if (observer) observer.disconnect();
+      }
+
+      function hasRealFormControls(node) {
+        if (!node || typeof node.querySelectorAll !== "function") return false;
+        return node.querySelectorAll("input, button, select, form, iframe").length > 0;
+      }
+
+      function checkTpLoaded() {
+        if (widgetLoaded || !document.body.contains(root)) return;
+        var cascoon = tpContainer ? tpContainer.querySelector("tp-cascoon") : null;
+        var tpWidget = tpContainer ? tpContainer.querySelector("tp-widget") : null;
+        var anyIframe = tpContainer ? tpContainer.querySelector("iframe") : null;
+
+        var cascoonHydrated = Boolean(
+          cascoon &&
+            (hasRealFormControls(cascoon) ||
+              (cascoon.shadowRoot && hasRealFormControls(cascoon.shadowRoot)) ||
+              cascoon.getBoundingClientRect().height >= 120)
+        );
+        var widgetHydrated = Boolean(
+          tpWidget &&
+            (hasRealFormControls(tpWidget) ||
+              (tpWidget.shadowRoot && hasRealFormControls(tpWidget.shadowRoot)) ||
+              tpWidget.getBoundingClientRect().height >= 120)
+        );
+        var containerHydrated = Boolean(
+          tpContainer &&
+            (hasRealFormControls(tpContainer) ||
+              (anyIframe && anyIframe.getBoundingClientRect().height >= 80))
+        );
+
+        if (cascoonHydrated || widgetHydrated || containerHydrated) {
+          markWidgetLoaded();
+        }
+      }
+
+      function scheduleFallbackCheck(delayMs) {
+        clearFallbackTimer();
+        fallbackTimer = window.setTimeout(function () {
+          checkTpLoaded();
+          if (!widgetLoaded) showFallback();
+        }, delayMs);
+      }
+
+      var triedDirectFallback = false;
+
+      function bindScriptListeners(el) {
+        if (!el) return;
+        el.addEventListener("error", function () {
+          if (isEmbedded && !navigator.onLine) {
+            showOfflineState();
+            return;
+          }
+          if (!triedDirectFallback && tpSrc.indexOf("/api/tp/") === 0 && tpContainer) {
+            triedDirectFallback = true;
+            var directEl = document.createElement("script");
+            directEl.id = "sitewide-tpwdg-script-direct";
+            directEl.async = true;
+            directEl.charset = "utf-8";
+            directEl.src = tpSrc.replace(/^\/api\/tp/, "https://tpwdg.com");
+            bindScriptListeners(directEl);
+            tpContainer.appendChild(directEl);
+            scheduleFallbackCheck(3000);
+            return;
+          }
+          showFallback();
+        });
+        el.addEventListener("load", function () {
+          setTimeout(checkTpLoaded, 150);
+          setTimeout(checkTpLoaded, 600);
+          setTimeout(checkTpLoaded, 1400);
+          scheduleFallbackCheck(2600);
         });
       }
 
-      input.addEventListener("input", function () {
-        var val = input.value || "";
-        var match = val.match(/\(([A-Z]{3})\)/);
-        if (match && badge) {
-          badge.textContent = match[1];
-        } else if (val.trim().length === 3 && /^[A-Za-z]{3}$/.test(val.trim()) && badge) {
-          badge.textContent = val.trim().toUpperCase();
-        } else if (badge && val.trim().length === 0) {
-          badge.textContent = "";
+      function injectDeferredWidget() {
+        if (!isEmbedded || !document.body.contains(root)) return;
+        if (!navigator.onLine) {
+          showOfflineState();
+          return;
         }
-        renderItems(filterAirports(val));
-      });
+        if (scriptInjected || !tpContainer || !tpSrc) return;
+        scriptInjected = true;
+        hideOfflineState();
 
-      input.addEventListener("focus", function () {
-        renderItems(filterAirports(input.value));
-      });
-
-      dropdown.addEventListener("mousedown", function (e) {
-        // mousedown fires before blur — select item without closing dropdown first
-        var target = e.target.closest("[data-city]");
-        if (target) {
-          e.preventDefault();
-          var city = target.getAttribute("data-city");
-          var code = target.getAttribute("data-code");
-          input.value = city;
-          input.dataset.iata = code;
-          if (badge) badge.textContent = code;
-          dropdown.classList.add("hidden");
-          // Move focus to next field
-          var nextField = inputId === "sitewide-origin"
-            ? document.getElementById("sitewide-dest")
-            : document.getElementById("sitewide-depart-date");
-          if (nextField) nextField.focus();
+        var isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+        var initialSrc = tpSrc;
+        if (isLocal && tpSrc.indexOf("/api/tp/") === 0) {
+          triedDirectFallback = true;
+          initialSrc = tpSrc.replace(/^\/api\/tp/, "https://tpwdg.com");
         }
+
+        var s = document.createElement("script");
+        s.id = "sitewide-tpwdg-script";
+        s.async = true;
+        s.charset = "utf-8";
+        s.src = initialSrc;
+        bindScriptListeners(s);
+        tpContainer.appendChild(s);
+
+        scheduleFallbackCheck(3200);
+      }
+
+      if (tpScript) {
+        bindScriptListeners(tpScript);
+      }
+
+      var observer = new MutationObserver(function () {
+        checkTpLoaded();
       });
+      if (tpContainer) {
+        observer.observe(tpContainer, { childList: true, subtree: true, attributes: true });
+      }
+      observer.observe(document.body, { childList: true, subtree: false });
 
-      input.addEventListener("blur", function () {
-        // Small delay so mousedown on a dropdown item fires first
-        setTimeout(function () { dropdown.classList.add("hidden"); }, 150);
-      });
-
-      input.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") dropdown.classList.add("hidden");
-      });
-    }
-
-    setupAutocomplete("sitewide-origin", "sitewide-origin-dropdown", "sitewide-origin-iata");
-    setupAutocomplete("sitewide-dest", "sitewide-dest-dropdown", "sitewide-dest-iata");
-
-    // ── Widget Detection ─────────────────────────────────────────────────────
-    // Listen for script error (immediate adblocker block)
-    if (tpScript) {
-      tpScript.addEventListener("error", function () {
-        showFallback();
-      });
-      tpScript.addEventListener("load", function () {
-        // Widget script loaded — give it 1.5s to render
-        setTimeout(checkTpLoaded, 400);
-        setTimeout(checkTpLoaded, 1200);
-        setTimeout(function () {
-          if (!widgetLoaded) showFallback();
-        }, 2000);
-      });
-    }
-
-    // MutationObserver watches for tp-cascoon or any child injection
-    var observer = new MutationObserver(function () {
-      checkTpLoaded();
-    });
-    if (tpContainer) {
-      observer.observe(tpContainer, { childList: true, subtree: true, attributes: true });
-    }
-    // Also watch document body for tp-cascoon injected at document level
-    observer.observe(document.body, { childList: true, subtree: false });
-
-    // Hard timeout: if widget still hasn't appeared after 3s, show fallback
-    setTimeout(function () {
-      checkTpLoaded();
-      if (!widgetLoaded) showFallback();
-    }, 3000);
-
-    // ── Form Submission ──────────────────────────────────────────────────────
-    if (nativeForm) {
-      nativeForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        var originInput = document.getElementById("sitewide-origin");
-        var originVal = originInput ? originInput.value.trim() : "";
-        var destInput = document.getElementById("sitewide-dest");
-        var destVal = destInput ? destInput.value.trim() : "";
-
-        // Geo-targeted Kiwi affiliate shortlinks
-        var kiwiGeoMap = {
-          "us": "https://kiwi.tpk.lu/PRoNbR8A",
-          "ca": "https://kiwi.tpk.lu/PRoNbR8A",
-          "gb": "https://kiwi.tpk.lu/zdAwHpk4",
-          "uk": "https://kiwi.tpk.lu/zdAwHpk4",
-          "in": "https://kiwi.tpk.lu/suZfzffW",
-          "cz": "https://kiwi.tpk.lu/4JJAeyYQ",
-          "fi": "https://kiwi.tpk.lu/j9t7bFL8",
-          "it": "https://kiwi.tpk.lu/3cbh2gXF",
-          "dk": "https://kiwi.tpk.lu/k5RXUFYd",
-          "de": "https://kiwi.tpk.lu/FNBUJmy6",
-          "nl": "https://kiwi.tpk.lu/U42dntOs",
-          "pl": "https://kiwi.tpk.lu/bIz4CwgC",
-          "br": "https://kiwi.tpk.lu/xF6eey3B",
-          "es": "https://kiwi.tpk.lu/tBWe6mTP",
-          "fr": "https://kiwi.tpk.lu/47KJwXAa"
-        };
-
-        var rawLang = (navigator.language || "en").toLowerCase();
-        var parts = rawLang.split("-");
-        var langCode = parts[0];
-        var country = parts[1] || "";
-
-        var asiaLangs = ["ko", "ja", "zh", "th", "vi", "ms", "id", "tl"];
-        var isEastAsia = asiaLangs.indexOf(langCode) !== -1 && country !== "in";
-
-        var subId = "sitewide_fallback";
-        var url;
-
-        if (isEastAsia) {
-          url = "https://tp.media/r?marker=778331.BringonPlane&trs=574616&p=5543" +
-                "&u=https%3A%2F%2Fwww.trip.com%2Fflight%2F" +
-                "&sub_id=" + encodeURIComponent(subId);
+      if (isEmbedded) {
+        if (!navigator.onLine) {
+          showOfflineState();
         } else {
-          var kiwiBase = kiwiGeoMap[country] || kiwiGeoMap[langCode] || "https://kiwi.tpk.lu/PRoNbR8A";
-          url = kiwiBase + "?sub_id=" + encodeURIComponent(subId);
-          if (originVal && destVal) {
-            url += "&search=" + encodeURIComponent(originVal + " to " + destVal);
-          } else if (destVal) {
-            url += "&search=" + encodeURIComponent(destVal);
-          } else if (originVal) {
-            url += "&search=" + encodeURIComponent(originVal);
+          var triggerOnce = function () {
+            injectDeferredWidget();
+          };
+          ["pointerover", "pointerdown", "focusin", "touchstart"].forEach(function (ev) {
+            root.addEventListener(ev, triggerOnce, { once: true, passive: true });
+          });
+          // Start immediately after first paint so the skeleton never stalls
+          if (typeof window.requestAnimationFrame === "function") {
+            window.requestAnimationFrame(function () {
+              window.setTimeout(injectDeferredWidget, 60);
+            });
+          } else {
+            window.setTimeout(injectDeferredWidget, 60);
           }
         }
 
-        window.open(url, "_blank", "noopener,noreferrer");
-      });
+        window.addEventListener("offline", function () {
+          if (!document.body.contains(root)) return;
+          if (!widgetLoaded) showOfflineState();
+        });
+        window.addEventListener("online", function () {
+          if (!document.body.contains(root)) return;
+          hideOfflineState();
+          if (!scriptInjected) {
+            injectDeferredWidget();
+          } else if (!widgetLoaded) {
+            scriptInjected = false;
+            injectDeferredWidget();
+          }
+        });
+
+        window.__bopFocusFlightSearch = function () {
+          root.scrollIntoView({ behavior: "smooth", block: "center" });
+          injectDeferredWidget();
+          var orig = root.querySelector("#sitewide-origin");
+          if (orig && nativeCard && !nativeCard.classList.contains("hidden")) {
+            orig.focus();
+          }
+        };
+      } else {
+        scheduleFallbackCheck(3000);
+      }
+
+      var departInput = root.querySelector("#sitewide-depart-date");
+      if (departInput && !departInput.value) {
+        try {
+          var today = new Date().toISOString().split("T")[0];
+          departInput.min = today;
+          departInput.value = today;
+        } catch (e) {}
+      }
+
+      var airports = [];
+      try {
+        var dataScript = root.querySelector("#sitewide-airports-json");
+        if (dataScript) airports = JSON.parse(dataScript.textContent || "[]");
+      } catch (e) {}
+
+      function setupAutocomplete(inputId, dropdownId, badgeId) {
+        var input = root.querySelector("#" + inputId);
+        var dropdown = root.querySelector("#" + dropdownId);
+        var badge = root.querySelector("#" + badgeId);
+        if (!input || !dropdown) return;
+
+        function renderItems(list) {
+          if (!list || list.length === 0) {
+            dropdown.classList.add("hidden");
+            return;
+          }
+          dropdown.innerHTML = list.slice(0, 7).map(function (apt) {
+            return (
+              '<div data-city="' + apt.city + '" data-code="' + apt.code + '">' +
+              '<div>' +
+              '<div style="font-size:13px;font-weight:600;color:#1e293b">' + apt.city + '</div>' +
+              '<div style="font-size:11px;color:#94a3b8">' + apt.name + ', ' + apt.country + '</div>' +
+              '</div>' +
+              '<span style="font-family:monospace;font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:0.08em">' + apt.code + '</span>' +
+              '</div>'
+            );
+          }).join("");
+          dropdown.classList.remove("hidden");
+        }
+
+        function filterAirports(query) {
+          var q = (query || "").trim().toLowerCase();
+          if (!q) {
+            return airports.filter(function (a) {
+              return ["BOM", "DEL", "DXB", "LHR", "JFK", "SIN", "HND", "ICN", "CDG", "MAD"].indexOf(a.code) !== -1;
+            });
+          }
+          return airports.filter(function (a) {
+            return (
+              a.city.toLowerCase().indexOf(q) !== -1 ||
+              a.code.toLowerCase().indexOf(q) !== -1 ||
+              a.name.toLowerCase().indexOf(q) !== -1 ||
+              a.country.toLowerCase().indexOf(q) !== -1
+            );
+          });
+        }
+
+        input.addEventListener("input", function () {
+          var val = input.value || "";
+          var match = val.match(/\(([A-Z]{3})\)/);
+          if (match && badge) badge.textContent = match[1];
+          else if (val.trim().length === 3 && /^[A-Za-z]{3}$/.test(val.trim()) && badge) badge.textContent = val.trim().toUpperCase();
+          else if (badge && val.trim().length === 0) badge.textContent = "";
+          renderItems(filterAirports(val));
+        });
+
+        input.addEventListener("focus", function () {
+          renderItems(filterAirports(input.value));
+        });
+
+        dropdown.addEventListener("mousedown", function (e) {
+          var target = e.target.closest("[data-city]");
+          if (target) {
+            e.preventDefault();
+            var city = target.getAttribute("data-city");
+            var code = target.getAttribute("data-code");
+            input.value = city;
+            input.dataset.iata = code;
+            if (badge) badge.textContent = code;
+            dropdown.classList.add("hidden");
+            var nextField = inputId === "sitewide-origin"
+              ? root.querySelector("#sitewide-dest")
+              : root.querySelector("#sitewide-depart-date");
+            if (nextField) nextField.focus();
+          }
+        });
+
+        input.addEventListener("blur", function () {
+          setTimeout(function () { dropdown.classList.add("hidden"); }, 150);
+        });
+
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") dropdown.classList.add("hidden");
+        });
+      }
+
+      setupAutocomplete("sitewide-origin", "sitewide-origin-dropdown", "sitewide-origin-iata");
+      setupAutocomplete("sitewide-dest", "sitewide-dest-dropdown", "sitewide-dest-iata");
+
+      // Pre-fill native fallback departure airport from client timezone when empty (matches Singapore/US split traffic)
+      try {
+        var origField = root.querySelector("#sitewide-origin");
+        var origBadge = root.querySelector("#sitewide-origin-iata");
+        if (origField && !origField.value) {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+          var tzOriginMap = [
+            { re: /^Asia\/Singapore/i, city: "Singapore", code: "SIN" },
+            { re: /^Asia\/Tokyo/i, city: "Tokyo", code: "HND" },
+            { re: /^Asia\/Seoul/i, city: "Seoul", code: "ICN" },
+            { re: /^Asia\/Kolkata|^Asia\/Calcutta/i, city: "Mumbai", code: "BOM" },
+            { re: /^Asia\/Dubai/i, city: "Dubai", code: "DXB" },
+            { re: /^Asia\/Bangkok/i, city: "Bangkok", code: "BKK" },
+            { re: /^Europe\/London/i, city: "London", code: "LHR" },
+            { re: /^Europe\/Paris/i, city: "Paris", code: "CDG" },
+            { re: /^Europe\/Berlin/i, city: "Berlin", code: "BER" },
+            { re: /^Europe\/Madrid/i, city: "Madrid", code: "MAD" },
+            { re: /^Europe\/Rome/i, city: "Rome", code: "FCO" },
+            { re: /^America\/Los_Angeles/i, city: "Los Angeles", code: "LAX" },
+            { re: /^America\/Chicago/i, city: "Chicago", code: "ORD" },
+            { re: /^America\/New_York|^America\//i, city: "New York", code: "JFK" },
+          ];
+          for (var ti = 0; ti < tzOriginMap.length; ti++) {
+            if (tzOriginMap[ti].re.test(tz)) {
+              origField.value = tzOriginMap[ti].city;
+              origField.dataset.iata = tzOriginMap[ti].code;
+              if (origBadge) origBadge.textContent = tzOriginMap[ti].code;
+              break;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (nativeForm) {
+        nativeForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          var originInput = root.querySelector("#sitewide-origin");
+          var originVal = originInput ? originInput.value.trim() : "";
+          var destInput = root.querySelector("#sitewide-dest");
+          var destVal = destInput ? destInput.value.trim() : "";
+
+          var kiwiGeoMap = {
+            "us": "https://kiwi.tpk.lu/PRoNbR8A",
+            "en": "https://kiwi.tpk.lu/PRoNbR8A",
+            "gb": "https://kiwi.tpk.lu/zdAwHpk4",
+            "uk": "https://kiwi.tpk.lu/zdAwHpk4",
+            "in": "https://kiwi.tpk.lu/suZfzffW",
+            "cz": "https://kiwi.tpk.lu/4JJAeyYQ",
+            "fi": "https://kiwi.tpk.lu/j9t7bFL8",
+            "it": "https://kiwi.tpk.lu/3cbh2gXF",
+            "dk": "https://kiwi.tpk.lu/k5RXUFYd",
+            "de": "https://kiwi.tpk.lu/FNBUJmy6",
+            "nl": "https://kiwi.tpk.lu/U42dntOs",
+            "pl": "https://kiwi.tpk.lu/bIz4CwgC",
+            "br": "https://kiwi.tpk.lu/xF6eey3B",
+            "pt": "https://kiwi.tpk.lu/xF6eey3B",
+            "es": "https://kiwi.tpk.lu/tBWe6mTP",
+            "fr": "https://kiwi.tpk.lu/47KJwXAa"
+          };
+
+          var rawLang = (navigator.language || activeLang || "en").toLowerCase();
+          var parts = rawLang.split("-");
+          var langCode = parts[0];
+          var country = parts[1] || "";
+
+          var subId = "flights_" + activeLang + "_fallback";
+          var kiwiBase = kiwiGeoMap[activeLang] || kiwiGeoMap[country] || kiwiGeoMap[langCode] || "https://kiwi.tpk.lu/PRoNbR8A";
+          var url = kiwiBase + "?sub_id=" + encodeURIComponent(subId);
+          if (originVal && destVal) url += "&search=" + encodeURIComponent(originVal + " to " + destVal);
+          else if (destVal) url += "&search=" + encodeURIComponent(destVal);
+          else if (originVal) url += "&search=" + encodeURIComponent(originVal);
+
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      }
     }
 
+    function initAllFlightBars() {
+      var bars = document.querySelectorAll("[data-bop-flight-bar]");
+      for (var i = 0; i < bars.length; i++) {
+        mountFlightBar(bars[i]);
+      }
+    }
+
+    initAllFlightBars();
+    if (!window.__bopFlightBarPageLoadBound) {
+      window.__bopFlightBarPageLoadBound = true;
+      document.addEventListener("astro:page-load", initAllFlightBars);
+    }
   })();
 </script>

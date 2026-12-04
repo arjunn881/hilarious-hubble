@@ -21,7 +21,7 @@ export type PageContext = "ITEM_ALLOWED" | "ITEM_RESTRICTED" | "GUIDE_DEST" | "A
 export interface AffiliateOffer {
   id: string;
   name: string;
-  category: "FLIGHTS" | "ESIM" | "INSURANCE" | "STORAGE" | "TRANSFERS" | "ACTIVITIES" | "COMPENSATION";
+  category: "FLIGHTS" | "HOTELS" | "ESIM" | "INSURANCE" | "STORAGE" | "TRANSFERS" | "ACTIVITIES" | "COMPENSATION";
   baseUrl: string;
   ctaLabel: string;
   pitch: string;
@@ -59,21 +59,11 @@ export const TRAVELPAYOUTS_CONFIG = {
   trs: "574616",
   campaignId: "111",
   promoId: "3414",
-  scriptBase: "https://tpwdg.com/content",
+  scriptBase: "/api/tp/content",
+  directFallbackBase: "https://tpwdg.com/content",
 } as const;
 
 export const AFFILIATE_MATRIX: AffiliateOffer[] = [
-  {
-    id: "trip_flights",
-    name: "Trip.com",
-    category: "FLIGHTS",
-    baseUrl: "https://tp.media/r?marker=778331.BringonPlane&trs=574616&p=5543&u=https%3A%2F%2Fwww.trip.com%2F",
-    ctaLabel: "Search flights on Trip.com →",
-    pitch: "Compare cheap flights across 800+ airlines with live prices.",
-    regions: ["ASIA"],
-    contexts: ["ITEM_ALLOWED", "GUIDE_DEST", "AIRLINE", "CHECKLIST"],
-    priority: 1,
-  },
   {
     id: "kiwi_flights",
     name: "Kiwi.com",
@@ -81,7 +71,7 @@ export const AFFILIATE_MATRIX: AffiliateOffer[] = [
     baseUrl: KIWI_AFFILIATE_LINKS.default,
     ctaLabel: "Find cheapest flights →",
     pitch: "Kiwi's unique combination search finds the cheapest fares across airlines.",
-    regions: ["EU", "NA", "GLOBAL"],
+    regions: ["ASIA", "EU", "NA", "GLOBAL"],
     contexts: ["ITEM_ALLOWED", "GUIDE_DEST", "AIRLINE", "CHECKLIST"],
     priority: 1,
   },
@@ -149,6 +139,17 @@ export const AFFILIATE_MATRIX: AffiliateOffer[] = [
     pitch: "Pre-book a private airport taxi or shuttle with meet-and-greet in 100+ countries.",
     regions: ["EU", "ASIA", "NA", "GLOBAL"],
     contexts: ["CHECKLIST", "GUIDE_DEST"],
+    priority: 3,
+  },
+  {
+    id: "trip_hotels",
+    name: "Trip.com Hotels",
+    category: "HOTELS",
+    baseUrl: "https://trip.tpk.lu/mHFQmo30",
+    ctaLabel: "Compare airport & city hotels →",
+    pitch: "Compare flexible airport-adjacent hotels, downtown stays, and multi-night bundle rates worldwide.",
+    regions: ["NA", "EU", "ASIA", "GLOBAL"],
+    contexts: ["GUIDE_DEST"],
     priority: 3,
   },
 ];
@@ -398,4 +399,36 @@ export const AIRPORT_PARTNERS = {
     url: "https://klook.tpk.lu/sp5LYIRr",
     pitch: "Discounted airport express train passes, tickets, and travel experiences worldwide.",
   },
+} as const;
+
+export const HOTEL_PARTNERS = {
+  tripCom: {
+    name: "Trip.com",
+    url: "https://trip.tpk.lu/mHFQmo30",
+    pitch: "Airport-adjacent stays, flexible cancellation hotels, and rail+hotel deals across US, UK, EU, and Asia.",
+  },
+} as const;
+
+// ─── § 5. Klook Rail Passes, Yesim eSIM & Kiwitaxi Deep Links (Asia & Global) ─
+
+export function buildPartnerSubIdUrl(baseUrl: string, subId: string): string {
+  const sep = baseUrl.includes("?") ? "&" : "?";
+  return `${baseUrl}${sep}sub_id=${encodeURIComponent(subId.slice(0, 64))}`;
+}
+
+export const KLOOK_YESIM_LINKS = {
+  singaporePasses: buildPartnerSubIdUrl(AIRPORT_PARTNERS.klook.url, "SG_klook_tourist_pass"),
+  singaporeEsim: buildPartnerSubIdUrl(ESIM_PARTNERS.yesim.url, "SG_yesim_esim"),
+  singaporeTransfers: buildPartnerSubIdUrl(AIRPORT_PARTNERS.kiwitaxi.url, "SG_kiwitaxi_changi"),
+  japanRail: buildPartnerSubIdUrl(AIRPORT_PARTNERS.klook.url, "JP_klook_shinkansen"),
+  japanEsim: buildPartnerSubIdUrl(ESIM_PARTNERS.yesim.url, "JP_yesim_esim"),
+  japanTransfers: buildPartnerSubIdUrl(AIRPORT_PARTNERS.kiwitaxi.url, "JP_kiwitaxi_airport"),
+  koreaArex: buildPartnerSubIdUrl(AIRPORT_PARTNERS.klook.url, "KR_klook_arex"),
+  koreaEsim: buildPartnerSubIdUrl(ESIM_PARTNERS.yesim.url, "KR_yesim_esim"),
+  koreaTransfers: buildPartnerSubIdUrl(AIRPORT_PARTNERS.kiwitaxi.url, "KR_kiwitaxi_incheon"),
+  asiaPasses: buildPartnerSubIdUrl(AIRPORT_PARTNERS.klook.url, "ASIA_klook_passes"),
+  asiaEsim: buildPartnerSubIdUrl(ESIM_PARTNERS.yesim.url, "ASIA_yesim_esim"),
+  asiaTransfers: buildPartnerSubIdUrl(AIRPORT_PARTNERS.kiwitaxi.url, "ASIA_kiwitaxi_pickup"),
+  westEsim: buildPartnerSubIdUrl(ESIM_PARTNERS.yesim.url, "WEST_yesim_esim"),
+  westPasses: buildPartnerSubIdUrl(AIRPORT_PARTNERS.klook.url, "WEST_klook_passes"),
 } as const;

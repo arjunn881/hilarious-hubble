@@ -410,8 +410,38 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="BringOnPlane" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline>
+      (function () {
+        if (typeof window === "undefined" || window.__bopPwaInit) return;
+        window.__bopPwaInit = true;
+
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          window.__bopDeferredInstallPrompt = e;
+          window.dispatchEvent(new CustomEvent("bop:installpromptready"));
+        });
+
+        window.addEventListener("appinstalled", function () {
+          window.__bopDeferredInstallPrompt = null;
+          window.dispatchEvent(new CustomEvent("bop:appinstalled"));
+        });
+
+        if ("serviceWorker" in navigator) {
+          var registerSw = function () {
+            navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
+          };
+          if (document.readyState === "complete") {
+            registerSw();
+          } else {
+            window.addEventListener("load", registerSw, { once: true });
+          }
+        }
+      })();
+    </script>
 
     <!-- Sitemaps — auto-discovered by Googlebot, Bingbot, and other crawlers -->
     <link
@@ -442,11 +472,13 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     <meta
       name="robots"
       content={
-        typeof noIndex === "string"
-          ? noIndex
-          : noIndex
-            ? "noindex, nofollow"
-            : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        Astro.url?.hostname?.endsWith("pages.dev")
+          ? "noindex, nofollow"
+          : typeof noIndex === "string"
+            ? noIndex
+            : noIndex
+              ? "noindex, nofollow"
+              : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
       }
     />
     <!-- Enforce noindex on Cloudflare Pages (*.pages.dev) preview domains -->

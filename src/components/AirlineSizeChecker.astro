@@ -1,0 +1,533 @@
+---
+/**
+ * AirlineSizeChecker.astro
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Interactive Carry-On Size & Weight Checker across 9 major global airlines
+ * (Delta, United, American Airlines, Ryanair, Lufthansa, Air France, Emirates,
+ * IndiGo, Air India) with instant Fits Carry-On / Gate-Check Risk verdict plus
+ * personal item and lithium power bank rules.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+import { Plane, Ruler, Scale, BatteryCharging, Briefcase, CheckCircle2, AlertTriangle, XCircle, ArrowRight } from "@lucide/astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
+
+interface Props {
+  variant?: "hub" | "homepage";
+  lang?: Lang;
+}
+
+const { variant = "hub", lang: langProp } = Astro.props;
+const lang: Lang = langProp ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+interface CarrierSpec {
+  slug: string;
+  name: string;
+  carryOnCm: [number, number, number];
+  carryOnDisplay: string;
+  weightKg: number | null;
+  weightDisplay: string;
+  underSeatCm?: [number, number, number];
+  linearMaxCm?: number;
+  personalItem: string;
+  powerBankRule: string;
+  gateNote: string;
+}
+
+const CARRIERS: CarrierSpec[] = [
+  {
+    slug: "delta",
+    name: "Delta Air Lines",
+    carryOnCm: [56, 35, 23],
+    carryOnDisplay: "22 × 14 × 9 in (56 × 35 × 23 cm)",
+    weightKg: null,
+    weightDisplay: "No fixed US limit (7–10 kg select Asia routes)",
+    personalItem: "1 personal item fitting under the seat in front of you (purse, laptop bag).",
+    powerBankRule: "Carry-on only (≤100Wh free; up to two 101–160Wh units with gate approval). Banned in checked bags.",
+    gateNote: "Delta fits standard US 22×14×9 in overhead bins; wheels and handles count in dimensions."
+  },
+  {
+    slug: "united",
+    name: "United Airlines",
+    carryOnCm: [56, 35, 23],
+    carryOnDisplay: "22 × 14 × 9 in (56 × 35 × 23 cm)",
+    weightKg: null,
+    weightDisplay: "No fixed weight limit (must lift unassisted)",
+    personalItem: "17 × 10 × 9 in (43 × 25 × 22 cm) — Basic Economy gets personal item only on US routes.",
+    powerBankRule: "Carry-on only (≤100Wh standard). Spare lithium batteries and vapes strictly prohibited in checked hold.",
+    gateNote: "Basic Economy tickets on domestic flights allow only a personal item under the seat unless MileagePlus/Star Gold."
+  },
+  {
+    slug: "american",
+    name: "American Airlines",
+    carryOnCm: [56, 35, 23],
+    carryOnDisplay: "22 × 14 × 9 in (56 × 35 × 23 cm)",
+    weightKg: null,
+    weightDisplay: "No fixed weight limit (10 kg / 22 lbs regional note)",
+    personalItem: "18 × 14 × 8 in (45 × 35 × 20 cm) fitting completely under seat.",
+    powerBankRule: "Carry-on only (≤100Wh). Keep loose batteries and smart-bag batteries inside cabin baggage.",
+    gateNote: "American strictly checks wheel handles in airport sizers at crowded boarding gates."
+  },
+  {
+    slug: "ryanair",
+    name: "Ryanair",
+    carryOnCm: [55, 40, 20],
+    underSeatCm: [40, 25, 20],
+    carryOnDisplay: "40 × 20 × 25 cm free bag · 55 × 40 × 20 cm Priority",
+    weightKg: 10,
+    weightDisplay: "10 kg (22 lbs) for Priority cabin bag",
+    personalItem: "40 × 20 × 25 cm FREE small bag must fit under seat; larger 55×40×20 cm requires Priority upgrade.",
+    powerBankRule: "Carry-on only (≤100Wh). Power banks banned in checked luggage; remove non-fixed smart batteries.",
+    gateNote: "Ryanair uses metal gate sizers for EVERY boarding group — exceeding 40×20×25 cm without Priority incurs steep gate fees."
+  },
+  {
+    slug: "lufthansa",
+    name: "Lufthansa",
+    carryOnCm: [55, 40, 23],
+    carryOnDisplay: "55 × 40 × 23 cm (21.6 × 15.7 × 9 in)",
+    weightKg: 8,
+    weightDisplay: "8 kg (17.6 lbs) max",
+    personalItem: "40 × 30 × 10 cm (laptop sleeve, small handbag, or briefcase).",
+    powerBankRule: "Carry-on only (≤100Wh, max 2 personal power banks per passenger under ICAO/IATA limits).",
+    gateNote: "Frankfurt (FRA) and Munich (MUC) hubs weigh Economy cabin rollers regularly before boarding."
+  },
+  {
+    slug: "air-france",
+    name: "Air France",
+    carryOnCm: [55, 35, 25],
+    carryOnDisplay: "55 × 35 × 25 cm (21.6 × 13.7 × 9.8 in)",
+    weightKg: 12,
+    weightDisplay: "12 kg (26.4 lbs) combined cabin + personal item",
+    personalItem: "40 × 30 × 15 cm — note Air France counts both bag weights toward the 12 kg total.",
+    powerBankRule: "Carry-on only (≤100Wh standard; max two 100–160Wh spares with airline approval). Never checked.",
+    gateNote: "Both your roller bag and backpack are weighed together at CDG/ORY if checked at the counter."
+  },
+  {
+    slug: "emirates",
+    name: "Emirates",
+    carryOnCm: [55, 38, 20],
+    carryOnDisplay: "55 × 38 × 20 cm (22 × 15 × 8 in)",
+    weightKg: 7,
+    weightDisplay: "7 kg (15.4 lbs) Economy limit",
+    personalItem: "Economy fares get 1 cabin piece total (max 7 kg) — no separate extra backpack unless Business/First.",
+    powerBankRule: "Carry-on only (≤100Wh). Never check power banks; keep easily accessible under seat/cabin.",
+    gateNote: "Economy carry-on bags exceeding 7 kg at Dubai (DXB) are commonly gate-checked into the hold."
+  },
+  {
+    slug: "indigo",
+    name: "IndiGo",
+    carryOnCm: [55, 35, 25],
+    linearMaxCm: 115,
+    carryOnDisplay: "55 × 35 × 25 cm (sum ≤ 115 cm / 45 in)",
+    weightKg: 7,
+    weightDisplay: "7 kg cabin bag (+ 1 personal item ≤ 3 kg)",
+    personalItem: "40 × 30 × 15 cm laptop bag or ladies purse up to 3 kg (total L+W+H within carrier limit).",
+    powerBankRule: "Indian BCAS rules: Power banks, spare lithium cells & e-cigarettes strictly carry-on only (≤100Wh). Prohibited in checked hold.",
+    gateNote: "IndiGo enforces the 1-piece 7 kg cabin tag plus 1 small personal item (≤3 kg) on Indian domestic and international routes."
+  },
+  {
+    slug: "air-india",
+    name: "Air India",
+    carryOnCm: [55, 40, 20],
+    linearMaxCm: 115,
+    carryOnDisplay: "55 × 40 × 20 cm (21.6 × 15.7 × 7.8 in)",
+    weightKg: 7,
+    weightDisplay: "7 kg Economy (10 kg Premium Economy / Business)",
+    personalItem: "40 × 30 × 15 cm up to 3 kg fitting under seat.",
+    powerBankRule: "BCAS / IATA rules: Power banks and spare lithium batteries carry-on only (≤100Wh). Banned in checked bags.",
+    gateNote: "Strict 7 kg Economy hand-baggage cap across flights from Delhi/Mumbai and international routes."
+  }
+];
+---
+
+<section
+  data-bop-airline-checker
+  data-airlines-base={translatePath("/airlines/")}
+  class="bg-canvas border border-hairline rounded-2xl p-5 sm:p-6 shadow-xs transition-colors"
+  aria-label={t("airlineChecker.heading")}
+>
+  <script
+    type="application/json"
+    data-bop-carriers-json
+    is:inline
+    set:html={JSON.stringify(CARRIERS).replace(/</g, "\\u003c")}
+  />
+
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-hairline">
+    <div>
+      <div class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-link mb-1">
+        <Plane class="w-3.5 h-3.5" aria-hidden="true" />
+        <span>{t("airlineChecker.eyebrow")}</span>
+      </div>
+      <h2 class="text-lg sm:text-xl font-bold text-ink tracking-tight">
+        {t("airlineChecker.heading")}
+      </h2>
+      <p class="text-xs text-body mt-0.5">
+        {t("airlineChecker.subtitle")}
+      </p>
+    </div>
+
+    {variant === "homepage" && (
+      <a
+        href={translatePath("/airlines/")}
+        class="inline-flex items-center gap-1 text-xs font-semibold text-link hover:underline whitespace-nowrap self-start sm:self-center"
+      >
+        <span>{t("airlineChecker.viewAllLink")}</span>
+        <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+      </a>
+    )}
+  </div>
+
+  <!-- Quick Select Carrier Pills -->
+  <div class="flex flex-wrap gap-1.5 mb-5" role="group" aria-label={t("airlineChecker.selectCarrier")}>
+    {CARRIERS.map((carrier, idx) => (
+      <button
+        type="button"
+        data-carrier-pill={carrier.slug}
+        class:list={[
+          "px-2.5 py-1 text-xs font-semibold rounded-full border transition-all cursor-pointer",
+          idx === 0
+            ? "bg-primary text-on-primary border-primary shadow-2xs"
+            : "bg-canvas-soft text-ink border-hairline hover:border-link"
+        ]}
+      >
+        {carrier.name}
+      </button>
+    ))}
+  </div>
+
+  <!-- Selector + Optional Bag Dimensions & Weight Inputs -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+    <div class="lg:col-span-4">
+      <label class="block text-[11px] font-mono font-semibold uppercase tracking-wider text-mute mb-1.5">
+        {t("airlineChecker.selectCarrier")}
+      </label>
+      <select
+        data-bop-carrier-select
+        class="w-full h-10 px-3 bg-canvas border border-hairline-strong rounded-lg text-xs sm:text-sm font-semibold text-ink outline-none focus:border-link cursor-pointer"
+      >
+        {CARRIERS.map((c) => (
+          <option value={c.slug}>{c.name}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-mute inline-flex items-center gap-1">
+          <Ruler class="w-3 h-3 text-link" aria-hidden="true" />
+          {t("airlineChecker.dimLabel")}
+        </span>
+        <select
+          data-bop-dim-unit
+          aria-label={t("airlineChecker.dimUnit")}
+          class="text-[11px] font-mono bg-canvas-soft border border-hairline rounded px-1.5 py-0.5 text-ink outline-none cursor-pointer"
+        >
+          <option value="cm">cm</option>
+          <option value="in">in</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <input
+          type="number"
+          min="1"
+          step="0.5"
+          data-bop-dim="l"
+          placeholder="L (55)"
+          aria-label="Bag length"
+          class="w-full h-10 px-2.5 bg-canvas border border-hairline rounded-lg text-xs sm:text-sm text-ink outline-none focus:border-link"
+        />
+        <input
+          type="number"
+          min="1"
+          step="0.5"
+          data-bop-dim="w"
+          placeholder="W (35)"
+          aria-label="Bag width"
+          class="w-full h-10 px-2.5 bg-canvas border border-hairline rounded-lg text-xs sm:text-sm text-ink outline-none focus:border-link"
+        />
+        <input
+          type="number"
+          min="1"
+          step="0.5"
+          data-bop-dim="h"
+          placeholder="D (22)"
+          aria-label="Bag depth"
+          class="w-full h-10 px-2.5 bg-canvas border border-hairline rounded-lg text-xs sm:text-sm text-ink outline-none focus:border-link"
+        />
+      </div>
+    </div>
+
+    <div class="lg:col-span-3">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-mute inline-flex items-center gap-1">
+          <Scale class="w-3 h-3 text-link" aria-hidden="true" />
+          {t("airlineChecker.weightLabel")}
+        </span>
+        <select
+          data-bop-weight-unit
+          aria-label={t("airlineChecker.weightUnit")}
+          class="text-[11px] font-mono bg-canvas-soft border border-hairline rounded px-1.5 py-0.5 text-ink outline-none cursor-pointer"
+        >
+          <option value="kg">kg</option>
+          <option value="lb">lb</option>
+        </select>
+      </div>
+      <input
+        type="number"
+        min="0.5"
+        step="0.5"
+        data-bop-weight-input
+        placeholder="Optional (e.g. 7)"
+        aria-label="Bag weight"
+        class="w-full h-10 px-3 bg-canvas border border-hairline rounded-lg text-xs sm:text-sm text-ink outline-none focus:border-link"
+      />
+    </div>
+  </div>
+
+  <!-- Live Verdict & Carrier Rules Breakdown -->
+  <div data-bop-checker-result class="rounded-xl border border-hairline bg-canvas-soft p-4 sm:p-5 transition-colors">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-hairline">
+      <div class="flex items-center gap-2.5">
+        <span data-bop-verdict-badge class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-mono font-bold bg-link-bg-soft text-link-deep border-link/25">
+          {CARRIERS[0].name} Allowance
+        </span>
+        <span data-bop-verdict-summary class="text-xs sm:text-sm font-semibold text-ink">
+          Enter dimensions or weight above to test your bag — or review carrier limits below.
+        </span>
+      </div>
+      <a
+        data-bop-carrier-anchor
+        href={`${translatePath("/airlines/")}#delta`}
+        class="text-[11px] font-mono font-semibold text-link hover:underline whitespace-nowrap"
+      >
+        Full policy &rarr;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="p-3 rounded-lg bg-canvas border border-hairline">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-mute block mb-1">
+          {t("airlineChecker.cabinLimitCard")}
+        </span>
+        <p data-bop-res-dims class="font-semibold text-ink">{CARRIERS[0].carryOnDisplay}</p>
+        <p data-bop-res-weight class="text-body mt-1">{CARRIERS[0].weightDisplay}</p>
+      </div>
+
+      <div class="p-3 rounded-lg bg-canvas border border-hairline">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-mute flex items-center gap-1 mb-1">
+          <Briefcase class="w-3 h-3 text-link" aria-hidden="true" />
+          {t("airlineChecker.personalItemCard")}
+        </span>
+        <p data-bop-res-personal class="text-body leading-relaxed">{CARRIERS[0].personalItem}</p>
+      </div>
+
+      <div class="p-3 rounded-lg bg-canvas border border-hairline">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-mute flex items-center gap-1 mb-1">
+          <BatteryCharging class="w-3 h-3 text-link" aria-hidden="true" />
+          {t("airlineChecker.powerBankCard")}
+        </span>
+        <p data-bop-res-battery class="text-body leading-relaxed">{CARRIERS[0].powerBankRule}</p>
+      </div>
+    </div>
+
+    <p data-bop-res-note class="mt-3 text-[11px] text-mute leading-relaxed">
+      {CARRIERS[0].gateNote}
+    </p>
+  </div>
+</section>
+
+<script>
+  interface CarrierSpec {
+    slug: string;
+    name: string;
+    carryOnCm: [number, number, number];
+    carryOnDisplay: string;
+    weightKg: number | null;
+    weightDisplay: string;
+    underSeatCm?: [number, number, number];
+    linearMaxCm?: number;
+    personalItem: string;
+    powerBankRule: string;
+    gateNote: string;
+  }
+
+  function initAirlineSizeCheckers(): void {
+    document.querySelectorAll<HTMLElement>("[data-bop-airline-checker]").forEach((root) => {
+      if (root.dataset.bopBound === "true") return;
+      root.dataset.bopBound = "true";
+
+      const jsonEl = root.querySelector<HTMLScriptElement>("[data-bop-carriers-json]");
+      let carriers: CarrierSpec[] = [];
+      try {
+        carriers = JSON.parse(jsonEl?.textContent || "[]");
+      } catch {
+        return;
+      }
+      if (carriers.length === 0) return;
+
+      const airlinesBase = root.getAttribute("data-airlines-base") || "/airlines/";
+      const selectEl = root.querySelector<HTMLSelectElement>("[data-bop-carrier-select]");
+      const pills = root.querySelectorAll<HTMLButtonElement>("[data-carrier-pill]");
+      const dimUnitEl = root.querySelector<HTMLSelectElement>("[data-bop-dim-unit]");
+      const dimLEl = root.querySelector<HTMLInputElement>('[data-bop-dim="l"]');
+      const dimWEl = root.querySelector<HTMLInputElement>('[data-bop-dim="w"]');
+      const dimHEl = root.querySelector<HTMLInputElement>('[data-bop-dim="h"]');
+      const weightUnitEl = root.querySelector<HTMLSelectElement>("[data-bop-weight-unit]");
+      const weightInputEl = root.querySelector<HTMLInputElement>("[data-bop-weight-input]");
+
+      const badgeEl = root.querySelector<HTMLElement>("[data-bop-verdict-badge]");
+      const summaryEl = root.querySelector<HTMLElement>("[data-bop-verdict-summary]");
+      const anchorEl = root.querySelector<HTMLAnchorElement>("[data-bop-carrier-anchor]");
+      const dimsResEl = root.querySelector<HTMLElement>("[data-bop-res-dims]");
+      const weightResEl = root.querySelector<HTMLElement>("[data-bop-res-weight]");
+      const personalResEl = root.querySelector<HTMLElement>("[data-bop-res-personal]");
+      const batteryResEl = root.querySelector<HTMLElement>("[data-bop-res-battery]");
+      const noteResEl = root.querySelector<HTMLElement>("[data-bop-res-note]");
+
+      function setDimPlaceholders() {
+        const isIn = dimUnitEl?.value === "in";
+        if (dimLEl) dimLEl.placeholder = isIn ? "L (22)" : "L (55)";
+        if (dimWEl) dimWEl.placeholder = isIn ? "W (14)" : "W (35)";
+        if (dimHEl) dimHEl.placeholder = isIn ? "D (9)" : "D (22)";
+      }
+
+      function evaluate() {
+        const slug = selectEl?.value || carriers[0].slug;
+        const spec = carriers.find((c) => c.slug === slug) || carriers[0];
+
+        pills.forEach((btn) => {
+          const active = btn.getAttribute("data-carrier-pill") === spec.slug;
+          btn.className = active
+            ? "px-2.5 py-1 text-xs font-semibold rounded-full border transition-all cursor-pointer bg-primary text-on-primary border-primary shadow-2xs"
+            : "px-2.5 py-1 text-xs font-semibold rounded-full border transition-all cursor-pointer bg-canvas-soft text-ink border-hairline hover:border-link";
+        });
+
+        if (anchorEl) anchorEl.href = `${airlinesBase}#${spec.slug}`;
+        if (dimsResEl) dimsResEl.textContent = spec.carryOnDisplay;
+        if (weightResEl) weightResEl.textContent = spec.weightDisplay;
+        if (personalResEl) personalResEl.textContent = spec.personalItem;
+        if (batteryResEl) batteryResEl.textContent = spec.powerBankRule;
+        if (noteResEl) noteResEl.textContent = spec.gateNote;
+
+        const dimMult = dimUnitEl?.value === "in" ? 2.54 : 1;
+        const weightMult = weightUnitEl?.value === "lb" ? 0.453592 : 1;
+
+        const rawDims = [dimLEl?.value, dimWEl?.value, dimHEl?.value]
+          .map((v) => parseFloat(v || ""))
+          .filter((n) => Number.isFinite(n) && n > 0);
+        const rawWeight = parseFloat(weightInputEl?.value || "");
+        const hasWeightInput = Number.isFinite(rawWeight) && rawWeight > 0;
+        const userWeightKg = hasWeightInput ? rawWeight * weightMult : null;
+
+        let verdictTone = "neutral"; // neutral | fit | warn | risk
+        let badgeLabel = `${spec.name} Allowance`;
+        let summaryMsg = "Enter bag dimensions or weight above to test carry-on compliance.";
+
+        if (rawDims.length > 0 || userWeightKg !== null) {
+          const reasons: string[] = [];
+          let risk = false;
+          let warn = false;
+
+          if (rawDims.length === 3) {
+            const userSorted = rawDims.map((n) => n * dimMult).sort((a, b) => b - a);
+            const limitSorted = [...spec.carryOnCm].sort((a, b) => b - a);
+            const overAxes = userSorted.some((val, idx) => val > limitSorted[idx] + 0.2);
+            const tightAxes = !overAxes && userSorted.some((val, idx) => limitSorted[idx] - val < 1.0);
+            const userLinear = userSorted[0] + userSorted[1] + userSorted[2];
+
+            if (overAxes) {
+              risk = true;
+              reasons.push(
+                `Exceeds ${spec.name} max (${userSorted.map((x) => Math.round(x)).join("×")} cm vs ${limitSorted.join("×")} cm).`
+              );
+            } else if (spec.linearMaxCm && userLinear > spec.linearMaxCm + 0.5) {
+              risk = true;
+              reasons.push(`Total linear size ${Math.round(userLinear)} cm exceeds ${spec.linearMaxCm} cm limit.`);
+            } else if (spec.underSeatCm) {
+              const freeSorted = [...spec.underSeatCm].sort((a, b) => b - a);
+              if (userSorted.some((val, idx) => val > freeSorted[idx] + 0.2)) {
+                warn = true;
+                reasons.push("Too large for Ryanair FREE under-seat bag (40×25×20 cm) — requires Priority ticket.");
+              }
+            } else if (tightAxes) {
+              warn = true;
+              reasons.push("Within 1 cm of sizer limit — avoid bulky front pockets.");
+            }
+          } else if (rawDims.length > 0) {
+            warn = true;
+            reasons.push("Enter all 3 dimensions (L × W × D) for full sizer verification.");
+          }
+
+          if (userWeightKg !== null && spec.weightKg !== null) {
+            if (userWeightKg > spec.weightKg + 0.1) {
+              risk = true;
+              const diffKg = (userWeightKg - spec.weightKg).toFixed(1);
+              reasons.push(`Weight ${userWeightKg.toFixed(1)} kg exceeds ${spec.weightKg} kg limit by ${diffKg} kg.`);
+            } else if (spec.weightKg - userWeightKg <= 0.5) {
+              warn = true;
+              reasons.push(`Within 0.5 kg of ${spec.weightKg} kg cabin weight limit.`);
+            }
+          }
+
+          if (risk) {
+            verdictTone = "risk";
+            badgeLabel = "Gate-Check Risk";
+            summaryMsg = reasons.join(" ");
+          } else if (warn) {
+            verdictTone = "warn";
+            badgeLabel = rawDims.length > 0 && rawDims.length < 3 ? "Needs Full Dimensions" : "Fits Carry-On (Tight / Priority)";
+            summaryMsg = reasons.join(" ");
+          } else {
+            verdictTone = "fit";
+            badgeLabel = "Fits Carry-On";
+            summaryMsg = `Compliant with ${spec.name} cabin limits${spec.weightKg === null && userWeightKg !== null ? " (no fixed US domestic cabin weight cap)" : ""}.`;
+          }
+        }
+
+        if (badgeEl) {
+          const toneMap: Record<string, string> = {
+            neutral: "bg-link-bg-soft text-link-deep border-link/25",
+            fit: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+            warn: "bg-warning-soft text-warning-deep border-warning/30",
+            risk: "bg-error-soft text-error-deep border-error/30",
+          };
+          badgeEl.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-mono font-bold ${toneMap[verdictTone]}`;
+          badgeEl.textContent = badgeLabel;
+        }
+        if (summaryEl) summaryEl.textContent = summaryMsg;
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slug = btn.getAttribute("data-carrier-pill");
+          if (slug && selectEl) {
+            selectEl.value = slug;
+            evaluate();
+          }
+        });
+      });
+
+      selectEl?.addEventListener("change", evaluate);
+      dimUnitEl?.addEventListener("change", () => {
+        setDimPlaceholders();
+        evaluate();
+      });
+      weightUnitEl?.addEventListener("change", evaluate);
+      [dimLEl, dimWEl, dimHEl, weightInputEl].forEach((inp) => {
+        inp?.addEventListener("input", evaluate);
+      });
+
+      setDimPlaceholders();
+      evaluate();
+    });
+  }
+
+  initAirlineSizeCheckers();
+  if (!(window as any).__bopAirlineCheckerBound) {
+    (window as any).__bopAirlineCheckerBound = true;
+    document.addEventListener("astro:page-load", initAirlineSizeCheckers);
+  }
+</script>

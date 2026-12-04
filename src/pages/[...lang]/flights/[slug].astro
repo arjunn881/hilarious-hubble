@@ -1,0 +1,992 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
+import { useTranslations, useTranslatedPath, getCanonicalUrl, type Lang } from "../../../i18n/utils";
+import { flightsI18n } from "../../../i18n/flights";
+import {
+  FLIGHT_AIRLINES_PSEO,
+  FLIGHT_DESTINATIONS_PSEO,
+  PSEO_UI,
+  type FlightAirlinePseo,
+  type FlightDestinationPseo,
+} from "../../../data/flightProgrammatic";
+import { getKiwiAffiliateUrl, buildAffiliateUrl } from "../../../utils/getContextualAffiliates";
+import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX, HOTEL_PARTNERS } from "../../../components/monetization/AffiliateConfig";
+import TopFlightSearchBar from "../../../components/TopFlightSearchBar.astro";
+import DestinationEssentials from "../../../components/DestinationEssentials.astro";
+import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
+import {
+  Plane,
+  Compass,
+  Shield,
+  Wifi,
+  Luggage,
+  Car,
+  BadgeCheck,
+  MapPin,
+  CheckCircle2,
+  Zap,
+  Globe,
+  Sparkles,
+  Building2,
+} from "@lucide/astro";
+
+type PseoProps =
+  | { kind: "airline"; airline: FlightAirlinePseo; destination?: undefined }
+  | { kind: "destination"; destination: FlightDestinationPseo; airline?: undefined };
+
+export function getStaticPaths() {
+  return langParams.flatMap((lp) => {
+    const airlineRoutes = FLIGHT_AIRLINES_PSEO.map((airline) => ({
+      params: { lang: lp.lang, slug: `${airline.slug}-baggage-and-tickets` },
+      props: { kind: "airline" as const, airline },
+    }));
+    const destinationRoutes = FLIGHT_DESTINATIONS_PSEO.map((destination) => ({
+      params: { lang: lp.lang, slug: `cheap-flights-to-${destination.slug}` },
+      props: { kind: "destination" as const, destination },
+    }));
+    return [...airlineRoutes, ...destinationRoutes];
+  });
+}
+
+const lang: Lang = resolveLang(Astro.params.lang);
+const slug = Astro.params.slug || "";
+const props = Astro.props as PseoProps;
+
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const f = flightsI18n[lang] || flightsI18n.en;
+const ui = PSEO_UI[lang] || PSEO_UI.en;
+const meta = localeMeta[lang];
+
+const YEAR = "2026";
+const currentUrl = getCanonicalUrl(`/flights/${slug}/`, lang);
+const flightsHubUrl = getCanonicalUrl("/flights/", lang);
+const homeUrl = getCanonicalUrl("/", lang);
+
+function formatTpl(tpl: string, vars: Record<string, string>): string {
+  return tpl.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, k) => vars[k] ?? "");
+}
+
+const isAirline = props.kind === "airline";
+const airline = props.airline;
+const destination = props.destination;
+
+const localizedCity = destination ? (destination.cityNames[lang] || destination.city) : "";
+
+const shortWeight = airline ? airline.weightLimit.split(/[;(]/)[0].trim() : "";
+
+const pageTitle = isAirline && airline
+  ? formatTpl(ui.airlineTitleTpl, { airline: airline.name, year: YEAR })
+  : destination
+  ? formatTpl(ui.destTitleTpl, { city: localizedCity, year: YEAR })
+  : f.metaTitle;
+
+const pageDescription = isAirline && airline
+  ? formatTpl(ui.airlineDescTpl, {
+      airline: airline.name,
+      dimCm: airline.carryOnCm,
+      weight: shortWeight,
+      year: YEAR,
+    })
+  : destination
+  ? formatTpl(ui.destDescTpl, {
+      city: localizedCity,
+      codes: destination.airportCodes,
+      country: destination.countryName,
+      year: YEAR,
+    })
+  : f.metaDescription;
+
+const pageH1 = isAirline && airline
+  ? formatTpl(ui.airlineH1Tpl, { airline: airline.name, year: YEAR })
+  : destination
+  ? formatTpl(ui.destH1Tpl, {
+      city: localizedCity,
+      codes: destination.airportCodes,
+      year: YEAR,
+    })
+  : f.h1;
+
+const pageIntro = isAirline && airline
+  ? formatTpl(ui.airlineIntroTpl, { airline: airline.name, code: airline.code })
+  : destination
+  ? formatTpl(ui.destIntroTpl, {
+      city: localizedCity,
+      agency: destination.customsAgency,
+    })
+  : f.intro;
+
+const pageKeywords = isAirline && airline
+  ? `${airline.name} baggage rules, ${airline.name} carry on size, ${airline.name} cheap flights, ${airline.code} baggage allowance 2026`
+  : destination
+  ? `cheap flights to ${localizedCity}, ${destination.city} airport baggage rules, ${destination.airportCodes} customs alerts, ${destination.countryName} entry rules`
+  : f.keywords;
+
+const defaultDestinationHint = isAirline && airline
+  ? airline.defaultSearchHint
+  : destination
+  ? `${destination.city} (${destination.airportCodes.split(" ")[0]})`
+  : "";
+
+const PARTNER_SLOT_LABELS: Record<
+  Lang,
+  {
+    airlineBadge: string;
+    destBadge: string;
+    faqSub: string;
+    relatedAirlinesHeading: string;
+    relatedDestHeading: string;
+    partnerToolsHeading: string;
+    countryRulesBtn: string;
+  }
+> = {
+  en: {
+    airlineBadge: "2026 Airline Carry-On & Fare Guide",
+    destBadge: "2026 Destination Fare & Customs Guide",
+    faqSub: "Verified against airline gate sizers and 2026 aviation safety directives.",
+    relatedAirlinesHeading: "Other Carrier Baggage & Ticket Guides",
+    relatedDestHeading: "Explore Top Flight Destinations",
+    partnerToolsHeading: "Book Smarter & Prepare for Departure",
+    countryRulesBtn: "Check country entry rules",
+  },
+  es: {
+    airlineBadge: "Guía 2026 de Equipaje y Tarifas",
+    destBadge: "Guía 2026 de Vuelos y Aduanas",
+    faqSub: "Verificado con las medidas en puerta de embarque y normativa 2026.",
+    relatedAirlinesHeading: "Otras Aerolíneas y Reglas de Cabina",
+    relatedDestHeading: "Explorar Otros Destinos Populares",
+    partnerToolsHeading: "Reserva con Ventaja y Prepara tu Llegada",
+    countryRulesBtn: "Ver reglas de entrada al país",
+  },
+  ja: {
+    airlineBadge: "2026年版 航空会社別・手荷物と航空券ガイド",
+    destBadge: "2026年版 目的地別・格安航空券と税関ガイド",
+    faqSub: "最新の搭乗口サイズ規定および2026年保安基準に基づく確認済み情報。",
+    relatedAirlinesHeading: "他の航空会社の手荷物・航空券ガイド",
+    relatedDestHeading: "人気の渡航先ガイドを見る",
+    partnerToolsHeading: "出発・到着前後に便利な旅行ツール",
+    countryRulesBtn: "国別の持ち込み禁止規定を確認",
+  },
+  fr: {
+    airlineBadge: "Guide 2026 Bagages Cabine & Billets",
+    destBadge: "Guide 2026 Vols & Douanes à l'Arrivée",
+    faqSub: "Vérifié selon les gabarits d'embarquement et directives aériennes 2026.",
+    relatedAirlinesHeading: "Autres Compagnies & Règles Cabine",
+    relatedDestHeading: "Autres Destinations Populaires",
+    partnerToolsHeading: "Réserver Malin & Préparer l'Arrivée",
+    countryRulesBtn: "Voir les règles du pays",
+  },
+  de: {
+    airlineBadge: "2026 Kabinengepäck- & Tarif-Guide",
+    destBadge: "2026 Flugpreis- & Zoll-Guide",
+    faqSub: "Abgeglichen mit Gate-Sizers und den Sicherheitsvorschriften 2026.",
+    relatedAirlinesHeading: "Weitere Airline-Gepäck- & Ticket-Guides",
+    relatedDestHeading: "Beliebte Reiseziele entdecken",
+    partnerToolsHeading: "Günstiger buchen & Ankunft vorbereiten",
+    countryRulesBtn: "Einreise- & Zollregeln prüfen",
+  },
+  pt: {
+    airlineBadge: "Guia 2026 de Bagagem e Passagens",
+    destBadge: "Guia 2026 de Voos e Alfândega",
+    faqSub: "Atualizado conforme gabaritos de embarque e regras internacionais 2026.",
+    relatedAirlinesHeading: "Outras Companhias e Guias de Bagagem",
+    relatedDestHeading: "Explorar Outros Destinos Populares",
+    partnerToolsHeading: "Reserve Melhor e Prepare a Chegada",
+    countryRulesBtn: "Ver regras do país",
+  },
+  ko: {
+    airlineBadge: "2026 항공사별 기내 수하물 · 항공권 가이드",
+    destBadge: "2026 목적지별 항공권 · 세관 규정 안내",
+    faqSub: "탑승구 규격 측정 기준 및 2026년 최신 항공 보안 규정을 반영했습니다.",
+    relatedAirlinesHeading: "다른 항공사 수하물 & 특가 가이드",
+    relatedDestHeading: "인기 여행지 항공권 가이드",
+    partnerToolsHeading: "출발·도착을 위한 필수 여행 도구",
+    countryRulesBtn: "국가별 반입 규정 확인",
+  },
+  it: {
+    airlineBadge: "Guida 2026 Bagaglio a Mano & Tariffe",
+    destBadge: "Guida 2026 Voli & Dogana all'Arrivo",
+    faqSub: "Verificato rispetto ai misuratori al gate e alle norme di sicurezza 2026.",
+    relatedAirlinesHeading: "Altre Compagnie & Regole Bagaglio",
+    relatedDestHeading: "Altre Destinazioni Principali",
+    partnerToolsHeading: "Prenota Meglio e Prepara l'Arrivo",
+    countryRulesBtn: "Vedi regole doganali del paese",
+  },
+};
+
+const labels = PARTNER_SLOT_LABELS[lang] || PARTNER_SLOT_LABELS.en;
+
+function buildLocalizedFaqs(): Array<{ q: string; a: string }> {
+  if (isAirline && airline) {
+    const map: Record<Lang, Array<{ q: string; a: string }>> = {
+      en: [
+        {
+          q: `What are ${airline.name}'s exact carry-on dimensions and weight limit in ${YEAR}?`,
+          a: `${airline.name} (${airline.code}) allows overhead cabin bags measuring up to ${airline.carryOnCm} (${airline.carryOnIn}). Weight allowance: ${airline.weightLimit}. Under-seat personal item limit: ${airline.personalItem}.`,
+        },
+        {
+          q: `Does ${airline.name} Basic Economy allow an overhead carry-on bag?`,
+          a: airline.basicEconomyNote,
+        },
+        {
+          q: `Can I pack power banks and liquids in ${airline.name} carry-on luggage?`,
+          a: `${airline.batteryRule} Liquids: ${airline.liquidRule}`,
+        },
+      ],
+      es: [
+        {
+          q: `¿Cuáles son las medidas y peso del equipaje de mano en ${airline.name} en ${YEAR}?`,
+          a: `${airline.name} (${airline.code}) permite maleta en cabina de hasta ${airline.carryOnCm} (${airline.carryOnIn}). Límite de peso: ${airline.weightLimit}. Artículo personal bajo el asiento: ${airline.personalItem}.`,
+        },
+        {
+          q: `¿La tarifa básica de ${airline.name} incluye equipaje en el compartimento superior?`,
+          a: airline.basicEconomyNote,
+        },
+        {
+          q: `¿Cómo llevar power banks y líquidos en vuelos de ${airline.name}?`,
+          a: `${airline.batteryRule} Líquidos: ${airline.liquidRule}`,
+        },
+      ],
+      ja: [
+        {
+          q: `${YEAR}年現在、${airline.name}（${airline.code}）の機内持ち込み手荷物サイズと重量は？`,
+          a: `頭上収納棚のサイズは ${airline.carryOnCm}（${airline.carryOnIn}）、重量規定は「${airline.weightLimit}」です。座席下の身の回り品は ${airline.personalItem} となります。`,
+        },
+        {
+          q: `${airline.name}の最安・ベーシック運賃には機内持ち込みバッグが含まれますか？`,
+          a: airline.basicEconomyNote,
+        },
+        {
+          q: `${airline.name}でのモバイルバッテリーと液体物の持ち込みルールは？`,
+          a: `${airline.batteryRule} 液体物規定：${airline.liquidRule}`,
+        },
+      ],
+      fr: [
+        {
+          q: `Quelles sont les dimensions et le poids du bagage cabine chez ${airline.name} en ${YEAR} ?`,
+          a: `${airline.name} (${airline.code}) autorise un bagage cabine jusqu'à ${airline.carryOnCm} (${airline.carryOnIn}). Poids : ${airline.weightLimit}. Accessoire sous le siège : ${airline.personalItem}.`,
+        },
+        {
+          q: `Le tarif Basic chez ${airline.name} inclut-il un bagage cabine en coffre ?`,
+          a: airline.basicEconomyNote,
+        },
+        {
+          q: `Comment transporter batteries externes et liquides sur ${airline.name} ?`,
+          a: `${airline.batteryRule} Liquides : ${airline.liquidRule}`,
+        },
+      ],
+      de: [
+        {
+          q: `Welche Maße und Gewichtsgrenzen gelten bei ${airline.name} im Jahr ${YEAR}?`,
+          a: `${airline.name} (${airline.code}) erlaubt Handgepäck bis ${airline.carryOnCm} (${airline.carryOnIn}). Gewicht: ${airline.weightLimit}. Persönlicher Gegenstand unter dem Sitz: ${airline.personalItem}.`,
+        },
+        {
+          q: `Enthält der Basic-Tarif von ${airline.name} ein Handgepäckstück im Gepäckfach?`,
+          a: airline.basicEconomyNote,
+        },
+        {
+          q: `Welche Regeln gelten für Powerbanks und Flüssigkeiten bei ${airline.name}?`,
+          a: `${airline.batteryRule} Flüssigkeiten: ${airline.liquidRule}`,
+        },
+      ],
+      pt: [
+        {
+          q: `Quais são as dimensões e o peso da bagagem de mão na ${airline.name} em ${YEAR}?`,
+          a: `A ${airline.name} (${airline.code}) aceita mala de cabine de até ${airline.carryOnCm} (${airline.carryOnIn}). Peso: ${airline.weightLimit}. Item pessoal sob o assento: ${airline.personalItem}.`,
+        },
+        {
+          q: `A tarifa Basic da ${airline.name} inclui mala de mão no compartimento superior?`,
+          a: airline.basicEconomyNote,
+        },
+        {
+          q: `Quais as regras para power bank e líquidos na ${airline.name}?`,
+          a: `${airline.batteryRule} Líquidos: ${airline.liquidRule}`,
+        },
+      ],
+      ko: [
+        {
+          q: `${YEAR}년 ${airline.name}(${airline.code}) 기내 수하물 규격과 무게 제한은 얼마인가요?`,
+          a: `기내 선반 수하물은 최대 ${airline.carryOnCm}(${airline.carryOnIn}), 무게 기준은 ${airline.weightLimit}입니다. 좌석 밑 개인 휴대품은 ${airline.personalItem} 기준이 적용됩니다.`,
+        },
+        {
+          q: `${airline.name} 베이직(최저가) 운임에도 선반용 기내 수하물이 포함되나요?`,
+          a: airline.basicEconomyNote,
+        },
+        {
+          q: `${airline.name} 탑승 시 보조배터리와 액체류 반입 규정은 어떻게 되나요?`,
+          a: `${airline.batteryRule} 액체류: ${airline.liquidRule}`,
+        },
+      ],
+      it: [
+        {
+          q: `Quali sono dimensioni e peso del bagaglio a mano su ${airline.name} nel ${YEAR}?`,
+          a: `${airline.name} (${airline.code}) consente bagagli da cappelliera fino a ${airline.carryOnCm} (${airline.carryOnIn}). Peso: ${airline.weightLimit}. Articolo sotto il sedile: ${airline.personalItem}.`,
+        },
+        {
+          q: `La tariffa base di ${airline.name} include un bagaglio a mano in cappelliera?`,
+          a: airline.basicEconomyNote,
+        },
+        {
+          q: `Quali sono le regole su power bank e liquidi con ${airline.name}?`,
+          a: `${airline.batteryRule} Liquidi: ${airline.liquidRule}`,
+        },
+      ],
+    };
+    return map[lang] || map.en;
+  }
+
+  if (destination) {
+    const map: Record<Lang, Array<{ q: string; a: string }>> = {
+      en: [
+        {
+          q: `What airport security and customs rules apply when flying to ${localizedCity} (${destination.airportCodes})?`,
+          a: `${destination.customsAgency} checks: ${destination.customsAlert}`,
+        },
+        {
+          q: `What is the best way to get from ${localizedCity} airports into the city center?`,
+          a: destination.transitTip,
+        },
+        {
+          q: `How do travelers stay connected upon landing at ${destination.airportCodes}?`,
+          a: destination.esimReadyNote,
+        },
+      ],
+      es: [
+        {
+          q: `¿Qué reglas de seguridad y aduana aplican al volar a ${localizedCity} (${destination.airportCodes})?`,
+          a: `Controles de ${destination.customsAgency}: ${destination.customsAlert}`,
+        },
+        {
+          q: `¿Cómo ir desde el aeropuerto de ${localizedCity} hasta el centro?`,
+          a: destination.transitTip,
+        },
+        {
+          q: `¿Cómo tener internet móvil al aterrizar en ${destination.airportCodes}?`,
+          a: destination.esimReadyNote,
+        },
+      ],
+      ja: [
+        {
+          q: `${localizedCity}（${destination.airportCodes}）到着時の保安検査・税関の注意点は？`,
+          a: `${destination.customsAgency}の検査注意点：${destination.customsAlert}`,
+        },
+        {
+          q: `${localizedCity}の空港から市内中心部への便利な移動手段は？`,
+          a: destination.transitTip,
+        },
+        {
+          q: `${destination.airportCodes}到着直後からスマホのデータ通信を使うには？`,
+          a: destination.esimReadyNote,
+        },
+      ],
+      fr: [
+        {
+          q: `Quelles règles de sécurité et de douane s'appliquent en vol vers ${localizedCity} (${destination.airportCodes}) ?`,
+          a: `Contrôles ${destination.customsAgency} : ${destination.customsAlert}`,
+        },
+        {
+          q: `Comment rejoindre le centre-ville depuis les aéroports de ${localizedCity} ?`,
+          a: destination.transitTip,
+        },
+        {
+          q: `Comment obtenir de la data dès l'atterrissage à ${destination.airportCodes} ?`,
+          a: destination.esimReadyNote,
+        },
+      ],
+      de: [
+        {
+          q: `Welche Sicherheits- und Zollregeln gelten bei Flügen nach ${localizedCity} (${destination.airportCodes})?`,
+          a: `Hinweise von ${destination.customsAgency}: ${destination.customsAlert}`,
+        },
+        {
+          q: `Wie kommt man vom Flughafen ${localizedCity} am schnellsten ins Zentrum?`,
+          a: destination.transitTip,
+        },
+        {
+          q: `Wie bleibt man nach der Landung am Flughafen ${destination.airportCodes} sofort online?`,
+          a: destination.esimReadyNote,
+        },
+      ],
+      pt: [
+        {
+          q: `Quais regras de segurança e alfândega valem ao voar para ${localizedCity} (${destination.airportCodes})?`,
+          a: `Fiscalização (${destination.customsAgency}): ${destination.customsAlert}`,
+        },
+        {
+          q: `Como ir do aeroporto de ${localizedCity} até o centro da cidade?`,
+          a: destination.transitTip,
+        },
+        {
+          q: `Como garantir internet no celular ao desembarcar em ${destination.airportCodes}?`,
+          a: destination.esimReadyNote,
+        },
+      ],
+      ko: [
+        {
+          q: `${localizedCity}(${destination.airportCodes}) 입국 시 공항 보안 및 세관 주의사항은 무엇인가요?`,
+          a: `${destination.customsAgency} 안내: ${destination.customsAlert}`,
+        },
+        {
+          q: `${localizedCity} 공항에서 도심까지 어떻게 이동하는 것이 가장 편리한가요?`,
+          a: destination.transitTip,
+        },
+        {
+          q: `${destination.airportCodes} 도착 즉시 모바일 데이터를 사용하는 방법은?`,
+          a: destination.esimReadyNote,
+        },
+      ],
+      it: [
+        {
+          q: `Quali regole doganali e di sicurezza si applicano volando a ${localizedCity} (${destination.airportCodes})?`,
+          a: `Verifiche ${destination.customsAgency}: ${destination.customsAlert}`,
+        },
+        {
+          q: `Qual è il miglior collegamento tra l'aeroporto di ${localizedCity} e il centro?`,
+          a: destination.transitTip,
+        },
+        {
+          q: `Come attivare subito internet mobile all'arrivo a ${destination.airportCodes}?`,
+          a: destination.esimReadyNote,
+        },
+      ],
+    };
+    return map[lang] || map.en;
+  }
+
+  return f.faqs;
+}
+
+const faqs = buildLocalizedFaqs();
+
+// Partner tracking URLs
+const kiwiFlightUrl = buildAffiliateUrl(getKiwiAffiliateUrl(lang), {
+  slug: `pseo_${slug}`,
+  slot: "footer_card",
+  region: lang === "en" ? "NA" : lang === "ja" || lang === "ko" ? "ASIA" : "EU",
+});
+const kiwiCountryUrl = buildAffiliateUrl(KIWI_AFFILIATE_LINKS.countryToCountry, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
+const yesimOffer = AFFILIATE_MATRIX.find((o) => o.id === "yesim")!;
+const yesimUrl = buildAffiliateUrl(yesimOffer.baseUrl, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
+const klookOffer = AFFILIATE_MATRIX.find((o) => o.id === "klook")!;
+const klookUrl = buildAffiliateUrl(klookOffer.baseUrl, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
+const storageOffer = AFFILIATE_MATRIX.find((o) => o.id === "radical_storage")!;
+const storageUrl = buildAffiliateUrl(storageOffer.baseUrl, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
+const kiwitaxiOffer = AFFILIATE_MATRIX.find((o) => o.id === "kiwitaxi")!;
+const kiwitaxiUrl = buildAffiliateUrl(kiwitaxiOffer.baseUrl, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
+const airhelpOffer = AFFILIATE_MATRIX.find((o) => o.id === "airhelp")!;
+const airhelpUrl = buildAffiliateUrl(airhelpOffer.baseUrl, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
+const kiwiLastMinuteUrl = buildAffiliateUrl(KIWI_AFFILIATE_LINKS.lastMinute, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
+const tripHotelUrl = buildAffiliateUrl(HOTEL_PARTNERS.tripCom.url, {
+  slug: `pseo_${slug}_hotels`,
+  slot: "footer_card",
+  region: lang === "en" ? "NA" : lang === "ja" || lang === "ko" ? "ASIA" : "EU",
+});
+
+const crumbCurrentLabel = isAirline && airline
+  ? `${airline.name} (${airline.code})`
+  : destination
+  ? localizedCity
+  : f.crumbLabel;
+
+const breadcrumbs = [
+  { label: t("crumb.home"), href: "/" },
+  { label: f.crumbLabel, href: "/flights/" },
+  { label: crumbCurrentLabel },
+];
+
+const graphSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": currentUrl,
+      url: currentUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: meta.hreflang,
+      dateModified: "2026-12-04",
+      isPartOf: {
+        "@type": "WebSite",
+        name: "BringOnPlane",
+        url: homeUrl,
+      },
+    },
+    {
+      "@type": "FAQPage",
+      inLanguage: meta.hreflang,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
+        },
+      })),
+    },
+    {
+      "@type": "ItemList",
+      name: pageH1,
+      inLanguage: meta.hreflang,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Kiwi.com", url: kiwiFlightUrl },
+        { "@type": "ListItem", position: 2, name: "Kiwi Multi-Route", url: kiwiCountryUrl },
+        { "@type": "ListItem", position: 3, name: "Yesim eSIM", url: yesimUrl },
+        { "@type": "ListItem", position: 4, name: "Kiwitaxi", url: kiwitaxiUrl },
+        { "@type": "ListItem", position: 5, name: "Klook", url: klookUrl },
+        { "@type": "ListItem", position: 6, name: "Radical Storage", url: storageUrl },
+      ],
+    },
+  ],
+};
+
+const relatedAirlines = FLIGHT_AIRLINES_PSEO.filter((a) => !airline || a.slug !== airline.slug).slice(0, 10);
+const relatedDestinations = FLIGHT_DESTINATIONS_PSEO.filter((d) => !destination || d.slug !== destination.slug).slice(0, 10);
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  canonicalURL={currentUrl}
+  type="website"
+  lang={lang}
+  breadcrumbItems={breadcrumbs}
+  hideTopFlightSearch={true}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(graphSchema)} />
+
+  <Header slot="header" lang={lang} />
+
+  <div class="max-w-[1200px] w-full mx-auto px-4 md:px-6 py-8">
+    {/* ── Breadcrumb ── */}
+    <nav class="flex flex-wrap items-center gap-2 text-xs text-mute mb-6" aria-label={t("a11y.breadcrumb")}>
+      <a href={translatePath("/")} class="hover:text-ink transition-colors">{t("crumb.home")}</a>
+      <span>/</span>
+      <a href={translatePath("/flights/")} data-astro-reload class="hover:text-ink transition-colors">{f.crumbLabel}</a>
+      <span>/</span>
+      <span class="text-ink font-medium" aria-current="page">{crumbCurrentLabel}</span>
+    </nav>
+
+    {/* ── Hero Header + GEO Verification Signal ── */}
+    <header class="mb-6">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-xs font-semibold">
+          <Plane class="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{isAirline ? labels.airlineBadge : labels.destBadge}</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold">
+          <BadgeCheck class="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{f.geoVerifiedBadge}</span>
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-3 text-balance">
+        {pageH1}
+      </h1>
+      <p class="text-sm sm:text-base text-body max-w-3xl leading-relaxed">
+        {pageIntro}
+      </p>
+    </header>
+
+    {/* ── Kiwi / Travelpayouts Flight Search Widget (Locale + Pre-filled Destination, CLS-Safe) ── */}
+    <div class="mb-6 w-full">
+      <TopFlightSearchBar lang={lang} embedded={true} defaultDestination={defaultDestinationHint} />
+    </div>
+
+    {/* ── Manual AdSense Verdict Unit (Preserved Placement) ── */}
+    <AdSenseVerdictUnit />
+
+    {/* ── Zero-JS Geo-Contextual Destination Essentials Card ── */}
+    <div class="mb-8 w-full">
+      <DestinationEssentials
+        countrySlug={destination?.countrySlug || ""}
+        lang={lang}
+      />
+    </div>
+
+    {/* ── SPECIFIC RULES BREAKDOWN: AIRLINE vs DESTINATION ── */}
+    {isAirline && airline ? (
+      <section class="mb-12" aria-labelledby="heading-pseo-rules">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          <div class="bg-canvas border border-hairline rounded-xl p-5 shadow-xs">
+            <div class="flex items-center gap-2 text-ink font-bold text-sm mb-2">
+              <Luggage class="w-4 h-4 text-link" aria-hidden="true" />
+              <h2>{ui.airlineBagTitle}</h2>
+            </div>
+            <p class="text-base font-mono font-bold text-ink">{airline.carryOnCm}</p>
+            <p class="text-xs font-mono text-mute mb-2">{airline.carryOnIn}</p>
+            <p class="text-xs text-body leading-relaxed">{airline.weightLimit}</p>
+          </div>
+
+          <div class="bg-canvas border border-hairline rounded-xl p-5 shadow-xs">
+            <div class="flex items-center gap-2 text-ink font-bold text-sm mb-2">
+              <CheckCircle2 class="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              <h2>{ui.airlinePersonalTitle}</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-body leading-relaxed mb-3">{airline.personalItem}</p>
+            <div class="p-3 rounded-lg bg-warning-soft border border-warning/30 text-xs text-warning-deep leading-relaxed">
+              <strong class="block font-semibold mb-0.5">{ui.airlineBasicTitle}:</strong>
+              {airline.basicEconomyNote}
+            </div>
+          </div>
+
+          <div class="bg-canvas border border-hairline rounded-xl p-5 shadow-xs md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-2 text-ink font-bold text-sm mb-2">
+              <Zap class="w-4 h-4 text-amber-600" aria-hidden="true" />
+              <h2>{ui.airlineBatteryTitle}</h2>
+            </div>
+            <p class="text-xs text-body leading-relaxed mb-3">{airline.batteryRule}</p>
+            <div class="border-t border-hairline pt-3">
+              <p class="text-xs font-semibold text-ink mb-1">{ui.airlineLiquidTitle}</p>
+              <p class="text-xs text-body leading-relaxed">{airline.liquidRule}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-compare-fares-btn="true"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <Plane class="w-4 h-4" aria-hidden="true" />
+            <span>{f.compareFaresCta}</span>
+          </button>
+          <a
+            href={`${flightsHubUrl}#airline-comparison-table`}
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-canvas border border-hairline hover:border-link/40 text-xs sm:text-sm font-semibold text-ink hover:text-link-deep transition-colors"
+          >
+            {ui.compareAllAirlines} &rarr;
+          </a>
+          <a
+            href={translatePath("/checklist/")}
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-canvas border border-hairline hover:border-link/40 text-xs sm:text-sm font-semibold text-ink hover:text-link-deep transition-colors"
+          >
+            {ui.openChecklistCta} &rarr;
+          </a>
+        </div>
+      </section>
+    ) : destination ? (
+      <section class="mb-12" aria-labelledby="heading-pseo-rules">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-canvas border border-hairline rounded-xl p-5 shadow-xs">
+            <div class="flex items-center gap-2 text-ink font-bold text-sm mb-2">
+              <Shield class="w-4 h-4 text-amber-600" aria-hidden="true" />
+              <h2>{formatTpl(ui.destCustomsTitle, { city: localizedCity, agency: destination.customsAgency })}</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-body leading-relaxed mb-3">{destination.customsAlert}</p>
+            <a
+              href={translatePath("/countries/")}
+              class="inline-flex items-center text-xs font-semibold text-link hover:underline"
+            >
+              {labels.countryRulesBtn} &rarr;
+            </a>
+          </div>
+
+          <div class="bg-canvas border border-hairline rounded-xl p-5 shadow-xs">
+            <div class="flex items-center gap-2 text-ink font-bold text-sm mb-2">
+              <Car class="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              <h2>{ui.destTransitTitle}</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">{destination.transitTip}</p>
+          </div>
+
+          <div class="bg-canvas border border-hairline rounded-xl p-5 shadow-xs">
+            <div class="flex items-center gap-2 text-ink font-bold text-sm mb-2">
+              <Wifi class="w-4 h-4 text-purple-600" aria-hidden="true" />
+              <h2>{ui.destEsimTitle}</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">{destination.esimReadyNote}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-compare-fares-btn="true"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <Plane class="w-4 h-4" aria-hidden="true" />
+            <span>{f.compareFaresCta}</span>
+          </button>
+          <a
+            href={translatePath("/checklist/")}
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-canvas border border-hairline hover:border-link/40 text-xs sm:text-sm font-semibold text-ink hover:text-link-deep transition-colors"
+          >
+            {ui.openChecklistCta} &rarr;
+          </a>
+          <a
+            href={translatePath("/flights/")}
+            data-astro-reload
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-canvas border border-hairline hover:border-link/40 text-xs sm:text-sm font-semibold text-ink hover:text-link-deep transition-colors"
+          >
+            {ui.backToFlightsHub} &rarr;
+          </a>
+        </div>
+      </section>
+    ) : null}
+
+    {/* ── PARTNER CONVERSION GRID (nofollow sponsored noopener noreferrer) ── */}
+    <section class="mb-12" aria-labelledby="heading-pseo-partners">
+      <div class="mb-5 border-b border-hairline pb-3">
+        <h2 id="heading-pseo-partners" class="text-lg sm:text-xl font-bold text-ink tracking-tight">
+          {labels.partnerToolsHeading}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a
+          href={kiwiFlightUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="group bg-canvas border border-hairline rounded-xl p-5 hover:border-blue-400 transition-all shadow-xs flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
+                <Plane class="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-soft text-mute">Kiwi.com</span>
+            </div>
+            <h3 class="text-sm font-bold text-ink mb-1.5 group-hover:text-blue-600 transition-colors">
+              Kiwi.com
+            </h3>
+            <p class="text-xs text-body leading-relaxed mb-3">{f.partners.kiwiDesc}</p>
+          </div>
+          <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">{f.partners.kiwiCta} &rarr;</span>
+        </a>
+
+        <a
+          href={kiwiCountryUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="group bg-canvas border border-hairline rounded-xl p-5 hover:border-blue-400 transition-all shadow-xs flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
+                <Compass class="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-soft text-mute">Routes</span>
+            </div>
+            <h3 class="text-sm font-bold text-ink mb-1.5 group-hover:text-sky-600 transition-colors">
+              {f.partners.countryTitle}
+            </h3>
+            <p class="text-xs text-body leading-relaxed mb-3">{f.partners.countryDesc}</p>
+          </div>
+          <span class="text-xs font-semibold text-sky-600 dark:text-sky-400">{f.partners.countryCta} &rarr;</span>
+        </a>
+
+        <a
+          href={kiwiLastMinuteUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="group bg-canvas border border-hairline rounded-xl p-5 hover:border-amber-400 transition-all shadow-xs flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
+                <Globe class="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-soft text-mute">Deals</span>
+            </div>
+            <h3 class="text-sm font-bold text-ink mb-1.5 group-hover:text-amber-600 transition-colors">
+              {f.partners.lastMinTitle}
+            </h3>
+            <p class="text-xs text-body leading-relaxed mb-3">{f.partners.lastMinDesc}</p>
+          </div>
+          <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">{f.partners.lastMinCta} &rarr;</span>
+        </a>
+
+        <a
+          href={kiwitaxiUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="group bg-canvas border border-hairline rounded-xl p-5 hover:border-emerald-400 transition-all shadow-xs flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+                <Car class="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-soft text-mute">{f.partners.taxiBadge}</span>
+            </div>
+            <h3 class="text-sm font-bold text-ink mb-1.5 group-hover:text-emerald-600 transition-colors">
+              {f.partners.taxiTitle}
+            </h3>
+            <p class="text-xs text-body leading-relaxed mb-3">{f.partners.taxiDesc}</p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">{f.partners.taxiCta} &rarr;</span>
+        </a>
+
+        <a
+          href={yesimUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="group bg-canvas border border-hairline rounded-xl p-5 hover:border-purple-400 transition-all shadow-xs flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400">
+                <Wifi class="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-soft text-mute">{f.partners.esimBadge}</span>
+            </div>
+            <h3 class="text-sm font-bold text-ink mb-1.5 group-hover:text-purple-600 transition-colors">
+              {f.partners.esimTitle}
+            </h3>
+            <p class="text-xs text-body leading-relaxed mb-3">{f.partners.esimDesc}</p>
+          </div>
+          <span class="text-xs font-semibold text-purple-600 dark:text-purple-400">{f.partners.esimCta} &rarr;</span>
+        </a>
+
+        <a
+          href={destination ? klookUrl : isAirline ? storageUrl : airhelpUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="group bg-canvas border border-hairline rounded-xl p-5 hover:border-orange-400 transition-all shadow-xs flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2 rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400">
+                <Sparkles class="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-soft text-mute">
+                {destination ? f.partners.klookBadge : f.partners.storageBadge}
+              </span>
+            </div>
+            <h3 class="text-sm font-bold text-ink mb-1.5 group-hover:text-orange-600 transition-colors">
+              {destination ? f.partners.klookTitle : f.partners.storageTitle}
+            </h3>
+            <p class="text-xs text-body leading-relaxed mb-3">
+              {destination ? f.partners.klookDesc : f.partners.storageDesc}
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-orange-600 dark:text-orange-400">
+            {destination ? f.partners.klookCta : f.partners.storageCta} &rarr;
+          </span>
+        </a>
+      </div>
+
+      {/* Complementary Hotels & Airport Stays Bar (Trip.com — Zero Cannibalization with Flights/Passes) */}
+      <a
+        href={tripHotelUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        class="mt-4 group bg-canvas border border-hairline hover:border-indigo-400 rounded-xl p-4 sm:p-5 transition-all shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div class="flex items-start gap-3">
+          <div class="p-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex-shrink-0">
+            <Building2 class="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 class="text-sm font-bold text-ink group-hover:text-indigo-600 transition-colors">
+                {f.partners.tripHotelTitle}
+              </h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-soft text-mute">
+                {f.partners.tripHotelBadge}
+              </span>
+            </div>
+            <p class="text-xs text-body leading-relaxed">{f.partners.tripHotelDesc}</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 group-hover:bg-indigo-700 text-white text-xs font-semibold transition-colors whitespace-nowrap self-start sm:self-center">
+          {f.partners.tripHotelCta} &rarr;
+        </span>
+      </a>
+    </section>
+
+    {/* ── AEO / GEO DIRECT-ANSWER FAQS (<details>/<summary>) ── */}
+    <section class="mb-12" aria-labelledby="heading-pseo-faqs">
+      <div class="mb-5 border-b border-hairline pb-3">
+        <h2 id="heading-pseo-faqs" class="text-xl font-bold text-ink tracking-tight">
+          {f.faqHeading}
+        </h2>
+        <p class="text-xs text-mute mt-1">{labels.faqSub}</p>
+      </div>
+
+      <div class="space-y-3">
+        {faqs.map((faq, idx) => (
+          <details class="group bg-canvas border border-hairline rounded-xl p-4 sm:p-5 transition-all" open={idx === 0}>
+            <summary class="flex items-center justify-between gap-4 font-semibold text-sm text-ink cursor-pointer list-none">
+              <span>{faq.q}</span>
+              <span class="transition-transform group-open:rotate-180 text-mute text-xs flex-shrink-0">&#9660;</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline pt-3">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {/* ── INTERNAL LINK CLUSTER (RELATED CARRIERS & DESTINATION HUBS) ── */}
+    <section class="mb-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-canvas border border-hairline rounded-xl p-5 shadow-xs">
+        <h2 class="text-sm sm:text-base font-bold text-ink mb-3 flex items-center gap-2">
+          <Plane class="w-4 h-4 text-link" aria-hidden="true" />
+          {labels.relatedAirlinesHeading}
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {relatedAirlines.map((al) => (
+            <a
+              href={translatePath(`/flights/${al.slug}-baggage-and-tickets/`)}
+              data-astro-reload
+              class="px-2.5 py-1.5 rounded-lg bg-canvas-soft hover:bg-link-bg-soft border border-hairline hover:border-link/40 text-xs font-medium text-ink hover:text-link-deep transition-colors"
+            >
+              {al.name} ({al.code})
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-canvas border border-hairline rounded-xl p-5 shadow-xs">
+        <h2 class="text-sm sm:text-base font-bold text-ink mb-3 flex items-center gap-2">
+          <MapPin class="w-4 h-4 text-link" aria-hidden="true" />
+          {labels.relatedDestHeading}
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {relatedDestinations.map((hub) => (
+            <a
+              href={translatePath(`/flights/cheap-flights-to-${hub.slug}/`)}
+              data-astro-reload
+              class="px-2.5 py-1.5 rounded-lg bg-canvas-soft hover:bg-link-bg-soft border border-hairline hover:border-link/40 text-xs font-medium text-ink hover:text-link-deep transition-colors"
+            >
+              {hub.cityNames[lang] || hub.city} ({hub.airportCodes})
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <Footer slot="footer" lang={lang} />
+</Layout>
+
+<script is:inline>
+  (function () {
+    function bindPseoCompareBtns() {
+      document.querySelectorAll("[data-compare-fares-btn]").forEach(function (btn) {
+        if (btn.getAttribute("data-bound") === "true") return;
+        btn.setAttribute("data-bound", "true");
+        btn.addEventListener("click", function () {
+          if (typeof window.__bopFocusFlightSearch === "function") {
+            window.__bopFocusFlightSearch();
+          } else {
+            var anchor = document.getElementById("flights-widget-anchor");
+            if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+    }
+    bindPseoCompareBtns();
+    if (!window.__bopPseoCompareBtnsBound) {
+      window.__bopPseoCompareBtnsBound = true;
+      document.addEventListener("astro:page-load", bindPseoCompareBtns);
+    }
+  })();
+</script>

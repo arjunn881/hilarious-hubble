@@ -2,275 +2,292 @@
 /**
  * FlightSearchWidget.astro
  * ─────────────────────────────────────────────────────────────────────────────
- * Intent-Driven Flight Search Utility:
- * 1. Embeds Travelpayouts official interactive widget (promo_id=3414, marker 778331.BringonPlane, border_radius=7).
- *    Features live autocomplete recommendations for cities and airports (e.g. Mumbai BOM, New York JFK).
- * 2. Includes native fallback form equipped with built-in airport/city autocomplete recommendations,
- *    which activates only if client-side adblockers block tpwdg.com.
+ * Production Dual-Widget Travelpayouts Flight Search & Deals Component (`?to=<IATA>`).
+ *
+ * Widgets embedded (`is:inline` preserves external scripts during Astro builds):
+ *   1. Interactive Flights Search Form (`promo_id=3414`) inside `.search-form-box`
+ *   2. Live Flight Deals / Search Results (`promo_id=4478`) inside `.results-widget-box`
+ *
+ * Destination Resolution Order:
+ *   1. Explicit `destination` prop
+ *   2. `?to=<IATA>` query param (read SSR via `Astro.url.searchParams` AND client-side
+ *      via `new URLSearchParams(window.location.search).get('to')` before injecting `4478`
+ *      so pre-rendered static `/flights/?to=SIN` pages work cleanly!)
+ *   3. URL path country matching (`/country/singapore/`, `/items/vape/country/japan/`, etc.)
+ *   4. Default fallback: `"Popular International Flight Deals"`
+ *
+ * Layout & AdSense Safety:
+ *   - Separate isolated containers prevent `<tp-cascoon>` / `#widget-holder` collisions.
+ *   - Reserved `min-height: 180px` (form) and `min-height: 360px` (results) prevent CLS.
+ *   - Mobile horizontal scroll wrapper (`min-width: 680px`) prevents viewport overflow.
+ *   - Outer `mt-8 mb-8` guarantees >= 32px spacing from Google AdSense units.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { POPULAR_AIRPORTS } from "../data/popularAirports";
-import { Zap } from "@lucide/astro";
-
 interface Props {
-  defaultDestination?: string;
-  airlineName?: string;
-  slug?: string;
-  lang?: string;
+  origin?: string;
+  destination?: string;
+  showSearchForm?: boolean;
 }
 
-const { defaultDestination = "", airlineName = "", slug = "page", lang = "en" } = Astro.props;
+const {
+  origin = "",
+  destination = "",
+  showSearchForm = true,
+} = Astro.props;
 
-// Localized currency mapping
-const currencyMap: Record<string, string> = {
-  en: "usd",
-  es: "eur",
-  fr: "eur",
-  de: "eur",
-  it: "eur",
-  pt: "brl",
-  ja: "jpy",
-  ko: "krw",
+const IATA_TO_CITY: Record<string, string> = {
+  SIN: "Singapore",
+  TYO: "Tokyo",
+  SEL: "Seoul",
+  NYC: "New York",
+  LON: "London",
+  BKK: "Bangkok",
+  DXB: "Dubai",
+  SYD: "Sydney",
+  DEL: "New Delhi",
+  KUL: "Kuala Lumpur",
+  BER: "Berlin",
+  AMS: "Amsterdam",
+  PAR: "Paris",
+  ROM: "Rome",
+  YYZ: "Toronto",
 };
 
-const currency = currencyMap[lang] || "usd";
-const supportedLocales = ["en", "es", "fr", "de", "it", "pt"];
-const locale = supportedLocales.includes(lang) ? lang : "en";
+const COUNTRY_ROUTE_MAP: Record<string, { toName: string; heading: string }> = {
+  singapore: { toName: "Singapore", heading: "Live Flight Deals to Singapore" },
+  japan: { toName: "Tokyo", heading: "Live Flight Deals to Japan" },
+  "south-korea": { toName: "Seoul", heading: "Live Flight Deals to South Korea" },
+  korea: { toName: "Seoul", heading: "Live Flight Deals to South Korea" },
+  "united-states": { toName: "New York", heading: "Live Flight Deals to the United States" },
+  usa: { toName: "New York", heading: "Live Flight Deals to the United States" },
+  "united-kingdom": { toName: "London", heading: "Live Flight Deals to the United Kingdom" },
+  uk: { toName: "London", heading: "Live Flight Deals to the United Kingdom" },
+  germany: { toName: "Berlin", heading: "Live Flight Deals to Germany" },
+  netherlands: { toName: "Amsterdam", heading: "Live Flight Deals to the Netherlands" },
+  france: { toName: "Paris", heading: "Live Flight Deals to France" },
+  italy: { toName: "Rome", heading: "Live Flight Deals to Italy" },
+  canada: { toName: "Toronto", heading: "Live Flight Deals to Canada" },
+  thailand: { toName: "Bangkok", heading: "Live Flight Deals to Thailand" },
+  uae: { toName: "Dubai", heading: "Live Flight Deals to the UAE" },
+  australia: { toName: "Sydney", heading: "Live Flight Deals to Australia" },
+  india: { toName: "New Delhi", heading: "Live Flight Deals to India" },
+  malaysia: { toName: "Kuala Lumpur", heading: "Live Flight Deals to Malaysia" },
+};
 
-// User's exact configured widget: promo_id=3414, border_radius=7, color_button=#0041a9
-let widgetSrc = `https://tpwdg.com/content?currency=${currency}&trs=574616&shmarker=778331.BringonPlane&locale=${locale}&stops=any&show_hotels=true&powered_by=true&border_radius=7&plain=true&color_button=%230041a9&color_button_text=%23ffffff&promo_id=3414&campaign_id=111`;
+const pathname = Astro.url?.pathname || "/";
+const ssrToParam = (Astro.url?.searchParams?.get("to") || "").trim();
 
-if (defaultDestination) {
-  widgetSrc += `&destination=${encodeURIComponent(defaultDestination)}`;
+function resolveInitialConfig(): { toName: string; heading: string } {
+  const explicitDest = destination.trim();
+  if (explicitDest) {
+    const iataCity = IATA_TO_CITY[explicitDest.toUpperCase()];
+    if (iataCity) {
+      return { toName: iataCity, heading: `Live Flight Deals to ${iataCity}` };
+    }
+    const mapped = COUNTRY_ROUTE_MAP[explicitDest.toLowerCase()];
+    if (mapped) return mapped;
+    return {
+      toName: explicitDest,
+      heading: `Live Flight Deals to ${explicitDest}`,
+    };
+  }
+
+  if (ssrToParam) {
+    const mappedCity = IATA_TO_CITY[ssrToParam.toUpperCase()] || ssrToParam;
+    return {
+      toName: mappedCity,
+      heading: `Live Flight Deals to ${mappedCity}`,
+    };
+  }
+
+  const countrySegmentMatch = pathname.match(/\/country\/([a-z0-9-]+)(?:\/|$)/i);
+  if (countrySegmentMatch && countrySegmentMatch[1]) {
+    const slug = countrySegmentMatch[1].toLowerCase();
+    if (COUNTRY_ROUTE_MAP[slug]) return COUNTRY_ROUTE_MAP[slug];
+  }
+
+  const lowerPath = pathname.toLowerCase();
+  const slugOrder = [
+    "south-korea",
+    "united-states",
+    "united-kingdom",
+    "netherlands",
+    "singapore",
+    "malaysia",
+    "thailand",
+    "australia",
+    "germany",
+    "france",
+    "canada",
+    "italy",
+    "japan",
+    "korea",
+    "india",
+    "uae",
+    "usa",
+    "uk",
+  ];
+  for (const key of slugOrder) {
+    const boundaryRe = new RegExp(`(?:^|[\\/_-])${key}(?:$|[\\/_-])`, "i");
+    if (boundaryRe.test(lowerPath)) {
+      return COUNTRY_ROUTE_MAP[key];
+    }
+  }
+
+  return {
+    toName: "",
+    heading: "Popular International Flight Deals",
+  };
 }
+
+const resolvedOrigin = origin.trim();
+const { toName: resolvedDestination, heading } = resolveInitialConfig();
+
+// Widget 1: Interactive Flights Search Form (promo_id=3414)
+const searchFormUrl =
+  "https://tpwdg.com/content?currency=usd&trs=574616&shmarker=778331.flights_search_form&locale=en&stops=any&show_hotels=true&powered_by=true&border_radius=8&plain=true&color_button=%23003ea9&color_button_text=%23ffffff&promo_id=3414&campaign_id=111";
+
+// Widget 2: Base URL for Live Search Results / Deals Widget (promo_id=4478)
+const resultsBaseUrl =
+  "https://tpwdg.com/content?currency=usd&trs=574616&shmarker=778331.flights_deals_list&powered_by=true&locale=en&stops=-1&show_header=false&limit=3&primary_color=196ff0&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478";
 ---
 
-<aside
-  class="no-print my-6 rounded-lg border border-hairline bg-canvas p-4 shadow-sm"
-  aria-label="Search flights"
+<section
+  class="no-print mt-8 mb-8 rounded-xl border border-hairline bg-canvas p-4 sm:p-6 shadow-xs"
+  aria-label={heading}
+  data-bop-dual-flight-widget="true"
 >
-  {/* ── Header row ── */}
-  <div class="mb-3 flex items-center justify-between gap-2">
-    <h2 class="text-sm font-semibold text-ink leading-tight flex items-center gap-1.5">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-link" aria-hidden="true">
-        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <h2
+      data-fsw-heading="true"
+      class="text-base sm:text-lg font-bold text-ink tracking-tight flex items-center gap-2"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="text-link flex-shrink-0"
+        aria-hidden="true"
+      >
+        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
       </svg>
-      Search Flights{airlineName ? ` on ${airlineName}` : ""}
+      <span data-fsw-heading-text="true">{heading}</span>
     </h2>
+    <span class="text-[11px] font-mono text-mute">Powered by Travelpayouts · Kiwi</span>
   </div>
 
-  {/* ── Travelpayouts Widget Container (overflow-visible so autocomplete dropdown renders properly) ── */}
-  <div id="tp-widget-container" class="w-full relative min-h-[90px] overflow-visible">
-    <script
-      is:inline
-      async
-      src={widgetSrc}
-      charset="utf-8"
-      id="tpwdg-script"
-    ></script>
+  {showSearchForm && (
+    <div
+      class="search-form-box w-full relative mb-6 overflow-visible"
+      style="min-height: 180px;"
+    >
+      <script is:inline async src={searchFormUrl} charset="utf-8"></script>
+    </div>
+  )}
+
+  <div
+    class="w-full"
+    style="overflow-x: auto; -webkit-overflow-scrolling: touch;"
+  >
+    <div
+      class="results-widget-box relative"
+      data-fsw-results="true"
+      data-base-src={resultsBaseUrl}
+      data-default-to={resolvedDestination}
+      data-from={resolvedOrigin}
+      style="min-width: 680px; min-height: 360px;"
+    ></div>
   </div>
+</section>
 
-  {/* ── Native Search Form (Hidden by default, reveals only if client adblockers block tpwdg.com) ── */}
-  <form id="native-flight-search-form" class="hidden mt-1" novalidate>
-    <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-      <div>
-        <label for="flight-origin" class="block text-[11px] font-medium text-mute mb-1">Departure City or Airport</label>
-        <input
-          id="flight-origin"
-          list="popular-airports-datalist"
-          type="text"
-          placeholder="e.g. Mumbai (BOM) or New York"
-          autocomplete="off"
-          class="w-full rounded-md border border-hairline bg-canvas px-3 py-2 text-sm text-ink placeholder:text-mute focus:border-link focus:outline-none focus:ring-1 focus:ring-link"
-        />
-      </div>
-
-      <div>
-        <label for="flight-dest" class="block text-[11px] font-medium text-mute mb-1">Destination City or Airport</label>
-        <input
-          id="flight-dest"
-          list="popular-airports-datalist"
-          type="text"
-          placeholder="e.g. London (LHR) or Bhubaneswar"
-          autocomplete="off"
-          value={defaultDestination}
-          class="w-full rounded-md border border-hairline bg-canvas px-3 py-2 text-sm text-ink placeholder:text-mute focus:border-link focus:outline-none focus:ring-1 focus:ring-link"
-        />
-      </div>
-
-      <div>
-        <label for="flight-date" class="block text-[11px] font-medium text-mute mb-1">Departure Date</label>
-        <input
-          id="flight-date"
-          type="date"
-          class="w-full rounded-md border border-hairline bg-canvas px-3 py-2 text-sm text-ink focus:border-link focus:outline-none focus:ring-1 focus:ring-link"
-        />
-      </div>
-    </div>
-
-    {/* Shared Datalist for instant autocomplete recommendations */}
-    <datalist id="popular-airports-datalist">
-      {POPULAR_AIRPORTS.map((apt) => (
-        <option value={`${apt.city} (${apt.code})`}>
-          {apt.city}, {apt.country} — {apt.name} ({apt.code})
-        </option>
-      ))}
-    </datalist>
-
-    <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3">
-      <button
-        type="submit"
-        class="rounded-md bg-link px-4 py-2 text-sm font-semibold text-white hover:bg-link-deep focus:outline-none focus:ring-2 focus:ring-link focus:ring-offset-2 active:opacity-90 transition-colors cursor-pointer"
-      >
-        Search Flights &rarr;
-      </button>
-
-      <a
-        href={`https://kiwi.tpk.lu/JFMOmSVL?sub_id=GLOBAL_${slug}_last_minute`}
-        target="_blank"
-        rel="noopener noreferrer nofollow sponsored"
-        class="text-xs text-link hover:underline font-medium inline-flex items-center gap-1"
-      >
-        <span class="inline-flex items-center gap-1"><Zap class="w-3.5 h-3.5 text-amber-500 flex-shrink-0" aria-hidden="true" /> Need flights in 72h? Kiwi Last-Minute Deals &rarr;</span>
-      </a>
-    </div>
-  </form>
-</aside>
-
-<style is:global>
-  tp-cascoon,
-  #tp-widget-container iframe {
-    display: block !important;
-    width: 100% !important;
-    min-height: 80px !important;
-  }
-</style>
-
-<script is:inline define:vars={{ slug, defaultDestination }}>
+<script is:inline>
   (function () {
-    var nativeForm = document.getElementById("native-flight-search-form");
-    var tpContainer = document.getElementById("tp-widget-container");
-    var tpScript = document.getElementById("tpwdg-script");
+    var IATA_MAP = {
+      SIN: "Singapore",
+      TYO: "Tokyo",
+      SEL: "Seoul",
+      NYC: "New York",
+      LON: "London",
+      BKK: "Bangkok",
+      DXB: "Dubai",
+      SYD: "Sydney",
+      DEL: "New Delhi",
+      KUL: "Kuala Lumpur",
+      BER: "Berlin",
+      AMS: "Amsterdam",
+      PAR: "Paris",
+      ROM: "Rome",
+      YYZ: "Toronto",
+    };
 
-    var widgetLoaded = false;
+    function mountDealsWidgets() {
+      var widgets = document.querySelectorAll('[data-bop-dual-flight-widget="true"]');
+      if (!widgets || widgets.length === 0) return;
 
-    function markWidgetLoaded() {
-      widgetLoaded = true;
-      if (nativeForm) {
-        nativeForm.classList.add("hidden");
-        nativeForm.style.display = "none";
-      }
-    }
+      var urlTo = "";
+      try {
+        urlTo = (new URLSearchParams(window.location.search).get("to") || "").trim();
+      } catch (e) {}
 
-    function checkTpLoaded() {
-      var cascoon = document.querySelector("tp-cascoon");
-      var iframe = tpContainer ? tpContainer.querySelector("iframe") : null;
-      if (
-        (cascoon && cascoon.shadowRoot && cascoon.shadowRoot.children.length > 0) ||
-        (cascoon && cascoon.children.length > 0) ||
-        iframe
-      ) {
-        markWidgetLoaded();
-      }
-    }
+      for (var i = 0; i < widgets.length; i++) {
+        var section = widgets[i];
+        var box = section.querySelector('[data-fsw-results="true"]');
+        if (!box || box.getAttribute("data-fsw-mounted") === "true") continue;
+        box.setAttribute("data-fsw-mounted", "true");
 
-    // If script throws error (e.g. blocked by uBlock Origin, Brave Shield, AdGuard)
-    if (tpScript) {
-      tpScript.addEventListener("error", function () {
-        if (!widgetLoaded && nativeForm) {
-          nativeForm.classList.remove("hidden");
-          nativeForm.style.display = "block";
-        }
-      });
-      tpScript.addEventListener("load", function () {
-        setTimeout(checkTpLoaded, 300);
-        setTimeout(checkTpLoaded, 1000);
-      });
-    }
+        var baseSrc = box.getAttribute("data-base-src") || "";
+        var defaultTo = (box.getAttribute("data-default-to") || "").trim();
+        var fromName = (box.getAttribute("data-from") || "").trim();
 
-    // Fallback timer: if after 2.5s widget hasn't loaded (e.g. silent client block or network timeout)
-    setTimeout(function () {
-      checkTpLoaded();
-      if (!widgetLoaded && nativeForm) {
-        nativeForm.classList.remove("hidden");
-        nativeForm.style.display = "block";
-      }
-    }, 2500);
-
-    var observer = new MutationObserver(function () {
-      checkTpLoaded();
-    });
-    if (tpContainer) {
-      observer.observe(tpContainer, { childList: true, subtree: true });
-    }
-
-    // Native form submission (routes to localized Kiwi or Trip.com)
-    if (nativeForm) {
-      nativeForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        var originInput = document.getElementById("flight-origin");
-        var originVal = originInput ? originInput.value.trim() : "";
-        var destInput = document.getElementById("flight-dest");
-        var destVal = destInput ? destInput.value.trim() : (defaultDestination || "");
-
-        var kiwiGeoMap = {
-          "us": "https://kiwi.tpk.lu/PRoNbR8A",
-          "gb": "https://kiwi.tpk.lu/zdAwHpk4",
-          "uk": "https://kiwi.tpk.lu/zdAwHpk4",
-          "in": "https://kiwi.tpk.lu/suZfzffW",
-          "cz": "https://kiwi.tpk.lu/4JJAeyYQ",
-          "fi": "https://kiwi.tpk.lu/j9t7bFL8",
-          "it": "https://kiwi.tpk.lu/3cbh2gXF",
-          "dk": "https://kiwi.tpk.lu/k5RXUFYd",
-          "da": "https://kiwi.tpk.lu/k5RXUFYd",
-          "de": "https://kiwi.tpk.lu/FNBUJmy6",
-          "nl": "https://kiwi.tpk.lu/U42dntOs",
-          "pl": "https://kiwi.tpk.lu/bIz4CwgC",
-          "br": "https://kiwi.tpk.lu/xF6eey3B",
-          "es": "https://kiwi.tpk.lu/tBWe6mTP",
-          "fr": "https://kiwi.tpk.lu/47KJwXAa"
-        };
-
-        var rawLang = (navigator.language || "en").toLowerCase();
-        var parts = rawLang.split("-");
-        var lang = parts[0];
-        var country = parts[1] || "";
-
-        var asiaLangs = ["ko", "ja", "zh", "th", "vi", "ms", "id", "tl"];
-        var isEastAsia = asiaLangs.indexOf(lang) !== -1 && country !== "in";
-
-        var region = (country === "us" || country === "ca")
-          ? "NA"
-          : (country === "in" || isEastAsia)
-          ? "ASIA"
-          : "EU";
-
-        var subId = region + "_" + slug + "_search_widget";
-        var url;
-
-        if (isEastAsia) {
-          url = "https://tp.media/r?marker=778331.BringonPlane&trs=574616&p=5543" +
-                "&u=https%3A%2F%2Fwww.trip.com%2Fflight%2F" +
-                "&sub_id=" + encodeURIComponent(subId);
-        } else {
-          var kiwiBase = kiwiGeoMap[country] || kiwiGeoMap[lang];
-          if (!kiwiBase) {
-            kiwiBase = (destVal || originVal) ? "https://kiwi.tpk.lu/7m9bs2Ap" : "https://kiwi.tpk.lu/PRoNbR8A";
-          }
-          url = kiwiBase + "?sub_id=" + encodeURIComponent(subId);
-          if (originVal && destVal) {
-            url += "&search=" + encodeURIComponent(originVal + " to " + destVal);
-          } else if (destVal) {
-            url += "&search=" + encodeURIComponent(destVal);
-          } else if (originVal) {
-            url += "&search=" + encodeURIComponent(originVal);
-          }
+        var resolvedDest = "";
+        if (urlTo) {
+          resolvedDest = IATA_MAP[urlTo.toUpperCase()] || urlTo;
+        } else if (defaultTo) {
+          resolvedDest = IATA_MAP[defaultTo.toUpperCase()] || defaultTo;
         }
 
-        window.open(url, "_blank", "noopener,noreferrer");
-      });
+        if (urlTo && resolvedDest) {
+          var nextHeading = "Live Flight Deals to " + resolvedDest;
+          var hText = section.querySelector('[data-fsw-heading-text="true"]');
+          if (hText) hText.textContent = nextHeading;
+          section.setAttribute("aria-label", nextHeading);
+        }
+
+        var scriptSrc = baseSrc;
+        if (fromName) {
+          scriptSrc += "&from_name=" + encodeURIComponent(fromName);
+        }
+        if (resolvedDest) {
+          scriptSrc += "&to_name=" + encodeURIComponent(resolvedDest);
+        }
+
+        var s = document.createElement("script");
+        s.async = true;
+        s.charset = "utf-8";
+        s.src = scriptSrc;
+        box.appendChild(s);
+      }
+    }
+
+    mountDealsWidgets();
+    if (!window.__bopDualFlightWidgetBound) {
+      window.__bopDualFlightWidgetBound = true;
+      document.addEventListener("astro:page-load", mountDealsWidgets);
     }
   })();
 </script>
+
+<style is:global>
+  [data-bop-dual-flight-widget] .search-form-box tp-cascoon,
+  [data-bop-dual-flight-widget] .results-widget-box #widget-holder,
+  [data-bop-dual-flight-widget] .results-widget-box iframe {
+    display: block !important;
+    width: 100% !important;
+  }
+</style>

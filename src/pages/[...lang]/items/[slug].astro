@@ -23,9 +23,10 @@ import RelatedLinksWidget from "../../../components/seo/RelatedLinksWidget.astro
 import AirlineCountrySelector from "../../../components/AirlineCountrySelector.astro";
 import AffiliateRecommendationCard from "../../../components/monetization/AffiliateRecommendationCard.astro";
 import ChecklistAddon from "../../../components/monetization/ChecklistAddon.astro";
-import TravelServicesBar from "../../../components/monetization/TravelServicesBar.astro";
+import DestinationEssentials from "../../../components/DestinationEssentials.astro";
 import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
 import VerdictActionCallout from "../../../components/VerdictActionCallout.astro";
+import DutyFreeReminderCard from "../../../components/DutyFreeReminderCard.astro";
 import { getPopularGuides, getRelatedCategories, POPULAR_AIRLINES, POPULAR_COUNTRIES } from "../../../lib/relatedEngine";
 import { getCountryName } from "../../../i18n/places";
 import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
@@ -360,10 +361,10 @@ const clientItem = {
 };
 
 const i18n = {
-  favorite: t("btn.favorite"),
-  favorited: t("btn.favorited"),
-  addToChecklist: t("btn.addToChecklist"),
-  inChecklist: t("btn.inChecklist"),
+  favorite: t("item.starForGate"),
+  favorited: t("item.starredForGate"),
+  addToChecklist: t("item.saveToChecklist"),
+  inChecklist: t("item.savedToChecklist"),
   checklistUrl: translatePath("/checklist/"),
 };
 
@@ -575,48 +576,63 @@ const i18n = {
       <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
       <AdSenseVerdictUnit />
 
-      <!-- Above-the-fold sponsored travel services bar -->
-      <TravelServicesBar slug={item.slug} />
+      <!-- Zero-JS Destination Essentials card (32px vertical clearance) -->
+      <DestinationEssentials lang={lang} />
 
-      <!-- Action buttons for Traveler utilities -->
-      <div class="flex flex-wrap items-center gap-3 mt-6 select-none">
-        <button
-          type="button"
-          id="btn-favorite"
-          class="inline-flex items-center gap-2 px-3 h-8 text-xs font-medium text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-sm shadow-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1"
-          aria-label={t("a11y.addFavorite")}
-        >
-          <svg width="14" height="14" id="star-icon" class="w-3.5 h-3.5 text-mute transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-          </svg>
-          <span id="favorite-label">{t("btn.favorite")}</span>
-        </button>
+      <script
+        type="application/json"
+        id="item-runtime-config"
+        is:inline
+        set:html={JSON.stringify({ itemData: clientItem, i18n }).replace(/</g, "\\u003c")}
+      />
 
+      <!-- High-Visibility Checkpoint & Gate Access Action Bar -->
+      <div class="flex flex-wrap items-center gap-2.5 mt-6 select-none">
         <button
           type="button"
           id="btn-checklist-add"
-          class="inline-flex items-center gap-2 px-3 h-8 text-xs font-medium text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-sm shadow-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1"
+          class="inline-flex items-center gap-2 px-3.5 h-9 text-xs font-semibold text-white bg-link hover:bg-link-deep border border-link rounded-md shadow-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1"
           aria-label={t("a11y.addChecklist")}
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="checklist-add-icon" class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
-            <path d="M12 6v12M6 12h12"/>
+            <path d="M12 8v8M8 12h8"/>
           </svg>
-          <span id="checklist-add-label">{t("btn.addToChecklist")}</span>
+          <span id="checklist-add-label">{t("item.saveToChecklist")}</span>
         </button>
 
         <a
           href={translatePath("/checklist/")}
           id="btn-view-checklist"
-          class="hidden inline-flex items-center gap-1 px-2.5 h-8 text-xs font-semibold text-link-deep bg-link-bg-soft border border-link/25 hover:border-link rounded-sm transition-all"
+          class="hidden inline-flex items-center gap-1.5 px-3 h-9 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 hover:border-emerald-400 rounded-md transition-all"
         >
-          View Checklist &rarr;
+          <span>{t("item.viewSavedList")} &rarr;</span>
+        </a>
+
+        <button
+          type="button"
+          id="btn-favorite"
+          class="inline-flex items-center gap-2 px-3.5 h-9 text-xs font-semibold text-ink bg-canvas border border-hairline-strong hover:border-amber-500 rounded-md shadow-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1"
+          aria-label={t("a11y.addFavorite")}
+        >
+          <svg width="14" height="14" id="star-icon" class="w-3.5 h-3.5 text-mute transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span id="favorite-label">{t("item.starForGate")}</span>
+        </button>
+
+        <a
+          href={`${translatePath("/")}#traveler-dashboard`}
+          id="btn-view-starred"
+          class="hidden inline-flex items-center gap-1 px-2.5 h-9 text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 hover:border-amber-400 rounded-md transition-all"
+        >
+          <span>{t("item.viewGateList")} &rarr;</span>
         </a>
 
         <button
           type="button"
           id="btn-share-link"
-          class="inline-flex items-center gap-2 px-3 h-8 text-xs font-medium text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-sm shadow-sm transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1 relative"
+          class="inline-flex items-center gap-2 px-3 h-9 text-xs font-medium text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-md shadow-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1 relative"
           aria-label={t("a11y.copyLink")}
         >
           <svg width="14" height="14" class="w-3.5 h-3.5 text-mute" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -632,7 +648,14 @@ const i18n = {
       </div>
     </header>
 
-
+    <!-- Single Exact-Item Amazon Affiliate Recommendation (Directly after Verdict & Travel Tools) -->
+    <AffiliateRecommendationCard
+      category={item.category}
+      slug={item.slug}
+      itemName={item.name}
+      keywords={item.keywords}
+      affiliateLinks={item.affiliateLinks}
+    />
 
     <!-- Side-by-Side Status Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
@@ -677,6 +700,9 @@ const i18n = {
       </div>
     </div>
 
+    <!-- Return-Flight & Duty-Free Reminder Card (Liquids, Food, Personal Care, Electronics) -->
+    <DutyFreeReminderCard category={item.category} context="item" lang={lang} />
+
     <!-- Contextual Verdict Action Utility Callout -->
     <VerdictActionCallout carryOnStatus={item.carryOn.status} slug={item.slug} lang={lang} />
 
@@ -700,15 +726,6 @@ const i18n = {
         </a>
       )}
     </section>
-
-    <!-- Single Exact-Item Amazon Affiliate Recommendation (OneLink Global + India Geo-Routed) -->
-    <AffiliateRecommendationCard
-      category={item.category}
-      slug={item.slug}
-      itemName={item.name}
-      keywords={item.keywords}
-      affiliateLinks={item.affiliateLinks}
-    />
 
     <!-- Practical Traveler Packing Tip Card -->
     <section class="bg-canvas border border-link/15 rounded-md p-6 shadow-level-2 mb-10 select-none no-print">
@@ -1094,142 +1111,153 @@ const i18n = {
   <Footer slot="footer" lang={lang} />
 </Layout>
 
-<script define:vars={{ itemData: clientItem, i18n }}>
+<script>
+  import {
+    addItemToActiveChecklist,
+    removeItemFromActiveChecklist,
+    isItemInActiveChecklist,
+    getFavorites,
+    emitStorageUpdated,
+    FAVORITES_KEY,
+  } from "../../../lib/checklistStore";
+
   function setupItemUtilities() {
-    // Simple Client-side Favorite & Checklist integrations
+    const cfgEl = document.getElementById("item-runtime-config");
+    if (!cfgEl) return;
+
+    let itemData: any = {};
+    let i18n: any = {};
+    try {
+      const parsed = JSON.parse(cfgEl.textContent || "{}");
+      itemData = parsed.itemData || {};
+      i18n = parsed.i18n || {};
+    } catch {
+      return;
+    }
+
+    const currentSlug = String(itemData.slug || "").trim().toLowerCase();
+    if (!currentSlug) return;
+
     const btnFavorite = document.getElementById("btn-favorite");
     const starIcon = document.getElementById("star-icon");
     const favoriteLabel = document.getElementById("favorite-label");
+    const btnViewStarred = document.getElementById("btn-view-starred");
+
     const btnChecklistAdd = document.getElementById("btn-checklist-add");
     const checklistAddLabel = document.getElementById("checklist-add-label");
+    const btnViewChecklist = document.getElementById("btn-view-checklist");
+
     const btnShareLink = document.getElementById("btn-share-link");
     const shareToast = document.getElementById("share-toast");
 
-    // The slug, name, category and both rule statuses arrive from the server, so
-    // nothing has to be scraped out of the DOM — the old scraping broke on
-    // trailing-slash URLs and on every locale-prefixed page.
-    const currentSlug = itemData.slug;
-
-    // Resolve favorites state
-    let favorites = JSON.parse(localStorage.getItem("traveler_favorites") || "[]");
-    let isFavorite = favorites.includes(currentSlug);
-
     function updateFavoriteUI() {
+      const isFavorite = getFavorites().includes(currentSlug);
       if (isFavorite) {
         starIcon?.setAttribute("fill", "currentColor");
         starIcon?.classList.remove("text-mute");
-        starIcon?.classList.add("text-warning-deep");
-        if (favoriteLabel) favoriteLabel.textContent = i18n.favorited;
+        starIcon?.classList.add("text-amber-500");
+        btnFavorite?.classList.add("border-amber-400", "bg-amber-50/70", "dark:bg-amber-950/30");
+        if (favoriteLabel) favoriteLabel.textContent = i18n.favorited || "Starred for Gate Access";
+        btnViewStarred?.classList.remove("hidden");
       } else {
         starIcon?.setAttribute("fill", "none");
-        starIcon?.classList.remove("text-warning-deep");
+        starIcon?.classList.remove("text-amber-500");
         starIcon?.classList.add("text-mute");
-        if (favoriteLabel) favoriteLabel.textContent = i18n.favorite;
+        btnFavorite?.classList.remove("border-amber-400", "bg-amber-50/70", "dark:bg-amber-950/30");
+        if (favoriteLabel) favoriteLabel.textContent = i18n.favorite || "Star Item for Gate Access";
+        btnViewStarred?.classList.add("hidden");
       }
     }
     updateFavoriteUI();
 
-    btnFavorite?.addEventListener("click", () => {
-      isFavorite = !isFavorite;
-      if (isFavorite) {
-        if (!favorites.includes(currentSlug)) favorites.push(currentSlug);
-      } else {
-        favorites = favorites.filter(slug => slug !== currentSlug);
-      }
-      localStorage.setItem("traveler_favorites", JSON.stringify(favorites));
-      updateFavoriteUI();
-    });
-
-    // Resolve packing checklist integration (syncs both legacy key & unified bop_packing_checklist)
-    const btnViewChecklist = document.getElementById("btn-view-checklist");
-    let checklist = [];
-    try { checklist = JSON.parse(localStorage.getItem("traveler_checklist") || "[]"); } catch { checklist = []; }
-
-    let unifiedChecklist = { items: [], cleared: false };
-    try {
-      const parsedUnified = JSON.parse(localStorage.getItem("bop_packing_checklist") || "null");
-      if (parsedUnified && Array.isArray(parsedUnified.items)) unifiedChecklist = parsedUnified;
-    } catch {}
-
-    let inChecklist =
-      checklist.some(entry => entry.id === currentSlug) ||
-      unifiedChecklist.items.some(entry => entry.slug === currentSlug);
+    if (btnFavorite && btnFavorite.dataset.bopBound !== "true") {
+      btnFavorite.dataset.bopBound = "true";
+      btnFavorite.addEventListener("click", () => {
+        let favorites = getFavorites();
+        const nextFav = !favorites.includes(currentSlug);
+        favorites = nextFav ? [...favorites, currentSlug] : favorites.filter((s) => s !== currentSlug);
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+        emitStorageUpdated();
+        updateFavoriteUI();
+      });
+    }
 
     function updateChecklistUI() {
+      const inChecklist = isItemInActiveChecklist(currentSlug);
       if (inChecklist) {
-        if (checklistAddLabel) checklistAddLabel.textContent = i18n.inChecklist;
-        btnChecklistAdd?.classList.add("opacity-75");
+        if (checklistAddLabel) checklistAddLabel.textContent = i18n.inChecklist || "Saved to Airport Checklist";
+        btnChecklistAdd?.classList.remove("bg-link", "hover:bg-link-deep", "border-link");
+        btnChecklistAdd?.classList.add("bg-emerald-600", "hover:bg-emerald-700", "border-emerald-600");
         btnViewChecklist?.classList.remove("hidden");
       } else {
-        if (checklistAddLabel) checklistAddLabel.textContent = i18n.addToChecklist;
-        btnChecklistAdd?.classList.remove("opacity-75");
+        if (checklistAddLabel) checklistAddLabel.textContent = i18n.addToChecklist || "Save to Airport Checklist";
+        btnChecklistAdd?.classList.remove("bg-emerald-600", "hover:bg-emerald-700", "border-emerald-600");
+        btnChecklistAdd?.classList.add("bg-link", "hover:bg-link-deep", "border-link");
         btnViewChecklist?.classList.add("hidden");
       }
     }
     updateChecklistUI();
 
-    btnChecklistAdd?.addEventListener("click", () => {
-      if (inChecklist) {
-        window.location.href = i18n.checklistUrl || "/checklist/";
-        return;
-      }
+    if (btnChecklistAdd && btnChecklistAdd.dataset.bopBound !== "true") {
+      btnChecklistAdd.dataset.bopBound = "true";
+      btnChecklistAdd.addEventListener("click", () => {
+        if (isItemInActiveChecklist(currentSlug)) {
+          removeItemFromActiveChecklist(currentSlug);
+        } else {
+          addItemToActiveChecklist({
+            slug: currentSlug,
+            name: String(itemData.name || currentSlug),
+            category: String(itemData.rawCategory || itemData.category || "Essentials"),
+            carryOn: String(itemData.carryOn || "UNKNOWN"),
+            checked: String(itemData.checked || "UNKNOWN"),
+          });
 
-      if (!checklist.some(entry => entry.id === currentSlug)) {
-        checklist.push({
-          id: currentSlug,
-          name: itemData.name,
-          category: itemData.category,
-          carryOn: itemData.carryOn,
-          checked: itemData.checked,
-          checkedOff: false
-        });
-        localStorage.setItem("traveler_checklist", JSON.stringify(checklist));
-      }
-
-      if (!unifiedChecklist.items.some(entry => entry.slug === currentSlug)) {
-        unifiedChecklist.items.push({
-          slug: currentSlug,
-          name: itemData.name,
-          category: itemData.rawCategory || itemData.category,
-          custom: false,
-          checked: false
-        });
-        unifiedChecklist.cleared = false;
-        localStorage.setItem("bop_packing_checklist", JSON.stringify(unifiedChecklist));
-      }
-
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "checklist_item_added", {
-          item_slug: currentSlug,
-          item_name: itemData.name,
-          category: itemData.rawCategory || itemData.category,
-          is_custom: false,
-        });
-      }
-
-      inChecklist = true;
-      updateChecklistUI();
-    });
-
-    // Share Link Action
-    btnShareLink?.addEventListener("click", () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        shareToast?.classList.remove("opacity-0");
-        shareToast?.classList.add("opacity-100");
-        setTimeout(() => {
-          shareToast?.classList.remove("opacity-100");
-          shareToast?.classList.add("opacity-0");
-        }, 2000);
+          if (typeof (window as any).gtag === "function") {
+            (window as any).gtag("event", "checklist_item_added", {
+              item_slug: currentSlug,
+              item_name: itemData.name,
+              category: itemData.rawCategory || itemData.category,
+              is_custom: false,
+            });
+          }
+        }
+        updateChecklistUI();
       });
-    });
+    }
 
-    // Push recents history
-    let recents = JSON.parse(localStorage.getItem("traveler_recents") || "[]");
-    recents = recents.filter(slug => slug !== currentSlug);
-    recents.unshift(currentSlug);
-    localStorage.setItem("traveler_recents", JSON.stringify(recents.slice(0, 10)));
+    if (btnShareLink && btnShareLink.dataset.bopBound !== "true") {
+      btnShareLink.dataset.bopBound = "true";
+      btnShareLink.addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            shareToast?.classList.remove("opacity-0");
+            shareToast?.classList.add("opacity-100");
+            setTimeout(() => {
+              shareToast?.classList.remove("opacity-100");
+              shareToast?.classList.add("opacity-0");
+            }, 2000);
+          });
+        }
+      });
+    }
+
+    // Track recently viewed items
+    try {
+      let recents: string[] = JSON.parse(localStorage.getItem("traveler_recents") || "[]");
+      if (!Array.isArray(recents)) recents = [];
+      recents = recents.filter((s) => s !== currentSlug);
+      recents.unshift(currentSlug);
+      localStorage.setItem("traveler_recents", JSON.stringify(recents.slice(0, 10)));
+    } catch {}
   }
 
   setupItemUtilities();
-  document.addEventListener("astro:after-swap", setupItemUtilities);
+  if (!(window as any).__bopItemUtilsBound) {
+    (window as any).__bopItemUtilsBound = true;
+    document.addEventListener("astro:page-load", setupItemUtilities);
+    window.addEventListener("bop:storageupdated", setupItemUtilities);
+    window.addEventListener("pageshow", (ev) => {
+      if ((ev as PageTransitionEvent).persisted) setupItemUtilities();
+    });
+  }
 </script>
