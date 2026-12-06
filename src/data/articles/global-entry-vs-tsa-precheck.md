@@ -1,6 +1,8 @@
-﻿---
+---
 title: "Global Entry vs TSA PreCheck: Which Is Better for You? (2026)"
 description: "Global Entry vs TSA PreCheck — cost, benefits, application process, and which program is worth it for your travel style. Full side-by-side comparison for 2026."
+seoTitle: "Global Entry ($120) vs TSA PreCheck: Eligibility (2026)"
+seoDescription: "Global Entry ($120) includes TSA PreCheck ($78) plus fast US customs. Compare 2026 eligibility for US citizens & Brazil, credit cards & wait times."
 category: "Security"
 lastUpdated: "2026-11-14"
 isMedical: false
@@ -124,6 +126,10 @@ Both programs run criminal background checks, but Global Entry's is more thoroug
 **Yes — Global Entry automatically includes TSA PreCheck.** When you are approved for Global Entry, CBP issues you a PASSID number. This same number functions as your TSA Known Traveler Number (KTN). You add it to your airline profile and bookings, and you'll see "TSA PRE✓" on your [boarding pass](/items/boarding-pass/) — exactly like a standalone TSA PreCheck member.
 
 There is **no extra step** to activate TSA PreCheck with Global Entry. It's automatic.
+
+### International & Brazilian Eligibility (Global Entry Partner Countries)
+
+Standalone TSA PreCheck is limited to U.S. citizens, nationals, and Green Card holders. However, eligible citizens of DHS Global Entry partner countries—including **Brazil**, the UK, Germany, Singapore, South Korea, Mexico, and Colombia—can apply for Global Entry ($120 for 5 years) using a valid passport and valid U.S. visa, undergo joint background vetting plus a CBP interview (including Enrollment on Arrival), and automatically receive **TSA PreCheck®** access across 200+ U.S. airports.
 
 ---
 

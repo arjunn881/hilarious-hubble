@@ -45,6 +45,7 @@ import {
   getPopularGuides, 
   getRelatedCategories 
 } from "../../../../lib/relatedEngine";
+import { categorySlug } from "../../../../i18n/categories";
 
 export async function getStaticPaths() {
   const items = getAllItems();
@@ -91,7 +92,7 @@ const currentYear = new Date().getFullYear();
 const breadcrumbItems = [
   { label: "Home", href: "/" },
   { label: "Categories", href: "/#categories" },
-  { label: item.category, href: `/category/${item.category.toLowerCase().trim().replace(/\s+/g, "-")}/` },
+  { label: item.category, href: `/category/${categorySlug(item.category)}/` },
   { label: item.name, href: `/items/${item.slug}/` },
   { label: `${country.name} Rules` }
 ];
@@ -252,7 +253,7 @@ const articleSchema = {
     <header class="mb-10">
       <div class="flex flex-wrap items-center gap-3 mb-3">
         <a 
-          href={`/category/${item.category.toLowerCase().trim().replace(/\s+/g, "-")}/`}
+          href={`/category/${categorySlug(item.category)}/`}
           class="font-mono text-[10px] font-semibold text-mute hover:text-link uppercase tracking-wider bg-canvas-soft-2 border border-hairline px-2 py-0.5 rounded-xs"
         >
           {item.category}

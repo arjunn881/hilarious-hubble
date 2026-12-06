@@ -13,9 +13,9 @@ import {
   getScreeningProcedure,
   getRegulatoryDetails,
   getAirlineDifferences,
-  getStepByStepPackingGuide,
-  getExpandedItemFAQs
+  getStepByStepPackingGuide
 } from "../../../lib/contentGenerator";
+import { getEnSeoItemFaqs } from "../../../lib/itemFaqSeo";
 
 import EEATBanner from "../../../components/seo/EEATBanner.astro";
 import Breadcrumbs from "../../../components/seo/Breadcrumbs.astro";
@@ -34,6 +34,8 @@ import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "
 import { getItemName } from "../../../i18n/items";
 import { getItemProse, localizeItemProse } from "../../../i18n/prose";
 import { categorySlug, getCategoryName } from "../../../i18n/categories";
+import { buildIntlProgrammaticMeta } from "../../../i18n/itemMetaIntl";
+import type { NonEnLang } from "../../../i18n/config";
 import {
   getLocalizedWhatIsThis,
   getLocalizedItemFAQs,
@@ -107,7 +109,9 @@ const screeningProcedure = prose?.screening ?? (lang === 'en' ? getScreeningProc
 const regulatoryDetails = prose?.regulatory ?? (lang === 'en' ? getRegulatoryDetails(item) : getLocalizedRegulatoryDetails(item, itemName, lang));
 const airlineDifferences = prose?.airlineDifferences ?? (lang === 'en' ? getAirlineDifferences(item) : getLocalizedAirlineDifferences(item, itemName, categoryLabel, lang));
 const stepByStepPacking = prose?.packingGuide ?? (lang === 'en' ? getStepByStepPackingGuide(item) : getLocalizedStepByStepPackingGuide(item, itemName, lang));
-const itemFaqs = prose?.faq ?? (lang === 'en' ? getExpandedItemFAQs(item) : getLocalizedItemFAQs(item, itemName, categoryLabel, lang));
+const itemFaqs = lang === 'en'
+  ? getEnSeoItemFaqs(item)
+  : (prose?.faq ?? getLocalizedItemFAQs(item, itemName, categoryLabel, lang));
 
 const carryOnDisplayReason = prose?.carryOnReason ?? (lang === 'en' ? item.carryOn.reason : getLocalizedCarryOnReason(item, itemName, lang));
 const checkedDisplayReason = prose?.checkedReason ?? (lang === 'en' ? item.checkedBag.reason : getLocalizedCheckedReason(item, itemName, lang));
@@ -234,9 +238,17 @@ const checkedVerdict = item.checkedBag.status === 'ALLOWED' ? t("verdict.yes")
   : item.checkedBag.status === 'NOT_ALLOWED' ? t("verdict.no")
   : t("verdict.restricted");
 
-// Per-item seoTitle override (English only) — falls back to the shared template.
-const _generatedTitle = t("item.title", { item: itemName, verdict: carryOnVerdict, year: currentYear });
-const seoTitle = (lang === 'en' && source.seoTitle) ? source.seoTitle : _generatedTitle;
+// Per-item seoTitle override (English from item JSON, non-English from localized ItemProse overlay).
+// For all 7 non-English locales, unresolved items use verdict-aware programmatic high-CTR templates.
+const intlAutoMeta = lang !== 'en'
+  ? buildIntlProgrammaticMeta(source, itemName, lang as NonEnLang, currentYear)
+  : null;
+const _generatedTitle = intlAutoMeta
+  ? intlAutoMeta.title
+  : t("item.title", { item: itemName, verdict: carryOnVerdict, year: currentYear });
+const seoTitle = (lang === 'en' && source.seoTitle)
+  ? source.seoTitle
+  : (prose?.seoTitle ?? _generatedTitle);
 
 // ── SEO: High-Converting Meta Description (<155 chars) ─────────────────────────
 const carryOnShort = item.carryOn.status === 'ALLOWED' ? t("short.carryAllowed")
@@ -246,10 +258,14 @@ const checkedShort = item.checkedBag.status === 'ALLOWED' ? t("short.checkedAllo
   : item.checkedBag.status === 'NOT_ALLOWED' ? t("short.checkedProhibited")
   : t("short.checkedRestricted");
 
-const rawDesc = t("item.description", { carryOn: carryOnShort, checked: checkedShort, item: itemName });
-const _generatedDesc = rawDesc.length > 155 ? rawDesc.slice(0, 152) + '...' : rawDesc;
-// Per-item seoDescription override (English only) — falls back to the generated version.
-const seoDescription = (lang === 'en' && source.seoDescription) ? source.seoDescription : _generatedDesc;
+const rawDesc = t("item.description", { carryOn: carryOnShort, checked: checkedShort, item: itemName, year: currentYear });
+const _generatedDesc = intlAutoMeta
+  ? intlAutoMeta.description
+  : (rawDesc.length > 155 ? rawDesc.slice(0, 152) + '...' : rawDesc);
+// Per-item seoDescription override (English from item JSON, non-English from localized ItemProse overlay).
+const seoDescription = (lang === 'en' && source.seoDescription)
+  ? source.seoDescription
+  : (prose?.seoDescription ?? _generatedDesc);
 
 
 
@@ -257,65 +273,6 @@ const seoDescription = (lang === 'en' && source.seoDescription) ? source.seoDesc
 // Compiler engine is self-contained: verb, hold status, and dedup are
 // resolved internally. No arguments beyond the item object are required.
 const featuredSnippetAnswer = prose?.whatIsThis ?? (lang === 'en' ? getWhatIsThisItem(item) : getLocalizedWhatIsThis(item, itemName, lang));
-
-
-// ── Extra FAQ questions for JSON-LD (Feature 7) ───────────────────────────────
-// Uses itemName (already localized) for non-English locales.
-// Question text stays in target language to maximize non-English rich snippet eligibility.
-const faq4Question = lang === 'en'
-  ? `What happens if I bring ${itemName.toLowerCase()} through TSA security?`
-  : t('guide.faq.rules', { item: itemName });
-const faq4Answer = item.carryOn.status === 'ALLOWED'
-  ? (lang === 'en' ? `If you bring ${itemName.toLowerCase()} through TSA security in your carry-on, it should pass through the X-ray screening without issue. ${item.carryOn.reason || ''}` : t('guide.faq.allowedAnswer', { item: itemName, reason: item.carryOn.reason || '' }))
-  : item.carryOn.status === 'NOT_ALLOWED'
-  ? (lang === 'en' ? `If you attempt to bring ${itemName.toLowerCase()} through TSA in a carry-on bag, the TSA officer will confiscate it at the security checkpoint. You must place it in your checked bag or surrender it before security.` : t('guide.faq.notAllowedAnswer', { item: itemName, reason: item.carryOn.reason || '' }))
-  : (lang === 'en' ? `TSA officers may pull your ${itemName.toLowerCase()} for secondary screening. You may be asked to declare it or meet specific conditions. ${item.carryOn.reason || ''}` : t('guide.faq.restrictedAnswer', { item: itemName, reason: item.carryOn.reason || '' }));
-
-const faq5Question = lang === 'en'
-  ? `Can I bring ${itemName.toLowerCase()} on an international flight?`
-  : t('guide.faq.international', { item: itemName });
-const faq5Answer = lang === 'en'
-  ? `TSA rules govern US departure security checkpoints. ${item.name} is ${carryOnShort} at US airports. For international destinations, each country has its own customs and aviation security rules. Check your destination country's customs authority rules in addition to the TSA.`
-  : t('guide.faq.allowedAnswer', { item: itemName, reason: item.carryOn.reason || '' });
-
-const faq6Question = lang === 'en'
-  ? `Is there a size or quantity limit for ${itemName.toLowerCase()} in carry-on?`
-  : t('guide.faq.allowed', { item: itemName });
-const faq6Answer = item.carryOn.conditions && item.carryOn.conditions.length > 0
-  ? `${item.carryOn.conditions.join('. ')}`
-  : lang === 'en' ? `Standard TSA rules apply to ${itemName.toLowerCase()}. Always check with your specific airline for additional restrictions as airline policies may vary.` : item.carryOn.reason || '';
-
-// Dynamically generate FAQs for SEO schemas
-const faq1Question = lang === 'en'
-  ? `Is ${itemName.toLowerCase()} allowed on a plane?`
-  : t('guide.faq.allowed', { item: itemName });
-const faq1Answer = lang === 'en'
-  ? `According to the TSA, ${item.name.toLowerCase()} is ${item.carryOn.status.replace('_', ' ').toLowerCase()} in carry-on bags and ${item.checkedBag.status.replace('_', ' ').toLowerCase()} in checked baggage. ${item.carryOn.reason}`
-  : item.carryOn.status === 'ALLOWED'
-    ? t('guide.faq.allowedAnswer', { item: itemName, reason: item.carryOn.reason || '' })
-    : item.carryOn.status === 'NOT_ALLOWED'
-    ? t('guide.faq.notAllowedAnswer', { item: itemName, reason: item.carryOn.reason || '' })
-    : t('guide.faq.restrictedAnswer', { item: itemName, reason: item.carryOn.reason || '' });
-
-const faq2Question = lang === 'en'
-  ? `Can I bring ${itemName.toLowerCase()} in carry-on luggage?`
-  : t('guide.faq.allowed', { item: itemName });
-const faq2Answer = item.carryOn.status === 'ALLOWED'
-  ? (lang === 'en' ? `Yes, ${item.name.toLowerCase()} is fully allowed in carry-on bags. ${item.carryOn.conditions[0] || 'Check with your airline for any additional restrictions.'}` : t('guide.faq.allowedAnswer', { item: itemName, reason: item.carryOn.conditions[0] || item.carryOn.reason || '' }))
-  : item.carryOn.status === 'NOT_ALLOWED'
-  ? (lang === 'en' ? `No, ${item.name.toLowerCase()} is prohibited in carry-on bags by TSA. ${item.carryOn.conditions[0] || 'You must place it in checked baggage or leave it at home before the checkpoint.'}` : t('guide.faq.notAllowedAnswer', { item: itemName, reason: item.carryOn.conditions[0] || item.carryOn.reason || '' }))
-  : (lang === 'en' ? `${item.name} is restricted in carry-on bags and subject to conditions. ${item.carryOn.conditions[0] || 'Check with your airline and airport security for specific requirements.'}` : t('guide.faq.restrictedAnswer', { item: itemName, reason: item.carryOn.conditions[0] || item.carryOn.reason || '' }));
-
-const faq3Question = lang === 'en'
-  ? `Are there any special rules for packing ${itemName.toLowerCase()} in checked baggage?`
-  : t('guide.faq.rules', { item: itemName });
-const faq3Answer = lang === 'en'
-  ? `In checked bags, ${item.name.toLowerCase()} is ${item.checkedBag.status === 'ALLOWED' ? 'allowed without restrictions' : item.checkedBag.status === 'RESTRICTED' ? 'restricted (subject to conditions)' : 'prohibited'}. ${item.checkedBag.conditions[0] || 'Ensure it is packed securely.'}`
-  : item.checkedBag.status === 'ALLOWED'
-    ? t('guide.faq.allowedAnswer', { item: itemName, reason: item.checkedBag.conditions[0] || item.checkedBag.reason || '' })
-    : item.checkedBag.status === 'NOT_ALLOWED'
-    ? t('guide.faq.notAllowedAnswer', { item: itemName, reason: item.checkedBag.conditions[0] || item.checkedBag.reason || '' })
-    : t('guide.faq.restrictedAnswer', { item: itemName, reason: item.checkedBag.conditions[0] || item.checkedBag.reason || '' });
 
 // ── Item-specific keywords (localized for non-English pages) ────────────────
 const itemKeywords = lang === 'en' ? [
@@ -458,33 +415,14 @@ const i18n = {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          ...itemFaqs.map(faq => ({
-            "@type": "Question",
-            "name": faq.question,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": faq.answer
-            }
-          })),
-          ...(lang === 'en' ? [
-            {
-              "@type": "Question",
-              "name": faq4Question,
-              "acceptedAnswer": { "@type": "Answer", "text": faq4Answer }
-            },
-            {
-              "@type": "Question",
-              "name": faq5Question,
-              "acceptedAnswer": { "@type": "Answer", "text": faq5Answer }
-            },
-            {
-              "@type": "Question",
-              "name": faq6Question,
-              "acceptedAnswer": { "@type": "Answer", "text": faq6Answer }
-            }
-          ] : [])
-        ]
+        "mainEntity": itemFaqs.slice(0, 4).map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
       }
     ]
   })} />
@@ -745,6 +683,40 @@ const i18n = {
         </div>
       </div>
     </section>
+
+    {source.slug === "jump-rope" && (
+      <section class="bg-canvas border border-hairline rounded-md p-6 mb-10">
+        <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-4">
+          {t("item.jumpRope.heading")}
+        </h3>
+        <ul class="space-y-3" role="list">
+          <li class="flex items-start gap-3 text-sm text-body">
+            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <Check class="w-3 h-3" />
+            </span>
+            <span class="leading-relaxed">
+              <strong class="text-ink">{t("item.jumpRope.pvcLabel")}</strong> {t("item.jumpRope.pvcBody")}
+            </span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-body">
+            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <Check class="w-3 h-3" />
+            </span>
+            <span class="leading-relaxed">
+              <strong class="text-ink">{t("item.jumpRope.cordlessLabel")}</strong> {t("item.jumpRope.cordlessBody")}
+            </span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-body">
+            <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <Check class="w-3 h-3" />
+            </span>
+            <span class="leading-relaxed">
+              <strong class="text-ink">{t("item.jumpRope.cableLabel")}</strong> {t("item.jumpRope.cableBody")}
+            </span>
+          </li>
+        </ul>
+      </section>
+    )}
 
     <!-- Important Notes -->
     {item.carryOn.conditions && item.carryOn.conditions.length > 0 && (

@@ -878,145 +878,9 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
   keywords={lang === 'en' ? homeKeywords : `${t("meta.home.keywords")}, ${t("meta.home.title")}`}
   hideTopFlightSearch={true}
 >
+  <link rel="preload" as="image" href="/hero-aviation-bg.webp" fetchpriority="high" slot="head" />
 
 
-
-  <!-- FAQPage schema — EXISTING 8 questions preserved + 8 new additive questions -->
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "inLanguage": localeMeta[lang].hreflang,
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Can I put my laptop charger in checked luggage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! Standard laptop chargers, cords, and power bricks contain no internal battery cells and are 100% allowed in checked luggage as well as carry-on bags. Only portable power banks (external battery packs) are restricted to carry-on."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I put an Apple AirTag in checked luggage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! The FAA, TSA, EASA, Air France, Lufthansa, and Emirates all officially approve Apple AirTags and CR2032 button-cell luggage trackers inside checked baggage."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I bring melatonin on a plane into the UK or internationally?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Solid melatonin pills and gummies are fully allowed through TSA checkpoints. While melatonin is prescription-only inside the UK, UK Border Force and MHRA allow incoming international visitors to bring up to a 3-month personal supply."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I bring nicotine pouches (ZYN) to Singapore or on planes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Nicotine pouches are allowed on domestic US flights and throughout Europe (like Ryanair) in carry-on and checked luggage. However, they are STRICTLY PROHIBITED in Singapore, with fines up to SGD $2,000 at Changi Airport."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I take a jump rope, dumbbells, or tent stakes on a plane?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Jump ropes are 100% permitted in carry-on and checked bags. Metal tent stakes are prohibited in carry-on bags and MUST go in checked luggage. Heavy dumbbells are best checked due to cabin bludgeon hazards."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I bring food, cup noodles, nuts (pistachios/almonds), and bananas on a plane?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Solid snacks (nuts, whole bananas, protein bars, dry instant noodles) are fully allowed through TSA. For international flights (like Australia or the UK), declare all agricultural items and food on arrival."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I pack portable chargers, power banks, and AA batteries?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Power banks and lithium portable chargers must stay in carry-on baggage only (under 100Wh). Standard dry alkaline AA and AAA batteries can travel in either carry-on or checked luggage."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are beard trimmers, electric shavers, and hair straighteners allowed on planes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! Electric beard trimmers, hair clippers, cordless shavers, and corded hair straighteners are allowed in both carry-on and checked luggage across TSA, Emirates, British Airways, and European carriers."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the TSA 3-1-1 rule for liquids?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The TSA 3-1-1 rule means: containers must be 3.4 oz (100ml) or less, packed in 1 clear quart-sized zip-top bag, with 1 bag allowed per passenger through security. This applies to all liquids, gels, creams, pastes, and aerosols in your carry-on bag. Full-size liquids can go in your checked bag."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What items are prohibited in carry-on luggage by TSA?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "TSA prohibits in carry-on bags: firearms and ammunition, explosives, flammable items over 3.4 oz, sharp objects with blades over 4 inches, power banks over 160Wh, self-defense sprays, and flammable aerosols over 3.4 oz. Checked bags have different rules — always verify with BringOnPlane's item checker."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I bring a vape, e-cigarette, or electronic cigarette on a plane?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Vapes and e-cigarettes must travel in your carry-on bag or on your person — they are strictly prohibited in checked luggage due to their lithium batteries. You cannot use them during the flight. Destination country rules vary: vapes are illegal in countries like Singapore, Thailand, and India."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is sunscreen, lotion, or shampoo considered a liquid by TSA?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. TSA classifies sunscreen, lotions, shampoo, conditioner, body wash, gel, cream, paste, and aerosol sprays all as liquids under the 3-1-1 rule. Each container must be 3.4 oz (100ml) or less in carry-on bags. Shampoo bars and solid sunscreen sticks are NOT classified as liquids and have no size restriction."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I bring prescription medication and pills on a plane?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. TSA allows prescription pills, over-the-counter medications, vitamins, and supplements in both carry-on and checked luggage in any quantity. Liquid medications are exempt from the 3-1-1 rule when declared at security. Keep medications in original labeled containers for international travel."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use this TSA checker for international flights?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "BringOnPlane covers TSA rules (US departure airports), FAA regulations, IATA standards, and notes airline-specific variations for Air France, Emirates, Ryanair, British Airways, Singapore Airlines, Lufthansa, American Airlines, Delta, and United. For customs at your destination country, always check that country's specific customs authority."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the carry-on bag size limit?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Most US airlines (American, Delta, United) allow carry-on bags up to 22 x 14 x 9 inches (56 x 36 x 23 cm). International carriers like Ryanair allow 55 x 40 x 20 cm, and Emirates allows 55 x 38 x 20 cm. Always verify with your specific airline, as size limits vary."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does BringOnPlane show airport security rules for every airline?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "BringOnPlane covers TSA (US), FAA battery rules, IATA liquid standards, and flags airline-specific variations for major global carriers. The tool is the fastest free way to check if any item is allowed in your carry-on or checked bag before you fly."
-        }
-      }
-    ]
-  })} />
 
   <!-- HowTo schema: maps to the 3-step 'How It Works' section — helps capture voice & AI search -->
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -1097,10 +961,13 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
     <!-- Hero Aviation Photography Background Image (Vivid & Responsive) -->
     <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
       <img 
-        src="/hero-aviation-bg.jpg" 
+        src="/hero-aviation-bg.webp" 
         alt="" 
+        width="1280"
+        height="714"
         class="w-full h-full object-cover object-[72%_center] sm:object-[center_35%] md:object-center transform-gpu opacity-95 dark:opacity-75 transition-opacity duration-300"
         loading="eager"
+        decoding="sync"
         fetchpriority="high"
       />
     </div>
@@ -1273,6 +1140,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
     <!-- ── Search Result Popup Modal (Fixed Overlay Dialog) ── -->
     <div
       id="hero-result-modal"
+      hidden
       class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
@@ -1294,7 +1162,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
             <span id="result-verdict-icon" class="flex-shrink-0"></span>
             <div>
               <p class="text-[10px] font-mono text-slate-600 dark:text-slate-400 tracking-wider font-bold mb-0.5">{t("home.resultVerdict")}</p>
-              <p id="result-verdict-text" class="text-xl sm:text-2xl font-black tracking-tight text-slate-950 dark:text-white">{t("home.loading")}</p>
+              <p id="result-verdict-text" class="text-xl sm:text-2xl font-black tracking-tight text-slate-950 dark:text-white"></p>
             </div>
           </div>
           <button
@@ -1312,9 +1180,9 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
           <span id="result-title-icon-container" class="text-blue-600 dark:text-blue-400 flex-shrink-0 p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800"></span>
           <div>
             <p class="text-xs font-mono text-blue-600 dark:text-blue-400 tracking-wider font-bold" id="result-category">{t("tsaRules.colCategory")}</p>
-            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-950 dark:text-white" id="result-name">
-              <span id="result-title-text">{t("home.itemNamePlaceholder")}</span>
-            </h2>
+            <p class="text-lg sm:text-xl font-bold tracking-tight text-slate-950 dark:text-white" id="result-name">
+              <span id="result-title-text"></span>
+            </p>
           </div>
         </div>
 
@@ -1337,7 +1205,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
           <p class="text-xs font-mono text-slate-600 dark:text-slate-400 tracking-wider font-bold mb-2">{t("item.officialRules")}</p>
           <div class="flex items-start gap-3">
             <span id="result-status-icon-container" class="flex-shrink-0 mt-0.5"></span>
-            <p class="text-sm text-slate-900 dark:text-slate-100 font-medium leading-relaxed" id="result-reason">{t("home.statusDetails")}</p>
+            <p class="text-sm text-slate-900 dark:text-slate-100 font-medium leading-relaxed" id="result-reason"></p>
           </div>
         </div>
 
@@ -1349,17 +1217,17 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
             <div class="flex items-center gap-2.5">
               <span id="result-summary-carryon-icon-container"></span>
               <span class="text-slate-700 dark:text-slate-300">{t("home.sumCarryOn")}</span>
-              <span class="font-bold text-slate-950 dark:text-white" id="result-summary-carryon-text">{t("home.loading")}</span>
+              <span class="font-bold text-slate-950 dark:text-white" id="result-summary-carryon-text"></span>
             </div>
             <div class="flex items-center gap-2.5">
               <span id="result-summary-checked-icon-container"></span>
               <span class="text-slate-700 dark:text-slate-300">{t("home.sumChecked")}</span>
-              <span class="font-bold text-slate-950 dark:text-white" id="result-summary-checked-text">{t("home.loading")}</span>
+              <span class="font-bold text-slate-950 dark:text-white" id="result-summary-checked-text"></span>
             </div>
             <div class="flex items-center gap-2.5">
               <span id="result-summary-personal-icon-container"></span>
               <span class="text-slate-700 dark:text-slate-300">{t("home.sumPersonal")}</span>
-              <span class="font-bold text-slate-950 dark:text-white" id="result-summary-personal-text">{t("home.loading")}</span>
+              <span class="font-bold text-slate-950 dark:text-white" id="result-summary-personal-text"></span>
             </div>
           </div>
 
@@ -1551,26 +1419,22 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
       <!-- Contextual Inline PWA Install Prompt (reveals at >=2 starred or >=3 checklist items) -->
       <OfflineInstallPrompt context="dashboard" lang={lang} />
 
-      <!-- Favorites and Recents dynamic list split -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-200 dark:border-slate-800">
+      <!-- Favorites and Recents dynamic list split (hidden until populated from localStorage) -->
+      <div id="favorites-recents-grid" hidden class="hidden grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-200 dark:border-slate-800">
         <!-- Starred items box -->
-        <div>
-          <h3 class="text-xs font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+        <div id="favorites-dashboard-container" hidden class="hidden">
+          <p class="text-xs font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 mb-4">
             {t("home.starredItems")}
-          </h3>
-          <div id="favorites-dashboard-list" class="space-y-3">
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">{t("home.loadingStarred")}</p>
-          </div>
+          </p>
+          <div id="favorites-dashboard-list" class="space-y-3"></div>
         </div>
 
         <!-- Recently viewed items box -->
-        <div>
-          <h3 class="text-xs font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+        <div id="recents-dashboard-container" hidden class="hidden">
+          <p class="text-xs font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 mb-4">
             {t("home.recentlyViewed")}
-          </h3>
-          <div id="recents-dashboard-list" class="space-y-3">
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">{t("home.loadingRecents")}</p>
-          </div>
+          </p>
+          <div id="recents-dashboard-list" class="space-y-3"></div>
         </div>
       </div>
     </div>
@@ -1653,10 +1517,11 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
               <img
                 src={guide.image}
                 alt={guide.imageAlt || guide.title}
-                width="600"
-                height="338"
+                width="640"
+                height="357"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
+                decoding="async"
               />
               <span class="absolute top-2.5 left-2.5 font-mono text-[9px] font-bold text-white uppercase tracking-wider bg-slate-950/75 backdrop-blur-xs px-2 py-0.5 rounded-md">
                 {guide.categoryLabel}
@@ -1920,218 +1785,64 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
   </section>
 
   <!-- ═══════════════════════════════════════════════════════
-       SEO CONTENT BODY — 600 words targeting all keyword clusters
+       QUICK TSA CATEGORY & RULE SUMMARY (De-cannibalized)
   ═══════════════════════════════════════════════════════ -->
-  <section class="py-20 bg-slate-50 dark:bg-[#070b14] border-b border-slate-200 dark:border-slate-800 transition-colors" id="about-tsa-rules" aria-label={t("home.seoHeading", { year: currentYear })}>
-    <div class="max-w-[840px] mx-auto px-4 md:px-6">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm">
-        <div class="mb-10">
-          <span class="font-mono text-[10px] font-semibold text-blue-600 dark:text-blue-400 tracking-wider block mb-1">{t("home.seoEyebrow", { year: currentYear })}</span>
-          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
-            {t("home.seoHeading", { year: currentYear })}
+  <section class="py-16 bg-slate-50 dark:bg-[#070b14] border-b border-slate-200 dark:border-slate-800 transition-colors" id="about-tsa-rules" aria-label={t("home.qsHeading")}>
+    <div class="max-w-[960px] mx-auto px-4 md:px-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <span class="font-mono text-[10px] font-semibold text-blue-600 dark:text-blue-400 tracking-wider block mb-1">{t("home.qsEyebrow", { year: currentYear })}</span>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
+            {t("home.qsHeading")}
           </h2>
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed" set:html={t("home.seoLead")} />
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {t("home.qsIntro")}
+          </p>
         </div>
 
-        <div class="space-y-8 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          {[1, 2, 3, 4, 5, 6].map(n => (
-            <div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">{t(`home.seoQ${n}` as UIKey)}</h3>
-              <p set:html={t(`home.seoA${n}` as UIKey)} />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.qsFoodTitle")}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-2">{t("home.qsFoodDesc")}</p>
+            <div class="flex flex-wrap gap-3 text-xs font-semibold">
+              <a href={translatePath("/category/food/")} class="text-blue-600 dark:text-blue-400 hover:underline">{t("home.qsFoodCatLink")} &rarr;</a>
+              <a href={translatePath("/guide/tsa-food-rules/")} class="text-blue-600 dark:text-blue-400 hover:underline">{t("home.qsFoodGuideLink")} &rarr;</a>
             </div>
-          ))}
-        </div>
-
-        <!-- Internal link cluster for topical depth -->
-        <div class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800">
-          <p class="text-xs font-mono text-slate-500 dark:text-slate-400 tracking-wider mb-4 font-semibold">{t("home.exploreMore")}</p>
-          <div class="flex flex-wrap gap-2">
-            {[
-              { label: t("home.chipTsaRules", { year: currentYear }), href: "/tsa-rules/" },
-              { label: t("home.chipFood"), href: "/items/beef-jerky/" },
-              { label: t("home.chipVape"), href: "/items/vape/" },
-              { label: t("home.chipLiquids"), href: "/items/shampoo/" },
-              { label: t("home.chipScissors"), href: "/items/scissors/" },
-              { label: t("home.chipCharger"), href: "/items/power-bank/" },
-              { label: t("home.chipAllItems"), href: "/items/page/1/" },
-              { label: t("home.chipFaq"), href: "/faq/" },
-              { label: t("home.chipChecklist"), href: "/checklist/" },
-            ].map(link => (
-              <a
-                href={translatePath(link.href)}
-                class="card-hover-lift text-xs font-semibold text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/60 rounded-xl px-3 py-1.5 transition-all"
-              >
-                {link.label}
-              </a>
-            ))}
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Frequently Asked Questions Section (TSA & On-Page SEO optimization) -->
-  <section class="py-20 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-colors" id="faq">
-    <div class="max-w-[840px] mx-auto px-4 md:px-6">
-      <div class="text-center mb-12">
-        <span class="font-mono text-[10px] font-semibold text-blue-600 dark:text-blue-400 tracking-wider block mb-1">{t("home.faqEyebrow")}</span>
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-3 flex items-center justify-center gap-2">
-          <HelpCircle class="w-6 h-6 text-blue-600 dark:text-blue-400" />
-          {t("home.faqHeading")}
-        </h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-[540px] mx-auto">
-          {t("home.faqIntro")}
-        </p>
-      </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.qsLiquidsTitle")}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-2">{t("home.qsLiquidsDesc")}</p>
+            <a href={translatePath("/guide/tsa-311-liquids-rule/")} class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">{t("home.qsLiquidsLink")} &rarr;</a>
+          </div>
 
-      <div class="space-y-3.5">
-        <!-- Question 1 -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-1"
-          >
-            <span>{t("home.faqQ1")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-1" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA1")} />
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.qsBatteryTitle")}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-2">{t("home.qsBatteryDesc")}</p>
+            <div class="flex flex-wrap gap-3 text-xs font-semibold">
+              <a href={translatePath("/items/vape/")} class="text-blue-600 dark:text-blue-400 hover:underline">{t("home.qsVapeLink")} &rarr;</a>
+              <a href={translatePath("/items/power-bank/")} class="text-blue-600 dark:text-blue-400 hover:underline">{t("home.qsPowerBankLink")} &rarr;</a>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.qsSharpTitle")}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-2">{t("home.qsSharpDesc")}</p>
+            <div class="flex flex-wrap gap-3 text-xs font-semibold">
+              <a href={translatePath("/items/razor/")} class="text-blue-600 dark:text-blue-400 hover:underline">{t("home.qsRazorLink")} &rarr;</a>
+              <a href={translatePath("/items/scissors/")} class="text-blue-600 dark:text-blue-400 hover:underline">{t("home.qsScissorsLink")} &rarr;</a>
+            </div>
           </div>
         </div>
 
-        <!-- Question 2 -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-2"
-          >
-            <span>{t("home.faqQ2")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-2" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA2")} />
+        <div class="mt-4 p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-0.5">{t("home.qsMoreTitle")}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">{t("home.qsMoreDesc")}</p>
           </div>
-        </div>
-
-        <!-- Question 3 -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-3"
-          >
-            <span>{t("home.faqQ3")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-3" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA3")} />
-          </div>
-        </div>
-
-        <!-- Question 4 -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-4"
-          >
-            <span>{t("home.faqQ4")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-4" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA4")} />
-          </div>
-        </div>
-
-        <!-- Question 5 -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-5"
-          >
-            <span>{t("home.faqQ5")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-5" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA5")} />
-          </div>
-        </div>
-
-        <!-- Question 6 -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-6"
-          >
-            <span>{t("home.faqQ6")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-6" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA6")} />
-          </div>
-        </div>
-
-        <!-- Question 7 (Laptop Charger) -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-7"
-          >
-            <span>{t("home.faqQ7")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-7" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA7")} />
-          </div>
-        </div>
-
-        <!-- Question 8 (Apple AirTags) -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-8"
-          >
-            <span>{t("home.faqQ8")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-8" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA8")} />
-          </div>
-        </div>
-
-        <!-- Question 9 (Melatonin International) -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-9"
-          >
-            <span>{t("home.faqQ9")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-9" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA9")} />
-          </div>
-        </div>
-
-        <!-- Question 10 (Nicotine Pouches & Singapore) -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50 dark:bg-slate-900 shadow-xs overflow-hidden">
-          <button 
-            type="button" 
-            class="home-faq-btn w-full text-left px-6 py-4 flex items-center justify-between text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer outline-none select-none"
-            data-target="home-faq-10"
-          >
-            <span>{t("home.faqQ10")}</span>
-            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform duration-200" />
-          </button>
-          <div id="home-faq-10" class="hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-3">
-            <Fragment set:html={t("home.faqA10")} />
+          <div class="flex flex-wrap gap-2 flex-shrink-0">
+            <a href={translatePath("/faq/")} class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors">{t("home.qsFaqLink")} &rarr;</a>
+            <a href={translatePath("/items/page/1/")} class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:border-blue-500 transition-colors">{t("home.qsAllItemsLink")} &rarr;</a>
           </div>
         </div>
       </div>
@@ -2349,14 +2060,37 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
     return fillDash(dash.reviewed || "{date}", { date });
   }
 
+  function setElHidden(el: HTMLElement | null, hide: boolean) {
+    if (!el) return;
+    if (hide) {
+      el.setAttribute("hidden", "");
+      el.classList.add("hidden");
+    } else {
+      el.removeAttribute("hidden");
+      el.classList.remove("hidden");
+    }
+  }
+
+  function syncDashboardVisibility() {
+    const grid = document.getElementById("favorites-recents-grid");
+    const favBox = document.getElementById("favorites-dashboard-container");
+    const recBox = document.getElementById("recents-dashboard-container");
+    const hasFav = Boolean(favBox && !favBox.hasAttribute("hidden"));
+    const hasRec = Boolean(recBox && !recBox.hasAttribute("hidden"));
+    setElHidden(grid, !(hasFav || hasRec));
+  }
+
   function renderFavorites() {
+    const box = document.getElementById("favorites-dashboard-container");
     const listContainer = document.getElementById("favorites-dashboard-list");
-    if (!listContainer) return;
+    if (!box || !listContainer) return;
 
     try {
       const favorites = storedItems("traveler_favorites");
       if (favorites.length === 0) {
-        listContainer.innerHTML = emptyState(dash.noStarred || "");
+        listContainer.innerHTML = "";
+        setElHidden(box, true);
+        syncDashboardVisibility();
         return;
       }
 
@@ -2374,19 +2108,25 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
           </div>
         </a>
       `).join("");
+      setElHidden(box, false);
     } catch {
-      listContainer.innerHTML = `<p class="text-xs text-error font-mono">${dash.favoritesError || ""}</p>`;
+      listContainer.innerHTML = "";
+      setElHidden(box, true);
     }
+    syncDashboardVisibility();
   }
 
   function renderRecents() {
+    const box = document.getElementById("recents-dashboard-container");
     const listContainer = document.getElementById("recents-dashboard-list");
-    if (!listContainer) return;
+    if (!box || !listContainer) return;
 
     try {
       const recents = storedItems("traveler_recents");
       if (recents.length === 0) {
-        listContainer.innerHTML = emptyState(dash.noRecents || "");
+        listContainer.innerHTML = "";
+        setElHidden(box, true);
+        syncDashboardVisibility();
         return;
       }
 
@@ -2401,45 +2141,26 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
           </div>
         </a>
       `).join("");
+      setElHidden(box, false);
     } catch {
-      listContainer.innerHTML = `<p class="text-xs text-error font-mono">${dash.recentsError || ""}</p>`;
+      listContainer.innerHTML = "";
+      setElHidden(box, true);
     }
+    syncDashboardVisibility();
   }
 
-  function setupFaq() {
-    document.querySelectorAll(".home-faq-btn").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        const targetId = (e.currentTarget as HTMLElement).getAttribute("data-target") || "";
-        const body = document.getElementById(targetId);
-        const icon = (e.currentTarget as HTMLElement).querySelector("svg");
-        
-        if (body) {
-          const isHidden = body.classList.contains("hidden");
-          if (isHidden) {
-            body.classList.remove("hidden");
-            if (icon) icon.classList.add("rotate-180");
-          } else {
-            body.classList.add("hidden");
-            if (icon) icon.classList.remove("rotate-180");
-          }
-        }
-      });
-    });
-  }
-
-  // Load dashboards and FAQs on window load
+  // Load dashboards when localStorage entries exist
   renderFavorites();
   renderRecents();
-  setupFaq();
 
   // Support View Transitions swapping & storage changes
   document.addEventListener("astro:page-load", () => {
     renderFavorites();
     renderRecents();
-    setupFaq();
   });
   window.addEventListener("bop:storageupdated", () => {
     renderFavorites();
+    renderRecents();
   });
 </script>
 
@@ -2748,7 +2469,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
       fullLink.textContent = `${S.readFullRules || 'Read Full TSA Rules & Guide'} →`;
     }
 
-    // Open popup modal cleanly
+    // Open popup modal cleanly after result data is populated
+    modal.removeAttribute('hidden');
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
@@ -2810,6 +2532,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
 
     function closeModal() {
       if (modal) {
+        modal.setAttribute('hidden', '');
         modal.classList.add('hidden');
         document.body.style.overflow = '';
       }

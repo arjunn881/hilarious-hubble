@@ -5,7 +5,7 @@ category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: true
-image: "/images/discover/smart-luggage-lithium-airline-rules.jpg"
+image: "/images/discover/smart-luggage-lithium-airline-rules.webp"
 imageAlt: "Passenger removing lithium battery pack from smart carry-on luggage at boarding gate"
 ---
 

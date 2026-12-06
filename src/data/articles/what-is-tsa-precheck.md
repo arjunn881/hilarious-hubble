@@ -1,6 +1,8 @@
-﻿---
+---
 title: "What Is TSA PreCheck? How It Works, Benefits, and Setup (2026)"
 description: "Everything you need to know about TSA PreCheck: what it is, how it works at airport security checkpoints, eligibility, benefits, and how to use your KTN."
+seoTitle: "What Is TSA PreCheck? 2026 Cost, REAL ID & KTN Guide"
+seoDescription: "TSA PreCheck ($78 for 5 years) keeps shoes on and laptops packed at 200+ US airports. See 2026 KTN setup, REAL ID rules & Global Entry eligibility."
 category: "Security"
 lastUpdated: "2026-11-14"
 isMedical: false
@@ -64,7 +66,9 @@ TSA PreCheck is open to:
 - **U.S. Citizens**
 - **U.S. Lawful Permanent Residents (LPR / Green Card holders)**
 - **U.S. Nationals**
-- Foreign nationals holding membership in specific CBP Trusted Traveler programs (such as Global Entry, NEXUS, or SENTRI)
+- Foreign nationals holding membership in specific CBP Trusted Traveler programs (such as Global Entry, NEXUS, or SENTRI—including eligible citizens of partner nations like Brazil, Germany, and the UK who hold a valid passport and U.S. visa)
+
+**REAL ID Reminder:** Having TSA PreCheck on your boarding pass does not waive TSA ID rules—you still need a REAL ID, passport, or Trusted Traveler card at the podium to avoid the **$45 TSA ConfirmID** no-ID verification fee.
 
 Applicants must pass a comprehensive background check and fingerprint biometric screening confirming no disqualifying criminal offenses or security violations.
 

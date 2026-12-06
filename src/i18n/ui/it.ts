@@ -108,9 +108,9 @@ export const it = {
 
   // ── Item detail page ──────────────────────────────────────────────────────
   'item.title':
-    'Si può portare {item} in aereo? [bagaglio a mano: {verdict}] (regole TSA {year})',
+    '{item} in aereo: Bagaglio a mano {verdict} ({year})',
   'item.description':
-    '{carryOn} e {checked}. Regole TSA ufficiali per {item}: limiti esatti e il dettaglio da controllare prima del volo.',
+    '{carryOn} e {checked}. Regole per {item}: limiti di 100 ml, batterie al litio e norme ENAC, TSA e IATA.',
   'item.h1': 'Si può portare {item} in aereo?',
   'item.quickAnswer': 'Risposta rapida',
   'item.alsoKnownAs': 'Detto anche:',
@@ -150,6 +150,16 @@ export const it = {
   'item.checkedAbbr': 'Stiva',
   'item.cabinLimit': 'Limite in cabina di {airline}:',
   'item.checkedLimit': 'Limite in stiva di {airline}:',
+  'item.jumpRope.heading': 'Migliori corde per saltare da viaggio in cabina',
+  'item.jumpRope.pvcLabel': 'Corda rapida in PVC:',
+  'item.jumpRope.pvcBody':
+    'Leggera, flessibile e priva di anima metallica: si arrotola piatta in qualsiasi borsa sotto il sedile senza insospettire i raggi X.',
+  'item.jumpRope.cordlessLabel': 'Corda zavorrata senza filo:',
+  'item.jumpRope.cordlessBody':
+    'Sostituisce la fune lunga con sfere zavorrate compatte, perfetta per piccoli bagagli a mano e allenamenti in camera d’albergo.',
+  'item.jumpRope.cableLabel': 'Corda con cavo rivestito:',
+  'item.jumpRope.cableBody':
+    'Consentita dalla TSA sia in cabina sia in stiva; riponi il cavo d’acciaio arrotolato in una custodia con zip separata ai controlli.',
 
   // ── Item page: airline variant ────────────────────────────────────────────
   'airlineItem.title':
@@ -514,6 +524,28 @@ export const it = {
   'home.noRecents': 'Nessun articolo visto di recente. Cerca un articolo o apri una scheda per riempire questo elenco.',
   'home.favoritesError': 'Non è stato possibile caricare gli articoli salvati.',
   'home.recentsError': 'Non è stato possibile caricare gli articoli visti di recente.',
+  'home.qsEyebrow': 'Sintesi regole TSA {year}',
+  'home.qsHeading': 'Riepilogo rapido per categoria e regola TSA',
+  'home.qsIntro': 'Verifica subito se un oggetto va nel bagaglio a mano o in stiva, poi apri la guida dedicata:',
+  'home.qsFoodTitle': 'Cibo e snack',
+  'home.qsFoodDesc': 'I cibi solidi passano senza limiti; creme spalmabili e miele oltre 100 ml vanno in stiva.',
+  'home.qsFoodCatLink': 'Articoli alimentari',
+  'home.qsFoodGuideLink': 'Guida cibo',
+  'home.qsLiquidsTitle': 'Liquidi e igiene',
+  'home.qsLiquidsDesc': 'Liquidi, gel e spray in cabina richiedono flaconi fino a 100 ml in un sacchetto trasparente.',
+  'home.qsLiquidsLink': 'Regola TSA 3-1-1 liquidi',
+  'home.qsBatteryTitle': 'Svapo e power bank',
+  'home.qsBatteryDesc': 'Power bank al litio ed e-cig viaggiano solo nel bagaglio a mano, mai in stiva.',
+  'home.qsVapeLink': 'Regole svapo',
+  'home.qsPowerBankLink': 'Regole power bank',
+  'home.qsSharpTitle': 'Rasoi e forbici',
+  'home.qsSharpDesc': 'Rasoi a testina chiusa e forbici sotto i 10 cm vanno in cabina; lame sciolte solo in stiva.',
+  'home.qsRazorLink': 'Regole rasoio',
+  'home.qsScissorsLink': 'Regole forbici',
+  'home.qsMoreTitle': 'FAQ e catalogo',
+  'home.qsMoreDesc': 'Consulta oltre 100 domande verificate, misure delle compagnie e tutti gli articoli A–Z.',
+  'home.qsFaqLink': 'FAQ TSA',
+  'home.qsAllItemsLink': 'Tutti gli articoli A–Z',
 
   // ── Items catalogue / pagination pages ────────────────────────────────────
   'items.title': 'Catalogo degli oggetti da viaggio TSA — pagina {page} | BringOnPlane',

@@ -9,6 +9,7 @@ import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit
 import { langParams, localeMeta, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
 import type { UIKey } from "../../i18n/ui";
+import { getLocalizedGeneralFaqs } from "../../i18n/localizedHubFaqs";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -121,6 +122,10 @@ const categories = [
         a: "Yes. Electric shavers, electric razors, electric toothbrushes, and hair clippers are all allowed in both carry-on and checked bags. There are no specific restrictions on these items. For carry-on bags, they may need to be removed for inspection at security. They do not contain lithium batteries that pose a safety risk, so they can go in checked bags."
       },
       {
+        q: "Can I put my laptop charger in checked luggage?",
+        a: "Yes. Standard laptop chargers, power adapters, USB-C bricks, and power cords contain no internal battery cells and are 100% permitted in checked luggage as well as carry-on bags. Only standalone battery packs and power banks must remain in carry-on baggage."
+      },
+      {
         q: "Can I bring a drone on a plane?",
         a: "Yes, drones are allowed in carry-on and checked bags, but their lithium batteries must follow carry-on-only lithium battery rules. Drone batteries over 100Wh need airline approval, and batteries over 160Wh are prohibited. DJI drones brought to the USA may be subject to customs duty regulations. Always declare electronics on customs forms for international travel."
       }
@@ -175,6 +180,10 @@ const categories = [
         a: "Yes. Cigarettes, cigars, tobacco, nicotine pouches (Zyns), and nicotine gum are allowed in both carry-on and checked baggage. Note that you cannot smoke on any commercial flight. Internationally, customs limits may apply — for example, import limits for cigarettes in Japan (200 cigarettes / 2 cartons). Zyns and nicotine pouches to Canada, Mexico, Italy, Thailand, and Japan may face local customs restrictions."
       },
       {
+        q: "Can I bring nicotine pouches (ZYN) on a plane or to Singapore?",
+        a: "Nicotine pouches are allowed on domestic US flights and across most European airlines in carry-on and checked bags. However, nicotine pouches and e-cigarettes are strictly prohibited in Singapore, with fines up to SGD 2,000 at Changi Airport."
+      },
+      {
         q: "Can I bring edibles and THC gummies through TSA?",
         a: "TSA officers focus on security threats and are not required to search for marijuana. However, if TSA agents discover marijuana or THC products, they are required by federal law to refer the matter to local law enforcement. Marijuana remains federally illegal in the USA even where state laws permit it. On interstate flights, federal law governs — bringing edibles through TSA is high risk and not recommended."
       },
@@ -194,6 +203,10 @@ const categories = [
       {
         q: "Can I take baby milk through airport security in the UK (Stansted, Heathrow, Gatwick)?",
         a: "Yes. At UK airports including Stansted, Heathrow, and Gatwick, baby milk (formula, expressed breast milk, and cow's milk for infants) is exempt from the 100ml liquids rule. You can carry as much baby milk as is reasonably required for your journey. You may be asked to open the container for verification. This applies to all UK airports and follows UK Civil Aviation Authority exemptions for baby food and milk. Baby food pouches and infant formula are also exempt."
+      },
+      {
+        q: "Can I bring melatonin on a plane into the UK, France, or Singapore?",
+        a: "Yes. Melatonin tablets and gummies clear TSA checkpoints in both carry-on and checked baggage. While melatonin is prescription-only inside the UK, UK Border Force and the MHRA allow incoming visitors up to a three-month personal supply; France allows OTC supplements under 1.9 mg; and Singapore's HSA permits it as a personal health supplement."
       },
       {
         q: "Can I bring prescription medications and pills on a plane?",
@@ -730,8 +743,10 @@ const categories = [
   }
 ];
 
-// Build the flat FAQ list for JSON-LD (all questions across all categories)
+// Build the flat FAQ list for JSON-LD (native localized core FAQs on non-EN routes)
 const allFaqs = categories.flatMap(cat => cat.faqs);
+const schemaFaqs = getLocalizedGeneralFaqs(lang, allFaqs);
+const nonEnCoreFaqs = lang === 'en' ? [] : schemaFaqs;
 
 const currentYear = new Date().getFullYear();
 /** Locale-aware absolute URLs so each translation gets its own canonical + graph. */
@@ -752,7 +767,7 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "inLanguage": localeMeta[lang].hreflang,
-  "mainEntity": allFaqs.map(faq => ({
+  "mainEntity": schemaFaqs.map(faq => ({
     "@type": "Question",
     "name": faq.q,
     "acceptedAnswer": {
@@ -826,6 +841,46 @@ const faqSchema = {
 
       <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
       <AdSenseVerdictUnit />
+
+      {nonEnCoreFaqs.length > 0 && (
+        <section class="scroll-mt-20">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 rounded-sm bg-canvas-soft border border-hairline flex items-center justify-center flex-shrink-0">
+              <Package class="w-4 h-4 text-mute" />
+            </div>
+            <h2 class="text-xl font-semibold tracking-[-0.5px] text-ink">{t("item.faqHeadingShort")}</h2>
+            <span class="text-[10px] font-mono text-mute border border-hairline px-1.5 py-0.5 rounded ml-auto flex-shrink-0">
+              {t("faq.questionCount", { n: nonEnCoreFaqs.length })}
+            </span>
+          </div>
+          <div class="space-y-3">
+            {nonEnCoreFaqs.map((faq, idx) => {
+              const coreId = `faq-core-${idx}`;
+              return (
+                <div class="border border-hairline rounded-md bg-canvas shadow-sm overflow-hidden">
+                  <button
+                    type="button"
+                    class="faq-toggle-btn w-full text-left px-5 py-4 flex items-start justify-between gap-4 text-sm font-medium text-ink hover:bg-canvas-soft transition-colors cursor-pointer outline-none select-none"
+                    data-faq-target={coreId}
+                    aria-expanded={idx === 0 ? "true" : "false"}
+                    aria-controls={coreId}
+                  >
+                    <span class="leading-snug pt-0.5">{faq.q}</span>
+                    <ChevronDown class="w-4 h-4 text-mute transition-transform duration-200 flex-shrink-0 mt-0.5" />
+                  </button>
+                  <div
+                    id={coreId}
+                    class:list={["faq-body border-t border-hairline/50 px-5 py-4 text-xs text-body leading-[1.8] bg-canvas-soft/40", idx === 0 ? "" : "hidden"]}
+                    role="region"
+                  >
+                    {faq.a}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {categories.map((cat, catIdx) => (
         <section id={`cat-${cat.id}`} class="scroll-mt-20">

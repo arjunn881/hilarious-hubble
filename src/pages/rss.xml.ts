@@ -38,6 +38,12 @@ export const GET: APIRoute = async () => {
     const pubDate = fm.lastUpdated ? new Date(fm.lastUpdated).toUTCString() : now;
     const imagePath = fm.image || '/og-image.png';
     const imageUrl = new URL(imagePath, SITE).href;
+    const isWebp = imagePath.endsWith('.webp');
+    const isPng = imagePath.endsWith('.png');
+    const mimeType = isWebp ? 'image/webp' : isPng ? 'image/png' : 'image/jpeg';
+    const imgWidth = isWebp ? 640 : 1200;
+    const imgHeight = isWebp ? 357 : 630;
+    const imgLength = isWebp ? 35000 : 750000;
 
     return `    <item>
       <title>${title}</title>
@@ -47,8 +53,8 @@ export const GET: APIRoute = async () => {
       <dc:creator>BringOnPlane Aviation &amp; Security Desk</dc:creator>
       <category>${category}</category>
       <description>${description}</description>
-      <media:content url="${imageUrl}" medium="image" width="1200" height="675" />
-      <enclosure url="${imageUrl}" length="750000" type="image/jpeg" />
+      <media:content url="${imageUrl}" medium="image" width="${imgWidth}" height="${imgHeight}" />
+      <enclosure url="${imageUrl}" length="${imgLength}" type="${mimeType}" />
     </item>`;
   }).join('\n');
 

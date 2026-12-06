@@ -5,7 +5,7 @@ category: "Travel Security"
 lastUpdated: "2026-11-14"
 isMedical: true
 isLegal: true
-image: "/images/discover/secret-tsa-exemptions-travelers-dont-know.jpg"
+image: "/images/discover/secret-tsa-exemptions-travelers-dont-know.webp"
 imageAlt: "Airport checkpoint inspection tray with medically necessary travel supplies and formula"
 ---
 

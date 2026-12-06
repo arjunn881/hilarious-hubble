@@ -6,6 +6,12 @@ import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
 import { useTranslations, useTranslatedPath, getCanonicalUrl, type Lang } from "../../../i18n/utils";
 import { flightsI18n } from "../../../i18n/flights";
 import {
+  buildLocalizedAirlineFaqs,
+  buildLocalizedDestFaqs,
+  getLocalizedCarryOnDim,
+  getLocalizedWeightShort,
+} from "../../../i18n/localizedFlightFaqs";
+import {
   FLIGHT_AIRLINES_PSEO,
   FLIGHT_DESTINATIONS_PSEO,
   PSEO_UI,
@@ -76,21 +82,23 @@ const destination = props.destination;
 
 const localizedCity = destination ? (destination.cityNames[lang] || destination.city) : "";
 
-const shortWeight = airline ? airline.weightLimit.split(/[;(]/)[0].trim() : "";
+const shortWeight = airline ? getLocalizedWeightShort(airline, lang) : "";
+const cleanDimCm = airline ? getLocalizedCarryOnDim(airline, lang) : "";
 
 const pageTitle = isAirline && airline
-  ? formatTpl(ui.airlineTitleTpl, { airline: airline.name, year: YEAR })
+  ? (airline.seoTitle?.[lang] ?? formatTpl(ui.airlineTitleTpl, { airline: airline.name, year: YEAR }))
   : destination
   ? formatTpl(ui.destTitleTpl, { city: localizedCity, year: YEAR })
   : f.metaTitle;
 
 const pageDescription = isAirline && airline
-  ? formatTpl(ui.airlineDescTpl, {
-      airline: airline.name,
-      dimCm: airline.carryOnCm,
-      weight: shortWeight,
-      year: YEAR,
-    })
+  ? (airline.seoDescription?.[lang] ??
+      formatTpl(ui.airlineDescTpl, {
+        airline: airline.name,
+        dimCm: cleanDimCm,
+        weight: shortWeight,
+        year: YEAR,
+      }))
   : destination
   ? formatTpl(ui.destDescTpl, {
       city: localizedCity,
@@ -221,239 +229,11 @@ const labels = PARTNER_SLOT_LABELS[lang] || PARTNER_SLOT_LABELS.en;
 
 function buildLocalizedFaqs(): Array<{ q: string; a: string }> {
   if (isAirline && airline) {
-    const map: Record<Lang, Array<{ q: string; a: string }>> = {
-      en: [
-        {
-          q: `What are ${airline.name}'s exact carry-on dimensions and weight limit in ${YEAR}?`,
-          a: `${airline.name} (${airline.code}) allows overhead cabin bags measuring up to ${airline.carryOnCm} (${airline.carryOnIn}). Weight allowance: ${airline.weightLimit}. Under-seat personal item limit: ${airline.personalItem}.`,
-        },
-        {
-          q: `Does ${airline.name} Basic Economy allow an overhead carry-on bag?`,
-          a: airline.basicEconomyNote,
-        },
-        {
-          q: `Can I pack power banks and liquids in ${airline.name} carry-on luggage?`,
-          a: `${airline.batteryRule} Liquids: ${airline.liquidRule}`,
-        },
-      ],
-      es: [
-        {
-          q: `¿Cuáles son las medidas y peso del equipaje de mano en ${airline.name} en ${YEAR}?`,
-          a: `${airline.name} (${airline.code}) permite maleta en cabina de hasta ${airline.carryOnCm} (${airline.carryOnIn}). Límite de peso: ${airline.weightLimit}. Artículo personal bajo el asiento: ${airline.personalItem}.`,
-        },
-        {
-          q: `¿La tarifa básica de ${airline.name} incluye equipaje en el compartimento superior?`,
-          a: airline.basicEconomyNote,
-        },
-        {
-          q: `¿Cómo llevar power banks y líquidos en vuelos de ${airline.name}?`,
-          a: `${airline.batteryRule} Líquidos: ${airline.liquidRule}`,
-        },
-      ],
-      ja: [
-        {
-          q: `${YEAR}年現在、${airline.name}（${airline.code}）の機内持ち込み手荷物サイズと重量は？`,
-          a: `頭上収納棚のサイズは ${airline.carryOnCm}（${airline.carryOnIn}）、重量規定は「${airline.weightLimit}」です。座席下の身の回り品は ${airline.personalItem} となります。`,
-        },
-        {
-          q: `${airline.name}の最安・ベーシック運賃には機内持ち込みバッグが含まれますか？`,
-          a: airline.basicEconomyNote,
-        },
-        {
-          q: `${airline.name}でのモバイルバッテリーと液体物の持ち込みルールは？`,
-          a: `${airline.batteryRule} 液体物規定：${airline.liquidRule}`,
-        },
-      ],
-      fr: [
-        {
-          q: `Quelles sont les dimensions et le poids du bagage cabine chez ${airline.name} en ${YEAR} ?`,
-          a: `${airline.name} (${airline.code}) autorise un bagage cabine jusqu'à ${airline.carryOnCm} (${airline.carryOnIn}). Poids : ${airline.weightLimit}. Accessoire sous le siège : ${airline.personalItem}.`,
-        },
-        {
-          q: `Le tarif Basic chez ${airline.name} inclut-il un bagage cabine en coffre ?`,
-          a: airline.basicEconomyNote,
-        },
-        {
-          q: `Comment transporter batteries externes et liquides sur ${airline.name} ?`,
-          a: `${airline.batteryRule} Liquides : ${airline.liquidRule}`,
-        },
-      ],
-      de: [
-        {
-          q: `Welche Maße und Gewichtsgrenzen gelten bei ${airline.name} im Jahr ${YEAR}?`,
-          a: `${airline.name} (${airline.code}) erlaubt Handgepäck bis ${airline.carryOnCm} (${airline.carryOnIn}). Gewicht: ${airline.weightLimit}. Persönlicher Gegenstand unter dem Sitz: ${airline.personalItem}.`,
-        },
-        {
-          q: `Enthält der Basic-Tarif von ${airline.name} ein Handgepäckstück im Gepäckfach?`,
-          a: airline.basicEconomyNote,
-        },
-        {
-          q: `Welche Regeln gelten für Powerbanks und Flüssigkeiten bei ${airline.name}?`,
-          a: `${airline.batteryRule} Flüssigkeiten: ${airline.liquidRule}`,
-        },
-      ],
-      pt: [
-        {
-          q: `Quais são as dimensões e o peso da bagagem de mão na ${airline.name} em ${YEAR}?`,
-          a: `A ${airline.name} (${airline.code}) aceita mala de cabine de até ${airline.carryOnCm} (${airline.carryOnIn}). Peso: ${airline.weightLimit}. Item pessoal sob o assento: ${airline.personalItem}.`,
-        },
-        {
-          q: `A tarifa Basic da ${airline.name} inclui mala de mão no compartimento superior?`,
-          a: airline.basicEconomyNote,
-        },
-        {
-          q: `Quais as regras para power bank e líquidos na ${airline.name}?`,
-          a: `${airline.batteryRule} Líquidos: ${airline.liquidRule}`,
-        },
-      ],
-      ko: [
-        {
-          q: `${YEAR}년 ${airline.name}(${airline.code}) 기내 수하물 규격과 무게 제한은 얼마인가요?`,
-          a: `기내 선반 수하물은 최대 ${airline.carryOnCm}(${airline.carryOnIn}), 무게 기준은 ${airline.weightLimit}입니다. 좌석 밑 개인 휴대품은 ${airline.personalItem} 기준이 적용됩니다.`,
-        },
-        {
-          q: `${airline.name} 베이직(최저가) 운임에도 선반용 기내 수하물이 포함되나요?`,
-          a: airline.basicEconomyNote,
-        },
-        {
-          q: `${airline.name} 탑승 시 보조배터리와 액체류 반입 규정은 어떻게 되나요?`,
-          a: `${airline.batteryRule} 액체류: ${airline.liquidRule}`,
-        },
-      ],
-      it: [
-        {
-          q: `Quali sono dimensioni e peso del bagaglio a mano su ${airline.name} nel ${YEAR}?`,
-          a: `${airline.name} (${airline.code}) consente bagagli da cappelliera fino a ${airline.carryOnCm} (${airline.carryOnIn}). Peso: ${airline.weightLimit}. Articolo sotto il sedile: ${airline.personalItem}.`,
-        },
-        {
-          q: `La tariffa base di ${airline.name} include un bagaglio a mano in cappelliera?`,
-          a: airline.basicEconomyNote,
-        },
-        {
-          q: `Quali sono le regole su power bank e liquidi con ${airline.name}?`,
-          a: `${airline.batteryRule} Liquidi: ${airline.liquidRule}`,
-        },
-      ],
-    };
-    return map[lang] || map.en;
+    return buildLocalizedAirlineFaqs(airline, YEAR, lang);
   }
 
   if (destination) {
-    const map: Record<Lang, Array<{ q: string; a: string }>> = {
-      en: [
-        {
-          q: `What airport security and customs rules apply when flying to ${localizedCity} (${destination.airportCodes})?`,
-          a: `${destination.customsAgency} checks: ${destination.customsAlert}`,
-        },
-        {
-          q: `What is the best way to get from ${localizedCity} airports into the city center?`,
-          a: destination.transitTip,
-        },
-        {
-          q: `How do travelers stay connected upon landing at ${destination.airportCodes}?`,
-          a: destination.esimReadyNote,
-        },
-      ],
-      es: [
-        {
-          q: `¿Qué reglas de seguridad y aduana aplican al volar a ${localizedCity} (${destination.airportCodes})?`,
-          a: `Controles de ${destination.customsAgency}: ${destination.customsAlert}`,
-        },
-        {
-          q: `¿Cómo ir desde el aeropuerto de ${localizedCity} hasta el centro?`,
-          a: destination.transitTip,
-        },
-        {
-          q: `¿Cómo tener internet móvil al aterrizar en ${destination.airportCodes}?`,
-          a: destination.esimReadyNote,
-        },
-      ],
-      ja: [
-        {
-          q: `${localizedCity}（${destination.airportCodes}）到着時の保安検査・税関の注意点は？`,
-          a: `${destination.customsAgency}の検査注意点：${destination.customsAlert}`,
-        },
-        {
-          q: `${localizedCity}の空港から市内中心部への便利な移動手段は？`,
-          a: destination.transitTip,
-        },
-        {
-          q: `${destination.airportCodes}到着直後からスマホのデータ通信を使うには？`,
-          a: destination.esimReadyNote,
-        },
-      ],
-      fr: [
-        {
-          q: `Quelles règles de sécurité et de douane s'appliquent en vol vers ${localizedCity} (${destination.airportCodes}) ?`,
-          a: `Contrôles ${destination.customsAgency} : ${destination.customsAlert}`,
-        },
-        {
-          q: `Comment rejoindre le centre-ville depuis les aéroports de ${localizedCity} ?`,
-          a: destination.transitTip,
-        },
-        {
-          q: `Comment obtenir de la data dès l'atterrissage à ${destination.airportCodes} ?`,
-          a: destination.esimReadyNote,
-        },
-      ],
-      de: [
-        {
-          q: `Welche Sicherheits- und Zollregeln gelten bei Flügen nach ${localizedCity} (${destination.airportCodes})?`,
-          a: `Hinweise von ${destination.customsAgency}: ${destination.customsAlert}`,
-        },
-        {
-          q: `Wie kommt man vom Flughafen ${localizedCity} am schnellsten ins Zentrum?`,
-          a: destination.transitTip,
-        },
-        {
-          q: `Wie bleibt man nach der Landung am Flughafen ${destination.airportCodes} sofort online?`,
-          a: destination.esimReadyNote,
-        },
-      ],
-      pt: [
-        {
-          q: `Quais regras de segurança e alfândega valem ao voar para ${localizedCity} (${destination.airportCodes})?`,
-          a: `Fiscalização (${destination.customsAgency}): ${destination.customsAlert}`,
-        },
-        {
-          q: `Como ir do aeroporto de ${localizedCity} até o centro da cidade?`,
-          a: destination.transitTip,
-        },
-        {
-          q: `Como garantir internet no celular ao desembarcar em ${destination.airportCodes}?`,
-          a: destination.esimReadyNote,
-        },
-      ],
-      ko: [
-        {
-          q: `${localizedCity}(${destination.airportCodes}) 입국 시 공항 보안 및 세관 주의사항은 무엇인가요?`,
-          a: `${destination.customsAgency} 안내: ${destination.customsAlert}`,
-        },
-        {
-          q: `${localizedCity} 공항에서 도심까지 어떻게 이동하는 것이 가장 편리한가요?`,
-          a: destination.transitTip,
-        },
-        {
-          q: `${destination.airportCodes} 도착 즉시 모바일 데이터를 사용하는 방법은?`,
-          a: destination.esimReadyNote,
-        },
-      ],
-      it: [
-        {
-          q: `Quali regole doganali e di sicurezza si applicano volando a ${localizedCity} (${destination.airportCodes})?`,
-          a: `Verifiche ${destination.customsAgency}: ${destination.customsAlert}`,
-        },
-        {
-          q: `Qual è il miglior collegamento tra l'aeroporto di ${localizedCity} e il centro?`,
-          a: destination.transitTip,
-        },
-        {
-          q: `Come attivare subito internet mobile all'arrivo a ${destination.airportCodes}?`,
-          a: destination.esimReadyNote,
-        },
-      ],
-    };
-    return map[lang] || map.en;
+    return buildLocalizedDestFaqs(destination, localizedCity, lang);
   }
 
   return f.faqs;

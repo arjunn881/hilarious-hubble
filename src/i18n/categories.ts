@@ -44,3 +44,56 @@ export function localizeCategories<T extends { name: string; slug: string }>(
     name: getCategoryName(category.slug, lang),
   }));
 }
+
+const GUIDE_CATEGORY_TARGET_MAP: Record<string, { path: string; categorySlug?: string; navKey?: UIKey }> = {
+  'food-and-snacks': { path: '/category/food/', categorySlug: 'food' },
+  'food-snacks': { path: '/category/food/', categorySlug: 'food' },
+  'tools-and-sharp-objects': { path: '/category/tools/', categorySlug: 'tools' },
+  'tools-sharp-objects': { path: '/category/tools/', categorySlug: 'tools' },
+  'sports-and-outdoors': { path: '/category/sports/', categorySlug: 'sports' },
+  'sports-outdoors': { path: '/category/sports/', categorySlug: 'sports' },
+  'fire-and-hazardous': { path: '/category/flammables/', categorySlug: 'flammables' },
+  'fire-hazardous': { path: '/category/flammables/', categorySlug: 'flammables' },
+  'flammables-and-hazmat': { path: '/category/flammables/', categorySlug: 'flammables' },
+  'household-items': { path: '/category/household/', categorySlug: 'household' },
+  'medicine-and-health': { path: '/category/medicine/', categorySlug: 'medicine' },
+  security: { path: '/category/documents/', categorySlug: 'documents' },
+  'carry-on-rules': { path: '/guides/', navKey: 'nav.travelGuides' },
+  'travel-security': { path: '/guides/', navKey: 'nav.travelGuides' },
+  'tobacco-and-smoking': { path: '/items/page/1/', navKey: 'nav.searchItems' },
+  'tobacco-smoking': { path: '/items/page/1/', navKey: 'nav.searchItems' },
+  'clothing-and-accessories': { path: '/items/page/1/', navKey: 'nav.searchItems' },
+  'clothing-accessories': { path: '/items/page/1/', navKey: 'nav.searchItems' },
+  weapons: { path: '/items/page/1/', navKey: 'nav.searchItems' },
+};
+
+/**
+ * Resolves an item or guide category name/slug into its canonical `200 OK`
+ * destination path and localized display label (never returning redirecting alias category URLs).
+ */
+export function resolveCategoryTarget(
+  category: string,
+  lang: Lang,
+): { path: string; label: string; canonicalSlug?: string } {
+  const slug = categorySlug(category);
+  const mapped = GUIDE_CATEGORY_TARGET_MAP[slug];
+  if (mapped) {
+    if (mapped.categorySlug) {
+      return {
+        path: mapped.path,
+        label: getCategoryName(mapped.categorySlug, lang),
+        canonicalSlug: mapped.categorySlug,
+      };
+    }
+    const t = useTranslations(lang);
+    return {
+      path: mapped.path,
+      label: mapped.navKey ? t(mapped.navKey) : getCategoryName(category, lang),
+    };
+  }
+  return {
+    path: `/category/${slug}/`,
+    label: getCategoryName(category, lang),
+    canonicalSlug: slug,
+  };
+}

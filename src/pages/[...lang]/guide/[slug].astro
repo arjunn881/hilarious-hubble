@@ -13,7 +13,8 @@ import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictU
 import { getRelatedCategories, POPULAR_AIRLINES } from "../../../lib/relatedEngine";
 import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../../i18n/utils";
-import { categorySlug, getCategoryName } from "../../../i18n/categories";
+import { categorySlug, getCategoryName, resolveCategoryTarget } from "../../../i18n/categories";
+import { getGuideMeta } from "../../../i18n/guides";
 import { indexArticleOverlay, pickArticle } from "../../../i18n/prose/articles";
 
 export async function getStaticPaths() {
@@ -45,10 +46,15 @@ const translatePath = useTranslatedPath(lang);
 
 const { post, slug } = Astro.props;
 const Content = post.default;
-const { title, description, category = "Travel Security", lastUpdated, isMedical = false, isLegal = false, affiliateLinks } = post.frontmatter;
+const { title, description, seoTitle, seoDescription, category = "Travel Security", lastUpdated, isMedical = false, isLegal = false, affiliateLinks } = post.frontmatter;
+const localizedMeta = getGuideMeta(slug, title, description, lang, seoTitle, seoDescription);
+const guideTitle = localizedMeta.title;
+const guideDescription = localizedMeta.seoDescription ?? localizedMeta.description;
+const guideImageAlt = lang === "en" ? (post.frontmatter.imageAlt || guideTitle) : guideTitle;
 
-const categoryPath = `/category/${categorySlug(category)}/`;
-const categoryLabel = getCategoryName(category, lang);
+const categoryTarget = resolveCategoryTarget(category, lang);
+const categoryPath = categoryTarget.path;
+const categoryLabel = categoryTarget.label;
 
 /** Locale-aware absolute URL for the structured-data graph. */
 const pageUrl = getCanonicalUrl(`/guide/${slug}/`, lang);
@@ -66,13 +72,13 @@ const breadcrumbItems = [
   { label: t("crumb.home"), href: translatePath("/") },
   { label: t("crumb.guides"), href: translatePath("/guides/") },
   { label: categoryLabel, href: translatePath(categoryPath) },
-  { label: title }
+  { label: guideTitle }
 ];
 
 const relatedWidgetGroups = [
   {
     title: t("rel.relatedCategories"),
-    links: getRelatedCategories(categorySlug(category), 4).map(c => ({
+    links: getRelatedCategories(categoryTarget.canonicalSlug, 4).map(c => ({
       title: getCategoryName(c.name, lang),
       url: translatePath(`/category/${c.slug}/`),
     })),
@@ -95,14 +101,16 @@ const relatedWidgetGroups = [
 
 // For non-English locales, wrap the English article title in a localized
 // template so the <title> tag and meta description land in the target
-// language. This avoids 7 identical English title strings across all
-// locale variants of each guide, which Google treats as duplicate content.
-const localizedTitle = lang === 'en'
-  ? `${title} | Bring On Plane`
-  : t('guide.title', { title });
+// language. When an explicit high-CTR `seoTitle` override is provided, use
+// it verbatim so `<title>` stays strictly within SERP length caps.
+const localizedTitle = localizedMeta.seoTitle
+  ? localizedMeta.seoTitle
+  : lang === 'en'
+  ? `${guideTitle} | Bring On Plane`
+  : t('guide.title', { title: guideTitle });
 
 const localizedKeywords = t('guide.keywords', {
-  title: title.toLowerCase(),
+  title: guideTitle.toLowerCase(),
   category: categoryLabel.toLowerCase(),
   year: String(currentYear),
 });
@@ -110,9 +118,9 @@ const localizedKeywords = t('guide.keywords', {
 
 <Layout
   title={localizedTitle}
-  description={description}
+  description={guideDescription}
   image={post.frontmatter.image || "/og-image.png"}
-  imageAlt={post.frontmatter.imageAlt || title}
+  imageAlt={guideImageAlt}
   type="article"
   keywords={localizedKeywords}
   lang={lang}
@@ -121,8 +129,8 @@ const localizedKeywords = t('guide.keywords', {
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": title,
-    "description": description,
+    "headline": guideTitle,
+    "description": guideDescription,
     ...(post.frontmatter.image ? { "image": [new URL(post.frontmatter.image, "https://bringonplane.com/").href] } : {}),
     "datePublished": lastUpdated,
     "dateModified": lastUpdated,
@@ -183,20 +191,20 @@ const localizedKeywords = t('guide.keywords', {
         </span>
         <div>
           <p class="text-sm font-bold text-emerald-800">{t("guide.verifiedHeading")}</p>
-          <p class="text-xs text-emerald-700 leading-snug mt-0.5">{description}</p>
+          <p class="text-xs text-emerald-700 leading-snug mt-0.5">{guideDescription}</p>
         </div>
       </div>
 
       <!-- Main Title -->
       <h1 class="text-3xl md:text-4xl font-semibold tracking-[-1.28px] text-ink leading-tight mb-4 text-pretty">
-        {title}
+        {guideTitle}
       </h1>
 
       <!-- Quick Answer / Summary Callout Box -->
       <div class="mt-4 mb-5 p-4 rounded-md bg-canvas-soft border-l-4 border-link">
         <p class="text-xs font-mono text-link uppercase tracking-wider mb-1.5 font-semibold">{t("guide.quickAnswer")}</p>
         <p class="text-sm text-body leading-[1.7] text-pretty">
-          {description}
+          {guideDescription}
         </p>
       </div>
 
@@ -254,11 +262,12 @@ const localizedKeywords = t('guide.keywords', {
       <div class="mb-8 rounded-xl overflow-hidden border border-hairline shadow-level-1 bg-canvas-soft-2 aspect-[16/9] max-h-[520px]">
         <img
           src={post.frontmatter.image}
-          alt={post.frontmatter.imageAlt || title}
-          width="1200"
-          height="675"
+          alt={guideImageAlt}
+          width="640"
+          height="357"
           class="w-full h-full object-cover"
           loading="eager"
+          decoding="sync"
           fetchpriority="high"
         />
       </div>
@@ -277,7 +286,7 @@ const localizedKeywords = t('guide.keywords', {
 
     <!-- Amazon Affiliate Product Recommendations (Manual or Auto-Generated) -->
     <div id="guide-amazon-affiliate-box" class="my-8">
-      <AmazonAffiliateBox links={affiliateLinks} heading="What You'll Need for This Trip" title={title} category={category} />
+      <AmazonAffiliateBox links={affiliateLinks} heading="What You'll Need for This Trip" title={guideTitle} category={category} />
     </div>
 
     <!-- Monetization Layer: eSIM + Insurance (Module C) -->

@@ -1,12 +1,24 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { defaultLang, langCodes, localeMeta, prefixedLangs } from './src/i18n/config';
 import { satteriStatusIconsPlugin } from './src/lib/rehypeStatusIcons.mjs';
+import {
+  AIRLINE_ALIAS_PATTERN,
+  SITE_ORIGIN,
+  isBuiltPageNoindex,
+  matchRedirect,
+  parseRedirects,
+} from './src/lib/redirects.mjs';
 
-const SITE = 'https://bringonplane.com';
+const SITE = SITE_ORIGIN;
+const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
+const DIST_DIR = path.join(PROJECT_ROOT, 'dist');
+const REDIRECTS_RULES = parseRedirects(path.join(PROJECT_ROOT, 'public', '_redirects'));
 
 // ── Pages excluded from all sitemaps ──────────────────────────────────────────
 // Tested against the *locale-stripped* path, so one entry covers all 8 locales.
@@ -132,12 +144,31 @@ export default defineConfig({
         defaultLocale: defaultLang,
         locales: Object.fromEntries(langCodes.map((lang) => [lang, localeMeta[lang].hreflang])),
       },
-      // Exclude 404, 500, API routes, search indexes and paginated helper paths
+      // Exclude redirecting routes (_redirects, /en/, IATA/airline aliases, /items/),
+      // non-content endpoints (404, 500, /api/, /search-index), and any noindex page.
       filter: (page) => {
-        const path = stripLocale(page.replace(SITE, ''));
-        return !EXCLUDED_PATTERNS.some((pattern) => path.startsWith(pattern))
-          && path !== '/items'
-          && path !== '/items/';
+        const pathname = new URL(page, SITE).pathname;
+        const strippedPath = stripLocale(pathname);
+
+        if (pathname === '/en' || pathname === '/en/' || pathname.startsWith('/en/')) {
+          return false;
+        }
+        if (EXCLUDED_PATTERNS.some((pattern) => strippedPath.startsWith(pattern))) {
+          return false;
+        }
+        if (strippedPath === '/items' || strippedPath === '/items/') {
+          return false;
+        }
+        if (AIRLINE_ALIAS_PATTERN.test(strippedPath)) {
+          return false;
+        }
+        if (matchRedirect(pathname, REDIRECTS_RULES)) {
+          return false;
+        }
+        if (isBuiltPageNoindex(pathname, DIST_DIR)) {
+          return false;
+        }
+        return true;
       },
       // Customize each URL entry: set priority + changefreq, force trailing slashes,
       // and inject x-default into every hreflang cluster (required by Google for

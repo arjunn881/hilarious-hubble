@@ -5,7 +5,7 @@ category: "Travel Security"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: true
-image: "/images/discover/viral-tsa-travel-hacks-tested.jpg"
+image: "/images/discover/viral-tsa-travel-hacks-tested.webp"
 imageAlt: "Frozen solid water bottle on airport security scanner tray"
 ---
 

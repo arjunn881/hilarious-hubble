@@ -5,7 +5,7 @@ category: "Food"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: true
-image: "/images/discover/why-peanut-butter-is-liquid-tsa.jpg"
+image: "/images/discover/why-peanut-butter-is-liquid-tsa.webp"
 imageAlt: "Peanut butter jar in TSA security bin at airport checkpoint"
 ---
 
@@ -48,7 +48,7 @@ Travelers are regularly surprised by the sheer number of pantry foods that the T
 | **Nutella / Chocolate Spread** | Gel / Spread | **Max 3.4 oz** | **ALLOWED** |
 | **Hummus & Dips** | Gel / Spread | **Max 3.4 oz** | **ALLOWED** |
 | **[Honey](/items/honey/) & Maple Syrup** | Viscous Liquid | **Max 3.4 oz** | **ALLOWED** |
-| **[Jam & Jelly](/items/jam/)** | Gel | **Max 3.4 oz** | **ALLOWED** |
+| **Jam & Jelly** | Gel | **Max 3.4 oz** | **ALLOWED** |
 | **Soft Cheeses (Brie, Camembert)** | Paste / Gel | **Max 3.4 oz** | **ALLOWED** |
 | **Hard Cheeses (Cheddar, Parmesan)** | Solid Food | **ALLOWED** (No limit) | **ALLOWED** |
 | **Peanut Butter Sandwiches** | Solid Composite | **ALLOWED** (Any quantity) | **ALLOWED** |

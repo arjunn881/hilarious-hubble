@@ -13,6 +13,8 @@ export interface FlightAirlinePseo {
   batteryRule: string;
   liquidRule: string;
   defaultSearchHint: string;
+  seoTitle?: Partial<Record<Lang, string>>;
+  seoDescription?: Partial<Record<Lang, string>>;
 }
 
 export interface FlightDestinationPseo {
@@ -42,6 +44,12 @@ export const FLIGHT_AIRLINES_PSEO: FlightAirlinePseo[] = [
     batteryRule: "Power banks & spare lithium cells (≤100Wh) strictly carry-on only; smart bag batteries must be removed if checked.",
     liquidRule: "100 ml (3.4 oz) max per container inside 1 clear 20 × 20 cm resealable 1L bag.",
     defaultSearchHint: "Dublin (DUB)",
+    seoTitle: {
+      en: "Ryanair Carry-On Bag Size & Priority Rules (2026 Limits)",
+    },
+    seoDescription: {
+      en: "Ryanair 2026 free personal bag (40×20×25 cm), Priority 10 kg cabin bag (55×40×20 cm), gate sizer €46–€70 fines & power bank carry-on rules explained.",
+    },
   },
   {
     slug: "delta",
@@ -56,6 +64,12 @@ export const FLIGHT_AIRLINES_PSEO: FlightAirlinePseo[] = [
     batteryRule: "Power banks ≤100Wh carry-on only; up to 2 spare 101–160Wh batteries require advance approval.",
     liquidRule: "TSA 3-1-1 rule: 3.4 oz (100 ml) max containers in 1 clear quart-sized bag.",
     defaultSearchHint: "Atlanta (ATL)",
+    seoTitle: {
+      en: "Delta Carry-On Size 22×14×9 in & Weight Rules (2026)",
+    },
+    seoDescription: {
+      en: "Delta 2026 carry-on size (56×35×23 cm / 22×14×9 in), no US weight limit, Basic Economy free overhead bag rules, personal item & power bank policies.",
+    },
   },
   {
     slug: "united",
@@ -84,6 +98,12 @@ export const FLIGHT_AIRLINES_PSEO: FlightAirlinePseo[] = [
     batteryRule: "Spare lithium batteries and power banks carry-on only; checked smart bags must have batteries detached.",
     liquidRule: "TSA 3-1-1 containers ≤ 3.4 oz (100 ml) per bottle in 1 quart transparent bag.",
     defaultSearchHint: "Dallas (DFW)",
+    seoTitle: {
+      en: "American Airlines Carry-On Size 22×14×9 in (2026 Rules)",
+    },
+    seoDescription: {
+      en: "American Airlines 2026 carry-on limit (56×35×23 cm / 22×14×9 in), no mainline weight cap, 18×14×8 in personal item & free Basic Economy bag rules.",
+    },
   },
   {
     slug: "iberia",
@@ -126,6 +146,12 @@ export const FLIGHT_AIRLINES_PSEO: FlightAirlinePseo[] = [
     batteryRule: "Power banks ≤100Wh in cabin only (max 2 units for international ICAO 2026 rules; 101–160Wh requires airline approval).",
     liquidRule: "EU 100 ml limit in 1L clear pouch; duty-free STEB bags over 100 ml permitted with receipt.",
     defaultSearchHint: "Paris (CDG)",
+    seoTitle: {
+      en: "Air France Carry-On Size & 12 kg Weight Limit (2026 Rules)",
+    },
+    seoDescription: {
+      en: "Air France 2026 carry-on size (55×35×25 cm), strict 12 kg combined cabin + personal item weight cap, Light fare sizer rules at CDG & power bank limits.",
+    },
   },
   {
     slug: "lufthansa",
@@ -140,6 +166,12 @@ export const FLIGHT_AIRLINES_PSEO: FlightAirlinePseo[] = [
     batteryRule: "Strict ICAO 2026 cap: max 2 spare power banks (≤100Wh) in hand luggage, prohibited in hold.",
     liquidRule: "100 ml liquid rule enforced at Frankfurt (FRA) & Munich (MUC); select CT lanes relax removal.",
     defaultSearchHint: "Frankfurt (FRA)",
+    seoTitle: {
+      en: "Lufthansa Carry-On Size & 8 kg Weight Limit (2026 Rules)",
+    },
+    seoDescription: {
+      en: "Lufthansa 2026 carry-on size (55×40×23 cm), 8 kg Economy weight cap, personal item dims (40×30×10 cm), Light fare rules & ICAO 2-power-bank limits.",
+    },
   },
   {
     slug: "latam",
@@ -224,6 +256,12 @@ export const FLIGHT_AIRLINES_PSEO: FlightAirlinePseo[] = [
     batteryRule: "Power banks & vapes strictly cabin-only (≤100Wh); prohibited in checked baggage departing/transiting DXB.",
     liquidRule: "100 ml container cap in clear 1L bag at Dubai Terminal 3 security screening.",
     defaultSearchHint: "Dubai (DXB)",
+    seoTitle: {
+      en: "Emirates Carry-On Size & Weight Limit: 7 kg / 15 lb (2026)",
+    },
+    seoDescription: {
+      en: "Emirates 2026 carry-on size (55×38×20 cm), strict 7 kg (15.4 lb) Economy weight limit, Business allowances, power bank caps & Dubai DXB bag rules.",
+    },
   },
   {
     slug: "indigo",

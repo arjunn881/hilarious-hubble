@@ -109,9 +109,9 @@ export const es = {
 
   // ── Item detail page ──────────────────────────────────────────────────────
   'item.title':
-    '¿Se puede llevar {item} en el avión? [{verdict} equipaje de mano] (normas TSA {year})',
+    '{item} en el avión: {verdict} en cabina ({year})',
   'item.description':
-    '{carryOn} y {checked}. Normas TSA oficiales para {item}: límites exactos y el detalle de equipaje que debes comprobar antes de volar.',
+    '{carryOn} y {checked}. Reglas TSA e IATA para {item}: límite de 100 ml, baterías de litio y normas de equipaje.',
   'item.h1': '¿Se puede llevar {item} en el avión?',
   'item.quickAnswer': 'Respuesta rápida',
   'item.alsoKnownAs': 'También conocido como:',
@@ -151,6 +151,16 @@ export const es = {
   'item.checkedAbbr': 'Facturado',
   'item.cabinLimit': 'Límite de cabina de {airline}:',
   'item.checkedLimit': 'Límite facturado de {airline}:',
+  'item.jumpRope.heading': 'Mejores cuerdas para saltar de viaje en cabina',
+  'item.jumpRope.pvcLabel': 'Cuerda rápida de PVC:',
+  'item.jumpRope.pvcBody':
+    'Ligera, flexible y sin núcleo metálico; se enrolla plana en cualquier mochila bajo el asiento sin activar revisiones en el escáner de rayos X.',
+  'item.jumpRope.cordlessLabel': 'Cuerda inalámbrica con peso:',
+  'item.jumpRope.cordlessBody':
+    'Sustituye el cable largo por esferas compactas con peso, ideal para equipaje pequeño y entrenamientos rápidos en habitaciones de hotel.',
+  'item.jumpRope.cableLabel': 'Cuerda con cable recubierto:',
+  'item.jumpRope.cableBody':
+    'Permitida por la TSA en cabina y bodega; guarda el cable de acero enrollado en una funda aparte para distinguirlo de otros cables en el control.',
 
   // ── Item page: airline variant ────────────────────────────────────────────
   'airlineItem.title':
@@ -515,6 +525,28 @@ export const es = {
   'home.noRecents': 'Todavía no hay artículos vistos. Busca un artículo o abre una página de normas para completar esta lista.',
   'home.favoritesError': 'No se han podido cargar tus artículos guardados.',
   'home.recentsError': 'No se han podido cargar los artículos vistos recientemente.',
+  'home.qsEyebrow': 'Resumen de normas TSA {year}',
+  'home.qsHeading': 'Resumen rápido de categorías y normas TSA',
+  'home.qsIntro': 'Comprueba dónde va cada artículo —equipaje de mano o facturado— y abre su guía:',
+  'home.qsFoodTitle': 'Comida y snacks',
+  'home.qsFoodDesc': 'Los alimentos sólidos pasan sin problema; untables y miel de más de 100 ml van facturados.',
+  'home.qsFoodCatLink': 'Artículos de comida',
+  'home.qsFoodGuideLink': 'Guía de comida',
+  'home.qsLiquidsTitle': 'Líquidos y aseo',
+  'home.qsLiquidsDesc': 'Líquidos, geles y aerosoles en cabina requieren envases de 100 ml o menos en una bolsa transparente.',
+  'home.qsLiquidsLink': 'Regla TSA 3-1-1 de líquidos',
+  'home.qsBatteryTitle': 'Vapers y baterías',
+  'home.qsBatteryDesc': 'Los power banks de litio y cigarrillos electrónicos solo van en equipaje de mano, nunca facturados.',
+  'home.qsVapeLink': 'Normas de vaper',
+  'home.qsPowerBankLink': 'Normas de power bank',
+  'home.qsSharpTitle': 'Maquinillas y tijeras',
+  'home.qsSharpDesc': 'Maquinillas desechables y tijeras menores de 10 cm pasan en cabina; hojas sueltas van facturadas.',
+  'home.qsRazorLink': 'Normas de maquinilla',
+  'home.qsScissorsLink': 'Normas de tijeras',
+  'home.qsMoreTitle': 'Preguntas y catálogo',
+  'home.qsMoreDesc': 'Consulta más de 100 preguntas verificadas, límites de aerolíneas y el catálogo A–Z completo.',
+  'home.qsFaqLink': 'Preguntas TSA',
+  'home.qsAllItemsLink': 'Todos los artículos A–Z',
 
   // ── Items catalogue / pagination pages ────────────────────────────────────
   'items.title': 'Catálogo de artículos de viaje TSA — página {page} | BringOnPlane',

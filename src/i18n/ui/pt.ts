@@ -108,9 +108,9 @@ export const pt = {
 
   // ── Item detail page ──────────────────────────────────────────────────────
   'item.title':
-    'Pode levar {item} no avião? [bagagem de mão: {verdict}] (regras da TSA {year})',
+    '{item} no avião: Bagagem de mão {verdict} ({year})',
   'item.description':
-    '{carryOn} e {checked}. Regras oficiais da TSA para {item}: limites exatos e o detalhe que você precisa conferir antes do voo.',
+    '{carryOn} e {checked}. Regras para {item}: limites de 100 ml, baterias de lítio e normas ANAC, TSA e IATA.',
   'item.h1': 'Pode levar {item} no avião?',
   'item.quickAnswer': 'Resposta rápida',
   'item.alsoKnownAs': 'Também conhecido como:',
@@ -150,6 +150,16 @@ export const pt = {
   'item.checkedAbbr': 'Despachada',
   'item.cabinLimit': 'Limite de cabine da {airline}:',
   'item.checkedLimit': 'Limite de bagagem despachada da {airline}:',
+  'item.jumpRope.heading': 'Melhores cordas de pular de viagem para bagagem de mão',
+  'item.jumpRope.pvcLabel': 'Corda rápida de PVC:',
+  'item.jumpRope.pvcBody':
+    'Leve, flexível e sem núcleo metálico; enrola bem compacta no item pessoal e não gera alertas no raio-X da segurança.',
+  'item.jumpRope.cordlessLabel': 'Corda com peso sem fio:',
+  'item.jumpRope.cordlessBody':
+    'Substitui o cabo longo por esferas compactas com peso, cabendo em mochilas pequenas e permitindo treinar em quartos de hotel.',
+  'item.jumpRope.cableLabel': 'Corda com cabo revestido:',
+  'item.jumpRope.cableBody':
+    'Liberada pela TSA na cabine e no porão; enrole o cabo de aço em um estojo separado para não se misturar aos carregadores no raio-X.',
 
   // ── Item page: airline variant ────────────────────────────────────────────
   'airlineItem.title':
@@ -515,6 +525,28 @@ export const pt = {
   'home.noRecents': 'Ainda não há itens vistos. Busque um item ou abra uma página de regras para preencher esta lista.',
   'home.favoritesError': 'Não foi possível carregar os seus itens salvos.',
   'home.recentsError': 'Não foi possível carregar os itens vistos recentemente.',
+  'home.qsEyebrow': 'Resumo das regras TSA {year}',
+  'home.qsHeading': 'Resumo rápido por categoria e regra TSA',
+  'home.qsIntro': 'Confira o que vai na bagagem de mão ou despachada e acesse a página completa de cada item:',
+  'home.qsFoodTitle': 'Alimentos e lanches',
+  'home.qsFoodDesc': 'Alimentos sólidos passam livres na cabine; pastas e mel acima de 100 ml devem ser despachados.',
+  'home.qsFoodCatLink': 'Itens alimentícios',
+  'home.qsFoodGuideLink': 'Guia de comida',
+  'home.qsLiquidsTitle': 'Líquidos e higiene',
+  'home.qsLiquidsDesc': 'Líquidos, géis e aerossóis na cabine exigem frascos de até 100 ml em um saco plástico de 1 litro.',
+  'home.qsLiquidsLink': 'Regra TSA 3-1-1 de líquidos',
+  'home.qsBatteryTitle': 'Vapes e power banks',
+  'home.qsBatteryDesc': 'Power banks de lítio e cigarros eletrônicos devem ir somente na bagagem de mão, nunca despachados.',
+  'home.qsVapeLink': 'Regras de vape',
+  'home.qsPowerBankLink': 'Regras de power bank',
+  'home.qsSharpTitle': 'Lâminas e tesouras',
+  'home.qsSharpDesc': 'Aparelhos descartáveis e tesouras até 10 cm vão na cabine; lâminas soltas vão na bagagem despachada.',
+  'home.qsRazorLink': 'Regras de barbear',
+  'home.qsScissorsLink': 'Regras de tesouras',
+  'home.qsMoreTitle': 'FAQ e catálogo',
+  'home.qsMoreDesc': 'Explore mais de 100 perguntas verificadas, medidas aéreas e o catálogo completo de A–Z.',
+  'home.qsFaqLink': 'FAQ TSA',
+  'home.qsAllItemsLink': 'Todos os itens A–Z',
 
   // ── Items catalogue / pagination pages ────────────────────────────────────
   'items.title': 'Catálogo de itens de viagem da TSA — página {page} | BringOnPlane',
@@ -1021,10 +1053,10 @@ export const pt = {
   'contact.sent': 'Enviado',
   'contact.success': 'Mensagem enviada. Respondemos em até 48 horas.',
   'contact.failure': 'Algo deu errado. Escreva direto para:',
-  'disclaimer.title': 'Aviso legal — BringOnPlane',
+  'disclaimer.title': 'Isenção de responsabilidade — BringOnPlane',
   'disclaimer.description':
     'O BringOnPlane é uma ferramenta informativa independente, sem vínculo com a TSA ou órgãos do governo. Confirme sempre em TSA.gov antes de viajar.',
-  'disclaimer.h1': 'Aviso legal',
+  'disclaimer.h1': 'Isenção de responsabilidade',
   'privacy.title': 'Política de privacidade — BringOnPlane',
   'privacy.description':
     'Como o BringOnPlane trata seus dados: cookies e análise, direitos previstos no GDPR e no CCPA, e por que não vendemos dados.',

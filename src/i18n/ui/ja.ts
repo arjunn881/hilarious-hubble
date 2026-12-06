@@ -107,9 +107,9 @@ export const ja = {
   'short.checkedRestricted': '預け荷物は条件付き',
 
   // ── Item detail page ──────────────────────────────────────────────────────
-  'item.title': '{item}は飛行機に持ち込める？【機内持ち込み{verdict}】{year}年TSAルール',
+  'item.title': '【{year}最新】{item}の飛行機持ち込み：{verdict}',
   'item.description':
-    '{carryOn}・{checked}。{item}に関するTSA公式ルール：正確な制限と、搭乗前に確認すべき注意点。',
+    '{carryOn}・{checked}。{item}の飛行機ルールを最新基準で解説：100ml制限・リチウム電池規定・海外税関の注意点。',
   'item.h1': '{item}は飛行機に持ち込めますか？',
   'item.quickAnswer': '結論',
   'item.alsoKnownAs': '別称:',
@@ -149,6 +149,16 @@ export const ja = {
   'item.checkedAbbr': '預け入れ',
   'item.cabinLimit': '{airline}の機内制限:',
   'item.checkedLimit': '{airline}の預け入れ制限:',
+  'item.jumpRope.heading': '機内持ち込みに最適な旅行用縄跳び',
+  'item.jumpRope.pvcLabel': 'PVCスピードロープ:',
+  'item.jumpRope.pvcBody':
+    '軽量で柔軟性があり、金属芯がないため小さな身の回り品ポケットに平らに収まり、X線検査で引っかかりにくいのが特長です。',
+  'item.jumpRope.cordlessLabel': 'コードレス加重ロープ:',
+  'item.jumpRope.cordlessBody':
+    '長いコードの代わりにコンパクトな重り付きボールを使うため、省スペースで機内持ち込みしやすくホテルの客室でも運動できます。',
+  'item.jumpRope.cableLabel': '被覆ワイヤーロープ:',
+  'item.jumpRope.cableBody':
+    '機内持ち込み・預け入れともにTSAで許可されていますが、スチールケーブルは充電器類と分けて小さなジッパーポーチに巻いて収納すると安心です。',
 
   // ── Item page: airline variant ────────────────────────────────────────────
   'airlineItem.title': '{airline}で{item}は持ち込める？【機内持ち込み{verdict}】{year}年ルール',
@@ -512,6 +522,28 @@ export const ja = {
   'home.noRecents': '閲覧履歴はまだありません。品目を検索するか規定ページを開くとここに表示されます。',
   'home.favoritesError': 'お気に入りを読み込めませんでした。',
   'home.recentsError': '閲覧履歴を読み込めませんでした。',
+  'home.qsEyebrow': 'TSAルール概要 {year}',
+  'home.qsHeading': '主要カテゴリとTSAルールの早見表',
+  'home.qsIntro': '手荷物と預け荷物の区分を確認し、各品目の詳細ページへ直接進めます：',
+  'home.qsFoodTitle': '食品・お菓子',
+  'home.qsFoodDesc': '固形食品は機内持ち込み可。ピーナッツバターや蜂蜜など100ml超の液体・ペースト状食品は預け荷物へ。',
+  'home.qsFoodCatLink': '食品一覧',
+  'home.qsFoodGuideLink': '食品ガイド',
+  'home.qsLiquidsTitle': '液体・洗面用具',
+  'home.qsLiquidsDesc': '機内持ち込みの液体・ジェル・スプレー類は100ml以下で1リットル透明袋1つまで。',
+  'home.qsLiquidsLink': 'TSA 3-1-1液体ルール',
+  'home.qsBatteryTitle': '電子タバコ・モバイルバッテリー',
+  'home.qsBatteryDesc': 'リチウム電池内蔵のモバイルバッテリーとVapeは預け荷物厳禁、機内持ち込み専用です。',
+  'home.qsVapeLink': 'Vape規定',
+  'home.qsPowerBankLink': 'モバイルバッテリー規定',
+  'home.qsSharpTitle': 'カミソリ・ハサミ',
+  'home.qsSharpDesc': '使い捨て・電気シェーバーと刃渡り10cm未満のハサミは機内可、替え刃単体は預け荷物へ。',
+  'home.qsRazorLink': 'カミソリ規定',
+  'home.qsScissorsLink': 'ハサミ規定',
+  'home.qsMoreTitle': 'FAQ・全品目カタログ',
+  'home.qsMoreDesc': '100以上の保安検査Q&Aや主要航空会社の規定、A–Z全品目一覧をご覧いただけます。',
+  'home.qsFaqLink': 'TSAよくある質問',
+  'home.qsAllItemsLink': '全品目 A–Z',
 
   // ── Items catalogue / pagination pages ────────────────────────────────────
   'items.title': 'TSA旅行用品カタログ — {page}ページ | BringOnPlane',

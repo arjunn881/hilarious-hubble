@@ -1,6 +1,8 @@
-﻿---
+---
 title: "TSA PreCheck: Cost, Application, Renewal & Is It Worth It? (2026)"
 description: "Everything about TSA PreCheck — how much it costs, how to apply, how long it lasts, how to renew, and whether it's worth it. Includes global entry comparison."
+seoTitle: "TSA PreCheck, Global Entry & $45 ConfirmID Rules (2026)"
+seoDescription: "2026 TSA PreCheck ($78), Global Entry ($120), REAL ID enforcement & $45 TSA ConfirmID fee for no-ID flyers. Check eligibility, renewal & KTN steps."
 category: "Security"
 lastUpdated: "2026-11-14"
 isMedical: false
@@ -175,6 +177,14 @@ The program pays for itself within a handful of trips. For leisure travelers who
 | SENTRI | $130 / 5 years | ✅ Yes | ✅ US-Mexico border |
 
 If you travel internationally, **Global Entry is the better value** since it costs only $42 more than PreCheck alone but adds fast customs processing when you return to the U.S.
+
+### Global Entry Eligibility for International & Brazilian Travelers (2026)
+
+Standalone TSA PreCheck enrollment is restricted to U.S. citizens, U.S. nationals, and U.S. lawful permanent residents (Green Card holders). However, citizens of **Global Entry partner countries—including Brazil**, the UK, Germany, Mexico, Colombia, and India—can qualify for TSA PreCheck automatically by enrolling in **Global Entry ($120 for 5 years)** on the official DHS Trusted Traveler Portal (`ttp.cbp.dhs.gov`) while holding a valid passport and U.S. visa.
+
+### REAL ID Enforcement & the $45 TSA ConfirmID Fee (Effective Feb 1, 2026)
+
+Remember that **TSA PreCheck does not exempt you from showing accepted identification** at airport checkpoints. Under full **REAL ID** enforcement, domestic flyers must present a REAL ID-compliant state license, U.S. passport, foreign passport, or DHS Trusted Traveler card (Global Entry). Effective **February 1, 2026**, passengers arriving at TSA checkpoints without acceptable ID must undergo **TSA ConfirmID** alternative identity verification, which carries a **$45 fee** per 10-day travel window and does not guarantee clearance.
 
 ---
 

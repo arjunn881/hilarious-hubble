@@ -18,6 +18,7 @@ import {
 } from "@lucide/astro";
 import { langParams, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
+import { getChecklistHubFaqs, getChecklistHowTo } from "../../i18n/localizedHubFaqs";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -49,7 +50,7 @@ const breadcrumbSchema = {
   }))
 };
 
-const checklistFaqs = [
+const _enChecklistFaqs = [
   { q: "How does the Smart Packing Assistant verify TSA baggage compliance?", a: "The Smart Packing Assistant queries our comprehensive database of over 196+ categorized travel items mapped directly against Transportation Security Administration (TSA), Federal Aviation Administration (FAA), and International Air Transport Association (IATA) regulations. Every item you add is evaluated for status (Allowed, Restricted, or Prohibited) in both carry-on cabin bags and checked hold baggage." },
   { q: "Are my travel packing lists stored on external servers or private?", a: "Your packing lists and itinerary data are stored 100% locally inside your browser's private localStorage memory and URL parameters. No personal travel data is ever sent to external cloud servers, guaranteeing absolute privacy and instant shareability." },
   { q: "How does the 3-1-1 liquids rule work when building a packing list?", a: "Under TSA's 3-1-1 liquids rule, any liquid, aerosol, gel, cream, or paste carried in hand luggage must be in containers of 3.4 ounces (100 milliliters) or smaller. All containers must fit comfortably inside one clear, quart-sized, resealable plastic bag. The checklist automatically flags liquid items with a ≤100ml reminder." },
@@ -63,6 +64,8 @@ const checklistFaqs = [
   { q: "What happens if airport security officers flag an item in my bag?", a: "If security screeners detect a prohibited or un-declared restricted item, they will pull your bag for secondary manual inspection. Prohibited carry-on items must be surrendered to screeners or placed into checked luggage." },
   { q: "How do preset packing templates work in the checklist?", a: "One-click starter presets (Weekend Carry-On, International Flight, Beach Vacation, Business Trip) pre-load curated gear, TSA status badges, and category groups with a single tap so you never start from a blank list." }
 ];
+
+const checklistFaqs = getChecklistHubFaqs(lang, _enChecklistFaqs);
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -78,19 +81,30 @@ const faqSchema = {
   }))
 };
 
+const localizedHowTo = getChecklistHowTo(lang, {
+  name: "How to Use the Interactive Flight Packing Checklist",
+  description: "Create, verify, share, and print a TSA-compliant travel packing checklist in seconds.",
+  steps: [
+    { name: "Pick a 1-Click Starter Preset", text: "Load Weekend Carry-On, International Flight, Beach Vacation, or Business Trip in one second." },
+    { name: "Search & Add Real TSA Items", text: "Search 210+ database items or type custom gear to add them to your category-grouped list." },
+    { name: "Check Carry-On & Checked Badges", text: "Review instant Carry-On Only, ≤100ml Liquid, and Checked Only badges on every row." },
+    { name: "Check Off Packed Items", text: "Track live progress with the sticky packing progress bar saved automatically to localStorage and URL." },
+    { name: "Share or Print PDF Checklist", text: "Copy your shareable link, send via WhatsApp, or print a clean B&W checklist with checkboxes." }
+  ]
+});
+
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   "inLanguage": localeMeta[lang].hreflang,
-  "name": "How to Use the Interactive Flight Packing Checklist",
-  "description": "Create, verify, share, and print a TSA-compliant travel packing checklist in seconds.",
-  "step": [
-    { "@type": "HowToStep", "position": 1, "name": "Pick a 1-Click Starter Preset", "text": "Load Weekend Carry-On, International Flight, Beach Vacation, or Business Trip in one second." },
-    { "@type": "HowToStep", "position": 2, "name": "Search & Add Real TSA Items", "text": "Search 210+ database items or type custom gear to add them to your category-grouped list." },
-    { "@type": "HowToStep", "position": 3, "name": "Check Carry-On & Checked Badges", "text": "Review instant Carry-On Only, ≤100ml Liquid, and Checked Only badges on every row." },
-    { "@type": "HowToStep", "position": 4, "name": "Check Off Packed Items", "text": "Track live progress with the sticky packing progress bar saved automatically to localStorage and URL." },
-    { "@type": "HowToStep", "position": 5, "name": "Share or Print PDF Checklist", "text": "Copy your shareable link, send via WhatsApp, or print a clean B&W checklist with checkboxes." }
-  ]
+  "name": localizedHowTo.name,
+  "description": localizedHowTo.description,
+  "step": localizedHowTo.steps.map((s, idx) => ({
+    "@type": "HowToStep",
+    "position": idx + 1,
+    "name": s.name,
+    "text": s.text
+  }))
 };
 
 const airlineLimits = [

@@ -149,6 +149,16 @@ export const en = {
   'item.checkedAbbr': 'Checked',
   'item.cabinLimit': '{airline} cabin limit:',
   'item.checkedLimit': '{airline} checked limit:',
+  'item.jumpRope.heading': 'Best Travel Jump Ropes for Carry-On',
+  'item.jumpRope.pvcLabel': 'PVC speed rope:',
+  'item.jumpRope.pvcBody':
+    'Lightweight, flexible, and coils flat inside any under-seat personal item without flagging metal sensors on airport X-ray scanners.',
+  'item.jumpRope.cordlessLabel': 'Cordless weighted rope:',
+  'item.jumpRope.cordlessBody':
+    'Replaces the long cord with compact weighted spheres so it fits tiny personal bags and lets you work out in tight hotel rooms.',
+  'item.jumpRope.cableLabel': 'Coated cable rope:',
+  'item.jumpRope.cableBody':
+    'Allowed by the TSA in carry-on and checked bags—pack coiled steel cables inside a separate zip pouch so they do not resemble wires on X-ray.',
   // ── Item page: airline variant ────────────────────────────────────────────
   'airlineItem.title':
     'Can you bring {item} on {airline}? [{verdict} carry-on] ({year} rules)',
@@ -512,6 +522,28 @@ export const en = {
   'home.noRecents': 'No recently viewed items yet. Search for an item or open a rules page to fill this list.',
   'home.favoritesError': 'Could not load your starred items.',
   'home.recentsError': 'Could not load recently viewed items.',
+  'home.qsEyebrow': 'TSA rule summary {year}',
+  'home.qsHeading': 'Quick TSA category & rule summary',
+  'home.qsIntro': 'Check where everyday items belong—carry-on or checked baggage—then open a dedicated rule page:',
+  'home.qsFoodTitle': 'Food & snacks',
+  'home.qsFoodDesc': 'Solid snacks clear security freely; spreads and honey over 3.4 oz must be checked.',
+  'home.qsFoodCatLink': 'Food items',
+  'home.qsFoodGuideLink': 'Food guide',
+  'home.qsLiquidsTitle': 'Liquids & toiletries',
+  'home.qsLiquidsDesc': 'Carry-on liquids, gels and aerosols need containers of 3.4 oz (100 ml) or less in one quart bag.',
+  'home.qsLiquidsLink': 'TSA 3-1-1 liquids rule',
+  'home.qsBatteryTitle': 'Vapes & power banks',
+  'home.qsBatteryDesc': 'Lithium-battery power banks and e-cigarettes stay in carry-on only, never in checked bags.',
+  'home.qsVapeLink': 'Vape rules',
+  'home.qsPowerBankLink': 'Power bank rules',
+  'home.qsSharpTitle': 'Razors & scissors',
+  'home.qsSharpDesc': 'Cartridge razors and scissors under 4 inches travel in carry-on; loose blades go in checked hold.',
+  'home.qsRazorLink': 'Razor rules',
+  'home.qsScissorsLink': 'Scissors rules',
+  'home.qsMoreTitle': 'Full FAQ & directory',
+  'home.qsMoreDesc': 'Browse 100+ verified security questions, airline limits and every catalogued travel item.',
+  'home.qsFaqLink': 'TSA FAQ',
+  'home.qsAllItemsLink': 'All items A–Z',
 
   // ── Items catalogue / pagination pages ────────────────────────────────────
   'items.title': 'TSA travel items catalogue — page {page} | BringOnPlane',

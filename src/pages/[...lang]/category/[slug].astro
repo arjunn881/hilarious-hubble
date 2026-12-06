@@ -13,6 +13,7 @@ import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../../i18n/utils";
 import { getItemName } from "../../../i18n/items";
 import { categorySlug, getCategoryName } from "../../../i18n/categories";
+import { getGuideMeta } from "../../../i18n/guides";
 import { indexArticleOverlay, pickArticle } from "../../../i18n/prose/articles";
 import TravelServicesBar from "../../../components/monetization/TravelServicesBar.astro";
 import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
@@ -67,13 +68,15 @@ const relatedGuides = Object.entries(posts)
     const parts = filePath.split(/[/\\]/);
     const filename = parts[parts.length - 1];
     const slug = filename.replace(".md", "");
+    const fm = pickArticle(guideOverlay, slug, lang, module).frontmatter;
+    const meta = getGuideMeta(slug, fm.title, fm.description, lang);
     return {
       slug,
       /** Category matching below uses the English `category` field either way. */
-      frontmatter: pickArticle(guideOverlay, slug, lang, module).frontmatter,
+      frontmatter: { ...fm, rawCategory: fm.category, title: meta.title, description: meta.description },
     };
   })
-  .filter(post => post.frontmatter.category.toLowerCase().trim() === categoryName.toLowerCase().trim())
+  .filter(post => post.frontmatter.rawCategory.toLowerCase().trim() === categoryName.toLowerCase().trim())
   .sort((a, b) => b.frontmatter.lastUpdated.localeCompare(a.frontmatter.lastUpdated));
 
 // Calculate stats for items in this category.

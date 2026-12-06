@@ -107,9 +107,9 @@ export const ko = {
   'short.checkedRestricted': '위탁 수하물 조건부 허용',
 
   // ── Item detail page ──────────────────────────────────────────────────────
-  'item.title': '{item} 비행기 반입 가능? [기내 {verdict}] {year}년 TSA 규정',
+  'item.title': '[{year} 최신] {item} 비행기 반입: 기내 {verdict}',
   'item.description':
-    '{carryOn}, {checked}. {item}에 대한 TSA 공식 규정: 정확한 제한과 탑승 전에 확인해야 할 주의사항.',
+    '{carryOn}, {checked}. {item} 비행기 반입 기준·100ml 액체 제한·배터리 안전 규정을 최신 기준으로 안내합니다.',
   'item.h1': '{item}, 비행기에 가져갈 수 있나요?',
   'item.quickAnswer': '한눈에 보는 답',
   'item.alsoKnownAs': '다른 이름:',
@@ -149,6 +149,16 @@ export const ko = {
   'item.checkedAbbr': '위탁',
   'item.cabinLimit': '{airline} 기내 제한:',
   'item.checkedLimit': '{airline} 위탁 제한:',
+  'item.jumpRope.heading': '기내 반입에 적합한 여행용 줄넘기 추천',
+  'item.jumpRope.pvcLabel': 'PVC 스피드 로프:',
+  'item.jumpRope.pvcBody':
+    '가볍고 유연하며 금속 심이 없어 좌석 밑 개인 휴대품 주머니에 납작하게 들어가며 공항 X선 검사에서도 걸릴 위험이 적습니다.',
+  'item.jumpRope.cordlessLabel': '무선 중량 줄넘기:',
+  'item.jumpRope.cordlessBody':
+    '긴 줄 대신 작은 무게추 볼을 사용해 소형 가방에도 쏙 들어가며 좁은 호텔 객실에서도 안전하게 운동할 수 있습니다.',
+  'item.jumpRope.cableLabel': '코팅 와이어 로프:',
+  'item.jumpRope.cableBody':
+    '기내와 위탁 수하물 모두 TSA 반입이 가능하며, 감은 스틸 케이블은 충전기 등과 섞이지 않게 작은 지퍼 파우치에 따로 넣는 것이 좋습니다.',
 
   // ── Item page: airline variant ────────────────────────────────────────────
   'airlineItem.title': '{airline} {item} 반입 가능? [기내 {verdict}] {year}년 규정',
@@ -512,6 +522,28 @@ export const ko = {
   'home.noRecents': '최근 본 물품이 아직 없습니다. 물품을 검색하거나 규정 페이지를 열어 보세요.',
   'home.favoritesError': '저장한 물품을 불러오지 못했습니다.',
   'home.recentsError': '최근 본 물품을 불러오지 못했습니다.',
+  'home.qsEyebrow': 'TSA 규정 요약 {year}',
+  'home.qsHeading': '주요 카테고리 및 TSA 규정 요약',
+  'home.qsIntro': '기내 반입과 위탁 수하물 기준을 빠르게 확인하고 상세 규정 페이지로 이동하세요:',
+  'home.qsFoodTitle': '음식 · 간식',
+  'home.qsFoodDesc': '고체 음식은 기내 반입이 자유로우며, 100ml 초과 스프레드·꿀은 위탁 수하물로 부쳐야 합니다.',
+  'home.qsFoodCatLink': '음식 물품',
+  'home.qsFoodGuideLink': '음식 가이드',
+  'home.qsLiquidsTitle': '액체류 · 세면도구',
+  'home.qsLiquidsDesc': '기내 반입 액체·젤·스프레이는 100ml 이하 용기를 1L 지퍼백 1개에 담아야 합니다.',
+  'home.qsLiquidsLink': 'TSA 3-1-1 액체 규정',
+  'home.qsBatteryTitle': '전자담배 · 보조배터리',
+  'home.qsBatteryDesc': '리튬 배터리 보조배터리와 전자담배는 위탁이 금지되며 기내 수하물로만 반입 가능합니다.',
+  'home.qsVapeLink': '전자담배 규정',
+  'home.qsPowerBankLink': '보조배터리 규정',
+  'home.qsSharpTitle': '면도기 · 가위',
+  'home.qsSharpDesc': '일회용·전기면도기와 날 길이 10cm 미만 가위는 기내 반입이 가능하며 분리형 면도날은 위탁 전용입니다.',
+  'home.qsRazorLink': '면도기 규정',
+  'home.qsScissorsLink': '가위 규정',
+  'home.qsMoreTitle': '전체 FAQ · 목록',
+  'home.qsMoreDesc': '검증된 100여 개의 보안 질문, 항공사별 크기 기준, 전체 A–Z 물품 목록을 확인하세요.',
+  'home.qsFaqLink': 'TSA 자주 묻는 질문',
+  'home.qsAllItemsLink': '전체 물품 A–Z',
 
   // ── Items catalogue / pagination pages ────────────────────────────────────
   'items.title': 'TSA 여행 물품 카탈로그 — {page}페이지 | BringOnPlane',

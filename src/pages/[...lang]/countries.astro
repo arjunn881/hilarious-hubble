@@ -9,6 +9,7 @@ import { ArrowLeft, Globe, ShieldCheck, AlertCircle, FileText, Landmark } from "
 import { langParams, localeMeta, resolveLang } from "../../i18n/config";
 import { useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
 import { getCountryName } from "../../i18n/places";
+import { getCountryHubFaqs } from "../../i18n/localizedHubFaqs";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -130,7 +131,7 @@ const countries = [
   }
 ];
 
-const countryFaqs = [
+const enCountryFaqs = [
   {
     q: "Can I bring melatonin on a plane into the UK?",
     a: "Yes. Even though melatonin requires a prescription to buy in UK pharmacies, UK Border Force and MHRA guidelines legally allow international visitors to bring up to a 3-month personal supply in their carry-on or checked baggage."
@@ -156,6 +157,7 @@ const countryFaqs = [
     a: "Yes. Under Singapore Food Agency (SFA) rules, individuals entering Singapore from Malaysia may bring up to 5 kg / 5 L of cooking oil for personal consumption without a commercial import permit."
   }
 ];
+const countryFaqs = getCountryHubFaqs(lang, enCountryFaqs);
 ---
 
 <Layout

@@ -16,6 +16,7 @@ import {
 import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../../i18n/utils";
 import type { UIKey } from "../../../i18n/ui";
+import { getPackingListLocalized } from "../../../i18n/localizedHubFaqs";
 
 export async function getStaticPaths() {
   const templates = [
@@ -324,6 +325,14 @@ const tripLabel = tripName(template.slug);
 const seoTitle = t("packingList.title", { trip: tripLabel, year: currentYear });
 const seoDescription = t("packingList.description", { trip: tripLabel, year: currentYear });
 
+const localizedPacking = getPackingListLocalized(slug, lang, {
+  tagline: template.tagline,
+  quickAnswer: template.quickAnswer,
+  howToDesc: template.desc,
+  steps: template.steps,
+  faqs: template.faqs,
+});
+
 // Schema JSON-LD blocks
 const breadcrumbItems = [
   { label: t("crumb.home"), href: translatePath("/") },
@@ -348,7 +357,7 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "inLanguage": localeMeta[lang].hreflang,
-  "mainEntity": template.faqs.map(faq => ({
+  "mainEntity": localizedPacking.faqs.map(faq => ({
     "@type": "Question",
     "name": faq.q,
     "acceptedAnswer": {
@@ -363,8 +372,8 @@ const howToSchema = {
   "@type": "HowTo",
   "inLanguage": localeMeta[lang].hreflang,
   "name": t("packingList.howTo", { trip: tripLabel }),
-  "description": template.desc,
-  "step": template.steps.map((step, idx) => ({
+  "description": localizedPacking.howToDesc,
+  "step": localizedPacking.steps.map((step, idx) => ({
     "@type": "HowToStep",
     "position": idx + 1,
     "name": step.title,
@@ -446,7 +455,7 @@ const seoKeywords = lang === 'en'
         </span>
         <div>
           <p class="text-sm font-bold text-emerald-800">{t("packingList.verdict", { trip: tripLabel })}</p>
-          <p class="text-xs text-emerald-700 leading-snug mt-0.5">{template.tagline}</p>
+          <p class="text-xs text-emerald-700 leading-snug mt-0.5">{localizedPacking.tagline}</p>
         </div>
       </div>
 
@@ -458,7 +467,7 @@ const seoKeywords = lang === 'en'
       <div class="mt-5 mb-4 p-4 rounded-md bg-canvas-soft border-l-4 border-link">
         <p class="text-xs font-mono text-link uppercase tracking-wider mb-1.5 font-semibold">{t("guide.quickAnswer")}</p>
         <p class="text-sm text-body leading-[1.7] text-pretty">
-          {template.quickAnswer}
+          {localizedPacking.quickAnswer}
         </p>
       </div>
 
@@ -562,7 +571,7 @@ const seoKeywords = lang === 'en'
     <section class="my-10">
       <h2 class="text-xl font-semibold text-ink mb-4 tracking-tight">{t("packingList.h2Steps", { trip: tripLabel })}</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {template.steps.map((step, idx) => (
+        {localizedPacking.steps.map((step, idx) => (
           <div class="p-5 rounded-md border border-hairline bg-canvas shadow-xs flex flex-col justify-between">
             <div>
               <span class="font-mono text-xs text-link font-semibold block mb-1">{t("packingList.step", { n: idx + 1 })}</span>
@@ -606,7 +615,7 @@ const seoKeywords = lang === 'en'
     <section class="my-10">
       <h2 class="text-xl font-semibold text-ink mb-5 tracking-tight">{t("packingList.h2Faq", { trip: tripLabel })}</h2>
       <div class="space-y-3">
-        {template.faqs.map((faq, idx) => (
+        {localizedPacking.faqs.map((faq, idx) => (
           <div class="border border-hairline rounded-md bg-canvas shadow-xs">
             <button 
               type="button" 

@@ -109,9 +109,9 @@ export const fr = {
 
   // ── Item detail page ──────────────────────────────────────────────────────
   'item.title':
-    'Peut-on emporter {item} en avion ? [{verdict} en cabine] (règles TSA {year})',
+    '{item} en avion : {verdict} en cabine ({year})',
   'item.description':
-    '{carryOn} et {checked}. Règles TSA officielles pour {item} : limites exactes et le détail à vérifier avant le vol.',
+    '{carryOn} et {checked}. Règles TSA et IATA pour {item} : limite des 100 ml, batteries lithium et consignes bagage.',
   'item.h1': 'Peut-on emporter {item} en avion ?',
   'item.quickAnswer': 'Réponse rapide',
   'item.alsoKnownAs': 'Aussi appelé :',
@@ -151,6 +151,16 @@ export const fr = {
   'item.checkedAbbr': 'Soute',
   'item.cabinLimit': 'Limite en cabine {airline} :',
   'item.checkedLimit': 'Limite en soute {airline} :',
+  'item.jumpRope.heading': 'Meilleures cordes à sauter de voyage en cabine',
+  'item.jumpRope.pvcLabel': 'Corde rapide en PVC :',
+  'item.jumpRope.pvcBody':
+    'Légère, souple et sans âme métallique, elle se roule à plat dans un petit sac sous le siège sans déclencher d’inspection aux rayons X.',
+  'item.jumpRope.cordlessLabel': 'Corde lestée sans fil :',
+  'item.jumpRope.cordlessBody':
+    'Remplace le long câble par des sphères lestées compactes, idéales pour les petits bagages et les séances dans une chambre d’hôtel.',
+  'item.jumpRope.cableLabel': 'Corde en câble gainé :',
+  'item.jumpRope.cableBody':
+    'Autorisée par la TSA en cabine comme en soute : rangez le câble d’acier enroulé dans une pochette zippée séparée pour faciliter le contrôle.',
 
   // ── Item page: airline variant ────────────────────────────────────────────
   'airlineItem.title':
@@ -515,6 +525,28 @@ export const fr = {
   'home.noRecents': 'Aucun article consulté pour l’instant. Cherchez un article ou ouvrez une fiche pour remplir cette liste.',
   'home.favoritesError': 'Impossible de charger vos articles favoris.',
   'home.recentsError': 'Impossible de charger les articles consultés récemment.',
+  'home.qsEyebrow': 'Synthèse des règles TSA {year}',
+  'home.qsHeading': 'Résumé rapide par catégorie et règle TSA',
+  'home.qsIntro': 'Vérifiez si chaque objet part en cabine ou en soute, puis ouvrez le guide dédié :',
+  'home.qsFoodTitle': 'Aliments et snacks',
+  'home.qsFoodDesc': 'Les aliments solides passent librement ; pâtes à tartiner et miel de plus de 100 ml vont en soute.',
+  'home.qsFoodCatLink': 'Articles alimentaires',
+  'home.qsFoodGuideLink': 'Guide nourriture',
+  'home.qsLiquidsTitle': 'Liquides et toilette',
+  'home.qsLiquidsDesc': 'Liquides, gels et aérosols en cabine : flacons de 100 ml max dans un sac plastique d’un litre.',
+  'home.qsLiquidsLink': 'Règle TSA 3-1-1 des liquides',
+  'home.qsBatteryTitle': 'Vapes et batteries',
+  'home.qsBatteryDesc': 'Batteries externes au lithium et cigarettes électroniques uniquement en cabine, jamais en soute.',
+  'home.qsVapeLink': 'Règles vape',
+  'home.qsPowerBankLink': 'Règles batterie externe',
+  'home.qsSharpTitle': 'Rasoirs et ciseaux',
+  'home.qsSharpDesc': 'Rasoirs jetables et ciseaux sous 10 cm admis en cabine ; lames nues obligatoires en soute.',
+  'home.qsRazorLink': 'Règles rasoir',
+  'home.qsScissorsLink': 'Règles ciseaux',
+  'home.qsMoreTitle': 'FAQ complète et index',
+  'home.qsMoreDesc': 'Consultez plus de 100 questions vérifiées, les formats cabine et tout le répertoire A–Z.',
+  'home.qsFaqLink': 'FAQ TSA',
+  'home.qsAllItemsLink': 'Tous les articles A–Z',
 
   // ── Items catalogue / pagination pages ────────────────────────────────────
   'items.title': 'Catalogue des objets de voyage TSA — page {page} | BringOnPlane',

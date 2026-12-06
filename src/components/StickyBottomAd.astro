@@ -72,88 +72,66 @@ const isDev = import.meta.env.DEV;
 
 <script is:inline>
   (function () {
-    var mq = window.matchMedia("(max-width: 768px)");
-    var bar = document.getElementById("bop-sticky-bottom-ad");
-    var slot = document.getElementById("adsterra-mobile-slot");
-    var closeBtn = document.getElementById("bop-sticky-ad-close");
-    if (!bar || !slot) return;
+    function setupStickyBottomAd() {
+      var mq = window.matchMedia("(max-width: 768px)");
+      var bar = document.getElementById("bop-sticky-bottom-ad");
+      var slot = document.getElementById("adsterra-mobile-slot");
+      var closeBtn = document.getElementById("bop-sticky-ad-close");
+      if (!bar || !slot) return;
 
-    var isDevMode = bar.getAttribute("data-bop-dev") === "true";
-
-    function collapseStickyBar() {
-      bar.dataset.bopDismissed = "true";
-      bar.style.display = "none";
-      if (document.body) {
-        document.body.style.paddingBottom = "0px";
-      }
-    }
-
-    function syncBodyPadding() {
-      if (!document.body) return;
-      if (bar.dataset.bopDismissed === "true" || !mq.matches) {
+      function collapseStickyBar() {
+        bar.dataset.bopDismissed = "true";
         bar.style.display = "none";
-        document.body.style.paddingBottom = "0px";
-      } else {
-        bar.style.display = "block";
-        document.body.style.paddingBottom = bar.offsetHeight + "px";
+        if (document.body) {
+          document.body.style.paddingBottom = "0px";
+        }
+      }
+
+      function syncBodyPadding() {
+        if (!document.body) return;
+        if (bar.dataset.bopDismissed === "true" || !mq.matches) {
+          bar.style.display = "none";
+          document.body.style.paddingBottom = "0px";
+        } else {
+          bar.style.display = "block";
+          document.body.style.paddingBottom = bar.offsetHeight + "px";
+        }
+      }
+
+      syncBodyPadding();
+
+      if (window.__bopAdsInitialized && typeof window.__bopInitAdsterraIfMobile === "function" && mq.matches) {
+        window.__bopInitAdsterraIfMobile();
+      }
+
+      if (closeBtn && closeBtn.dataset.bopBound !== "true") {
+        closeBtn.dataset.bopBound = "true";
+        closeBtn.addEventListener("click", collapseStickyBar);
+      }
+
+      if (typeof window.__bopStickyMqCleanup === "function") {
+        window.__bopStickyMqCleanup();
+      }
+
+      var onViewportChange = function () {
+        syncBodyPadding();
+        if (mq.matches && window.__bopAdsInitialized && typeof window.__bopInitAdsterraIfMobile === "function") {
+          window.__bopInitAdsterraIfMobile();
+        }
+      };
+
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", onViewportChange);
+        window.__bopStickyMqCleanup = function () {
+          mq.removeEventListener("change", onViewportChange);
+        };
       }
     }
 
-    function ensureAdInjected() {
-      if (!mq.matches || bar.dataset.bopDismissed === "true") return;
-      if (slot.dataset.bopAdLoaded === "true") return;
-      slot.dataset.bopAdLoaded = "true";
-
-      window.atOptions = {
-        key: "f32928dccb7828141d330c2a45375a29",
-        format: "iframe",
-        height: 50,
-        width: 320,
-        params: {},
-      };
-
-      var adScript = document.createElement("script");
-      adScript.type = "text/javascript";
-      adScript.setAttribute("data-cfasync", "false");
-      adScript.src = "https://bauval.org/22/f32928dccb7828141d330c2a45375a29";
-      adScript.addEventListener("error", function () {
-        if (!isDevMode) collapseStickyBar();
-      });
-      adScript.addEventListener("load", function () {
-        if (!isDevMode) {
-          window.setTimeout(function () {
-            if (!slot.querySelector("iframe")) collapseStickyBar();
-          }, 5000);
-        }
-      });
-      slot.appendChild(adScript);
-    }
-
-    if (mq.matches) {
-      syncBodyPadding();
-      ensureAdInjected();
-    } else {
-      syncBodyPadding();
-    }
-
-    if (closeBtn) {
-      closeBtn.addEventListener("click", collapseStickyBar);
-    }
-
-    if (typeof window.__bopStickyMqCleanup === "function") {
-      window.__bopStickyMqCleanup();
-    }
-
-    var onViewportChange = function () {
-      syncBodyPadding();
-      if (mq.matches) ensureAdInjected();
-    };
-
-    if (typeof mq.addEventListener === "function") {
-      mq.addEventListener("change", onViewportChange);
-      window.__bopStickyMqCleanup = function () {
-        mq.removeEventListener("change", onViewportChange);
-      };
+    setupStickyBottomAd();
+    if (!window.__bopStickyNavBound) {
+      window.__bopStickyNavBound = true;
+      document.addEventListener("astro:page-load", setupStickyBottomAd);
     }
   })();
 </script>

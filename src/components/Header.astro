@@ -45,18 +45,6 @@ const barCategories = [
   href: translatePath(`/category/${slug}/`),
 }));
 
-const mobileCategories = [
-  "liquids",
-  "electronics",
-  "food",
-  "medicine",
-  "tools",
-  "personal-care",
-].map((slug) => ({
-  name: getCategoryName(slug, lang),
-  href: translatePath(`/category/${slug}/`),
-}));
-
 const policyLinks = [
   { label: t("footer.aboutUs"), href: translatePath("/about/") },
   { label: t("footer.contactUs"), href: translatePath("/contact/") },
@@ -103,31 +91,38 @@ const policyLinks = [
       </div>
     </a>
 
-    <!-- Nav Links (desktop only) -->
-    <nav
-      class="hidden xl:flex items-center gap-1 flex-1 justify-center"
-      aria-label={t("a11y.mainNav")}
-    >
-      {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            data-astro-reload={link.isHot ? true : undefined}
-            class={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 whitespace-nowrap ${
-              link.isHot
-                ? transparent
-                  ? 'text-sky-300 font-bold bg-white/10 hover:bg-white/20'
-                  : 'text-blue-600 dark:text-blue-400 font-bold bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-900/60'
-                : transparent
-                ? 'text-white/90 hover:text-white hover:bg-white/15 font-bold drop-shadow-xs focus-visible:ring-blue-400'
-                : 'text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 focus-visible:ring-blue-500'
-            }`}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-    </nav>
+    <!-- Nav Links (single SSR instance; reparented into #mobile-nav-slot when mobile drawer opens) -->
+    <div id="header-main-nav-host" class="hidden xl:flex flex-1 justify-center">
+      <nav
+        id="header-main-nav"
+        class="flex items-center gap-1 justify-center [#mobile-menu_&]:flex-col [#mobile-menu_&]:items-stretch [#mobile-menu_&]:w-full"
+        aria-label={t("a11y.mainNav")}
+      >
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              data-astro-reload={link.isHot ? true : undefined}
+              class={`header-nav-link px-3 py-1.5 text-xs font-semibold rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 whitespace-nowrap [#mobile-menu_&]:flex [#mobile-menu_&]:items-center [#mobile-menu_&]:justify-between [#mobile-menu_&]:px-3.5 [#mobile-menu_&]:py-3 [#mobile-menu_&]:text-sm sm:[#mobile-menu_&]:text-base [#mobile-menu_&]:rounded-xl [#mobile-menu_&]:drop-shadow-none ${
+                link.isHot
+                  ? transparent
+                    ? 'text-sky-300 font-bold bg-white/10 hover:bg-white/20 [#mobile-menu_&]:text-blue-600 dark:[#mobile-menu_&]:text-blue-400 [#mobile-menu_&]:bg-blue-50/70 dark:[#mobile-menu_&]:bg-blue-950/40'
+                    : 'text-blue-600 dark:text-blue-400 font-bold bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-900/60'
+                  : transparent
+                  ? 'text-white/90 hover:text-white hover:bg-white/15 font-bold drop-shadow-xs focus-visible:ring-blue-400 [#mobile-menu_&]:font-semibold [#mobile-menu_&]:text-slate-800 dark:[#mobile-menu_&]:text-slate-200 [#mobile-menu_&]:hover:text-blue-600 dark:[#mobile-menu_&]:hover:text-white [#mobile-menu_&]:hover:bg-slate-100 dark:[#mobile-menu_&]:hover:bg-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 focus-visible:ring-blue-500 [#mobile-menu_&]:text-slate-800 dark:[#mobile-menu_&]:text-slate-200 [#mobile-menu_&]:hover:bg-slate-100 dark:[#mobile-menu_&]:hover:bg-slate-900'
+              }`}
+            >
+              <span class="flex items-center gap-2">
+                {link.label}
+                {link.isHot && <span class="hidden [#mobile-menu_&]:inline px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-blue-600 text-white leading-none">Deal</span>}
+              </span>
+              <ChevronRight class="hidden [#mobile-menu_&]:block w-4 h-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+            </a>
+          ))
+        }
+      </nav>
+    </div>
 
     <!-- Right side actions -->
     <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
@@ -146,8 +141,10 @@ const policyLinks = [
         >
       </button>
 
-      <!-- Language switcher (desktop) -->
-      <LanguagePicker lang={lang} transparent={transparent} class="hidden md:block" />
+      <!-- Language switcher (single SSR instance; moves into mobile drawer when opened) -->
+      <div id="header-lang-host" class="hidden md:block">
+        <LanguagePicker lang={lang} transparent={transparent} idPrefix="header" />
+      </div>
 
       <!-- Dark mode toggle -->
       <button
@@ -187,17 +184,22 @@ const policyLinks = [
       >
         {t("nav.categories")}:
       </span>
-      <div class="flex items-center gap-3 overflow-x-auto whitespace-nowrap">
-        {
-          barCategories.map((cat) => (
-            <a
-              href={cat.href}
-              class={`transition-colors text-[11px] ${transparent ? 'text-white/85 hover:text-white font-medium drop-shadow-xs' : 'text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400'}`}
-            >
-              {cat.name}
-            </a>
-          ))
-        }
+      <div id="header-categories-host" class="flex-1 min-w-0">
+        <div
+          id="header-category-list"
+          class="flex items-center gap-3 overflow-x-auto whitespace-nowrap [#mobile-menu_&]:grid [#mobile-menu_&]:grid-cols-2 [#mobile-menu_&]:gap-2 [#mobile-menu_&]:overflow-visible [#mobile-menu_&]:whitespace-normal"
+        >
+          {
+            barCategories.map((cat) => (
+              <a
+                href={cat.href}
+                class={`header-cat-link transition-colors text-[11px] [#mobile-menu_&]:p-2.5 [#mobile-menu_&]:bg-slate-100/80 dark:[#mobile-menu_&]:bg-slate-900/60 [#mobile-menu_&]:hover:bg-slate-200 dark:[#mobile-menu_&]:hover:bg-slate-800 [#mobile-menu_&]:border [#mobile-menu_&]:border-slate-200 dark:[#mobile-menu_&]:border-slate-800 [#mobile-menu_&]:rounded-lg [#mobile-menu_&]:text-xs [#mobile-menu_&]:font-medium [#mobile-menu_&]:text-slate-700 dark:[#mobile-menu_&]:text-slate-300 [#mobile-menu_&]:hover:text-slate-900 dark:[#mobile-menu_&]:hover:text-white [#mobile-menu_&]:text-center [#mobile-menu_&]:truncate [#mobile-menu_&]:drop-shadow-none ${transparent ? 'text-white/85 hover:text-white font-medium drop-shadow-xs' : 'text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400'}`}
+              >
+                {cat.name}
+              </a>
+            ))
+          }
+        </div>
       </div>
       <a
         href={translatePath("/items/page/1/")}
@@ -240,61 +242,31 @@ const policyLinks = [
         >
       </button>
 
-      <!-- Language switcher (mobile drawer) -->
+      <!-- Language switcher slot (populated from #header-lang-host on open) -->
       <div class="flex items-center justify-between gap-3 md:hidden">
         <span
           class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold"
         >
           {t("nav.language")}
         </span>
-        <LanguagePicker lang={lang} variant="compact" />
+        <div id="mobile-lang-slot"></div>
       </div>
 
 
-      <!-- Main Mobile Navigation Links -->
-      <nav
-        class="flex flex-col gap-1 border-t border-b border-slate-200 dark:border-slate-800/80 py-4"
-      >
-        {
-          navLinks.map((link) => (
-            <a
-              href={link.href}
-              data-astro-reload={link.isHot ? true : undefined}
-              class={`mobile-nav-link flex items-center justify-between px-3.5 py-3 text-sm sm:text-base font-semibold rounded-xl transition-all ${
-                link.isHot
-                  ? 'text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-blue-950/40 font-bold'
-                  : 'text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900'
-              }`}
-            >
-              <span class="flex items-center gap-2">
-                {link.label}
-                {link.isHot && <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-blue-600 text-white leading-none">Deal</span>}
-              </span>
-              <ChevronRight class="w-4 h-4 text-slate-400 dark:text-slate-500" />
-            </a>
-          ))
-        }
-      </nav>
+      <!-- Main Mobile Navigation Links slot (populated from #header-main-nav-host on open) -->
+      <div
+        id="mobile-nav-slot"
+        class="border-t border-b border-slate-200 dark:border-slate-800/80 py-4 empty:hidden"
+      ></div>
 
-      <!-- Category Quick Links in Mobile Menu -->
+      <!-- Category Quick Links slot (populated from #header-categories-host on open) -->
       <div>
         <p
           class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 px-1 font-semibold"
         >
           {t("nav.topCategories")}
         </p>
-        <div class="grid grid-cols-2 gap-2">
-          {
-            mobileCategories.map((cat) => (
-              <a
-                href={cat.href}
-                class="mobile-nav-link p-2.5 bg-slate-100/80 dark:bg-slate-900/60 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all text-center truncate"
-              >
-                {cat.name}
-              </a>
-            ))
-          }
-        </div>
+        <div id="mobile-categories-slot"></div>
       </div>
 
       <!-- Essential Policy & AdSense Required Links in Mobile Menu -->
@@ -353,7 +325,42 @@ const policyLinks = [
     if (menuBtn && !menuBtn.dataset.initialized) {
       menuBtn.dataset.initialized = "true";
 
+      const mainNav = document.getElementById("header-main-nav");
+      const mainNavHost = document.getElementById("header-main-nav-host");
+      const mobileNavSlot = document.getElementById("mobile-nav-slot");
+      const catList = document.getElementById("header-category-list");
+      const catHost = document.getElementById("header-categories-host");
+      const mobileCatSlot = document.getElementById("mobile-categories-slot");
+      const langHost = document.getElementById("header-lang-host");
+      const langPicker = langHost?.querySelector("[data-language-picker]") || document.querySelector("#mobile-lang-slot [data-language-picker]");
+      const mobileLangSlot = document.getElementById("mobile-lang-slot");
+
+      function syncDrawerNodes(open: boolean) {
+        if (open) {
+          if (mainNav && mobileNavSlot && mainNav.parentElement !== mobileNavSlot) {
+            mobileNavSlot.appendChild(mainNav);
+          }
+          if (catList && mobileCatSlot && catList.parentElement !== mobileCatSlot) {
+            mobileCatSlot.appendChild(catList);
+          }
+          if (langPicker && mobileLangSlot && langPicker.parentElement !== mobileLangSlot) {
+            mobileLangSlot.appendChild(langPicker);
+          }
+        } else {
+          if (mainNav && mainNavHost && mainNav.parentElement !== mainNavHost) {
+            mainNavHost.appendChild(mainNav);
+          }
+          if (catList && catHost && catList.parentElement !== catHost) {
+            catHost.appendChild(catList);
+          }
+          if (langPicker && langHost && langPicker.parentElement !== langHost) {
+            langHost.appendChild(langPicker);
+          }
+        }
+      }
+
       function toggleMenu(open: boolean) {
+        syncDrawerNodes(open);
         if (open) {
           mobileMenu?.classList.remove("hidden");
           mobileBackdrop?.classList.remove("hidden");
@@ -386,10 +393,24 @@ const policyLinks = [
         toggleMenu(false);
       });
 
-      // Close mobile menu when any nav link inside is clicked
-      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
-        link.addEventListener("click", () => toggleMenu(false));
+      // Close mobile menu when any nav or category link is clicked
+      document.querySelectorAll(".mobile-nav-link, .header-nav-link, .header-cat-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (menuBtn.getAttribute("aria-expanded") === "true") {
+            toggleMenu(false);
+          }
+        });
       });
+
+      const xlMq = window.matchMedia("(min-width: 1280px)");
+      const onXlChange = () => {
+        if (xlMq.matches && menuBtn.getAttribute("aria-expanded") === "true") {
+          toggleMenu(false);
+        }
+      };
+      if (typeof xlMq.addEventListener === "function") {
+        xlMq.addEventListener("change", onXlChange);
+      }
 
       // Close mobile menu on Escape key
       document.addEventListener("keydown", (e) => {

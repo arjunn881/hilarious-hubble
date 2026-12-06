@@ -1,6 +1,8 @@
-﻿---
+---
 title: "TSA Confirm ID & Touchless ID: How TSA PreCheck Identity Verification Works"
 description: "What is TSA Confirm ID and TSA Touchless ID? Learn how identity verification works at airport security, how IDEMIA TSA PreCheck fits in, and what to expect."
+seoTitle: "TSA ConfirmID $45 Fee, Touchless ID & REAL ID Rules (2026)"
+seoDescription: "No REAL ID at security? TSA ConfirmID verification costs $45 in 2026 (effective Feb 1). See ConfirmID, Touchless ID facial scans & IDEMIA PreCheck."
 category: "Security"
 lastUpdated: "2026-11-14"
 isMedical: false
@@ -112,9 +114,9 @@ At a standard TSA checkpoint (without PreCheck), you must present:
 - OR another TSA-accepted form of ID (military ID, permanent resident card, etc.)
 
 > [!IMPORTANT]
-> As of May 7, 2025, TSA requires REAL ID-compliant identification for domestic air travel. Standard driver's licenses without the REAL ID star marking are no longer accepted at security checkpoints.
+> As of May 7, 2025, TSA requires REAL ID-compliant identification for domestic air travel. Standard driver's licenses without the REAL ID star marking are no longer accepted at security checkpoints. Effective **February 1, 2026**, travelers arriving without a REAL ID, passport, or accepted ID must complete **TSA ConfirmID** database verification, which carries a non-refundable **$45 fee** per 10-day travel period and does not guarantee security clearance.
 
-### Alternative ID Options (TSA Confirm ID Process)
+### Alternative ID Options (Avoiding the $45 TSA ConfirmID Fee)
 
 If you don't have a REAL ID, you can still fly using:
 - U.S. Passport

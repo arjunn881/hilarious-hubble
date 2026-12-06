@@ -27,12 +27,14 @@ interface Props {
   lang: Lang;
   /** `compact` for the footer strip, `full` for the header dropdown. */
   variant?: "compact" | "full";
+  /** Optional unique DOM id prefix so multiple instances never collide. */
+  idPrefix?: string;
   /** Set on the hero header, which lays a dark gradient behind the trigger. */
   transparent?: boolean;
   class?: string;
 }
 
-const { lang, variant = "full", transparent = false, class: className = "" } = Astro.props;
+const { lang, variant = "full", idPrefix, transparent = false, class: className = "" } = Astro.props;
 
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
@@ -48,7 +50,7 @@ const options = langCodes.map((code) => ({
 }));
 
 const currentLabel = languages[lang];
-const menuId = `lang-menu-${variant}`;
+const menuId = idPrefix ? `lang-menu-${idPrefix}` : `lang-menu-${variant}`;
 
 /** Height and radius of the sibling header controls, so this reads as one of them. */
 const shape =
@@ -72,6 +74,7 @@ const tone = transparent
       id={`${menuId}-button`}
       class:list={[
         "inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors focus:outline-none focus-visible:ring-2",
+        "[#mobile-menu_&]:h-8 [#mobile-menu_&]:rounded-lg [#mobile-menu_&]:px-2.5 [#mobile-menu_&]:text-slate-700 dark:[#mobile-menu_&]:text-slate-200 [#mobile-menu_&]:bg-slate-100/90 dark:[#mobile-menu_&]:bg-slate-800/90 [#mobile-menu_&]:border-slate-200 dark:[#mobile-menu_&]:border-slate-700 [#mobile-menu_&]:drop-shadow-none",
         shape,
         tone,
       ]}

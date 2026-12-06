@@ -7,6 +7,8 @@ import Footer from "../../components/Footer.astro";
 import { ArrowLeft, BookOpen, Calendar } from "@lucide/astro";
 import { langParams, resolveLang } from "../../i18n/config";
 import { useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
+import { getCategoryName } from "../../i18n/categories";
+import { getGuideMeta } from "../../i18n/guides";
 import { indexArticleOverlay, pickArticle } from "../../i18n/prose/articles";
 
 export function getStaticPaths() {
@@ -29,9 +31,11 @@ const sortedPosts = Object.entries(posts)
     const parts = filePath.split(/[/\\]/);
     const filename = parts[parts.length - 1];
     const slug = filename.replace(".md", "");
+    const fm = pickArticle(overlay, slug, lang, module).frontmatter;
+    const meta = getGuideMeta(slug, fm.title, fm.description, lang);
     return {
       slug,
-      frontmatter: pickArticle(overlay, slug, lang, module).frontmatter,
+      frontmatter: { ...fm, title: meta.title, description: meta.description },
     };
   })
   .sort((a, b) => b.frontmatter.lastUpdated.localeCompare(a.frontmatter.lastUpdated));
@@ -86,7 +90,7 @@ const sortedPosts = Object.entries(posts)
           >
             <div class="flex items-center gap-3 mb-2 flex-wrap">
               <span class="font-mono text-[9px] font-semibold text-mute uppercase tracking-wider bg-canvas-soft-2 border border-hairline px-2 py-0.5 rounded-xs select-none">
-                {post.frontmatter.category}
+                {getCategoryName(post.frontmatter.category, lang)}
               </span>
               <span class="flex items-center gap-1 text-[10px] text-mute font-mono">
                 <Calendar class="w-3 h-3" />

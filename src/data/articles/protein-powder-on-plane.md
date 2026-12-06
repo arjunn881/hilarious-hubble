@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Can You Bring Protein Powder on a Plane? TSA Rules (2026)"
 description: "Protein powder is allowed on planes — here's how much you can bring, whether it needs to go in a checked bag, and what happens at TSA security with supplements."
 category: "Food & Snacks"
@@ -136,7 +136,7 @@ Protein powder is fully allowed on planes — it is not prohibited by TSA. For c
 - [Can You Bring a Carry-On AND a Personal Item?](/guide/carry-on-and-personal-item/)
 - [What Is TSA PreCheck? Avoid Powder Delays](/guide/what-is-tsa-precheck/)
 - [TSA 3-1-1 Liquids Rule for Carry-On Bags](/guide/tsa-311-liquids-rule/)
-- [Can You Bring Food Through TSA?](/faq#food)
+- [Can You Bring Food Through TSA?](/faq/#food)
 
 ---
 

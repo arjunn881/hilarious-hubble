@@ -42,6 +42,10 @@ import { it } from './it';
  * than `carryOn.reason`) so a locale entry stays a single shallow object.
  */
 export interface ItemProse {
+  /** Localized SEO `<title>` override for high-CTR SERP snippets. */
+  seoTitle?: string;
+  /** Localized SEO `<meta name="description">` override. */
+  seoDescription?: string;
   /** Short lead sentence shown under the item name. */
   description?: string;
   carryOnReason?: string;

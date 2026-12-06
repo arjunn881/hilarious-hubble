@@ -23,6 +23,7 @@ import {
 import { getItemName } from "../../i18n/items";
 import BagPromoBanner from "../../components/monetization/BagPromoBanner.astro";
 import AirlineSizeChecker from "../../components/AirlineSizeChecker.astro";
+import { getAirlineHubFaqs } from "../../i18n/localizedHubFaqs";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -400,7 +401,7 @@ const essentialItems = [
   { slug: "beard-trimmer", name: "Beard Trimmers & Shavers" },
 ];
 
-const airlineFaqs = [
+const enAirlineFaqs = [
   {
     q: "What is the 3-1-1 rule on Air France and Singapore Airlines?",
     a: "Both Air France and Singapore Airlines follow international ICAO/TSA liquid rules: all liquids, aerosols, gels, creams, and pastes in cabin baggage must be in containers of 100ml (3.4 oz) or less, enclosed in a single 1-liter transparent resealable plastic bag.",
@@ -434,6 +435,7 @@ const airlineFaqs = [
     a: "Yes, Ryanair and European airport security allow one small disposable or Bic safety lighter per passenger, but it MUST be carried on your person (in your pocket), not in your cabin bag or checked suitcase.",
   },
 ];
+const airlineFaqs = getAirlineHubFaqs(lang, enAirlineFaqs);
 ---
 
 <Layout

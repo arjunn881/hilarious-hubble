@@ -75,6 +75,7 @@ const {
 
   const pushedAdNodes = new WeakSet<Element>();
   const observedAdNodes = new WeakSet<Element>();
+  const watchedAdScripts = new WeakSet<Element>();
 
   function collapseUnitFor(ins: HTMLElement): void {
     const unit = ins.closest<HTMLElement>("[data-bop-ad-unit]");
@@ -118,6 +119,13 @@ const {
   function pushVerdictAds(): void {
     if (typeof window === "undefined" || typeof document === "undefined") return;
 
+    if (document.documentElement.dataset.bopAdsenseFailed === "true") {
+      document.querySelectorAll<HTMLElement>("[data-bop-ad-unit]").forEach((unit) => {
+        unit.dataset.bopAdCollapsed = "true";
+      });
+      return;
+    }
+
     const adWindow = window as AdSenseWindow;
     const adNodes = document.querySelectorAll<HTMLElement>(
       '[data-bop-ad-unit] ins.adsbygoogle'
@@ -126,8 +134,8 @@ const {
     const adScript = document.querySelector<HTMLScriptElement>(
       'script[src*="adsbygoogle.js"]'
     );
-    if (adScript && !adScript.dataset.bopErrorWatched) {
-      adScript.dataset.bopErrorWatched = "true";
+    if (adScript && !watchedAdScripts.has(adScript)) {
+      watchedAdScripts.add(adScript);
       adScript.addEventListener("error", () => {
         document
           .querySelectorAll<HTMLElement>('[data-bop-ad-unit]')

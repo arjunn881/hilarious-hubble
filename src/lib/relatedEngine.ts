@@ -11,7 +11,7 @@ export const CATEGORIES = [
   { name: "Personal Care", slug: "personal-care" },
   { name: "Jewelry", slug: "jewelry" },
   { name: "Documents", slug: "documents" },
-  { name: "Weapons", slug: "weapons" },
+  { name: "Camping", slug: "camping" },
   { name: "Flammables", slug: "flammables" },
   { name: "Household", slug: "household" }
 ];

@@ -54,6 +54,7 @@ const searchConfig = {
 
 <div
   id="search-modal"
+  hidden
   class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm transition-all duration-150 flex items-start justify-center pt-[10vh] px-4"
   role="dialog"
   aria-modal="true"
@@ -91,13 +92,8 @@ const searchConfig = {
       </div>
     </div>
 
-    <!-- Scrollable Results Panel -->
-    <div id="search-modal-results" class="flex-1 overflow-y-auto min-h-[200px] max-h-[50vh] p-2 scroll-smooth bg-white dark:bg-slate-900">
-      <!-- Content populated dynamically by JavaScript -->
-      <div class="p-6 text-center text-sm text-slate-500 dark:text-slate-400">
-        {t("search.loadingIndex")}
-      </div>
-    </div>
+    <!-- Scrollable Results Panel (populated strictly client-side when opened) -->
+    <div id="search-modal-results" class="flex-1 overflow-y-auto min-h-[200px] max-h-[50vh] p-2 scroll-smooth bg-white dark:bg-slate-900"></div>
 
     <!-- Keyboard Navigation Footer -->
     <div class="h-10 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 font-mono flex-shrink-0 select-none">
@@ -236,6 +232,7 @@ const searchConfig = {
     if (!modal || !content || !input) return;
 
     readConfig();
+    modal.removeAttribute("hidden");
     modal.classList.remove("hidden");
     void modal.offsetWidth;
     content.classList.remove("scale-98", "opacity-0");
@@ -246,6 +243,9 @@ const searchConfig = {
 
     // Lazy load the search index for the active locale
     if (!isIndexLoaded) {
+      if (resultsContainer) {
+        resultsContainer.innerHTML = "";
+      }
       try {
         const res = await fetch(config.indexUrl);
         if (!res.ok) throw new Error("Failed to load search index");
@@ -268,6 +268,7 @@ const searchConfig = {
     if (!modal || !content) return;
     content.classList.add("scale-98", "opacity-0");
     setTimeout(() => {
+      modal.setAttribute("hidden", "");
       modal.classList.add("hidden");
       document.body.style.overflow = "";
     }, 150);

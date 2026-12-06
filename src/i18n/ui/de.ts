@@ -108,9 +108,9 @@ export const de = {
   'short.checkedRestricted': 'im aufgegebenen Gepäck eingeschränkt',
 
   // ── Item detail page ──────────────────────────────────────────────────────
-  'item.title': 'Darf {item} ins Flugzeug? [Handgepäck: {verdict}] (TSA-Regeln {year})',
+  'item.title': '{item} im Flugzeug: Handgepäck {verdict} ({year})',
   'item.description':
-    '{carryOn} und {checked}. Offizielle TSA-Regeln für {item}: genaue Grenzwerte und der eine Punkt, den Sie vor dem Flug prüfen sollten.',
+    '{carryOn} und {checked}. Regeln für {item}: 100-ml-Flüssigkeitsgrenze, Akku-Limits und Zollbestimmungen.',
   'item.h1': 'Darf {item} ins Flugzeug?',
   'item.quickAnswer': 'Kurze Antwort',
   'item.alsoKnownAs': 'Auch bekannt als:',
@@ -150,6 +150,16 @@ export const de = {
   'item.checkedAbbr': 'Koffer',
   'item.cabinLimit': 'Kabinen-Limit {airline}:',
   'item.checkedLimit': 'Koffer-Limit {airline}:',
+  'item.jumpRope.heading': 'Die besten Reisespringseile fürs Handgepäck',
+  'item.jumpRope.pvcLabel': 'PVC-Schnellspringseil:',
+  'item.jumpRope.pvcBody':
+    'Leicht, flexibel und ohne Metallkern; lässt sich flach im kleinen Personal Item verstauen und fällt bei der Röntgenkontrolle kaum auf.',
+  'item.jumpRope.cordlessLabel': 'Kabelloses Gewichtsspringseil:',
+  'item.jumpRope.cordlessBody':
+    'Ersetzt das lange Seil durch kompakte Gewichtskugeln – ideal für winzige Kabinentaschen und Workouts in engen Hotelzimmern.',
+  'item.jumpRope.cableLabel': 'Ummanteltes Stahlseil:',
+  'item.jumpRope.cableBody':
+    'Von der TSA im Handgepäck und Aufgabegepäck erlaubt; gewickelte Stahlseile getrennt in einem kleinen Beutel einpacken.',
 
   // ── Item page: airline variant ────────────────────────────────────────────
   'airlineItem.title':
@@ -514,6 +524,28 @@ export const de = {
   'home.noRecents': 'Noch keine zuletzt angesehenen Gegenstände. Suche einen Gegenstand oder öffne eine Regelseite.',
   'home.favoritesError': 'Deine Favoriten konnten nicht geladen werden.',
   'home.recentsError': 'Die zuletzt angesehenen Gegenstände konnten nicht geladen werden.',
+  'home.qsEyebrow': 'TSA-Regelüberblick {year}',
+  'home.qsHeading': 'Kurze Übersicht der TSA-Kategorien und Regeln',
+  'home.qsIntro': 'Prüfe kurz, was ins Hand- oder Aufgabegepäck gehört, und öffne die passende Detailseite:',
+  'home.qsFoodTitle': 'Essen & Snacks',
+  'home.qsFoodDesc': 'Feste Lebensmittel passieren problemlos; Aufstriche und Honig über 100 ml müssen ins Aufgabegepäck.',
+  'home.qsFoodCatLink': 'Lebensmittel-Regeln',
+  'home.qsFoodGuideLink': 'Essens-Leitfaden',
+  'home.qsLiquidsTitle': 'Flüssigkeiten & Pflege',
+  'home.qsLiquidsDesc': 'Flüssigkeiten, Gele und Aerosole im Handgepäck nur bis 100 ml pro Behälter in einem 1-Liter-Beutel.',
+  'home.qsLiquidsLink': 'TSA 3-1-1 Flüssigkeitsregel',
+  'home.qsBatteryTitle': 'Vapes & Powerbanks',
+  'home.qsBatteryDesc': 'Lithium-Powerbanks und E-Zigaretten dürfen ausschließlich ins Handgepäck, niemals aufgegeben werden.',
+  'home.qsVapeLink': 'Vape-Regeln',
+  'home.qsPowerBankLink': 'Powerbank-Regeln',
+  'home.qsSharpTitle': 'Rasierer & Scheren',
+  'home.qsSharpDesc': 'Systemrasierer und kleine Scheren bis 10 cm dürfen mit in die Kabine; lose Klingen in den Koffer.',
+  'home.qsRazorLink': 'Rasierer-Regeln',
+  'home.qsScissorsLink': 'Scheren-Regeln',
+  'home.qsMoreTitle': 'FAQ & Gesamtkatalog',
+  'home.qsMoreDesc': 'Über 100 geprüfte Sicherheitsfragen, Airline-Maße und alle Reiseartikel von A–Z.',
+  'home.qsFaqLink': 'TSA-FAQ',
+  'home.qsAllItemsLink': 'Alle Artikel A–Z',
 
   // ── Items catalogue / pagination pages ────────────────────────────────────
   'items.title': 'TSA-Katalog der Reiseartikel — Seite {page} | BringOnPlane',

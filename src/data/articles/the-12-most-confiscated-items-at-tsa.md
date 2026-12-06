@@ -5,7 +5,7 @@ category: "Travel Security"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: true
-image: "/images/discover/the-12-most-confiscated-items-at-tsa.jpg"
+image: "/images/discover/the-12-most-confiscated-items-at-tsa.webp"
 imageAlt: "Airport checkpoint inspection trays with confiscated everyday items"
 ---
 
