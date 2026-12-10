@@ -434,7 +434,7 @@ const i18n = {
     <Breadcrumbs items={breadcrumbItems} lang={lang} />
 
     <!-- Item Metadata Header — H1 is first for crawler priority (SEO B3) -->
-    <header class="mb-10">
+    <header class="mb-8">
       <!-- Primary H1: must be read by crawlers before badges or visual layout blocks -->
       <h1 class="text-3xl md:text-4xl font-semibold tracking-[-1.28px] text-ink text-pretty mb-4">
         {t("item.h1", { item: itemName })}
@@ -514,9 +514,6 @@ const i18n = {
       <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
       <AdSenseVerdictUnit />
 
-      <!-- Zero-JS Destination Essentials card (32px vertical clearance) -->
-      <DestinationEssentials lang={lang} />
-
       <script
         type="application/json"
         id="item-runtime-config"
@@ -524,7 +521,7 @@ const i18n = {
         set:html={JSON.stringify({ itemData: clientItem, i18n }).replace(/</g, "\\u003c")}
       />
 
-      <!-- High-Visibility Checkpoint & Gate Access Action Bar -->
+      <!-- 1. Save to Airport Checklist & Gate Access Action Bar -->
       <div class="flex flex-wrap items-center gap-2.5 mt-6 select-none">
         <button
           type="button"
@@ -586,17 +583,8 @@ const i18n = {
       </div>
     </header>
 
-    <!-- Single Exact-Item Amazon Affiliate Recommendation (Directly after Verdict & Travel Tools) -->
-    <AffiliateRecommendationCard
-      category={item.category}
-      slug={item.slug}
-      itemName={item.name}
-      keywords={item.keywords}
-      affiliateLinks={item.affiliateLinks}
-    />
-
-    <!-- Side-by-Side Status Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+    <!-- 2. Cabin & Hold Baggage Status Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
       <!-- Carry-On Card -->
       <div class="bg-canvas border border-hairline rounded-lg p-6 shadow-md relative overflow-hidden">
         <div class="flex items-center justify-between mb-4">
@@ -637,6 +625,18 @@ const i18n = {
         </p>
       </div>
     </div>
+
+    <!-- 3. Zero-JS Destination Essentials card (32px vertical clearance) -->
+    <DestinationEssentials lang={lang} />
+
+    <!-- 4. Single Exact-Item Amazon Affiliate Recommendation -->
+    <AffiliateRecommendationCard
+      category={item.category}
+      slug={item.slug}
+      itemName={item.name}
+      keywords={item.keywords}
+      affiliateLinks={item.affiliateLinks}
+    />
 
     <!-- Return-Flight & Duty-Free Reminder Card (Liquids, Food, Personal Care, Electronics) -->
     <DutyFreeReminderCard category={item.category} context="item" lang={lang} />

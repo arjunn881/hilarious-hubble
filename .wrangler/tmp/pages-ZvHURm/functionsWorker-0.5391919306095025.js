@@ -89,7 +89,7 @@ async function onRequest(context) {
 }
 __name(onRequest, "onRequest");
 
-// ../.wrangler/tmp/pages-2gVHQa/functionsRoutes-0.9833252015459788.mjs
+// ../.wrangler/tmp/pages-ZvHURm/functionsRoutes-0.8962166140515228.mjs
 var routes = [
   {
     routePath: "/api/tp/:path*",

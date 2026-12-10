@@ -328,9 +328,6 @@ const articleSchema = {
       <!-- Manual AdSense 300x250 Verdict Unit (CLS-safe) -->
       <AdSenseVerdictUnit />
 
-      <!-- Zero-JS Geo-Contextual Destination Essentials (32px vertical clearance) -->
-      <DestinationEssentials countrySlug={country.slug} />
-
       <script
         type="application/json"
         id="item-runtime-config"
@@ -347,7 +344,7 @@ const articleSchema = {
         }).replace(/</g, "\\u003c")}
       />
 
-      <!-- High-Visibility Checkpoint & Gate Access Action Bar -->
+      <!-- 1. Save to Airport Checklist & Gate Access Action Bar -->
       <div class="flex flex-wrap items-center gap-2.5 mt-6 select-none">
         <button 
           type="button" 
@@ -405,23 +402,8 @@ const articleSchema = {
       </div>
     </header>
 
-    <!-- Exact-Item Amazon Affiliate Recommendation (Directly after Verdict) -->
-    <AffiliateRecommendationCard
-      category={item.category}
-      slug={item.slug}
-      itemName={item.name}
-      keywords={item.keywords}
-      affiliateLinks={item.affiliateLinks}
-    />
-
-    <!-- "What is [item]?" Detailed Description matching reference image -->
-    <section class="mt-10 mb-10">
-      <h2 class="text-xl font-semibold text-ink mb-3 tracking-tight">What is {item.name.toLowerCase()}?</h2>
-      <p class="text-sm text-body leading-[1.7] text-pretty">{whatIsThisItem}</p>
-    </section>
-
-    <!-- Two-Column Baggage Cards matching reference image layout -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
+    <!-- 2. Two-Column Baggage Cards matching reference image layout -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 mb-8">
       
       <!-- Cabin Baggage Card -->
       <div class="p-6 rounded-lg bg-canvas border border-hairline shadow-xs flex flex-col justify-between">
@@ -464,6 +446,24 @@ const articleSchema = {
       </div>
 
     </div>
+
+    <!-- 3. Zero-JS Geo-Contextual Destination Essentials (32px vertical clearance) -->
+    <DestinationEssentials countrySlug={country.slug} />
+
+    <!-- 4. Exact-Item Amazon Affiliate Recommendation -->
+    <AffiliateRecommendationCard
+      category={item.category}
+      slug={item.slug}
+      itemName={item.name}
+      keywords={item.keywords}
+      affiliateLinks={item.affiliateLinks}
+    />
+
+    <!-- "What is [item]?" Detailed Description matching reference image -->
+    <section class="mt-8 mb-10">
+      <h2 class="text-xl font-semibold text-ink mb-3 tracking-tight">What is {item.name.toLowerCase()}?</h2>
+      <p class="text-sm text-body leading-[1.7] text-pretty">{whatIsThisItem}</p>
+    </section>
 
     <!-- Return-Flight & Duty-Free Reminder Card (Customs page) -->
     <DutyFreeReminderCard category={item.category} context="customs" lang="en" />
