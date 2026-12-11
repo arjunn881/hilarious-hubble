@@ -3,6 +3,9 @@ import Layout from "../../../layouts/Layout.astro";
 import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
 import { getAllItems, getRelatedItems, getItemBySlug } from "../../../lib/items";
+import { getItemDates } from "../../../lib/contentDates";
+import { ITEM_VARIANTS } from "../../../data/itemVariants";
+import { getGuidesForItem } from "../../../data/guideItems";
 import { CheckCircle2, XCircle, AlertCircle, Calendar, ShieldAlert, ExternalLink, FileText, Globe, AlertTriangle, Check, Search, ClipboardCheck, Info } from "@lucide/astro";
 import { 
   getWhatIsThisItem,
@@ -82,6 +85,18 @@ const categoryLabel = getCategoryName(item.category, lang);
 const pageUrl = getCanonicalUrl(`/items/${item.slug}/`, lang);
 
 const relatedItems = getRelatedItems(item);
+/** Real first-published / last-changed dates from git (see lib/contentDates). */
+const itemDates = getItemDates(item.slug);
+
+/** English-only: how this page differs from look-alike items, and the long-form guide on the same question. */
+const variant = lang === "en" ? ITEM_VARIANTS[item.slug] : undefined;
+const guideFrontmatter = import.meta.glob("../../../data/articles/*.md", { eager: true, import: "frontmatter" }) as Record<string, { title?: string }>;
+const deepGuides = lang === "en"
+  ? getGuidesForItem(item.slug).map((g) => ({
+      slug: g,
+      title: guideFrontmatter[`../../../data/articles/${g}.md`]?.title ?? g,
+    }))
+  : [];
 
 // ── Grammar: plural/singular verb utility ────────────────────────────────────
 function getVerb(name: string): "is" | "are" {
@@ -331,8 +346,6 @@ const i18n = {
   title={seoTitle}
   description={seoDescription}
   keywords={itemKeywords}
-  speakableSummary={featuredSnippetAnswer}
-  breadcrumbItems={breadcrumbItems}
   lang={lang}
 >
   <!-- Inject JSON-LD structured data in the page body -->
@@ -347,10 +360,11 @@ const i18n = {
         "inLanguage": localeMeta[lang].hreflang,
         "speakable": {
           "@type": "SpeakableSpecification",
-          "cssSelector": ["h1", ".speakable-summary"]
+          "cssSelector": ["h1", ".speakable-summary", ".speakable-answer"]
         },
-        "datePublished": item.metadata?.lastReviewed || item.lastReviewed || new Date().toISOString().split('T')[0],
-        "dateModified": item.metadata?.lastReviewed || item.lastReviewed || new Date().toISOString().split('T')[0],
+        "keywords": item.keywords.join(", "),
+        "datePublished": itemDates?.published || item.metadata?.lastReviewed,
+        "dateModified": itemDates?.modified || item.metadata?.lastReviewed,
         "author": {
           "@type": "Organization",
           "name": "BringOnPlane Editorial Team",
@@ -394,19 +408,6 @@ const i18n = {
         "url": pageUrl,
         "alternateName": item.aliases,
         "category": item.category,
-        "keywords": item.keywords.join(", "),
-        "author": {
-          "@type": "Organization",
-          "name": "BringOnPlane Editorial Team"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "BringOnPlane",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://bringonplane.com/logo.png"
-          }
-        },
         "subjectOf": item.tsa && item.tsa.officialUrl ? {
           "@type": "WebPage",
           "name": "Official TSA Rules Source",
@@ -644,6 +645,32 @@ const i18n = {
     <!-- Contextual Verdict Action Utility Callout -->
     <VerdictActionCallout carryOnStatus={item.carryOn.status} slug={item.slug} lang={lang} />
 
+    {(variant || deepGuides.length > 0) && (
+      <section class="bg-canvas border border-hairline rounded-md p-6 mb-10" aria-labelledby="page-scope-heading">
+        <h2 id="page-scope-heading" class="text-base font-semibold tracking-[-0.4px] text-ink mb-3">
+          What this {item.name.toLowerCase()} page covers
+        </h2>
+        {variant && <p class="text-sm text-body leading-[1.7] mb-3">{variant.angle}</p>}
+        {variant && (
+          <ul class="text-sm text-body leading-[1.7] list-disc pl-5 space-y-1 mb-3">
+            {variant.compare.map((c) => (
+              <li>
+                Looking for <a href={`/items/${c.slug}/`} class="underline text-link-deep">{c.label.toLowerCase()} rules</a> instead? That page covers {c.note}.
+              </li>
+            ))}
+          </ul>
+        )}
+        {deepGuides.length > 0 && (
+          <p class="text-sm text-body leading-[1.7]">
+            This page is the quick verdict. For the full story, including why the rule exists and what happens at customs abroad, read
+            {deepGuides.map((g, i) => (
+              <>{i > 0 ? " and " : " "}<a href={`/guide/${g.slug}/`} class="underline text-link-deep">{g.title}</a></>
+            ))}.
+          </p>
+        )}
+      </section>
+    )}
+
     <!-- Official TSA Guidance -->
     <section class="bg-canvas border border-hairline rounded-md p-8 shadow-level-3 mb-10">
       <h2 class="text-lg font-semibold tracking-[-0.6px] text-ink mb-4">
@@ -674,9 +701,9 @@ const i18n = {
           </svg>
         </div>
         <div>
-          <h4 class="text-sm font-semibold tracking-[-0.2px] text-ink mb-1">
+          <h3 class="text-sm font-semibold tracking-[-0.2px] text-ink mb-1">
             {t("item.travelerTip")}
-          </h4>
+          </h3>
           <p class="text-xs text-body leading-[1.6]">
             {travelTip}
           </p>
@@ -686,9 +713,9 @@ const i18n = {
 
     {source.slug === "jump-rope" && (
       <section class="bg-canvas border border-hairline rounded-md p-6 mb-10">
-        <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-4">
+        <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-4">
           {t("item.jumpRope.heading")}
-        </h3>
+        </h2>
         <ul class="space-y-3" role="list">
           <li class="flex items-start gap-3 text-sm text-body">
             <span class="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mt-0.5">
@@ -721,9 +748,9 @@ const i18n = {
     <!-- Important Notes -->
     {item.carryOn.conditions && item.carryOn.conditions.length > 0 && (
       <section class="mb-10">
-        <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-4">
+        <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-4">
           {t("item.importantGuidelines")}
-        </h3>
+        </h2>
         <ul class="space-y-3" role="list">
           {item.carryOn.conditions.map((note) => (
             <li class="flex items-start gap-3 text-sm text-body">
@@ -740,20 +767,20 @@ const i18n = {
     <!-- Conditional customNote warning block — renders only when field is populated (SEO B5) -->
     {item.customNote && item.customNote.trim() !== "" && (
       <section class="mb-10 p-4 rounded-md bg-amber-50 border border-amber-200 text-amber-900">
-        <h3 class="text-sm font-bold mb-1 flex items-center gap-1.5">
+        <h2 class="text-sm font-bold mb-1 flex items-center gap-1.5">
           <AlertTriangle class="w-4 h-4 text-amber-700 flex-shrink-0" aria-hidden="true" />
           <span>{t("item.specialNote")}</span>
-        </h3>
+        </h2>
         <p class="text-sm leading-[1.65]">{item.customNote}</p>
       </section>
     )}
 
     <!-- Step-by-Step Packing Guide -->
     <section class="bg-canvas border border-hairline rounded-md p-6 shadow-level-2 mb-10">
-      <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-4 flex items-center gap-2">
+      <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-4 flex items-center gap-2">
         <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/><path d="M18 8h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4"/><path d="M10 12h.01"/></svg>
         {t("item.stepByStep", { item: itemName })}
-      </h3>
+      </h2>
       <ol class="space-y-3" role="list">
         {stepByStepPacking.map((step, idx) => (
           <li class="flex items-start gap-3 text-sm text-body">
@@ -773,10 +800,10 @@ const i18n = {
     {isMedicine && (
       <section class="mb-10 rounded-xl bg-canvas border border-hairline shadow-sm overflow-hidden">
         <div class="p-5 border-b border-hairline">
-          <h3 class="text-sm font-bold text-link-deep uppercase tracking-wider flex items-center gap-2">
+          <h2 class="text-sm font-bold text-link-deep uppercase tracking-wider flex items-center gap-2">
             <Search class="w-4 h-4 text-link-deep flex-shrink-0" aria-hidden="true" />
             <span>{t("medical.heading")}</span>
-          </h3>
+          </h2>
         </div>
 
         <div class="p-5 space-y-5">
@@ -801,7 +828,7 @@ const i18n = {
 
           {/* 3. Differential travel medicine categories */}
           <div class="pt-4 border-t border-hairline">
-            <h4 class="text-xs font-bold uppercase text-mute tracking-wider mb-3">{t("medical.categoriesHeading")}</h4>
+            <h3 class="text-xs font-bold uppercase text-mute tracking-wider mb-3">{t("medical.categoriesHeading")}</h3>
             <ul class="space-y-2 text-xs text-body">
               <li class="flex items-start gap-2">
                 <span class="text-link font-bold mt-0.5">1.</span>
@@ -817,7 +844,7 @@ const i18n = {
               </li>
             </ul>
 
-            <h4 class="text-xs font-bold uppercase text-mute tracking-wider mt-4 mb-3">{t("medical.altHeading")}</h4>
+            <h3 class="text-xs font-bold uppercase text-mute tracking-wider mt-4 mb-3">{t("medical.altHeading")}</h3>
             <ul class="space-y-2 text-xs text-body">
               <li class="flex items-start gap-2"><span class="text-link font-bold mt-0.5">→</span><span>{t("medical.alt1")}</span></li>
               <li class="flex items-start gap-2"><span class="text-link font-bold mt-0.5">→</span><span>{t("medical.alt2")}</span></li>
@@ -848,20 +875,20 @@ const i18n = {
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
       <section class="bg-canvas border border-hairline rounded-md p-6 shadow-sm">
-        <h3 class="text-sm font-semibold tracking-[-0.3px] text-ink mb-3 flex items-center gap-2">
+        <h2 class="text-sm font-semibold tracking-[-0.3px] text-ink mb-3 flex items-center gap-2">
           <ShieldAlert class="w-4 h-4 text-link" />
           {t("item.screeningProcedure")}
-        </h3>
+        </h2>
         <p class="text-xs text-body leading-[1.75]">
           {screeningProcedure}
         </p>
       </section>
 
       <section class="bg-canvas border border-hairline rounded-md p-6 shadow-sm">
-        <h3 class="text-sm font-semibold tracking-[-0.3px] text-ink mb-3 flex items-center gap-2">
+        <h2 class="text-sm font-semibold tracking-[-0.3px] text-ink mb-3 flex items-center gap-2">
           <FileText class="w-4 h-4 text-link" />
           {t("item.hazmat")}
-        </h3>
+        </h2>
         <p class="text-xs text-body leading-[1.75]">
           {regulatoryDetails}
         </p>
@@ -871,10 +898,10 @@ const i18n = {
     <!-- Deep SEO Semantic Sections -->
     <div class="grid grid-cols-1 gap-8 mb-10">
       <section>
-        <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-3 flex items-center gap-2">
+        <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-3 flex items-center gap-2">
           <Globe class="w-4 h-4 text-mute" />
           {t("item.airlineVariations")}
-        </h3>
+        </h2>
         <p class="text-sm text-body leading-[1.7] mb-6">
           {airlineDifferences}
         </p>
@@ -890,29 +917,29 @@ const i18n = {
       </section>
 
       <section>
-        <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-3 flex items-center gap-2">
+        <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-3 flex items-center gap-2">
           <AlertTriangle class="w-4 h-4 text-mute" />
           {t("item.exceptions")}
-        </h3>
+        </h2>
         <p class="text-sm text-body leading-[1.7]">
           {exceptions}
         </p>
       </section>
 
       <section>
-        <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-3 flex items-center gap-2">
+        <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-3 flex items-center gap-2">
           <Globe class="w-4 h-4 text-mute" />
           {t("item.international")}
-        </h3>
+        </h2>
         <p class="text-sm text-body leading-[1.7]">
           {internationalConsiderations}
         </p>
       </section>
 
       <section>
-        <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-3">
+        <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-3">
           {t("item.alternatives")}
-        </h3>
+        </h2>
         <p class="text-sm text-body leading-[1.7]">
           {alternativeItems}
         </p>
@@ -921,9 +948,9 @@ const i18n = {
 
     <!-- Expanded FAQ Accordions -->
     <section class="mb-10">
-      <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-6">
+      <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-6">
         {t("item.faqHeading", { item: itemName })}
-      </h3>
+      </h2>
       <div class="space-y-4">
         {itemFaqs.map((faq, idx) => (
           <details class="group bg-canvas border border-hairline rounded-md p-4 transition-all" open={idx === 0}>
@@ -947,9 +974,9 @@ const i18n = {
         </svg>
       </div>
       <div>
-        <h4 class="text-sm font-semibold tracking-[-0.2px] text-ink mb-1">
+        <h3 class="text-sm font-semibold tracking-[-0.2px] text-ink mb-1">
           {t("item.officerDiscretion")}
-        </h4>
+        </h3>
         <p class="text-xs text-body leading-[1.5]">
           {t("item.officerDiscretionBody")}
         </p>
@@ -963,9 +990,9 @@ const i18n = {
 
     <!-- Regulatory Citations Card -->
     <section class="bg-canvas border border-hairline rounded-md p-6 mb-10 select-none">
-      <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-4">
+      <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-4">
         {t("item.citations")}
-      </h3>
+      </h2>
       <div class="flex items-start gap-3.5">
         <div class="font-mono text-xs text-mute flex-shrink-0 w-8 h-8 rounded-sm bg-canvas-soft border border-hairline flex items-center justify-center font-bold">
           §
@@ -986,9 +1013,9 @@ const i18n = {
 
     <!-- Version History Timeline -->
     <section class="mb-12 select-none no-print">
-      <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-6">
+      <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-6">
         {t("item.ruleHistory")}
-      </h3>
+      </h2>
       <div class="relative pl-6 border-l border-hairline space-y-6">
         {item.ruleHistory && item.ruleHistory.map((step) => (
           <div class="relative">
@@ -1020,9 +1047,9 @@ const i18n = {
 
     <!-- Related Guides section -->
     <section class="pt-8 border-t border-hairline mb-10">
-      <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-6">
+      <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-6">
         {t("item.relatedGuides")}
-      </h3>
+      </h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {itemRelatedGuides.map((guide) => (
           <a
@@ -1032,9 +1059,9 @@ const i18n = {
             <div class="w-8 h-8 rounded-full bg-canvas-soft flex items-center justify-center text-mute flex-shrink-0">
               <FileText class="w-4 h-4" />
             </div>
-            <h4 class="text-sm font-medium tracking-[-0.2px] text-ink line-clamp-2">
+            <h3 class="text-sm font-medium tracking-[-0.2px] text-ink line-clamp-2">
               {guide.title}
-            </h4>
+            </h3>
           </a>
         ))}
       </div>
@@ -1043,9 +1070,9 @@ const i18n = {
     <!-- Related Items section -->
     {relatedItems.length > 0 && (
       <section class="pt-8 border-t border-hairline">
-        <h3 class="text-base font-semibold tracking-[-0.4px] text-ink mb-6">
+        <h2 class="text-base font-semibold tracking-[-0.4px] text-ink mb-6">
           {t("item.relatedItems")}
-        </h3>
+        </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {relatedItems.map((relatedItem) => (
             <a
@@ -1057,9 +1084,9 @@ const i18n = {
                   <span class="font-mono text-[9px] font-semibold text-mute uppercase tracking-wider block mb-0.5">
                     {getCategoryName(relatedItem.category, lang)}
                   </span>
-                  <h4 class="text-sm font-medium tracking-[-0.2px] text-ink mb-1">
+                  <h3 class="text-sm font-medium tracking-[-0.2px] text-ink mb-1">
                     {getItemName(relatedItem.slug, relatedItem.name, lang)}
-                  </h4>
+                  </h3>
                 </div>
                 <div class="flex flex-col gap-1.5 flex-shrink-0 items-end">
                   <span class:list={["text-[8px] font-mono px-1.5 py-0.2 rounded-full border tracking-wider text-center min-w-20", getSmallBadgeClass(relatedItem.carryOn)]}>

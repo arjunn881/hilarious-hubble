@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import { getAllItems, getItemBySlug } from "../../lib/items";
 import { defaultLang, langParams, resolveLang } from "../../i18n/config";
 import { formatDate, getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
+import { getArticleDates } from "../../lib/contentDates";
 import { getItemName } from "../../i18n/items";
 import { categorySlug, getCategoryName } from "../../i18n/categories";
 import { indexArticleOverlay, pickArticle } from "../../i18n/prose/articles";
@@ -143,8 +144,8 @@ const latestGuides = Object.entries(posts)
       title: fm.title,
       category: fm.category,
       categoryLabel: getCategoryName(fm.category, lang),
-      lastUpdated: fm.lastUpdated,
-      updatedLabel: formatDate(fm.lastUpdated, lang),
+      lastUpdated: getArticleDates(slug)?.modified ?? fm.lastUpdated,
+      updatedLabel: formatDate(getArticleDates(slug)?.modified ?? fm.lastUpdated, lang),
     };
   })
   .sort((a, b) => b.lastUpdated.localeCompare(a.lastUpdated))
@@ -162,8 +163,8 @@ const trendingDiscoverGuides = Object.entries(posts)
       description: fm.description,
       category: fm.category,
       categoryLabel: getCategoryName(fm.category, lang),
-      lastUpdated: fm.lastUpdated,
-      updatedLabel: formatDate(fm.lastUpdated, lang),
+      lastUpdated: getArticleDates(slug)?.modified ?? fm.lastUpdated,
+      updatedLabel: formatDate(getArticleDates(slug)?.modified ?? fm.lastUpdated, lang),
       image: fm.image,
       imageAlt: fm.imageAlt,
     };
@@ -871,7 +872,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
 <Layout
   title={t("meta.home.title")}
   description={t("meta.home.description")}
-  image="/og-image.png"
+  image="/og-image.jpg"
   imageAlt="BringOnPlane — Search TSA Rules for Any Item You Want to Pack"
   lang={lang}
   speakableSummary="BringOnPlane is a free TSA carry-on checker. Search any travel item to instantly see if it is allowed in carry-on or checked luggage."
@@ -1036,7 +1037,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <button 
           type="button" 
           id="homepage-search-clear" 
-          class="absolute inset-y-0 right-14 sm:right-16 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-white hidden cursor-pointer px-2 transition-colors z-10" 
+          class="absolute inset-y-0 right-14 sm:right-16 flex items-center text-slate-500 hover:text-slate-700 dark:hover:text-white hidden cursor-pointer px-2 transition-colors z-10" 
           aria-label={t("home.clearSearch")}
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1074,24 +1075,23 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
           <span>{t("home.verdictsLabel")}</span>
         </span>
         <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-600/30 dark:border-emerald-400/40 text-emerald-950 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5 backdrop-blur-xs">
-          <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" aria-hidden="true" /> {t("status.allowed")}
+          <CheckCircle2 class="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 flex-shrink-0" aria-hidden="true" /> {t("status.allowed")}
         </span>
         <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 border border-amber-600/30 dark:border-amber-400/40 text-amber-950 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 backdrop-blur-xs">
-          <AlertCircle class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 flex-shrink-0" aria-hidden="true" /> {t("status.restricted")}
+          <AlertCircle class="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 flex-shrink-0" aria-hidden="true" /> {t("status.restricted")}
         </span>
         <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 dark:bg-rose-500/20 border border-rose-600/30 dark:border-rose-400/40 text-rose-950 dark:text-rose-300 text-xs font-bold flex items-center gap-1.5 backdrop-blur-xs">
-          <XCircle class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 flex-shrink-0" aria-hidden="true" /> {t("status.prohibited")}
+          <XCircle class="w-3.5 h-3.5 text-rose-700 dark:text-rose-400 flex-shrink-0" aria-hidden="true" /> {t("status.prohibited")}
         </span>
       </div>
 
       <!-- Popular Searches Chips with Micro-Animations -->
       <div class="w-full max-w-[640px] mb-8">
         <p class="text-[11px] text-slate-900 dark:text-white font-mono mb-2.5 text-center sm:text-left tracking-wider font-extrabold drop-shadow-xs">{t("home.popularNow")}</p>
-        <div class="flex flex-wrap justify-center sm:justify-start gap-2" id="popular-chips" role="list">
+        <div class="flex flex-wrap justify-center sm:justify-start gap-2" id="popular-chips">
           {popularItems.map((chip, i) => (
             <button
               type="button"
-              role="listitem"
               data-chip-index={i}
               data-chip-slug={chip.slug}
               class="popular-chip card-hover-lift px-3.5 py-1.5 rounded-xl border border-white/40 dark:border-white/15 bg-white/20 dark:bg-slate-900/30 backdrop-blur-xs text-xs font-bold text-slate-900 dark:text-white hover:bg-white/40 dark:hover:bg-slate-900/50 hover:border-blue-500 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-300 shadow-2xs cursor-pointer transition-all duration-200 select-none active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
@@ -1289,7 +1289,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
             <ShieldCheck class="w-5 h-5" />
           </div>
           <div>
@@ -1298,7 +1298,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
             <Laptop class="w-5 h-5" />
           </div>
           <div>
@@ -1353,7 +1353,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
                 <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 group-hover:bg-blue-600 group-hover:text-white text-slate-700 dark:text-slate-300 flex items-center justify-center transition-all">
                   <PageIcon class="w-4 h-4" />
                 </div>
-                <span class="text-xs font-mono text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">&rarr;</span>
+                <span class="text-xs font-mono text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">&rarr;</span>
               </div>
               <div>
                 <span class="block text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">{p.label}</span>
@@ -1401,7 +1401,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <!-- Checklist Tool Card -->
         <a href={translatePath("/checklist/")} class="card-hover-lift group block bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-2xl p-6 transition-all shadow-xs hover:shadow-lg">
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-xs flex-shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-xs flex-shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
             <div>
@@ -1485,11 +1485,11 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
       <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div class="flex items-center gap-2 mb-2">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
               <Sparkles class="w-3 h-3" />
               Trending on Discover
             </span>
-            <span class="text-xs text-slate-400 font-mono hidden sm:inline">•</span>
+            <span class="text-xs text-slate-500 font-mono hidden sm:inline">•</span>
             <span class="text-xs text-slate-500 dark:text-slate-400 font-mono hidden sm:inline">Airport Security &amp; Travel Insights</span>
           </div>
           <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -1730,7 +1730,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         </div>
         <!-- Step 3 -->
         <div class="card-hover-lift bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-2xl shadow-xs">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 font-mono text-sm font-bold flex items-center justify-center mb-6">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 font-mono text-sm font-bold flex items-center justify-center mb-6">
             03
           </div>
           <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{t("home.step3Title")}</h3>
@@ -1874,8 +1874,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <a href={translatePath("/items/laptop-charger/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da1Badge")}</span>
-              <span class="text-xs text-slate-400 font-mono">{t("cat.electronics")}</span>
+              <span class="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da1Badge")}</span>
+              <span class="text-xs text-slate-500 font-mono">{t("cat.electronics")}</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.da1Title")}</h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t("home.da1Body")}</p>
@@ -1887,8 +1887,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <a href={translatePath("/items/airtag/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da2Badge")}</span>
-              <span class="text-xs text-slate-400 font-mono">{t("cat.electronics")}</span>
+              <span class="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da2Badge")}</span>
+              <span class="text-xs text-slate-500 font-mono">{t("cat.electronics")}</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.da2Title")}</h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t("home.da2Body")}</p>
@@ -1900,8 +1900,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <a href={translatePath("/items/melatonin/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da3Badge")}</span>
-              <span class="text-xs text-slate-400 font-mono">{t("cat.medicine")}</span>
+              <span class="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da3Badge")}</span>
+              <span class="text-xs text-slate-500 font-mono">{t("cat.medicine")}</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.da3Title")}</h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t("home.da3Body")}</p>
@@ -1913,8 +1913,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <a href={translatePath("/items/nicotine-pouches/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-800">{t("home.da4Badge")}</span>
-              <span class="text-xs text-slate-400 font-mono">{t("cat.personal-care")}</span>
+              <span class="text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-800">{t("home.da4Badge")}</span>
+              <span class="text-xs text-slate-500 font-mono">{t("cat.personal-care")}</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.da4Title")}</h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t("home.da4Body")}</p>
@@ -1926,8 +1926,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <a href={translatePath("/items/jump-rope/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da5Badge")}</span>
-              <span class="text-xs text-slate-400 font-mono">{t("cat.sports")}</span>
+              <span class="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da5Badge")}</span>
+              <span class="text-xs text-slate-500 font-mono">{t("cat.sports")}</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.da5Title")}</h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t("home.da5Body")}</p>
@@ -1939,8 +1939,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <a href={translatePath("/items/tent-stakes/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-800">{t("home.da6Badge")}</span>
-              <span class="text-xs text-slate-400 font-mono">{t("cat.camping")}</span>
+              <span class="text-[10px] font-mono font-bold text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-800">{t("home.da6Badge")}</span>
+              <span class="text-xs text-slate-500 font-mono">{t("cat.camping")}</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.da6Title")}</h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t("home.da6Body")}</p>
@@ -1952,8 +1952,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <a href={translatePath("/items/instant-noodles/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da7Badge")}</span>
-              <span class="text-xs text-slate-400 font-mono">{t("cat.food")}</span>
+              <span class="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da7Badge")}</span>
+              <span class="text-xs text-slate-500 font-mono">{t("cat.food")}</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.da7Title")}</h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t("home.da7Body")}</p>
@@ -1965,8 +1965,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
         <a href={translatePath("/items/shoes/")} class="card-hover-lift p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-xs hover:border-blue-500 transition-all">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da8Badge")}</span>
-              <span class="text-xs text-slate-400 font-mono">{t("home.catApparel")}</span>
+              <span class="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{t("home.da8Badge")}</span>
+              <span class="text-xs text-slate-500 font-mono">{t("home.catApparel")}</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">{t("home.da8Title")}</h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{t("home.da8Body")}</p>
@@ -2267,7 +2267,7 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
     if (s === 'ALLOWED') {
       return `
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 shadow-xs">
-          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
           ${statusLabel(s)}
         </span>
       `;
@@ -2275,14 +2275,14 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
     if (s === 'NOT_ALLOWED' || s === 'PROHIBITED') {
       return `
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-950 text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-700 shadow-xs">
-          <svg class="w-4 h-4 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+          <svg class="w-4 h-4 text-rose-700 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
           ${statusLabel(s)}
         </span>
       `;
     }
     return `
       <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 shadow-xs">
-        <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>
+        <svg class="w-4 h-4 text-amber-700 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>
         ${statusLabel(s || 'RESTRICTED')}
       </span>
     `;
@@ -2292,10 +2292,10 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
   function getSummaryIndicatorSvg(status: string): string {
     const s = (status || '').toUpperCase();
     if (s === 'ALLOWED') {
-      return `<svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
+      return `<svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
     }
     if (s === 'NOT_ALLOWED' || s === 'PROHIBITED') {
-      return `<svg class="w-4 h-4 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>`;
+      return `<svg class="w-4 h-4 text-rose-700 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>`;
     }
     return `<svg class="w-4 h-4 text-amber-500 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>`;
   }
@@ -2444,8 +2444,8 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
     if (statusIconEl) {
       const carriesRestricted = coStatus === 'RESTRICTED' || coStatus === 'NOT_ALLOWED' || coStatus === 'PROHIBITED';
       statusIconEl.innerHTML = carriesRestricted 
-        ? `<svg class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>`
-        : `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
+        ? `<svg class="w-5 h-5 text-amber-700 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>`
+        : `<svg class="w-5 h-5 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
     }
 
     // Quick Summary

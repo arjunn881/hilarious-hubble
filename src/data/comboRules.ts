@@ -1,0 +1,741 @@
+/**
+ * Airline- and country-specific rules for the item × airline and item × country
+ * pages. Each page combines the item's own TSA verdict with the facts below that
+ * actually apply to that item (power banks on Emirates, meat at Australian
+ * biosecurity, plug type in Japan…), so every combination says something the
+ * main item page doesn't.
+ *
+ * Facts were checked against airline, customs and aviation-authority guidance
+ * in December 2026. Rules change: update `COMBO_RULES_REVIEWED` when you
+ * re-verify, and the sitemap lastmod for these pages follows this file's git date.
+ */
+
+export const COMBO_RULES_REVIEWED = "2026-12-11";
+
+// ── Item classification ───────────────────────────────────────────────────────
+
+type Flag =
+  | "powerBank" | "spareBattery" | "batteryDevice" | "heatingAppliance" | "vape" | "tobacco"
+  | "fire" | "alcohol" | "liquid" | "aerosol" | "sharp" | "blunt" | "sports" | "food"
+  | "meatDairy" | "produce" | "plantProduct" | "medicine" | "controlledMedicine" | "cbd"
+  | "medicalDevice" | "baby" | "babyMilk" | "pets" | "cash" | "documents" | "valuables"
+  | "pepperSpray" | "drone" | "knife";
+
+const SETS: Partial<Record<Flag, string[]>> = {
+  powerBank: ["power-bank", "portable-charger", "battery-pack"],
+  spareBattery: ["aa-batteries", "aaa-batteries", "camera-batteries", "camera-battery", "coin-cell-batteries", "lithium-batteries", "rechargeable-batteries"],
+  heatingAppliance: ["curling-iron", "hair-straightener", "hair-dryer", "electric-kettle", "heating-pad"],
+  vape: ["e-cigarette", "vape"],
+  tobacco: ["cigarettes", "cigars", "hookah", "nicotine-pouches"],
+  fire: ["lighter", "torch-lighter", "matches", "matchbox", "fire-starter", "camping-stove", "propane-canister", "candles"],
+  alcohol: ["beer", "wine", "wine-bottle", "whiskey"],
+  liquid: [
+    "shampoo", "conditioner", "lotion", "mouthwash", "perfume", "cologne", "hair-gel", "hair-spray", "face-wash",
+    "toothpaste", "shaving-cream", "nail-polish", "beard-oil", "dry-shampoo", "baby-lotion", "contact-lens-solution",
+    "eye-drops", "cough-syrup", "liquid-medicine", "honey", "hot-sauce", "peanut-butter", "energy-drink", "mascara",
+    "cbd-oil", "insulin", "bug-spray", "breast-milk", "baby-milk", "baby-wipes", "deodorant",
+  ],
+  aerosol: ["hair-spray", "aerosol-insect-repellent", "bug-spray", "dry-shampoo", "shaving-cream", "pepper-spray"],
+  sharp: [
+    "knife", "pocket-knife", "swiss-army-knife", "utility-knife", "box-cutter", "multi-tool", "scissors", "razor",
+    "razor-blades", "safety-razor", "straight-razor", "corkscrew", "screwdriver", "tent-pegs", "tent-stakes",
+  ],
+  knife: ["knife", "pocket-knife", "swiss-army-knife", "utility-knife", "multi-tool"],
+  blunt: ["hammer", "baseball-bat", "dumbbells", "bowling-ball", "hiking-poles", "trekking-poles", "skateboard"],
+  sports: ["baseball-bat", "bicycle", "bicycle-helmet", "bowling-ball", "dumbbells", "fishing-rod", "golf-clubs", "hiking-poles", "jump-rope", "skateboard", "tennis-racket", "trekking-poles", "yoga-mat", "sleeping-bag"],
+  meatDairy: ["beef-jerky", "sandwich", "pizza", "cat-food", "dog-food", "canned-food", "baby-food", "formula", "baby-formula", "baby-milk", "chocolate", "chocolate-bar", "instant-noodles"],
+  produce: ["apples", "bananas", "fruit", "fresh-fruits"],
+  plantProduct: ["nuts", "coffee-beans", "spices", "tea-bags"],
+  controlledMedicine: ["prescription-medicine", "prescription-pills", "melatonin", "cough-syrup"],
+  cbd: ["cbd-oil"],
+  medicalDevice: ["inhaler", "epipen", "insulin", "insulin-syringes", "syringes", "thermometer", "face-mask", "contact-lenses", "first-aid-kit", "ice-pack"],
+  babyMilk: ["formula", "baby-formula", "baby-milk", "breast-milk", "baby-food"],
+  pets: ["fish", "pet-carrier", "leash", "pet-medication", "dog-food", "cat-food"],
+  cash: ["cash", "gift-cards"],
+  documents: ["passport", "drivers-license", "boarding-pass", "travel-insurance"],
+  valuables: ["gold-ring", "diamond-necklace", "costume-jewelry", "jewelry", "metal-watch", "watch", "smartwatch"],
+  pepperSpray: ["pepper-spray"],
+  drone: ["drone"],
+};
+
+const CATEGORY_FLAGS: Record<string, Flag[]> = {
+  Electronics: ["batteryDevice"],
+  Food: ["food"],
+  Liquids: ["liquid"],
+  Medicine: ["medicine"],
+  Health: ["medicine"],
+  Baby: ["baby"],
+  Sports: ["sports"],
+  Jewelry: ["valuables"],
+};
+
+export function classifyItem(slug: string, category: string): Set<Flag> {
+  const flags = new Set<Flag>(CATEGORY_FLAGS[category] ?? []);
+  for (const [flag, slugs] of Object.entries(SETS) as [Flag, string[]][]) {
+    if (slugs.includes(slug)) flags.add(flag);
+  }
+  if (flags.has("powerBank") || flags.has("spareBattery") || flags.has("vape")) flags.delete("batteryDevice");
+  if (flags.has("alcohol")) flags.add("liquid");
+  if (flags.has("meatDairy") || flags.has("produce") || flags.has("plantProduct")) flags.add("food");
+  if (flags.has("controlledMedicine") || flags.has("cbd")) flags.add("medicine");
+  return flags;
+}
+
+// ── Airlines ─────────────────────────────────────────────────────────────────
+
+export interface AirlineProfile {
+  slug: string;
+  name: string;
+  /** Main hubs, used to explain which security and customs rules apply. */
+  hubs: string;
+  /** Who screens bags on most of this airline's departures. */
+  screening: string;
+  cabinBag: string;
+  cabinWeight: string;
+  personalItem: string;
+  checked: string;
+  powerBanks: string;
+  pets: string;
+  sportsGear: string;
+  strollers: string;
+  /** Customs rules most passengers meet at the end of the trip. */
+  arrivalCustoms: string;
+  /** Short label for the cabin-limit card on the page. */
+  cabinLimitLabel: string;
+  checkedLimitLabel: string;
+  officialUrl: string;
+}
+
+export const AIRLINES: Record<string, AirlineProfile> = {
+  delta: {
+    slug: "delta",
+    name: "Delta Air Lines",
+    hubs: "Atlanta (ATL), Detroit, Minneapolis–St. Paul, Salt Lake City, New York-JFK and Los Angeles",
+    screening: "TSA screens every Delta departure from a US airport, so the TSA rules on this page apply at the checkpoint.",
+    cabinBag: "one carry-on up to 22 x 14 x 9 in (56 x 35 x 23 cm) plus one personal item",
+    cabinWeight: "Delta publishes no carry-on weight limit on most routes; the bag just has to fit the sizer and the bin.",
+    personalItem: "a purse, laptop bag or small backpack that fits under the seat in front of you",
+    checked: "50 lb (23 kg) per bag in Main Cabin; heavier bags pay overweight fees",
+    powerBanks: "Power banks must travel in the cabin, never in checked bags. Keep them where you can reach them, and follow crew instructions if you are asked to stop using one.",
+    pets: "Small cats and dogs can fly in the cabin in an approved carrier for a fee on most Delta flights.",
+    sportsGear: "Golf bags, skis and similar sports gear count as a standard checked bag; oversize and overweight fees can apply.",
+    strollers: "Strollers and car seats can be checked at the gate or ticket counter free of charge.",
+    arrivalCustoms: "On international trips into the US, CBP customs rules apply when you land.",
+    cabinLimitLabel: "22 x 14 x 9 in (no published weight limit)",
+    checkedLimitLabel: "23 kg (50 lb)",
+    officialUrl: "https://www.delta.com/us/en/baggage/overview",
+  },
+  united: {
+    slug: "united",
+    name: "United Airlines",
+    hubs: "Chicago O'Hare, Denver, Houston, Newark, San Francisco, Washington-Dulles and Los Angeles",
+    screening: "TSA screens United departures from US airports, so the TSA rules on this page apply at the checkpoint.",
+    cabinBag: "one carry-on up to 22 x 14 x 9 in (56 x 35 x 23 cm) plus one personal item (Basic Economy is personal item only on most routes)",
+    cabinWeight: "United publishes no carry-on weight limit on most routes.",
+    personalItem: "up to 17 x 10 x 9 in (43 x 25 x 22 cm), stowed under the seat",
+    checked: "50 lb (23 kg) per bag in economy",
+    powerBanks: "Power banks go in your carry-on only. Lithium batteries over 100 Wh need United's approval, and anything over 160 Wh is not allowed.",
+    pets: "Small cats and dogs can travel in the cabin in a carrier for a fee on most United flights.",
+    sportsGear: "Most sports equipment is accepted as a standard checked bag; oversize and overweight fees can apply.",
+    strollers: "Strollers and car seats can be checked free at the ticket counter or gate.",
+    arrivalCustoms: "On international trips into the US, CBP customs rules apply when you land.",
+    cabinLimitLabel: "22 x 14 x 9 in (no published weight limit)",
+    checkedLimitLabel: "23 kg (50 lb)",
+    officialUrl: "https://www.united.com/en/us/fly/baggage.html",
+  },
+  american: {
+    slug: "american",
+    name: "American Airlines",
+    hubs: "Dallas–Fort Worth, Charlotte, Chicago O'Hare, Miami, Philadelphia, Phoenix and New York",
+    screening: "TSA screens American Airlines departures from US airports, so the TSA rules on this page apply at the checkpoint.",
+    cabinBag: "one carry-on up to 22 x 14 x 9 in (56 x 36 x 23 cm) plus one personal item",
+    cabinWeight: "American publishes no carry-on weight limit on most routes.",
+    personalItem: "up to 18 x 14 x 8 in (45 x 35 x 20 cm), stowed under the seat",
+    checked: "50 lb (23 kg) per bag in economy",
+    powerBanks: "Power banks travel in your carry-on only. Lithium batteries over 100 Wh need airline approval, and anything over 160 Wh is not allowed.",
+    pets: "Small cats and dogs can travel in the cabin in a carrier for a fee on most American flights.",
+    sportsGear: "Most sports equipment counts as a standard checked bag; oversize and overweight fees can apply.",
+    strollers: "Strollers and car seats can be checked free at the counter or gate.",
+    arrivalCustoms: "On international trips into the US, CBP customs rules apply when you land.",
+    cabinLimitLabel: "22 x 14 x 9 in (no published weight limit)",
+    checkedLimitLabel: "23 kg (50 lb)",
+    officialUrl: "https://www.aa.com/i18n/travel-info/baggage/baggage.jsp",
+  },
+  lufthansa: {
+    slug: "lufthansa",
+    name: "Lufthansa",
+    hubs: "Frankfurt (FRA) and Munich (MUC)",
+    screening: "Departures from Germany are screened under EU aviation-security rules (by the Federal Police at many German airports), so liquids follow the EU 100 ml rule.",
+    cabinBag: "one cabin bag up to 55 x 40 x 23 cm plus one small personal item",
+    cabinWeight: "8 kg (17.6 lb) for the cabin bag in Economy.",
+    personalItem: "up to 40 x 30 x 15 cm",
+    checked: "23 kg (50 lb) per bag in Economy, depending on fare",
+    powerBanks: "Since January 15, 2026 the Lufthansa Group does not allow using or charging power banks on board. You may carry up to two under 100 Wh, kept on you, in the seat pocket or under the seat, not in the overhead bin.",
+    pets: "Cats and dogs up to 8 kg including the carrier can travel in the cabin for a fee.",
+    sportsGear: "Sports equipment is booked as special baggage, and a fee may apply depending on route and fare.",
+    strollers: "A fully collapsible stroller can usually be taken to the aircraft door free of charge.",
+    arrivalCustoms: "Flying into Germany from outside the EU, German customs (Zoll) applies EU allowances and the EU ban on meat and dairy from non-EU countries.",
+    cabinLimitLabel: "8 kg (55 x 40 x 23 cm)",
+    checkedLimitLabel: "23 kg (50 lb)",
+    officialUrl: "https://www.lufthansa.com/us/en/baggage-overview",
+  },
+  "air-france": {
+    slug: "air-france",
+    name: "Air France",
+    hubs: "Paris-Charles de Gaulle (CDG)",
+    screening: "Departures from France are screened under EU aviation-security rules, so liquids follow the EU 100 ml rule.",
+    cabinBag: "one cabin bag up to 55 x 35 x 25 cm plus one accessory",
+    cabinWeight: "12 kg (26 lb) in total for the cabin bag and accessory in Economy.",
+    personalItem: "an accessory such as a handbag or laptop bag, up to 40 x 30 x 15 cm",
+    checked: "23 kg (50 lb) per bag in Economy, depending on fare",
+    powerBanks: "Air France does not allow using power banks to charge devices during the flight. Carry them in the cabin, never in checked bags.",
+    pets: "Cats and dogs up to 8 kg including the carrier can travel in the cabin for a fee on most routes.",
+    sportsGear: "Sports equipment can count toward your checked allowance or be charged as extra baggage, depending on the item and fare.",
+    strollers: "A stroller can be checked free of charge, usually at the aircraft door.",
+    arrivalCustoms: "Flying into France from outside the EU, French customs (Douane) applies EU allowances and the EU ban on meat and dairy from non-EU countries.",
+    cabinLimitLabel: "12 kg total (55 x 35 x 25 cm)",
+    checkedLimitLabel: "23 kg (50 lb)",
+    officialUrl: "https://www.airfrance.us/information/bagages",
+  },
+  "british-airways": {
+    slug: "british-airways",
+    name: "British Airways",
+    hubs: "London Heathrow (LHR) and London Gatwick (LGW)",
+    screening: "Departures from UK airports are screened under UK Department for Transport rules; most UK airports apply the 100 ml liquids limit.",
+    cabinBag: "one cabin bag up to 56 x 45 x 25 cm plus one smaller handbag or laptop bag",
+    cabinWeight: "Each cabin item can weigh up to 23 kg (51 lb), but you must be able to lift it into the locker yourself.",
+    personalItem: "up to 40 x 30 x 15 cm",
+    checked: "23 kg (51 lb) per bag in Economy, depending on fare",
+    powerBanks: "Power banks must be in your hand baggage, not your checked bag. Lithium batteries over 100 Wh need approval, and anything over 160 Wh is not allowed.",
+    pets: "Pets can't travel in the cabin; only recognised assistance dogs fly with you.",
+    sportsGear: "Most sports equipment counts as one item of your checked allowance if it is within weight and size limits.",
+    strollers: "A pushchair can be taken to the aircraft door and checked free of charge.",
+    arrivalCustoms: "Flying into the UK, Border Force and HMRC apply UK allowances, including the ban on most personal imports of meat and dairy.",
+    cabinLimitLabel: "23 kg (56 x 45 x 25 cm)",
+    checkedLimitLabel: "23 kg (51 lb)",
+    officialUrl: "https://www.britishairways.com/en-gb/information/baggage-essentials",
+  },
+  ryanair: {
+    slug: "ryanair",
+    name: "Ryanair",
+    hubs: "Dublin, London Stansted and more than 90 other European bases",
+    screening: "Ryanair flies from EU and UK airports, so departures are screened under EU or UK aviation-security rules; liquids follow the 100 ml limit at most airports.",
+    cabinBag: "one small bag up to 40 x 30 x 20 cm on every fare; a 10 kg wheelie bag (55 x 40 x 20 cm) only with Priority & 2 Cabin Bags",
+    cabinWeight: "10 kg (22 lb) for the paid wheelie bag; the free under-seat bag has a size limit only.",
+    personalItem: "the free small bag, up to 40 x 30 x 20 cm, under the seat",
+    checked: "10 kg or 20 kg (22 or 44 lb) depending on the bag you buy",
+    powerBanks: "Power banks must go in your cabin bag. Ryanair aircraft have no seat power, and you must not charge a power bank on board.",
+    pets: "Pets can't fly with Ryanair; only assistance dogs on certain routes.",
+    sportsGear: "Sports equipment is booked and paid as a sports item, up to 20 kg (44 lb).",
+    strollers: "Two baby items, such as a stroller and a car seat, can be checked free for each infant.",
+    arrivalCustoms: "Within the EU, food and goods for personal use move freely; on UK routes, UK customs and the UK ban on meat and dairy from the EU apply.",
+    cabinLimitLabel: "40 x 30 x 20 cm free bag (10 kg paid bag)",
+    checkedLimitLabel: "10 or 20 kg (22 or 44 lb)",
+    officialUrl: "https://www.ryanair.com/",
+  },
+  emirates: {
+    slug: "emirates",
+    name: "Emirates",
+    hubs: "Dubai International (DXB)",
+    screening: "Most Emirates journeys connect through Dubai, where transfer passengers are screened again under UAE rules, including the 100 ml liquids limit.",
+    cabinBag: "one cabin bag up to 55 x 38 x 20 cm in Economy",
+    cabinWeight: "7 kg (15 lb) for the Economy cabin bag.",
+    personalItem: "a small item such as a handbag or laptop bag",
+    checked: "set by fare, usually a weight allowance between 20 kg and 35 kg in Economy",
+    powerBanks: "Since October 1, 2025 Emirates does not allow using power banks on board at all. You may carry one power bank under 100 Wh in your cabin bag, not in the overhead bin.",
+    pets: "Pets can't travel in the cabin; only falcons on some routes and assistance dogs.",
+    sportsGear: "Sports equipment is accepted within your checked allowance if it meets size and weight limits.",
+    strollers: "A fully collapsible stroller can usually be used to the aircraft door and is checked free.",
+    arrivalCustoms: "Arriving in Dubai, UAE customs rules apply; some prescription medicines need approval before you travel.",
+    cabinLimitLabel: "7 kg (55 x 38 x 20 cm)",
+    checkedLimitLabel: "20–35 kg (by fare)",
+    officialUrl: "https://www.emirates.com/us/english/before-you-fly/baggage/",
+  },
+  "singapore-airlines": {
+    slug: "singapore-airlines",
+    name: "Singapore Airlines",
+    hubs: "Singapore Changi (SIN)",
+    screening: "At Singapore Changi, security screening happens at the gate, including for transfer passengers, and liquids follow the 100 ml limit.",
+    cabinBag: "one cabin bag up to 115 cm in total (length + width + height) in Economy",
+    cabinWeight: "7 kg (15 lb) in Economy.",
+    personalItem: "a small item such as a handbag or laptop bag",
+    checked: "set by fare, usually a weight allowance of 25 kg to 35 kg in Economy",
+    powerBanks: "Since April 1, 2025 Singapore Airlines does not allow charging power banks from the seat USB port or using them to charge devices during the flight. Carry them in the cabin.",
+    pets: "Pets can't travel in the cabin; only assistance dogs.",
+    sportsGear: "Sports equipment such as golf bags is generally accepted within your checked allowance.",
+    strollers: "A collapsible stroller can usually be checked free at the gate.",
+    arrivalCustoms: "Arriving in Singapore, ICA and Singapore Customs rules apply, including bans on e-cigarettes and chewing gum.",
+    cabinLimitLabel: "7 kg (115 cm total)",
+    checkedLimitLabel: "25–35 kg (by fare)",
+    officialUrl: "https://www.singaporeair.com/en_UK/us/travel-info/baggage/",
+  },
+};
+
+
+/** Practical, airline-specific tips shown on every item × airline page. */
+export const AIRLINE_TIPS: Record<string, string[]> = {
+  "delta": [
+    "Check in from 24 hours before departure in the Fly Delta app, which also shows your bag allowance for the exact fare.",
+    "Delta Basic Economy still includes a full-size carry-on, so you don't need to downsize to a personal item.",
+    "On full flights, gate agents may ask you to check your carry-on at the gate; keep batteries, medicines and valuables in your personal item so you can pull them out."
+  ],
+  "united": [
+    "Check in from 24 hours before departure in the United app; it shows whether your fare includes a full-size carry-on.",
+    "Basic Economy on most United routes allows only a personal item, and a carry-on brought to the gate is charged a fee plus a gate handling charge.",
+    "If your carry-on is gate-checked, take out power banks and spare lithium batteries first, since they can't travel in the hold."
+  ],
+  "american": [
+    "Check in from 24 hours before departure in the American Airlines app.",
+    "All American fares, including Basic Economy, include one carry-on and one personal item.",
+    "If your carry-on is gate-checked, take out power banks and spare lithium batteries first, since they can't travel in the hold."
+  ],
+  "lufthansa": [
+    "Online check-in opens 23 hours before departure.",
+    "Economy Light fares include hand baggage only, so anything that has to go in the hold needs a fare with a checked bag or a paid extra bag.",
+    "Lufthansa staff may weigh cabin bags at the gate; an 8 kg bag is the limit in Economy."
+  ],
+  "air-france": [
+    "Online check-in opens 30 hours before departure.",
+    "Light fares include cabin baggage only; items that must travel in the hold need a fare with a checked bag or a paid extra bag.",
+    "The 12 kg Economy cabin limit covers your cabin bag and your accessory together."
+  ],
+  "british-airways": [
+    "Online check-in opens 24 hours before departure.",
+    "Basic fares include hand baggage only, so items that must go in the hold need a paid bag or a different fare.",
+    "At Heathrow and Gatwick, liquids still need to fit the 100 ml rule in a single clear bag, even at the new scanners."
+  ],
+  "ryanair": [
+    "Online check-in is free from 24 hours before departure (or earlier if you paid for a seat); checking in at the airport costs a fee.",
+    "Ryanair checks bag size at the gate, and a bag that doesn't fit the 40 x 30 x 20 cm sizer is charged a gate bag fee and put in the hold.",
+    "Because gate bags go in the hold, keep power banks, spare batteries and medicines in a bag you are sure will stay with you."
+  ],
+  "emirates": [
+    "Online check-in opens 48 hours before departure.",
+    "In Dubai, transfer passengers pass through security again, so anything bought before your first flight must still meet the 100 ml rule unless it's in a sealed duty-free bag.",
+    "Economy checked allowances on Emirates depend on your fare, so check your booking before packing heavy items."
+  ],
+  "singapore-airlines": [
+    "Online check-in opens 48 hours before departure.",
+    "At Changi, security screening happens at the boarding gate, so arrive at the gate early and keep liquids and laptops easy to reach.",
+    "Checked allowances on Singapore Airlines depend on fare and route; confirm yours in your booking before packing heavy items."
+  ]
+};
+
+/** Arrival tips shown on every item × country page. */
+export const ARRIVAL_TIPS: Record<string, string[]> = {
+  "canada": [
+    "Visa-exempt visitors flying to Canada need an eTA before boarding.",
+    "Declare goods on the primary inspection kiosk or eGate, or ahead of time with the Advance Declaration in the ArriveCAN app at participating airports."
+  ],
+  "japan": [
+    "Fill in the customs declaration on Visit Japan Web before landing to get a QR code for the customs e-gates.",
+    "Animal and plant quarantine counters are before customs in the arrivals hall; take any food you are unsure about there."
+  ],
+  "uk": [
+    "Visa-exempt visitors to the UK, including US and EU travellers, need an Electronic Travel Authorisation (ETA) before they fly.",
+    "Use the green 'nothing to declare' channel only if every item is within your allowances; otherwise use the red channel or declare online."
+  ],
+  "germany": [
+    "Non-EU travellers are registered in the EU Entry/Exit System (EES) at the border, with fingerprints and a photo on the first entry.",
+    "Use the green channel only if everything is within your allowances; otherwise go to the red channel to declare."
+  ],
+  "france": [
+    "Non-EU travellers are registered in the EU Entry/Exit System (EES) at the border, with fingerprints and a photo on the first entry.",
+    "Use the green channel only if everything is within your allowances; otherwise go to the red channel to declare."
+  ],
+  "usa": [
+    "Visa Waiver travellers need an approved ESTA before flying to the US.",
+    "The free Mobile Passport Control app can speed up CBP inspection at many US airports."
+  ],
+  "australia": [
+    "You must fill in the Incoming Passenger Card and answer the food, plant and animal questions honestly; declaring an item is never penalised, even if it is then taken.",
+    "Eligible passport holders can use SmartGates, but declared goods are still inspected by biosecurity officers."
+  ],
+  "singapore": [
+    "Submit the SG Arrival Card online within three days before you arrive.",
+    "Goods over your duty-free allowance, including any tobacco, must be declared and taxed using the Customs@SG app or at the red channel."
+  ]
+};
+
+export interface Note {
+  title: string;
+  body: string;
+}
+
+export interface ComboContent {
+  intro: string;
+  facts: Array<{ label: string; value: string }>;
+  notes: Note[];
+  faqs: Array<{ q: string; a: string }>;
+}
+
+interface ItemLike {
+  slug: string;
+  name: string;
+  category: string;
+  carryOn: { status: string };
+  checkedBag: { status: string };
+}
+
+const lower = (s: string) => s.toLowerCase();
+/** "is" / "are" for item names like "Bananas" vs "Laptop Computer". */
+const verb = (name: string) => {
+  const n = name.trim().toLowerCase().replace(/\s*\(.*\)$/, "");
+  return /(ies|[^su]s)$/.test(n) ? "are" : "is";
+};
+const possessive = (name: string) => (name.endsWith("s") ? `${name}'` : `${name}'s`);
+const statusWord = (s: string) =>
+  s === "ALLOWED" ? "allowed" : s === "NOT_ALLOWED" ? "not allowed" : "allowed with restrictions";
+
+/** Airline-specific guidance for one item. */
+export { possessive };
+
+export function getAirlineContent(item: ItemLike, airlineSlug: string): ComboContent | undefined {
+  const a = AIRLINES[airlineSlug];
+  if (!a) return undefined;
+  const f = classifyItem(item.slug, item.category);
+  const name = lower(item.name);
+  const notes: Note[] = [];
+
+  notes.push({ title: `Security screening on ${a.name} flights`, body: a.screening });
+
+  if (f.has("powerBank") || f.has("spareBattery")) {
+    notes.push({ title: `${a.name} power bank and spare battery rules`, body: `${a.powerBanks} Spare lithium batteries follow the same idea on every airline: carry-on only, terminals taped or in their own pouch, up to 100 Wh each without approval.` });
+  } else if (f.has("batteryDevice")) {
+    notes.push({ title: `Lithium batteries in ${name} on ${a.name}`, body: `Devices with built-in batteries are best kept in your ${a.name} carry-on. If one goes in a checked bag, switch it fully off and protect it from being turned on. If you carry a power bank to charge it: ${a.powerBanks}` });
+  } else if (f.has("vape")) {
+    notes.push({ title: `${a.name} rules for vapes`, body: `E-cigarettes and vapes are allowed only in the cabin or on your person, never in checked bags, and you can't use or charge them on board. ${a.powerBanks.split(".")[0]}.` });
+  }
+
+  if (f.has("heatingAppliance")) {
+    notes.push({ title: "Heating appliances", body: `Cordless heated tools powered by lithium or butane cartridges are restricted. Corded ${name}s travel in either bag; let them cool and pack them in a heat-resistant pouch.` });
+  }
+
+  if (f.has("alcohol")) {
+    notes.push({ title: `Alcohol on ${a.name}`, body: `In checked bags you can carry up to 5 litres per person of drinks between 24% and 70% alcohol in unopened retail packaging; above 70% is banned. In the cabin, bottles over 100 ml only pass security if bought after screening in a sealed duty-free bag. ${a.name} doesn't let you drink your own alcohol on board.` });
+  } else if (f.has("liquid")) {
+    notes.push({ title: `Liquids in your ${a.name} cabin bag`, body: `On ${a.name} departures, containers over 100 ml (3.4 oz) go in checked baggage unless they are medicines, baby food or bought after security. Pack all small containers in one clear, resealable 1-litre bag.` });
+  }
+
+  if (f.has("fire")) {
+    notes.push({ title: `Lighters and matches on ${a.name}`, body: `International rules allow one small cigarette lighter or one book of safety matches, carried on your person, not in a bag. Torch (jet) lighters, strike-anywhere matches and fuel canisters are not allowed on ${a.name} in any bag.` });
+  }
+  if (f.has("tobacco")) {
+    notes.push({ title: `Smoking products on ${a.name}`, body: `Smoking and nicotine use other than pouches or gum aren't allowed on any ${a.name} flight. Duty-free tobacco limits depend on where you land: ${a.arrivalCustoms}` });
+  }
+
+  if (f.has("sharp")) {
+    notes.push({ title: `Sharp items on ${a.name}`, body: `On US departures TSA bans knives and loose razor blades of any length in carry-on bags, while tools under 7 inches are allowed. Most airports outside the US ban blades over 6 cm in the cabin. Anything not allowed goes in checked baggage, sheathed or wrapped. The rules of your departure airport decide, not ${a.name}'s own policy.` });
+  }
+
+  if (f.has("sports")) {
+    notes.push({ title: `${a.name} sports equipment`, body: a.sportsGear });
+  }
+
+  if (f.has("food")) {
+    notes.push({ title: "Food and customs", body: `Solid food is fine at security on ${a.name} departures; soft foods like dips, jams and spreads count as liquids. What matters more is where you land. ${a.arrivalCustoms}` });
+  }
+
+  if (f.has("medicine") || f.has("medicalDevice")) {
+    notes.push({ title: `Medicines and medical devices on ${a.name}`, body: `Keep medicines in your ${a.name} cabin bag in original packaging with a copy of the prescription. Medically needed liquids over 100 ml are allowed after you declare them at screening. ${a.arrivalCustoms}` });
+  }
+
+  if (f.has("baby") || f.has("babyMilk")) {
+    notes.push({ title: `Flying ${a.name} with a baby`, body: `${a.strollers} Baby milk, formula and baby food for the journey are exempt from the 100 ml limit in reasonable quantities.` });
+  }
+
+  if (f.has("pets")) {
+    notes.push({ title: `Pets on ${a.name}`, body: a.pets });
+  }
+
+  if (f.has("valuables") || f.has("cash") || f.has("documents")) {
+    notes.push({ title: "Keep it in your cabin bag", body: `${a.name}, like most airlines, limits its liability for valuables, cash and documents in checked bags, so carry them with you.` });
+  }
+
+  if (f.has("pepperSpray")) {
+    notes.push({ title: "Self-defence sprays", body: `Pepper spray is never allowed in the cabin. TSA allows one 4 oz (118 ml) canister with a safety lock in checked bags on US flights, but it is illegal to carry in the UK, Singapore and several other countries ${a.name} flies to.` });
+  }
+  if (f.has("drone")) {
+    notes.push({ title: `Drones on ${a.name}`, body: `Carry the drone and all its spare batteries in the cabin; spare batteries can't go in checked bags. Check the drone rules of the country you're flying to before you use it there.` });
+  }
+
+  notes.push({ title: `Before your ${a.name} flight`, body: (AIRLINE_TIPS[a.slug] ?? []).join(" ") });
+  notes.push({ title: `${a.name} bag allowance`, body: `On ${a.name} you can bring ${a.cabinBag}. ${a.cabinWeight} Checked bags: ${a.checked}.` });
+
+  const intro = `${item.name} ${verb(item.name)} ${statusWord(item.carryOn.status)} in carry-on bags and ${statusWord(item.checkedBag.status)} in checked bags under TSA rules. Here is what changes when you fly ${a.name}, whose main hubs are ${a.hubs}.`;
+
+  const facts = [
+    { label: "Carry-on", value: statusWord(item.carryOn.status) },
+    { label: "Checked bag", value: statusWord(item.checkedBag.status) },
+    { label: "Cabin bag size", value: a.cabinBag },
+    { label: "Cabin weight", value: a.cabinWeight },
+    { label: "Checked allowance", value: a.checked },
+  ];
+
+  const specific = notes.filter((n) => !n.title.endsWith("bag allowance") && !n.title.startsWith("Security screening") && !n.title.startsWith("Before your"));
+  const faqs = specific.slice(0, 2).map((n) => ({ q: `What should I know about ${n.title.charAt(0).toLowerCase()}${n.title.slice(1)} when packing ${name}?`, a: n.body }));
+
+  return { intro, facts, notes, faqs };
+}
+
+// ── Countries ────────────────────────────────────────────────────────────────
+
+export interface CountryProfile {
+  slug: string;
+  name: string;
+  customsAgency: string;
+  screeningAuthority: string;
+  cash: string;
+  alcohol: string;
+  tobacco: string;
+  food: string;
+  meatDairy: string;
+  produce: string;
+  babyMilk: string;
+  medicine: string;
+  controlledMedicine: string;
+  cbd: string;
+  vapes: string;
+  knives: string;
+  pepperSpray: string;
+  drones: string;
+  power: string;
+  liquids: string;
+  officialUrl: string;
+}
+
+export const COUNTRIES: Record<string, CountryProfile> = {
+  canada: {
+    slug: "canada",
+    name: "Canada",
+    customsAgency: "Canada Border Services Agency (CBSA)",
+    screeningAuthority: "CATSA",
+    cash: "Report CAD 10,000 or more in cash or monetary instruments to the CBSA.",
+    alcohol: "Visitors and returning residents can bring 1.5 L of wine, or 1.14 L of spirits, or 8.5 L of beer duty-free, if you meet the age rules of the province you land in.",
+    tobacco: "The duty-free allowance is 200 cigarettes and 50 cigars, plus a small amount of loose tobacco.",
+    food: "Declare all food, plant and animal products to the CBSA on arrival; undeclared items can be seized and fined.",
+    meatDairy: "Meat and dairy from many countries are restricted by the CFIA, and pet food containing meat often is too. Declare it.",
+    produce: "Fresh fruit and vegetables must be declared; some are refused depending on where they come from.",
+    babyMilk: "Infant formula and baby food for the trip are allowed; declare them.",
+    medicine: "Bring up to a 90-day supply of prescription medicine in its original labelled packaging.",
+    controlledMedicine: "Prescription medicine is allowed in personal quantities with the label or a prescription. Melatonin is sold over the counter in Canada.",
+    cbd: "It is illegal to bring cannabis or CBD products across the Canadian border, even though cannabis is legal inside Canada.",
+    vapes: "Vapes and e-liquids are legal in Canada for adults.",
+    knives: "Most knives are legal to own, but switchblades, butterfly knives and other prohibited weapons can't be imported.",
+    pepperSpray: "Pepper spray meant for use on people is a prohibited weapon in Canada; only bear spray labelled for animals is legal.",
+    drones: "Drones from 250 g must be registered with Transport Canada, and pilots need a drone pilot certificate.",
+    power: "Canada uses Type A/B plugs at 120 V, 60 Hz, the same as the US.",
+    liquids: "CATSA applies the 100 ml (3.4 oz) liquids limit in carry-on bags.",
+    officialUrl: "https://www.cbsa-asfc.gc.ca/travel-voyage/",
+  },
+  japan: {
+    slug: "japan",
+    name: "Japan",
+    customsAgency: "Japan Customs",
+    screeningAuthority: "airport security under Ministry of Land, Infrastructure, Transport and Tourism rules",
+    cash: "Declare cash and monetary instruments worth more than ¥1,000,000 to Japan Customs.",
+    alcohol: "Adults can bring 3 bottles (760 ml each) of alcohol duty-free.",
+    tobacco: "The duty-free allowance is 200 cigarettes or 50 cigars.",
+    food: "Food must be declared; animal and plant quarantine checks are strict.",
+    meatDairy: "Meat products, including beef jerky, sausages and meat in pet food, can't be brought into Japan without an export inspection certificate, which travellers almost never have.",
+    produce: "Fresh fruit and vegetables must pass plant quarantine, and many kinds are refused.",
+    babyMilk: "Formula and baby food for personal use are allowed.",
+    medicine: "You can bring up to a one-month supply of prescription medicine without a permit; more needs a Yunyu Kakunin-sho import certificate.",
+    controlledMedicine: "Stimulants such as Adderall are banned in Japan, and cold medicines with pseudoephedrine (such as Sudafed) are not allowed. Check every prescription before you fly.",
+    cbd: "Any product containing THC is illegal in Japan and can lead to arrest; only THC-free CBD is allowed.",
+    vapes: "Devices are allowed, but nicotine e-liquid is regulated as a medicine, so bring only a small personal supply.",
+    knives: "Carrying a blade longer than 6 cm in public without a legitimate reason is illegal in Japan.",
+    pepperSpray: "Carrying pepper spray without a legitimate reason can lead to arrest under the Minor Offenses Act.",
+    drones: "Drones of 100 g or more must be registered in Japan before flying, and many areas need flight permission.",
+    power: "Japan uses Type A/B plugs at 100 V, so check that chargers and hair tools accept 100–240 V.",
+    liquids: "Japanese airports apply the 100 ml liquids limit on international flights.",
+    officialUrl: "https://www.customs.go.jp/english/",
+  },
+  uk: {
+    slug: "uk",
+    name: "the United Kingdom",
+    customsAgency: "HMRC and Border Force",
+    screeningAuthority: "Department for Transport (DfT) rules",
+    cash: "Declare £10,000 or more in cash when entering or leaving the UK.",
+    alcohol: "From outside Great Britain you can bring 42 L of beer and 18 L of still wine, plus either 4 L of spirits or 9 L of sparkling or fortified wine.",
+    tobacco: "The allowance is 200 cigarettes, or 100 cigarillos, or 50 cigars, or 250 g of tobacco.",
+    food: "Food from outside the UK is checked at the border, and banned items are seized.",
+    meatDairy: "You can't bring most meat or dairy products into Great Britain for personal use, including from the EU since April 2025.",
+    produce: "Most fruit and vegetables from the EU are allowed; from other countries many need a certificate.",
+    babyMilk: "Up to 2 kg of infant formula, baby food or special medical food is allowed if it doesn't need refrigeration.",
+    medicine: "Carry prescription medicine in original packaging with your prescription.",
+    controlledMedicine: "Controlled drugs need a personal licence for more than three months' supply. Melatonin is prescription-only in the UK.",
+    cbd: "CBD products are legal only if they contain no more than trace THC; cannabis oil with THC is illegal.",
+    vapes: "Vapes are legal; the UK banned the sale of disposable vapes in June 2025.",
+    knives: "Only non-locking folding knives with a blade under 3 in (7.62 cm) can be carried in public without a good reason.",
+    pepperSpray: "Pepper spray is a prohibited weapon in the UK; bringing it in is illegal.",
+    drones: "Drones of 100 g or more need a Flyer ID and Operator ID from the CAA.",
+    power: "The UK uses Type G plugs at 230 V.",
+    liquids: "Most UK airports apply the 100 ml liquids limit, even those with new scanners.",
+    officialUrl: "https://www.gov.uk/bringing-goods-into-uk-personal-use",
+  },
+  germany: {
+    slug: "germany",
+    name: "Germany",
+    customsAgency: "German Customs (Zoll)",
+    screeningAuthority: "the Federal Police (Bundespolizei) at many airports",
+    cash: "Declare €10,000 or more when entering or leaving the EU.",
+    alcohol: "From outside the EU: 1 L of spirits over 22% (or 2 L under 22%), plus 4 L of still wine and 16 L of beer.",
+    tobacco: "From outside the EU: 200 cigarettes, or 100 cigarillos, or 50 cigars, or 250 g of tobacco.",
+    food: "Food from outside the EU is checked by Zoll.",
+    meatDairy: "Meat and dairy from outside the EU can't be brought in, with small exceptions such as powdered infant milk.",
+    produce: "Fresh fruit and vegetables from outside the EU need a phytosanitary certificate, except bananas, pineapples, coconuts, dates and durians.",
+    babyMilk: "Up to 2 kg of infant milk, baby food or special medical food is allowed from outside the EU.",
+    medicine: "Bring up to three months' supply of personal medicine.",
+    controlledMedicine: "Narcotic or psychotropic medicines need a Schengen certificate (Article 75) for trips of up to 30 days within Schengen.",
+    cbd: "Bringing cannabis or THC products across the German border is still illegal despite the 2024 partial legalisation.",
+    vapes: "Vapes and e-liquids are legal for adults.",
+    knives: "One-handed opening knives and fixed blades over 12 cm can't be carried in public.",
+    pepperSpray: "Pepper spray is legal only if labelled for animal defence (Tierabwehrspray).",
+    drones: "Drones of 250 g or more, or with a camera, need EU operator registration with the LBA.",
+    power: "Germany uses Type C/F plugs at 230 V.",
+    liquids: "German airports apply the EU 100 ml liquids limit.",
+    officialUrl: "https://www.zoll.de/EN/",
+  },
+  france: {
+    slug: "france",
+    name: "France",
+    customsAgency: "French Customs (Douane)",
+    screeningAuthority: "DGAC rules and airport security staff",
+    cash: "Declare €10,000 or more when entering or leaving the EU.",
+    alcohol: "From outside the EU: 1 L of spirits over 22% (or 2 L under 22%), plus 4 L of still wine and 16 L of beer.",
+    tobacco: "From outside the EU: 200 cigarettes, or 100 cigarillos, or 50 cigars, or 250 g of tobacco.",
+    food: "Food from outside the EU is checked by the Douane.",
+    meatDairy: "Meat and dairy from outside the EU can't be brought in, with small exceptions such as powdered infant milk.",
+    produce: "Fresh fruit and vegetables from outside the EU need a phytosanitary certificate, except bananas, pineapples, coconuts, dates and durians.",
+    babyMilk: "Up to 2 kg of infant milk, baby food or special medical food is allowed from outside the EU.",
+    medicine: "Bring up to three months' supply of personal medicine with the prescription.",
+    controlledMedicine: "Narcotic or psychotropic medicines need a Schengen certificate (Article 75) for trips of up to 30 days within Schengen.",
+    cbd: "CBD products are legal in France only if they contain no more than 0.3% THC.",
+    vapes: "Vapes are legal; France banned the sale of disposable vapes in February 2025.",
+    knives: "Carrying a knife in public without a legitimate reason is prohibited.",
+    pepperSpray: "Carrying pepper spray in public without a legitimate reason is prohibited.",
+    drones: "Drones of 250 g or more, or with a camera, need EU operator registration.",
+    power: "France uses Type C/E plugs at 230 V.",
+    liquids: "French airports apply the EU 100 ml liquids limit.",
+    officialUrl: "https://www.douane.gouv.fr/",
+  },
+  usa: {
+    slug: "usa",
+    name: "the United States",
+    customsAgency: "U.S. Customs and Border Protection (CBP)",
+    screeningAuthority: "TSA",
+    cash: "Report more than US$10,000 in cash or monetary instruments to CBP (FinCEN Form 105).",
+    alcohol: "Adults 21 and over can bring 1 L of alcohol duty-free.",
+    tobacco: "The duty-free allowance is 200 cigarettes and 100 cigars.",
+    food: "Declare all food on your CBP form; undeclared agricultural items can bring fines.",
+    meatDairy: "Meat from many countries is prohibited by USDA rules, including most jerky and meat in pet food.",
+    produce: "Most fresh fruit and vegetables from abroad are prohibited or need inspection.",
+    babyMilk: "Formula, breast milk and baby food are allowed; declare them.",
+    medicine: "Bring up to a 90-day supply of medicine in original containers with the prescription.",
+    controlledMedicine: "Controlled substances need a valid prescription in your name. Melatonin is sold over the counter.",
+    cbd: "Hemp-derived CBD with no more than 0.3% THC is legal under federal law; marijuana is not.",
+    vapes: "Vapes are legal for adults 21 and over.",
+    knives: "Knife carry laws vary by state.",
+    pepperSpray: "TSA allows one 4 oz (118 ml) canister with a safety lock in checked bags only; state laws vary.",
+    drones: "Drones over 250 g must be registered with the FAA.",
+    power: "The US uses Type A/B plugs at 120 V.",
+    liquids: "TSA applies the 3-1-1 rule: 3.4 oz (100 ml) containers in one quart-size bag.",
+    officialUrl: "https://www.cbp.gov/travel",
+  },
+  australia: {
+    slug: "australia",
+    name: "Australia",
+    customsAgency: "Australian Border Force (ABF) and biosecurity officers",
+    screeningAuthority: "airport security under Home Affairs rules",
+    cash: "Declare AUD 10,000 or more in cash.",
+    alcohol: "Adults can bring 2.25 L of alcohol duty-free.",
+    tobacco: "The allowance is only 25 cigarettes or 25 g of tobacco, plus one open packet.",
+    food: "You must declare ALL food, plant and animal items on your Incoming Passenger Card; failing to declare can mean on-the-spot fines or visa cancellation.",
+    meatDairy: "Most meat, dairy and egg products are not allowed in, and must be declared.",
+    produce: "Fresh fruit and vegetables are not allowed and must be declared or binned before inspection.",
+    babyMilk: "Infant formula is allowed but must be declared.",
+    medicine: "Bring up to three months' supply of prescription medicine with a letter or prescription.",
+    controlledMedicine: "Some medicines, including melatonin for most people, are prescription-only in Australia, and controlled drugs may need a permit.",
+    cbd: "CBD is a prescription-only medicine in Australia.",
+    vapes: "Nicotine vapes need a prescription. Travellers may bring up to 2 vapes, 20 cartridges and 200 ml of liquid for personal use.",
+    knives: "Carrying a knife in public without a lawful excuse is illegal in most states.",
+    pepperSpray: "Pepper spray is a prohibited import without a permit.",
+    drones: "Follow CASA drone rules; commercial use needs registration.",
+    power: "Australia uses Type I plugs at 230 V.",
+    liquids: "Australian airports apply the 100 ml liquids limit on international flights.",
+    officialUrl: "https://www.abf.gov.au/entering-and-leaving-australia",
+  },
+  singapore: {
+    slug: "singapore",
+    name: "Singapore",
+    customsAgency: "Singapore Customs and ICA",
+    screeningAuthority: "gate screening at Changi Airport",
+    cash: "Report more than SGD 20,000 in cash.",
+    alcohol: "If you've been away 48 hours or more and aren't arriving from Malaysia, you can bring up to 2 L of alcohol duty-free in set combinations.",
+    tobacco: "There is no duty-free allowance; all tobacco must be declared and taxed, and cigarettes must carry the SDPC mark.",
+    food: "Meat, eggs and some produce need an SFA licence or must be within personal limits; declare them.",
+    meatDairy: "Meat and meat products need to come from approved sources; small personal amounts must still be declared.",
+    produce: "Fresh fruit and vegetables for personal use are generally allowed in small quantities.",
+    babyMilk: "Infant formula and baby food for personal use are allowed.",
+    medicine: "Bring up to three months' supply of prescription medicine.",
+    controlledMedicine: "Psychotropic and controlled medicines need HSA approval before you travel.",
+    cbd: "CBD and all cannabis products are illegal in Singapore, with severe penalties.",
+    vapes: "Possessing or using e-cigarettes and vapes is illegal in Singapore, including at the airport. Leave them at home.",
+    knives: "Carrying a knife in public without a lawful purpose is an offence.",
+    pepperSpray: "Pepper spray is illegal without a licence.",
+    drones: "Drones over 250 g must be registered with CAAS.",
+    power: "Singapore uses Type G plugs at 230 V.",
+    liquids: "Changi applies the 100 ml liquids limit at the gate.",
+    officialUrl: "https://www.customs.gov.sg/individuals/",
+  },
+};
+
+/** Country-specific guidance for one item. */
+export function getCountryContent(item: ItemLike, countrySlug: string): ComboContent | undefined {
+  const c = COUNTRIES[countrySlug];
+  if (!c) return undefined;
+  const f = classifyItem(item.slug, item.category);
+  const name = lower(item.name);
+  const Name = c.name.replace(/^the /, "The ");
+  const notes: Note[] = [];
+
+  if (f.has("alcohol")) notes.push({ title: `Alcohol allowance in ${Name}`, body: c.alcohol });
+  if (f.has("tobacco")) notes.push({ title: `Tobacco allowance in ${Name}`, body: c.tobacco });
+  if (f.has("vape")) notes.push({ title: `Vapes in ${Name}`, body: c.vapes });
+  if (f.has("cbd")) notes.push({ title: `CBD in ${Name}`, body: c.cbd });
+  if (f.has("controlledMedicine")) notes.push({ title: `Prescription and controlled medicines in ${Name}`, body: `${c.controlledMedicine} ${c.medicine}` });
+  else if (f.has("medicine") || f.has("medicalDevice")) notes.push({ title: `Medicines in ${Name}`, body: c.medicine });
+  if (f.has("babyMilk")) notes.push({ title: `Baby milk and food in ${Name}`, body: c.babyMilk });
+  if (f.has("meatDairy") && !f.has("babyMilk")) notes.push({ title: `Meat and dairy in ${Name}`, body: c.meatDairy });
+  if (f.has("produce")) notes.push({ title: `Fresh produce in ${Name}`, body: c.produce });
+  if (f.has("food")) notes.push({ title: `Declaring food in ${Name}`, body: c.food });
+  if (f.has("cash")) notes.push({ title: `Cash limits in ${Name}`, body: c.cash });
+  if (f.has("knife") || f.has("sharp")) notes.push({ title: `Knife laws in ${Name}`, body: c.knives });
+  if (f.has("pepperSpray")) notes.push({ title: `Pepper spray in ${Name}`, body: c.pepperSpray });
+  if (f.has("drone")) notes.push({ title: `Drone rules in ${Name}`, body: c.drones });
+  if (f.has("batteryDevice") || f.has("powerBank") || f.has("heatingAppliance") || f.has("spareBattery")) {
+    notes.push({ title: `Plugs and voltage in ${Name}`, body: `${c.power}${f.has("heatingAppliance") ? ` Single-voltage ${name}s can overheat or underperform, so check the label before you pack.` : ""}` });
+  }
+  if (f.has("liquid")) notes.push({ title: `Liquids at ${Name} airports`, body: c.liquids });
+  if (f.has("valuables")) notes.push({ title: `Valuables at ${Name} customs`, body: `Personal jewellery and watches you wear or use are not taxed, but new purchases above the duty-free allowance must be declared to ${c.customsAgency}.` });
+  if (f.has("pets")) notes.push({ title: `Pets entering ${Name}`, body: `Live animals need an import permit and health certificates from the national agriculture authority before you fly; check well in advance, as some countries require quarantine.` });
+
+  if (notes.length === 0) {
+    notes.push({ title: `Customs in ${Name}`, body: `${item.name} for personal use ${verb(item.name) === "are" ? "aren't" : "isn't"} a restricted import in ${c.name}. Declare anything you bought abroad above your duty-free allowance to ${c.customsAgency}.` });
+  }
+  notes.push({ title: `Arriving in ${Name}`, body: (ARRIVAL_TIPS[c.slug] ?? []).join(" ") });
+  notes.push({ title: `Who checks your bags in ${Name}`, body: `Departure screening follows ${c.screeningAuthority}; on arrival, customs is handled by ${c.customsAgency}. ${c.liquids}` });
+
+  const intro = `${item.name} ${verb(item.name)} ${statusWord(item.carryOn.status)} in carry-on bags and ${statusWord(item.checkedBag.status)} in checked bags under TSA rules. Flying to ${c.name} adds ${c.customsAgency} rules on arrival; here is what applies to ${name}.`;
+
+  const facts = [
+    { label: "Carry-on", value: statusWord(item.carryOn.status) },
+    { label: "Checked bag", value: statusWord(item.checkedBag.status) },
+    { label: "Customs agency", value: c.customsAgency },
+    { label: "Cash declaration", value: c.cash },
+  ];
+
+  const faqs = notes.slice(0, 2).map((n) => ({ q: `What should I know about ${n.title.charAt(0).toLowerCase()}${n.title.slice(1)} when bringing ${name}?`, a: n.body }));
+  return { intro, facts, notes, faqs };
+}

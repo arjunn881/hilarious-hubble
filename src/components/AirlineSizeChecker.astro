@@ -206,6 +206,7 @@ const CARRIERS: CarrierSpec[] = [
       </label>
       <select
         data-bop-carrier-select
+        aria-label={t("airlineChecker.selectCarrier")}
         class="w-full h-10 px-3 bg-canvas border border-hairline-strong rounded-lg text-xs sm:text-sm font-semibold text-ink outline-none focus:border-link cursor-pointer"
       >
         {CARRIERS.map((c) => (

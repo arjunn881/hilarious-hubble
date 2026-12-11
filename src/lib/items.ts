@@ -2,13 +2,30 @@ import type { TSAItem, TSAItemSummary } from '../types/item';
 import metadataSummary from '../data/metadata-summary.json';
 import fs from 'fs';
 import path from 'path';
+import { getItemDates } from './contentDates';
 
 /**
  * Returns a list of all TSA items metadata summary in the database.
  * This summary represents a lightweight dataset suitable for sitemaps, search indices, and category stats.
  */
+const summaries: TSAItemSummary[] = (metadataSummary as TSAItemSummary[]).map((item) => {
+  const dates = getItemDates(item.slug);
+  return dates ? { ...item, lastReviewed: dates.modified } : item;
+});
+
 export function getAllItems(): TSAItemSummary[] {
-  return metadataSummary as TSAItemSummary[];
+  return summaries;
+}
+
+/** Swaps the bulk-set review date for the real last content change from git. */
+function withRealDates(item: TSAItem): TSAItem {
+  const dates = getItemDates(item.slug);
+  if (!dates) return item;
+  return {
+    ...item,
+    lastReviewed: dates.modified,
+    metadata: item.metadata ? { ...item.metadata, lastReviewed: dates.modified } : item.metadata,
+  } as TSAItem;
 }
 
 /**
@@ -27,7 +44,7 @@ export function getItemBySlug(slug: string): TSAItem | undefined {
       const filePath = path.resolve(process.cwd(), `src/data/items/${categorySlug}/${slug}.json`);
       if (fs.existsSync(filePath)) {
         const raw = fs.readFileSync(filePath, 'utf8');
-        return JSON.parse(raw) as TSAItem;
+        return withRealDates(JSON.parse(raw) as TSAItem);
       }
     }
 
@@ -42,7 +59,7 @@ export function getItemBySlug(slug: string): TSAItem | undefined {
         const candidate = path.join(baseDir, dir, `${slug}.json`);
         if (fs.existsSync(candidate)) {
           const raw = fs.readFileSync(candidate, 'utf8');
-          return JSON.parse(raw) as TSAItem;
+          return withRealDates(JSON.parse(raw) as TSAItem);
         }
       }
     }

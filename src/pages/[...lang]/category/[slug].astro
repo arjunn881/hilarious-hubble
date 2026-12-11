@@ -13,6 +13,7 @@ import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../../i18n/utils";
 import { getItemName } from "../../../i18n/items";
 import { categorySlug, getCategoryName } from "../../../i18n/categories";
+import { getArticleDates, getLatestItemDate } from "../../../lib/contentDates";
 import { getGuideMeta } from "../../../i18n/guides";
 import { indexArticleOverlay, pickArticle } from "../../../i18n/prose/articles";
 import TravelServicesBar from "../../../components/monetization/TravelServicesBar.astro";
@@ -73,7 +74,7 @@ const relatedGuides = Object.entries(posts)
     return {
       slug,
       /** Category matching below uses the English `category` field either way. */
-      frontmatter: { ...fm, rawCategory: fm.category, title: meta.title, description: meta.description },
+      frontmatter: { ...fm, lastUpdated: getArticleDates(slug)?.modified ?? fm.lastUpdated, rawCategory: fm.category, title: meta.title, description: meta.description },
     };
   })
   .filter(post => post.frontmatter.rawCategory.toLowerCase().trim() === categoryName.toLowerCase().trim())
@@ -82,6 +83,8 @@ const relatedGuides = Object.entries(posts)
 // Calculate stats for items in this category.
 // `carryOn` on the summary record is a bare status enum, not an object.
 const total = categoryItems.length;
+/** Most recent real content change among this category's items (git). */
+const categoryUpdated = getLatestItemDate(categoryItems.map((i) => i.slug)) ?? "";
 const allowedCarryOn    = categoryItems.filter(i => i.carryOn === 'ALLOWED').length;
 const restrictedCarryOn = categoryItems.filter(i => i.carryOn === 'RESTRICTED').length;
 const prohibitedCarryOn = categoryItems.filter(i => i.carryOn === 'NOT_ALLOWED').length;
@@ -261,7 +264,7 @@ const categoryFaqs = cp?.faqs ?? getCategoryFAQs(categoryName);
 
     <!-- EEAT Banner -->
     <div class="mb-10">
-      <EEATBanner lastUpdated="Aug 14, 2024" lang={lang} />
+      <EEATBanner lastUpdated={categoryUpdated} lang={lang} />
     </div>
 
     <!-- Items Listing -->

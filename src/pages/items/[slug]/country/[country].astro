@@ -46,19 +46,21 @@ import {
   getRelatedCategories 
 } from "../../../../lib/relatedEngine";
 import { categorySlug } from "../../../../i18n/categories";
+import { getItemDates } from "../../../../lib/contentDates";
+import { COUNTRIES, COMBO_RULES_REVIEWED, classifyItem, getCountryContent } from "../../../../data/comboRules";
 
 export async function getStaticPaths() {
   const items = getAllItems();
   
   const countries = [
-    { slug: "canada", name: "Canada", agency: "CATSA", declarationLimit: "Requires declaration for foods, plants, and select medicines." },
-    { slug: "japan", name: "Japan", agency: "JCAB", declarationLimit: "Strict limits on certain prescription medications and stimulants." },
-    { slug: "uk", name: "United Kingdom", agency: "DFT", declarationLimit: "Liquids must travel in a single transparent resealable bag." },
-    { slug: "germany", name: "Germany", agency: "Federal Police", declarationLimit: "Medicines must comply with German Pharmacy regulations." },
-    { slug: "france", name: "France", agency: "DGAC", declarationLimit: "Duty-free liquid purchase declarations require original sales receipts." },
-    { slug: "usa", name: "United States", agency: "TSA", declarationLimit: "Agricultural imports and cash amounts exceeding $10,000 must be declared." },
+    { slug: "canada", name: "Canada", agency: "CBSA", declarationLimit: "Declare all food, plant and animal products, and cash of CAD 10,000 or more, to the CBSA." },
+    { slug: "japan", name: "Japan", agency: "Japan Customs", declarationLimit: "Japan bans stimulant medicines and pseudoephedrine cold medicines, and meat products need an inspection certificate." },
+    { slug: "uk", name: "United Kingdom", agency: "HMRC & Border Force", declarationLimit: "Most meat and dairy can't be brought into Great Britain, and cash of £10,000 or more must be declared." },
+    { slug: "germany", name: "Germany", agency: "German Customs (Zoll)", declarationLimit: "Meat and dairy from outside the EU are banned, and cash of €10,000 or more must be declared." },
+    { slug: "france", name: "France", agency: "French Customs (Douane)", declarationLimit: "Meat and dairy from outside the EU are banned, and cash of €10,000 or more must be declared." },
+    { slug: "usa", name: "United States", agency: "CBP", declarationLimit: "Agricultural imports and cash amounts exceeding $10,000 must be declared." },
     { slug: "australia", name: "Australia", agency: "ABF", declarationLimit: "Strict biosecurity screening. Declare all food items, seeds, and wood." },
-    { slug: "singapore", name: "Singapore", agency: "CAAS", declarationLimit: "Chewing gum and select prescription drugs require import permits." }
+    { slug: "singapore", name: "Singapore", agency: "Singapore Customs & ICA", declarationLimit: "E-cigarettes and chewing gum are banned, and controlled medicines need HSA approval." }
   ];
 
   const paths = [];
@@ -80,6 +82,13 @@ if (!item) {
 }
 
 const whatIsThisItem = getWhatIsThisItem(item);
+/** Item × country facts that only apply to this pairing (see data/comboRules.ts). */
+const combo = getCountryContent(item, country.slug);
+const countryProfile = COUNTRIES[country.slug];
+const itemFlags = classifyItem(item.slug, item.category);
+/** Content date: the later of the item's last change and the country rules review. */
+const itemDates = getItemDates(item.slug);
+const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED].filter(Boolean).sort().pop();
 const screeningProcedure = getScreeningProcedure(item);
 const regulatoryDetails = getRegulatoryDetails(item);
 const internationalConsiderations = getInternationalConsiderations(item);
@@ -133,7 +142,11 @@ const checkedStatus = statusConfig[item.checkedBag.status] || statusConfig.UNKNO
 
 const carryOnVerdict = item.carryOn.status === 'ALLOWED' ? 'YES' : item.carryOn.status === 'NOT_ALLOWED' ? 'NO' : 'RESTRICTED';
 const seoTitle = `Can You Bring ${item.name} to ${country.name}? [${carryOnVerdict} Carry-On] (${currentYear} Customs Rules)`;
-const seoDescription = `Can you bring ${item.name.toLowerCase()} to ${country.name}? Learn ${country.name} (${country.agency}) customs rules, declaration requirements, carry-on status & checked baggage limits.`;
+const seoDescriptionFull = `Can you bring ${item.name.toLowerCase()} to ${country.name}? Learn ${country.name} (${country.agency}) customs rules, declaration requirements, carry-on status & checked baggage limits.`;
+/** Keeps every keyword phrase but drops filler words when the full sentence runs past ~160 characters. */
+const seoDescription = seoDescriptionFull.length <= 160
+  ? seoDescriptionFull
+  : `Can you bring ${item.name.toLowerCase()} to ${country.name}? ${country.name} (${country.agency}) customs rules, declaration, carry-on & checked baggage limits.`;
 
 const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
   ? `Yes — ${item.name} is allowed when traveling to ${country.name}. ${country.declarationLimit} ${item.carryOn.reason || ''}`
@@ -145,11 +158,11 @@ const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
 const faqs = [
   {
     q: `Can I bring ${item.name.toLowerCase()} to ${country.name}?`,
-    a: `Yes, you can carry it, subject to local customs regulations. At airport security checks in ${country.name} (${country.agency}), carry-on status is ${item.carryOn.status.replace("_", " ")} and checked baggage status is ${item.checkedBag.status.replace("_", " ")}.`
+    a: `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'Not on the plane.' : 'Yes, subject to local customs rules.'} Under TSA rules ${item.name.toLowerCase()} is ${item.carryOn.status === 'ALLOWED' ? 'allowed' : item.carryOn.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in carry-on bags and ${item.checkedBag.status === 'ALLOWED' ? 'allowed' : item.checkedBag.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in checked bags; on arrival, ${country.agency} applies ${country.name}'s customs rules.`
   },
   {
     q: `Do I need to declare ${item.name.toLowerCase()} at ${country.name} customs?`,
-    a: `For most consumer goods, routine declaration isn't required. However, ${country.declarationLimit}`
+    a: `For most personal items, routine declaration isn't required. However, ${country.declarationLimit}${combo?.notes[0] ? ` For ${item.name.toLowerCase()} specifically: ${combo.notes[0].body}` : ''}`
   },
   {
     q: `Is ${item.name.toLowerCase()} prohibited in checked bags when flying to ${country.name}?`,
@@ -162,12 +175,12 @@ const faqs = [
     a: `Customs agents will confiscate the item, and you could face significant delays, fines, or loss of duty-free entry privileges.`
   },
   {
-    q: `Can I travel with medical ${item.name.toLowerCase()} to ${country.name}?`,
-    a: `Yes, but ensure you carry a doctor's prescription or original packaging to clear security checks smoothly.`
+    q: itemFlags.has('medicine') ? `Can I travel with ${item.name.toLowerCase()} as medication to ${country.name}?` : `Can I bring medication along with ${item.name.toLowerCase()} to ${country.name}?`,
+    a: `${countryProfile?.medicine ?? 'Carry medicine in original packaging with your prescription.'} Keep it in your carry-on.`
   },
   {
-    q: `Does ${country.name} allow carrying lithium batteries like ${item.name.toLowerCase()}?`,
-    a: `Yes, but batteries must be under 100Wh (or 160Wh with airline approval) and carried in the cabin only.`
+    q: itemFlags.has('batteryDevice') || itemFlags.has('powerBank') || itemFlags.has('spareBattery') ? `Does ${country.name} allow carrying lithium batteries like ${item.name.toLowerCase()}?` : `What are ${country.name}'s lithium battery rules if I also pack electronics?`,
+    a: `Flights to ${country.name} follow international rules: spare lithium batteries and power banks under 100 Wh go in the cabin only, and 100–160 Wh needs airline approval.${countryProfile ? ` ${countryProfile.power}` : ''}`
   },
   {
     q: `How does ${country.name} airport security screen my ${item.name.toLowerCase()}?`,
@@ -175,8 +188,9 @@ const faqs = [
   },
   {
     q: `Are liquid rules for ${item.name.toLowerCase()} different in ${country.name}?`,
-    a: `No. Most airports globally enforce the standard 3-1-1 limit (under 100ml / 3.4 oz per container in carry-on bags).`
-  }
+    a: `Not much. ${countryProfile?.liquids ?? 'Most airports enforce a 100 ml (3.4 oz) limit per container in carry-on bags.'}`
+  },
+  ...(combo?.faqs ?? [])
 ];
 
 // Schema JSON-LD blocks
@@ -211,8 +225,8 @@ const articleSchema = {
   "description": seoDescription,
   "url": currentUrl,
   "inLanguage": "en",
-  "datePublished": item.metadata?.lastReviewed || "2026-11-14",
-  "dateModified": item.metadata?.lastReviewed || "2026-11-14",
+  "datePublished": getItemDates(item.slug)?.published || item.metadata?.lastReviewed,
+  "dateModified": comboModified,
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [".speakable-summary", "h1"]
@@ -239,7 +253,6 @@ const articleSchema = {
 ---
 
 <Layout title={seoTitle} description={seoDescription} canonicalURL={currentUrl}>
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(articleSchema)} />
 
@@ -262,12 +275,12 @@ const articleSchema = {
         <!-- Trust Confidence Badge -->
         <span class="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-link bg-link-bg-soft border border-link/25 px-2 py-0.5 rounded-xs select-none">
           <Globe class="w-3 h-3 text-link" />
-          {country.name} ({country.agency}) Verified • High Confidence
+          {country.name} ({country.agency}) rules checked
         </span>
 
         <span class="flex items-center gap-1.5 text-xs text-mute font-mono">
           <Calendar class="w-3.5 h-3.5" />
-          Reviewed {currentYear}
+          Reviewed {comboModified}
         </span>
       </div>
 
@@ -414,9 +427,9 @@ const articleSchema = {
               {carryOnStatus.label}
             </span>
           </div>
-          <h3 class="text-lg font-semibold text-ink mb-2">
+          <p class="text-lg font-semibold text-ink mb-2">
             {item.carryOn.status === 'ALLOWED' ? 'Allowed In Cabin' : item.carryOn.status === 'NOT_ALLOWED' ? 'Prohibited In Cabin' : 'Restricted In Cabin'}
-          </h3>
+          </p>
           <p class="text-xs text-body leading-relaxed mb-4">{item.carryOn.reason}</p>
         </div>
         <div class="pt-3 border-t border-hairline flex items-center justify-between text-xs font-mono">
@@ -434,9 +447,9 @@ const articleSchema = {
               {checkedStatus.label}
             </span>
           </div>
-          <h3 class="text-lg font-semibold text-ink mb-2">
+          <p class="text-lg font-semibold text-ink mb-2">
             {item.checkedBag.status === 'ALLOWED' ? 'Allowed In Hold' : item.checkedBag.status === 'NOT_ALLOWED' ? 'Prohibited In Hold' : 'Restricted In Hold'}
-          </h3>
+          </p>
           <p class="text-xs text-body leading-relaxed mb-4">{item.checkedBag.reason}</p>
         </div>
         <div class="pt-3 border-t border-hairline flex items-center justify-between text-xs font-mono">
@@ -446,6 +459,38 @@ const articleSchema = {
       </div>
 
     </div>
+
+    {combo && (
+      <section class="my-10" aria-labelledby="country-rules-heading">
+        <h2 id="country-rules-heading" class="text-xl font-semibold text-ink mb-3 tracking-tight">
+          Bringing {item.name.toLowerCase()} into {country.name}: what customs checks
+        </h2>
+        <p class="text-sm text-body leading-[1.7] text-pretty mb-5">{combo.intro}</p>
+        <table class="w-full text-xs mb-6 border border-hairline rounded-md overflow-hidden">
+          <caption class="sr-only">{item.name} and {country.name} customs at a glance</caption>
+          <tbody>
+            {combo.facts.map((fact) => (
+              <tr class="border-b border-hairline last:border-0">
+                <th scope="row" class="text-left font-semibold text-ink bg-canvas-soft px-3 py-2 w-40 align-top">{fact.label}</th>
+                <td class="text-body px-3 py-2">{fact.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="space-y-5">
+          {combo.notes.map((note) => (
+            <div>
+              <h3 class="text-base font-semibold text-ink mb-1">{note.title}</h3>
+              <p class="text-sm text-body leading-[1.7]">{note.body}</p>
+            </div>
+          ))}
+        </div>
+        <p class="text-xs text-mute mt-5">
+          Checked against official {country.name} customs guidance on {COMBO_RULES_REVIEWED}. Allowances change, so confirm with
+          <a href={countryProfile?.officialUrl} class="underline text-link-deep" rel="noopener" target="_blank">{countryProfile?.customsAgency}</a> before you travel.
+        </p>
+      </section>
+    )}
 
     <!-- 3. Zero-JS Geo-Contextual Destination Essentials (32px vertical clearance) -->
     <DestinationEssentials countrySlug={country.slug} />
@@ -535,7 +580,7 @@ const articleSchema = {
     </section>
 
     <!-- E-E-A-T Editorial Banner -->
-    <EEATBanner lastUpdated={itemSummary.lastReviewed} />
+    <EEATBanner lastUpdated={comboModified ?? itemSummary.lastReviewed} />
 
     <!-- Related Links Widget -->
     <RelatedLinksWidget groups={relatedWidgetGroups} />

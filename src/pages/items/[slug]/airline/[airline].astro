@@ -46,6 +46,8 @@ import {
   getRelatedCategories 
 } from "../../../../lib/relatedEngine";
 import { categorySlug } from "../../../../i18n/categories";
+import { getItemDates } from "../../../../lib/contentDates";
+import { AIRLINES, COMBO_RULES_REVIEWED, getAirlineContent, possessive } from "../../../../data/comboRules";
 
 export async function getStaticPaths() {
   const items = getAllItems();
@@ -75,13 +77,23 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { itemSummary, airline } = Astro.props;
+const { itemSummary, airline: airlineDef } = Astro.props;
+/** Verified allowance labels from data/comboRules override the old hard-coded limits. */
+const airlineProfile = AIRLINES[airlineDef.primarySlug || airlineDef.slug];
+const airline = airlineProfile
+  ? { ...airlineDef, cabinLimit: airlineProfile.cabinLimitLabel, checkedLimit: airlineProfile.checkedLimitLabel }
+  : airlineDef;
 const item = getItemBySlug(itemSummary.slug);
 if (!item) {
   return Astro.redirect("/404");
 }
 
 const whatIsThisItem = getWhatIsThisItem(item);
+/** Item × airline facts that only apply to this pairing (see data/comboRules.ts). */
+const combo = getAirlineContent(item, airline.primarySlug || airline.slug);
+/** Content date: the later of the item's last change and the airline rules review. */
+const itemDates = getItemDates(item.slug);
+const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED].filter(Boolean).sort().pop();
 const screeningProcedure = getScreeningProcedure(item);
 const regulatoryDetails = getRegulatoryDetails(item);
 const airlineDifferences = getAirlineDifferences(item);
@@ -145,7 +157,11 @@ const cfr = getCfrCitation(item.category);
 
 const carryOnVerdict = item.carryOn.status === 'ALLOWED' ? 'YES' : item.carryOn.status === 'NOT_ALLOWED' ? 'NO' : 'RESTRICTED';
 const seoTitle = `Can You Bring ${item.name} on ${airline.name}? [${carryOnVerdict} Carry-On] (${currentYear} Rules)`;
-const seoDescription = `Can you bring ${item.name.toLowerCase()} on ${airline.name}? Carry-on status: ${item.carryOn.status.replace("_", " ")}, Checked hold: ${item.checkedBag.status.replace("_", " ")}. Full ${airline.name} baggage rules, size limits & packing advice.`;
+const statusLabel = (s: string) => (s === "ALLOWED" ? "allowed" : s === "NOT_ALLOWED" ? "not allowed" : "restricted");
+const seoDescriptionFull = `Can you bring ${item.name.toLowerCase()} on ${airline.name}? Carry-on: ${statusLabel(item.carryOn.status)}, checked: ${statusLabel(item.checkedBag.status)}. ${airline.name} baggage rules, size limits & packing advice.`;
+const seoDescription = seoDescriptionFull.length > 160
+  ? seoDescriptionFull.replace(" & packing advice", "").replace(", size limits", " & size limits")
+  : seoDescriptionFull;
 
 const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
   ? `Yes — ${item.name} is allowed in carry-on bags on ${airline.name} flights. ${item.carryOn.reason || ''}`
@@ -157,7 +173,7 @@ const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
 const faqs = [
   {
     q: `Can I bring ${item.name.toLowerCase()} on ${airline.name} flights?`,
-    a: `Yes, carriage depends on baggage type. Under TSA and ${airline.name} guidelines, ${item.name.toLowerCase()} has carry-on status: ${item.carryOn.status.replace("_", " ")} and checked hold status: ${item.checkedBag.status.replace("_", " ")}.`
+    a: `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'No.' : item.carryOn.status === 'ALLOWED' && item.checkedBag.status === 'ALLOWED' ? 'Yes.' : 'Yes, but it depends on the bag.'} Under TSA and ${airline.name} guidelines, ${item.name.toLowerCase()} is ${statusLabel(item.carryOn.status)} in carry-on bags and ${statusLabel(item.checkedBag.status)} in checked bags.`
   },
   {
     q: `Can I pack ${item.name.toLowerCase()} in checked baggage on ${airline.name}?`,
@@ -194,7 +210,8 @@ const faqs = [
   {
     q: `How should I package ${item.name.toLowerCase()} for my ${airline.name} flight?`,
     a: `Keep ${item.name.toLowerCase()} in protective cases or leak-proof pouches near the top of your bag for quick screening.`
-  }
+  },
+  ...(combo?.faqs ?? [])
 ];
 
 // Schema JSON-LD blocks
@@ -229,8 +246,8 @@ const articleSchema = {
   "description": seoDescription,
   "url": canonicalUrl,
   "inLanguage": "en",
-  "datePublished": item.metadata?.lastReviewed || "2026-11-14",
-  "dateModified": item.metadata?.lastReviewed || "2026-11-14",
+  "datePublished": getItemDates(item.slug)?.published || item.metadata?.lastReviewed,
+  "dateModified": comboModified,
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [".speakable-summary", "h1"]
@@ -257,7 +274,6 @@ const articleSchema = {
 ---
 
 <Layout title={seoTitle} description={seoDescription} canonicalURL={canonicalUrl}>
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(articleSchema)} />
 
@@ -280,12 +296,12 @@ const articleSchema = {
         <!-- Trust Confidence Badge -->
         <span class="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-link bg-link-bg-soft border border-link/25 px-2 py-0.5 rounded-xs select-none">
           <Plane class="w-3 h-3 text-link" />
-          {airline.name} Verified • High Confidence
+          {airline.name} rules checked
         </span>
 
         <span class="flex items-center gap-1.5 text-xs text-mute font-mono">
           <Calendar class="w-3.5 h-3.5" />
-          Reviewed {currentYear}
+          Reviewed {comboModified}
         </span>
       </div>
 
@@ -432,9 +448,9 @@ const articleSchema = {
               {carryOnStatus.label}
             </span>
           </div>
-          <h3 class="text-lg font-semibold text-ink mb-2">
+          <p class="text-lg font-semibold text-ink mb-2">
             {item.carryOn.status === 'ALLOWED' ? 'Allowed In Cabin' : item.carryOn.status === 'NOT_ALLOWED' ? 'Prohibited In Cabin' : 'Restricted In Cabin'}
-          </h3>
+          </p>
           <p class="text-xs text-body leading-relaxed mb-4">{item.carryOn.reason}</p>
         </div>
         <div class="pt-3 border-t border-hairline flex items-center justify-between text-xs font-mono">
@@ -452,9 +468,9 @@ const articleSchema = {
               {checkedStatus.label}
             </span>
           </div>
-          <h3 class="text-lg font-semibold text-ink mb-2">
+          <p class="text-lg font-semibold text-ink mb-2">
             {item.checkedBag.status === 'ALLOWED' ? 'Allowed In Hold' : item.checkedBag.status === 'NOT_ALLOWED' ? 'Prohibited In Hold' : 'Restricted In Hold'}
-          </h3>
+          </p>
           <p class="text-xs text-body leading-relaxed mb-4">{item.checkedBag.reason}</p>
         </div>
         <div class="pt-3 border-t border-hairline flex items-center justify-between text-xs font-mono">
@@ -464,6 +480,38 @@ const articleSchema = {
       </div>
 
     </div>
+
+    {combo && (
+      <section class="my-10" aria-labelledby="airline-rules-heading">
+        <h2 id="airline-rules-heading" class="text-xl font-semibold text-ink mb-3 tracking-tight">
+          {airline.name} rules for {item.name.toLowerCase()}
+        </h2>
+        <p class="text-sm text-body leading-[1.7] text-pretty mb-5">{combo.intro}</p>
+        <table class="w-full text-xs mb-6 border border-hairline rounded-md overflow-hidden">
+          <caption class="sr-only">{item.name} on {airline.name} at a glance</caption>
+          <tbody>
+            {combo.facts.map((fact) => (
+              <tr class="border-b border-hairline last:border-0">
+                <th scope="row" class="text-left font-semibold text-ink bg-canvas-soft px-3 py-2 w-40 align-top">{fact.label}</th>
+                <td class="text-body px-3 py-2">{fact.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="space-y-5">
+          {combo.notes.map((note) => (
+            <div>
+              <h3 class="text-base font-semibold text-ink mb-1">{note.title}</h3>
+              <p class="text-sm text-body leading-[1.7]">{note.body}</p>
+            </div>
+          ))}
+        </div>
+        <p class="text-xs text-mute mt-5">
+          Checked against {possessive(airline.name)} published policies on {COMBO_RULES_REVIEWED}. Rules change, so confirm on the
+          <a href={airlineProfile?.officialUrl} class="underline text-link-deep" rel="noopener" target="_blank">official {airline.name} baggage page</a> before you fly.
+        </p>
+      </section>
+    )}
 
     <!-- 3. Zero-JS Destination Essentials card (32px vertical clearance) -->
     <DestinationEssentials />
@@ -550,7 +598,7 @@ const articleSchema = {
     </section>
 
     <!-- E-E-A-T Editorial Banner -->
-    <EEATBanner lastUpdated={itemSummary.lastReviewed} />
+    <EEATBanner lastUpdated={comboModified ?? itemSummary.lastReviewed} />
 
     <!-- Contextual Airline Travel Services -->
     <ChecklistAddon context="AIRLINE" slug={`${item.slug}-${airline.slug}`} />

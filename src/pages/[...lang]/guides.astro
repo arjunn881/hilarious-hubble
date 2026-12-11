@@ -9,6 +9,7 @@ import { langParams, resolveLang } from "../../i18n/config";
 import { useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
 import { getCategoryName } from "../../i18n/categories";
 import { getGuideMeta } from "../../i18n/guides";
+import { getArticleDates } from "../../lib/contentDates";
 import { indexArticleOverlay, pickArticle } from "../../i18n/prose/articles";
 
 export function getStaticPaths() {
@@ -35,7 +36,7 @@ const sortedPosts = Object.entries(posts)
     const meta = getGuideMeta(slug, fm.title, fm.description, lang);
     return {
       slug,
-      frontmatter: { ...fm, title: meta.title, description: meta.description },
+      frontmatter: { ...fm, lastUpdated: getArticleDates(slug)?.modified ?? fm.lastUpdated, title: meta.title, description: meta.description },
     };
   })
   .sort((a, b) => b.frontmatter.lastUpdated.localeCompare(a.frontmatter.lastUpdated));

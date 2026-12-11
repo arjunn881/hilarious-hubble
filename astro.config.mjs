@@ -14,11 +14,14 @@ import {
   matchRedirect,
   parseRedirects,
 } from './src/lib/redirects.mjs';
+import { createLastmodResolver } from './src/lib/sitemapDates.mjs';
 
 const SITE = SITE_ORIGIN;
 const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(PROJECT_ROOT, 'dist');
 const REDIRECTS_RULES = parseRedirects(path.join(PROJECT_ROOT, 'public', '_redirects'));
+/** Real content dates (git) per URL; see src/lib/sitemapDates.mjs. */
+const lastmodFor = createLastmodResolver(PROJECT_ROOT);
 
 // ── Pages excluded from all sitemaps ──────────────────────────────────────────
 // Tested against the *locale-stripped* path, so one entry covers all 8 locales.
@@ -196,7 +199,8 @@ export default defineConfig({
           links,
           priority: getPriority(item.url),
           changefreq: getChangefreq(item.url),
-          lastmod: item.lastmod || new Date().toISOString(),
+          // Real content date, never the build date. Omitted when unknown.
+          lastmod: lastmodFor(normalizePath(item.url)) || undefined,
         };
       },
     }),

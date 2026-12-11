@@ -36,7 +36,7 @@ interface Props {
 const {
   title: titleProp,
   description: descriptionProp,
-  image = "/og-image.png",
+  image = "/og-image.jpg",
   imageAlt: imageAltProp,
   canonicalURL,
   prevURL,
@@ -92,6 +92,8 @@ const alternateLinks = noIndex ? [] : getAlternateLinks(Astro.url.pathname);
 const ogLocaleAlternates = getOgLocaleAlternates(lang);
 /** Locale home, used as the `url` for the site-wide JSON-LD entities. */
 const localeHomeUrl = getCanonicalUrl("/", lang);
+/** True on `/` and `/{lang}/`, the only pages that host the checker tool itself. */
+const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
 ---
 
 <!doctype html>
@@ -351,12 +353,25 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
       data-no-defer="1"
       data-cmp-ab="2"
     >
+      // Deferred until after the page has loaded so the affiliate script
+      // never competes with first paint (LCP) on slow phones.
       (function () {
-        var script = document.createElement("script");
-        script.async = 1;
-        script.setAttribute("data-cmp-ab", "2");
-        script.src = "https://emrldtp.cc/NTc0NjE2.js?t=574616";
-        document.head.appendChild(script);
+        if (window.__bopTpLoaded) return;
+        function loadTp() {
+          if (window.__bopTpLoaded) return;
+          window.__bopTpLoaded = true;
+          var script = document.createElement("script");
+          script.async = 1;
+          script.setAttribute("data-cmp-ab", "2");
+          script.src = "https://emrldtp.cc/NTc0NjE2.js?t=574616";
+          document.head.appendChild(script);
+        }
+        function schedule() {
+          if ("requestIdleCallback" in window) window.requestIdleCallback(loadTp, { timeout: 3000 });
+          else window.setTimeout(loadTp, 1);
+        }
+        if (document.readyState === "complete") schedule();
+        else window.addEventListener("load", schedule, { once: true });
       })();
     </script>
     <meta
@@ -460,7 +475,7 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
           : typeof noIndex === "string"
             ? noIndex
             : noIndex
-              ? "noindex, nofollow"
+              ? "noindex, follow"
               : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
       }
     />
@@ -527,10 +542,24 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Non-render-blocking font load: system fonts paint first, Inter swaps in. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <!-- Google Search Console verification placeholder -->
     <meta
       name="google-site-verification"
@@ -586,8 +615,8 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
         ],
       })}
     />
-    <!-- SoftwareApplication schema: signals to Google this is an interactive tool -->
-    <script
+    <!-- SoftwareApplication schema: only on the home page, where the checker tool lives -->
+    {isHomePage && <script
       type="application/ld+json"
       is:inline
       set:html={JSON.stringify({
@@ -619,7 +648,7 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
         ],
         screenshot: {
           "@type": "ImageObject",
-          url: "https://bringonplane.com/og-image.png",
+          url: "https://bringonplane.com/og-image.jpg",
           caption: t("site.imageAlt"),
         },
         provider: {
@@ -628,7 +657,7 @@ const localeHomeUrl = getCanonicalUrl("/", lang);
           url: "https://bringonplane.com",
         },
       })}
-    />
+    />}
     <!-- SiteLinksSearchBox: one canonical English-root entry only.
          Do NOT use localeHomeUrl here — emitting one per locale causes Google
          to crawl /<lang>/?q={search_term_string} as indexable pages. -->

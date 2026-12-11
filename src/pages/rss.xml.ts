@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { getArticleDates } from '../lib/contentDates';
 
 export const prerender = true;
 
@@ -13,7 +14,7 @@ export const GET: APIRoute = async () => {
     const slug = filename.replace('.md', '');
     return {
       slug,
-      frontmatter: module.frontmatter || {},
+      frontmatter: { ...(module.frontmatter || {}), lastUpdated: getArticleDates(slug)?.modified ?? module.frontmatter?.lastUpdated },
     };
   })
   .sort((a, b) => (b.frontmatter.lastUpdated || '').localeCompare(a.frontmatter.lastUpdated || ''));
@@ -36,14 +37,14 @@ export const GET: APIRoute = async () => {
     const url = `${SITE}/guide/${article.slug}/`;
     const category = escapeXml(fm.category || 'Travel Security');
     const pubDate = fm.lastUpdated ? new Date(fm.lastUpdated).toUTCString() : now;
-    const imagePath = fm.image || '/og-image.png';
+    const imagePath = fm.image || '/og-image.jpg';
     const imageUrl = new URL(imagePath, SITE).href;
     const isWebp = imagePath.endsWith('.webp');
     const isPng = imagePath.endsWith('.png');
     const mimeType = isWebp ? 'image/webp' : isPng ? 'image/png' : 'image/jpeg';
     const imgWidth = isWebp ? 640 : 1200;
     const imgHeight = isWebp ? 357 : 630;
-    const imgLength = isWebp ? 35000 : 750000;
+    const imgLength = isWebp ? 35000 : 162113;
 
     return `    <item>
       <title>${title}</title>
@@ -72,7 +73,7 @@ export const GET: APIRoute = async () => {
     <language>en-us</language>
     <lastBuildDate>${now}</lastBuildDate>
     <image>
-      <url>${SITE}/og-image.png</url>
+      <url>${SITE}/og-image.jpg</url>
       <title>BringOnPlane</title>
       <link>${SITE}/</link>
       <width>144</width>

@@ -16,6 +16,9 @@ import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "
 import { categorySlug, getCategoryName, resolveCategoryTarget } from "../../../i18n/categories";
 import { getGuideMeta } from "../../../i18n/guides";
 import { indexArticleOverlay, pickArticle } from "../../../i18n/prose/articles";
+import { getArticleDates } from "../../../lib/contentDates";
+import { GUIDE_TO_ITEM } from "../../../data/guideItems";
+import { getItemBySlug } from "../../../lib/items";
 
 export async function getStaticPaths() {
   const posts = import.meta.glob("../../../data/articles/*.md", { eager: true });
@@ -46,7 +49,14 @@ const translatePath = useTranslatedPath(lang);
 
 const { post, slug } = Astro.props;
 const Content = post.default;
-const { title, description, seoTitle, seoDescription, category = "Travel Security", lastUpdated, isMedical = false, isLegal = false, affiliateLinks } = post.frontmatter;
+const { title, description, seoTitle, seoDescription, category = "Travel Security", lastUpdated: frontmatterUpdated, isMedical = false, isLegal = false, affiliateLinks } = post.frontmatter;
+/** Real first-published / last-changed dates from git; frontmatter is the fallback. */
+const articleDates = getArticleDates(slug);
+const lastUpdated: string = articleDates?.modified ?? frontmatterUpdated;
+const datePublished: string = articleDates?.published ?? frontmatterUpdated;
+/** The item page that gives the quick verdict for this guide's question (English only). */
+const verdictItem = GUIDE_TO_ITEM[slug] ? getItemBySlug(GUIDE_TO_ITEM[slug]) : undefined;
+const statusText = (st?: string) => (st === "ALLOWED" ? "allowed" : st === "NOT_ALLOWED" ? "not allowed" : "restricted");
 const localizedMeta = getGuideMeta(slug, title, description, lang, seoTitle, seoDescription);
 const guideTitle = localizedMeta.title;
 const guideDescription = localizedMeta.seoDescription ?? localizedMeta.description;
@@ -119,7 +129,7 @@ const localizedKeywords = t('guide.keywords', {
 <Layout
   title={localizedTitle}
   description={guideDescription}
-  image={post.frontmatter.image || "/og-image.png"}
+  image={post.frontmatter.image || "/og-image.jpg"}
   imageAlt={guideImageAlt}
   type="article"
   keywords={localizedKeywords}
@@ -132,7 +142,7 @@ const localizedKeywords = t('guide.keywords', {
     "headline": guideTitle,
     "description": guideDescription,
     ...(post.frontmatter.image ? { "image": [new URL(post.frontmatter.image, "https://bringonplane.com/").href] } : {}),
-    "datePublished": lastUpdated,
+    "datePublished": datePublished,
     "dateModified": lastUpdated,
     "url": pageUrl,
     "inLanguage": localeMeta[lang].hreflang,
@@ -280,6 +290,13 @@ const localizedKeywords = t('guide.keywords', {
     <DestinationEssentials lang={lang} />
 
     <!-- Compiled HTML content from Markdown -->
+    {lang === "en" && verdictItem && (
+      <aside class="mb-8 p-4 rounded-md bg-canvas-soft border-l-4 border-link text-sm text-body leading-[1.7]" aria-label="Quick verdict">
+        <strong class="text-ink">Quick verdict:</strong> {verdictItem.name} {/s$/i.test(verdictItem.name.replace(/\s*\(.*\)$/, "")) ? "are" : "is"} {statusText(verdictItem.carryOn.status)} in carry-on bags and {statusText(verdictItem.checkedBag.status)} in checked bags under TSA rules.
+        This guide explains the why and the edge cases; for the status table, limits and airline- and country-specific rules, see
+        <a href={`/items/${verdictItem.slug}/`} class="underline text-link-deep">{verdictItem.name.toLowerCase()} TSA rules at a glance</a>.
+      </aside>
+    )}
     <article class="article-content max-w-none">
       <Content />
     </article>
