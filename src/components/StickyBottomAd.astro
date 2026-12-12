@@ -18,7 +18,8 @@
  *     `document.body.style.paddingBottom = '0px'`.
  *   • Localhost Dev Placeholder: Displays a `1px dashed #cbd5e1` preview outline
  *     inside the 320x50 slot when `import.meta.env.DEV` is true.
- *   • Uses `<script is:inline>` so Astro never hoists or bundles it into `<head>`.
+ *   • Uses `transition:persist` on the `<aside>` wrapper and `<script is:inline>`
+ *     so Astro preserves the bar seamlessly across View Transitions without hoisting.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -27,6 +28,7 @@ const isDev = import.meta.env.DEV;
 
 <aside
   id="bop-sticky-bottom-ad"
+  transition:persist="bop-sticky-bottom-ad"
   class="no-print"
   aria-label="Advertisement"
   data-bop-dev={isDev ? "true" : "false"}
