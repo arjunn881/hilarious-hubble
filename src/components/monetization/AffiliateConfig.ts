@@ -279,8 +279,8 @@ export const AIRLINE_LUGGAGE_MAP: Record<string, LuggageBrand> = {
   // Samsonite for size-strict European carriers
   "ryanair": {
     name: "Samsonite",
-    amazonSearch: "samsonite ryanair cabin bag 40x20x25 underseat",
-    pitch: "Guaranteed to fit Ryanair's 40×20×25 cm under-seat personal item slot.",
+    amazonSearch: "samsonite ryanair cabin bag 40x30x20 underseat",
+    pitch: "Guaranteed to fit Ryanair's 40×30×20 cm under-seat personal item slot.",
   },
   "lufthansa": {
     name: "Samsonite",

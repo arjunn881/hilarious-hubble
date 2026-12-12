@@ -1,0 +1,104 @@
+{
+  "id": "guitar",
+  "slug": "guitar",
+  "name": "Guitar",
+  "category": "Household",
+  "subcategory": "Musical Instruments",
+  "aliases": [
+    "acoustic guitar",
+    "electric guitar",
+    "ukulele",
+    "bass guitar",
+    "can you bring a guitar on a plane",
+    "guitar carry on",
+    "guitar as personal item",
+    "musical instruments on plane"
+  ],
+  "keywords": [
+    "guitar",
+    "ukulele",
+    "musical instrument",
+    "guitar case",
+    "can you bring a guitar on a plane"
+  ],
+  "description": "Can you bring a guitar on a plane as carry-on? US law on instruments and how to check one safely.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Guitars and other small instruments are allowed in carry-on. US airlines must let you bring an instrument on board if it fits in the overhead bin or under the seat and there is space when you board. For large instruments, you can buy an extra seat.",
+    "conditions": [
+      "Must fit the overhead bin and space must be available."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Guitars can be checked, ideally in a hard-shell flight case. Loosen the strings to reduce neck stress.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/guitar",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring guitar on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/guitar",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "EU and other airlines set their own instrument policies; check before flying."
+  },
+  "travelTips": [
+    "Board early (pay for priority boarding if needed) to find overhead space.",
+    "Use a gig bag with a shoulder strap; it's easier to stow than a hard case.",
+    "Spare strings and tuners are fine in carry-on."
+  ],
+  "relatedItems": [
+    "violin",
+    "backpack",
+    "headphones"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring guitar in a carry-on bag?",
+      "answer": "Yes. Guitars and other small instruments are allowed in carry-on. US airlines must let you bring an instrument on board if it fits in the overhead bin or under the seat and there is space when you board. For large instruments, you can buy an extra seat."
+    },
+    {
+      "question": "Can you pack guitar in checked baggage?",
+      "answer": "Yes. Guitars can be checked, ideally in a hard-shell flight case. Loosen the strings to reduce neck stress."
+    },
+    {
+      "question": "Can I bring a guitar as carry-on?",
+      "answer": "Yes. US law requires airlines to allow it if it fits in the overhead bin and space is available."
+    },
+    {
+      "question": "Should I loosen guitar strings when flying?",
+      "answer": "In checked bags, yes: slacken them slightly to reduce stress on the neck."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/guitar"
+    }
+  ],
+  "restrictionType": "Musical Instrument",
+  "customNote": ""
+}

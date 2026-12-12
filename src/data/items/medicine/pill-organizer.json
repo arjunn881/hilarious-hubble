@@ -1,0 +1,107 @@
+{
+  "id": "pill-organizer",
+  "slug": "pill-organizer",
+  "name": "Pill Organizer",
+  "category": "Medicine",
+  "subcategory": "Medication",
+  "aliases": [
+    "pill box",
+    "weekly pill organizer",
+    "pill case",
+    "unlabeled pills",
+    "can i bring a pill organizer on a plane",
+    "do pills need to be in original bottle tsa",
+    "vitamins in pill organizer"
+  ],
+  "keywords": [
+    "pill organizer",
+    "pill box",
+    "pills",
+    "medication",
+    "can i bring a pill organizer on a plane",
+    "do pills need to be in original bottle tsa"
+  ],
+  "description": "Can you fly with medication in a pill organizer? TSA, state and international rules on unlabeled pills.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "TSA allows pills in a pill organizer and does not require medication to be in its original labelled bottle. Solid pills have no quantity limit. Officers may ask about them, so pack the organizer where it is easy to reach.",
+    "conditions": [],
+    "exceptions": [
+      "Some US states have their own laws on labelled prescription containers.",
+      "Controlled medicines should stay in labelled packaging."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Pill organizers are allowed in checked bags, but keep at least a few days of medication in your carry-on in case your bag is delayed.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/special-procedures",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring pill organizer on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/special-procedures",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Countries such as Japan, the UAE and Singapore restrict certain medicines and may require permits or labelled packaging. Check before you fly."
+  },
+  "travelTips": [
+    "Bring the original box or a photo of the prescription label for customs abroad.",
+    "Keep controlled medicines (opioids, ADHD medication, sleeping pills) in their labelled bottles.",
+    "Count enough doses for delays, plus a couple of spare days."
+  ],
+  "relatedItems": [
+    "prescription-pills",
+    "prescription-medicine",
+    "vitamins",
+    "melatonin",
+    "ibuprofen"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring pill organizer in a carry-on bag?",
+      "answer": "Yes. TSA allows pills in a pill organizer and does not require medication to be in its original labelled bottle. Solid pills have no quantity limit. Officers may ask about them, so pack the organizer where it is easy to reach."
+    },
+    {
+      "question": "Can you pack pill organizer in checked baggage?",
+      "answer": "Yes. Pill organizers are allowed in checked bags, but keep at least a few days of medication in your carry-on in case your bag is delayed."
+    },
+    {
+      "question": "Do pills have to be in the original bottle to fly?",
+      "answer": "Not for TSA. You can carry pills in an organizer. Some states and many countries expect prescription medicines to be labelled, so original packaging is safer on international trips."
+    },
+    {
+      "question": "Can I bring vitamins in a pill organizer?",
+      "answer": "Yes. Vitamins and supplements in pill or capsule form can go in a pill organizer in carry-on or checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/special-procedures"
+    }
+  ],
+  "restrictionType": "Medical",
+  "customNote": ""
+}

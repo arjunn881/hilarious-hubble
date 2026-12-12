@@ -1,0 +1,110 @@
+{
+  "id": "vegetables",
+  "slug": "vegetables",
+  "name": "Fresh Vegetables",
+  "category": "Food",
+  "subcategory": "Fresh Food",
+  "aliases": [
+    "fresh produce",
+    "carrots",
+    "salad",
+    "veggies",
+    "can you bring vegetables on a plane",
+    "can i bring vegetables from hawaii",
+    "produce through customs"
+  ],
+  "keywords": [
+    "vegetables",
+    "produce",
+    "fresh food",
+    "can you bring vegetables on a plane",
+    "can i bring vegetables from hawaii"
+  ],
+  "description": "TSA, agriculture and customs rules for flying with fresh vegetables.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Fresh vegetables are allowed in carry-on on domestic flights. Wet foods such as dips or dressings must follow the 3.4 oz liquids rule.",
+    "conditions": [],
+    "exceptions": [
+      "Most fresh produce can't be taken from Hawaii, Puerto Rico or the US Virgin Islands to the US mainland."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags on domestic flights, with the same agricultural restrictions.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring fresh vegetables on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Australia, New Zealand, the US, Canada and the EU strictly control fresh produce imports."
+  },
+  "travelTips": [
+    "Pack cut vegetables in a sealed container for a healthy flight snack.",
+    "Eat or throw away fresh produce before landing abroad.",
+    "Always declare fruit and vegetables at customs."
+  ],
+  "relatedItems": [
+    "fresh-fruits",
+    "fruit",
+    "apples",
+    "sandwich"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring fresh vegetables in a carry-on bag?",
+      "answer": "Yes. Fresh vegetables are allowed in carry-on on domestic flights. Wet foods such as dips or dressings must follow the 3.4 oz liquids rule."
+    },
+    {
+      "question": "Can you pack fresh vegetables in checked baggage?",
+      "answer": "Yes. Allowed in checked bags on domestic flights, with the same agricultural restrictions."
+    },
+    {
+      "question": "Can I bring vegetables on an international flight?",
+      "answer": "You can take them on board, but most countries ban or restrict bringing fresh vegetables in. Eat them on the plane or throw them away before customs."
+    },
+    {
+      "question": "Can I take vegetables from Hawaii to the mainland?",
+      "answer": "Most fresh fruits and vegetables can't leave Hawaii unless inspected and certified by USDA."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables"
+    }
+  ],
+  "restrictionType": "Solid Food",
+  "customNote": ""
+}

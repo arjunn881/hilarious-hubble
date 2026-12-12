@@ -1,0 +1,109 @@
+{
+  "id": "nail-polish-remover",
+  "slug": "nail-polish-remover",
+  "name": "Nail Polish Remover",
+  "category": "Personal Care",
+  "subcategory": "Nail Care",
+  "aliases": [
+    "acetone",
+    "acetone nail polish remover",
+    "nail polish remover pads",
+    "can you bring nail polish remover on a plane",
+    "acetone on plane"
+  ],
+  "keywords": [
+    "nail polish remover",
+    "acetone",
+    "remover pads",
+    "can you bring nail polish remover on a plane"
+  ],
+  "description": "Rules for acetone and non-acetone nail polish remover in carry-on and checked bags.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Nail polish remover is allowed in carry-on in containers of 3.4 oz (100 ml) or less, inside your liquids bag. Acetone is flammable, but it is allowed as a toiletry in small amounts.",
+    "conditions": [
+      "Containers 3.4 oz (100 ml) or less, in the quart-size bag."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags as a toiletry: each container up to 16.9 oz (500 ml), with all toiletries and medicinal aerosols totalling no more than 68 oz (2 L) per person.",
+    "conditions": [],
+    "exceptions": [
+      "Pure acetone sold for industrial use is not a toiletry."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring nail polish remover on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "The 100 ml cabin limit and FAA toiletry quantities match IATA rules worldwide."
+  },
+  "travelTips": [
+    "Pre-soaked remover pads or wipes avoid the liquids rule entirely.",
+    "Seal the bottle in a zip bag; acetone damages fabrics and plastics.",
+    "Travel-size bottles are sold at most pharmacies."
+  ],
+  "relatedItems": [
+    "nail-polish",
+    "nail-clippers",
+    "wet-wipes",
+    "makeup"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring nail polish remover in a carry-on bag?",
+      "answer": "Yes, with restrictions. Nail polish remover is allowed in carry-on in containers of 3.4 oz (100 ml) or less, inside your liquids bag. Acetone is flammable, but it is allowed as a toiletry in small amounts."
+    },
+    {
+      "question": "Can you pack nail polish remover in checked baggage?",
+      "answer": "Yes. Allowed in checked bags as a toiletry: each container up to 16.9 oz (500 ml), with all toiletries and medicinal aerosols totalling no more than 68 oz (2 L) per person."
+    },
+    {
+      "question": "Is acetone allowed on a plane?",
+      "answer": "Small amounts sold as nail polish remover are allowed: up to 3.4 oz in carry-on, and up to 500 ml per container in checked bags."
+    },
+    {
+      "question": "Are nail polish remover pads allowed in carry-on?",
+      "answer": "Yes. Pre-soaked pads are not counted as liquids by TSA."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+    }
+  ],
+  "restrictionType": "Liquids Rule (3-1-1)",
+  "customNote": ""
+}

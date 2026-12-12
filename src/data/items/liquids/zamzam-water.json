@@ -1,0 +1,104 @@
+{
+  "id": "zamzam-water",
+  "slug": "zamzam-water",
+  "name": "Zamzam Water",
+  "category": "Liquids",
+  "subcategory": "Water",
+  "aliases": [
+    "zam zam water",
+    "zamzam water flight",
+    "can i bring zamzam water on plane",
+    "zamzam water saudia",
+    "zamzam 5 liter airline",
+    "umrah zamzam water"
+  ],
+  "keywords": [
+    "zamzam",
+    "zam zam",
+    "holy water",
+    "umrah",
+    "hajj",
+    "can i bring zamzam water on plane"
+  ],
+  "description": "Rules for bringing Zamzam water home from Hajj or Umrah on Saudia and other airlines.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Zamzam water can't be carried through security in containers over 100 ml, the same as any liquid. Small bottles of 100 ml or less in your liquids bag are fine.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "Most airlines flying from Saudi Arabia accept one official, sealed 5-litre Zamzam container per adult passenger, handed in at check-in as a separate item. Containers packed inside suitcases are usually refused. Policies differ by airline and season.",
+    "conditions": [
+      "Buy the official sealed container from authorised outlets.",
+      "Do not pack Zamzam inside your suitcase."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring Zamzam water on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Saudi airports enforce the sealed-container rule."
+  },
+  "travelTips": [
+    "Confirm your airline's Zamzam policy before departing; some charge or suspend acceptance in peak season.",
+    "Jeddah and Madinah airports have dedicated Zamzam counters.",
+    "Keep the original seal intact or the container may be refused."
+  ],
+  "relatedItems": [
+    "water-bottle",
+    "glass-bottle",
+    "passport"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring Zamzam water in a carry-on bag?",
+      "answer": "No. Zamzam water can't be carried through security in containers over 100 ml, the same as any liquid. Small bottles of 100 ml or less in your liquids bag are fine."
+    },
+    {
+      "question": "Can you pack Zamzam water in checked baggage?",
+      "answer": "Yes, with restrictions. Most airlines flying from Saudi Arabia accept one official, sealed 5-litre Zamzam container per adult passenger, handed in at check-in as a separate item. Containers packed inside suitcases are usually refused. Policies differ by airline and season."
+    },
+    {
+      "question": "Can I bring Zamzam water in my suitcase?",
+      "answer": "Usually not. Airlines generally accept only the official sealed 5-litre container checked separately, not bottles packed inside luggage."
+    },
+    {
+      "question": "How much Zamzam water can I bring on a flight?",
+      "answer": "Typically one 5-litre container per adult passenger, depending on the airline."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+    }
+  ],
+  "restrictionType": "Liquid",
+  "customNote": ""
+}

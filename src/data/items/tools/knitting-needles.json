@@ -1,0 +1,103 @@
+{
+  "id": "knitting-needles",
+  "slug": "knitting-needles",
+  "name": "Knitting Needles & Crochet Hooks",
+  "category": "Tools",
+  "subcategory": "Crafts",
+  "aliases": [
+    "crochet hooks",
+    "knitting",
+    "circular needles",
+    "yarn",
+    "can you bring knitting needles on a plane",
+    "crochet hook carry on",
+    "knitting on plane"
+  ],
+  "keywords": [
+    "knitting needles",
+    "crochet hooks",
+    "knitting",
+    "yarn",
+    "can you bring knitting needles on a plane"
+  ],
+  "description": "Can you knit on a plane? TSA rules for knitting needles, crochet hooks and thread cutters.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Knitting needles and crochet hooks are allowed in carry-on. Circular thread cutters and other tools with hidden blades must be checked. Scissors with blades under 4 in (10 cm) are allowed.",
+    "conditions": [],
+    "exceptions": [
+      "Circular thread cutters with blades: checked only."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring knitting needles & crochet hooks on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "A few airports outside the US limit metal knitting needles."
+  },
+  "travelTips": [
+    "Bamboo or plastic circular needles are less likely to be questioned.",
+    "Bring a spare lifeline in case your needles are confiscated abroad.",
+    "Some non-US airports still refuse metal needles."
+  ],
+  "relatedItems": [
+    "sewing-kit",
+    "scissors",
+    "nail-clippers"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring knitting needles & crochet hooks in a carry-on bag?",
+      "answer": "Yes. Knitting needles and crochet hooks are allowed in carry-on. Circular thread cutters and other tools with hidden blades must be checked. Scissors with blades under 4 in (10 cm) are allowed."
+    },
+    {
+      "question": "Can you pack knitting needles & crochet hooks in checked baggage?",
+      "answer": "Yes. Allowed in checked bags."
+    },
+    {
+      "question": "Can I knit on a plane?",
+      "answer": "Yes. TSA allows knitting needles and crochet hooks in carry-on, and most airlines are fine with knitting in flight."
+    },
+    {
+      "question": "Are crochet hooks allowed in carry-on?",
+      "answer": "Yes. Crochet hooks are allowed."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Sharp Object",
+  "customNote": ""
+}

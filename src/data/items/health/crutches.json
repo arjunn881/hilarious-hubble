@@ -1,0 +1,106 @@
+{
+  "id": "crutches",
+  "slug": "crutches",
+  "name": "Crutches, Canes & Walkers",
+  "category": "Health",
+  "subcategory": "Mobility Aids",
+  "aliases": [
+    "cane",
+    "walking cane",
+    "walker",
+    "rollator",
+    "walking stick",
+    "knee scooter",
+    "can you bring crutches on a plane",
+    "can i bring a cane on a plane"
+  ],
+  "keywords": [
+    "crutches",
+    "cane",
+    "walker",
+    "mobility aid",
+    "walking stick",
+    "can you bring crutches on a plane",
+    "can i bring a cane on a plane"
+  ],
+  "description": "TSA and airline rules for crutches, canes, walkers and rollators, which fly free as mobility aids.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Crutches, canes and walkers are allowed through security and on board as mobility aids. They are screened by X-ray or inspected by hand, and they don't count toward your carry-on allowance. Collapsible canes can stay with you at your seat.",
+    "conditions": [
+      "If you can't walk without the aid, ask for a pat-down instead of walking through the scanner without it."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "You can check them free of charge, but most travellers keep them for walking to the gate. Walkers and rollators are usually gate-checked.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/special-procedures",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring crutches, canes & walkers on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/special-procedures",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Mobility aids are carried free by nearly all airlines worldwide."
+  },
+  "travelTips": [
+    "Ask for wheelchair assistance when booking if long walks between gates are hard.",
+    "Crutches are stored in the overhead bin or cabin closet during the flight.",
+    "Hiking poles are different: TSA treats them as sporting goods."
+  ],
+  "relatedItems": [
+    "wheelchair",
+    "hiking-poles",
+    "first-aid-kit"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring crutches, canes & walkers in a carry-on bag?",
+      "answer": "Yes. Crutches, canes and walkers are allowed through security and on board as mobility aids. They are screened by X-ray or inspected by hand, and they don't count toward your carry-on allowance. Collapsible canes can stay with you at your seat."
+    },
+    {
+      "question": "Can you pack crutches, canes & walkers in checked baggage?",
+      "answer": "Yes. You can check them free of charge, but most travellers keep them for walking to the gate. Walkers and rollators are usually gate-checked."
+    },
+    {
+      "question": "Do crutches count as carry-on?",
+      "answer": "No. Crutches, canes and walkers are assistive devices, so airlines carry them in addition to your bag allowance."
+    },
+    {
+      "question": "Can I bring a knee scooter on a plane?",
+      "answer": "Yes. A knee scooter is a mobility aid; it is usually used to the gate and then gate-checked for free."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/special-procedures"
+    }
+  ],
+  "restrictionType": "Medical Exemption",
+  "customNote": ""
+}

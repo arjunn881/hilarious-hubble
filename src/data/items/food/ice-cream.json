@@ -1,0 +1,113 @@
+{
+  "id": "ice-cream",
+  "slug": "ice-cream",
+  "name": "Ice Cream & Frozen Food",
+  "category": "Food",
+  "subcategory": "Frozen",
+  "aliases": [
+    "frozen food",
+    "frozen meals",
+    "frozen breast milk",
+    "can you bring ice cream on a plane",
+    "frozen food tsa",
+    "can i bring frozen food through airport security"
+  ],
+  "keywords": [
+    "ice cream",
+    "frozen food",
+    "frozen",
+    "can you bring ice cream on a plane",
+    "can i bring frozen food through airport security"
+  ],
+  "description": "TSA rules for ice cream and frozen food, plus how to keep it cold with ice packs or dry ice.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Frozen food is allowed in carry-on, and so are ice packs and ice if they're frozen solid when screened. If ice has partly melted and there's liquid in the bottom, it must meet the 3.4 oz liquids rule. Ice cream counts as a liquid, so tubs over 3.4 oz are not allowed in carry-on.",
+    "conditions": [
+      "Ice and ice packs must be frozen solid at screening."
+    ],
+    "exceptions": [
+      "Ice cream over 3.4 oz (100 ml): not allowed in carry-on."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Frozen food and ice cream are allowed in checked bags. You can pack them with up to 5.5 lb (2.5 kg) of dry ice in a vented container, with the airline's approval.",
+    "conditions": [
+      "Label boxes containing dry ice with the net weight."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/frozen-food",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring ice cream & frozen food on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/frozen-food",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Frozen meat, dairy and seafood are often restricted by customs. Declare them."
+  },
+  "travelTips": [
+    "Pack frozen food in an insulated bag the night before.",
+    "Dry ice is the best way to keep ice cream frozen on long trips.",
+    "Buy ice at the airport after security if you need to cool food on board."
+  ],
+  "relatedItems": [
+    "ice-pack",
+    "ice",
+    "dry-ice",
+    "canned-food"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring ice cream & frozen food in a carry-on bag?",
+      "answer": "Yes, with restrictions. Frozen food is allowed in carry-on, and so are ice packs and ice if they're frozen solid when screened. If ice has partly melted and there's liquid in the bottom, it must meet the 3.4 oz liquids rule. Ice cream counts as a liquid, so tubs over 3.4 oz are not allowed in carry-on."
+    },
+    {
+      "question": "Can you pack ice cream & frozen food in checked baggage?",
+      "answer": "Yes. Frozen food and ice cream are allowed in checked bags. You can pack them with up to 5.5 lb (2.5 kg) of dry ice in a vented container, with the airline's approval."
+    },
+    {
+      "question": "Can I bring ice cream through TSA?",
+      "answer": "Only up to 3.4 oz (100 ml) in carry-on, because ice cream counts as a liquid. Larger tubs can go in checked bags."
+    },
+    {
+      "question": "Can I bring frozen food in my carry-on?",
+      "answer": "Yes. Frozen food is allowed. Ice or ice packs must be frozen solid when they're screened."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/frozen-food"
+    }
+  ],
+  "restrictionType": "Solid/Liquid",
+  "customNote": ""
+}

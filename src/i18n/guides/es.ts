@@ -225,4 +225,16 @@ export const es: GuideMetaMap = {
     title: 'Por qué la TSA considera líquido la crema de cacahuete: norma 49 CFR § 1540.111',
     description: '¿Por qué requisa la TSA la mantequilla de cacahuete en cabina? Conoce la norma federal sobre geles y pastas, la excepción del sándwich y alternativas.',
   },
+  'tsa-what-can-i-bring-vs-bringonplane': {
+    title: 'TSA «What Can I Bring?» vs BringOnPlane: ¿qué verificador usar antes de volar? (2026)',
+    description: 'La herramienta «What Can I Bring?» y la app MyTSA frente a BringOnPlane: reglas oficiales, límites de aerolíneas, aduanas, 8 idiomas y lista sin conexión.',
+  },
+  'best-can-i-bring-it-on-a-plane-checkers': {
+    title: 'Los mejores verificadores «¿Puedo llevarlo en el avión?» comparados (2026)',
+    description: 'Comparamos 8 herramientas gratuitas: carácter oficial, número de artículos, reglas de aerolíneas, aduanas, idiomas, listas de equipaje y uso sin conexión.',
+  },
+  'packpoint-alternatives': {
+    title: 'Alternativas a PackPoint: apps de equipaje que también revisan las reglas de la TSA (2026)',
+    description: 'PackPoint frente a la lista gratuita de BringOnPlane y otras apps: precio, plataformas, clima, reglas de equipaje de mano y uso sin conexión.',
+  },
 };

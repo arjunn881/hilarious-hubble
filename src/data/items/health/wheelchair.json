@@ -1,0 +1,115 @@
+{
+  "id": "wheelchair",
+  "slug": "wheelchair",
+  "name": "Wheelchair & Mobility Scooter",
+  "category": "Health",
+  "subcategory": "Mobility Aids",
+  "aliases": [
+    "mobility scooter",
+    "electric wheelchair",
+    "power wheelchair",
+    "can i bring a wheelchair on a plane",
+    "wheelchair battery airline",
+    "gate check wheelchair",
+    "folding wheelchair carry on"
+  ],
+  "keywords": [
+    "wheelchair",
+    "mobility scooter",
+    "mobility aid",
+    "power chair",
+    "can i bring a wheelchair on a plane"
+  ],
+  "description": "Rules for flying with a manual or powered wheelchair or mobility scooter, including lithium battery limits.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Wheelchairs and mobility devices travel free and don't count toward your bag allowance. You can use your own wheelchair to the gate, where it is usually checked and returned at the aircraft door. A small folding manual wheelchair can be stored in the cabin closet if space allows.",
+    "conditions": [
+      "Removable lithium batteries up to 300 Wh go in the cabin.",
+      "One spare battery up to 300 Wh, or two up to 160 Wh each, is allowed in carry-on."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "Powered wheelchairs and scooters are carried in the hold free of charge. Non-removable batteries stay installed with the device switched off and terminals protected; removable lithium batteries must be taken out and carried in the cabin.",
+    "conditions": [
+      "Tell the airline at least 48 hours ahead for powered devices.",
+      "Bring battery type and watt-hour details."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/battery-powered-wheel-chairs-and-mobility-devices",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring wheelchair & mobility scooter on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/battery-powered-wheel-chairs-and-mobility-devices",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Battery limits come from IATA and are similar worldwide, but notice periods vary by airline."
+  },
+  "travelTips": [
+    "Attach written instructions for folding and battery disconnection to the chair.",
+    "Remove cushions and footrests and take them into the cabin.",
+    "Photograph the chair before handing it over in case of damage."
+  ],
+  "relatedItems": [
+    "lithium-batteries",
+    "crutches",
+    "first-aid-kit"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring wheelchair & mobility scooter in a carry-on bag?",
+      "answer": "Yes. Wheelchairs and mobility devices travel free and don't count toward your bag allowance. You can use your own wheelchair to the gate, where it is usually checked and returned at the aircraft door. A small folding manual wheelchair can be stored in the cabin closet if space allows."
+    },
+    {
+      "question": "Can you pack wheelchair & mobility scooter in checked baggage?",
+      "answer": "Yes, with restrictions. Powered wheelchairs and scooters are carried in the hold free of charge. Non-removable batteries stay installed with the device switched off and terminals protected; removable lithium batteries must be taken out and carried in the cabin."
+    },
+    {
+      "question": "Does a wheelchair count as checked luggage?",
+      "answer": "No. Wheelchairs and other assistive devices are carried free and don't count toward your checked or carry-on allowance."
+    },
+    {
+      "question": "What battery is allowed in a mobility scooter on a plane?",
+      "answer": "Removable lithium-ion batteries up to 300 Wh must be taken out and carried in the cabin. Non-removable batteries can stay in the device if it's protected from switching on."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/battery-powered-wheel-chairs-and-mobility-devices"
+    }
+  ],
+  "restrictionType": "Medical Exemption",
+  "customNote": "",
+  "seoTitle": "Flying With a Wheelchair or Mobility Scooter: Rules (2026)",
+  "seoDescription": "Wheelchairs and mobility scooters fly free. Lithium battery limits (300 Wh), gate check and what to tell the airline in advance."
+}

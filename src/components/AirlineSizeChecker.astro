@@ -74,13 +74,13 @@ const CARRIERS: CarrierSpec[] = [
     slug: "ryanair",
     name: "Ryanair",
     carryOnCm: [55, 40, 20],
-    underSeatCm: [40, 25, 20],
-    carryOnDisplay: "40 × 20 × 25 cm free bag · 55 × 40 × 20 cm Priority",
+    underSeatCm: [40, 30, 20],
+    carryOnDisplay: "40 × 30 × 20 cm free bag · 55 × 40 × 20 cm Priority",
     weightKg: 10,
     weightDisplay: "10 kg (22 lbs) for Priority cabin bag",
-    personalItem: "40 × 20 × 25 cm FREE small bag must fit under seat; larger 55×40×20 cm requires Priority upgrade.",
+    personalItem: "40 × 30 × 20 cm FREE small bag must fit under seat; larger 55×40×20 cm requires Priority upgrade.",
     powerBankRule: "Carry-on only (≤100Wh). Power banks banned in checked luggage; remove non-fixed smart batteries.",
-    gateNote: "Ryanair uses metal gate sizers for EVERY boarding group — exceeding 40×20×25 cm without Priority incurs steep gate fees."
+    gateNote: "Ryanair uses metal gate sizers for EVERY boarding group — exceeding 40×30×20 cm without Priority incurs steep gate fees."
   },
   {
     slug: "lufthansa",
@@ -451,7 +451,7 @@ const CARRIERS: CarrierSpec[] = [
               const freeSorted = [...spec.underSeatCm].sort((a, b) => b - a);
               if (userSorted.some((val, idx) => val > freeSorted[idx] + 0.2)) {
                 warn = true;
-                reasons.push("Too large for Ryanair FREE under-seat bag (40×25×20 cm) — requires Priority ticket.");
+                reasons.push("Too large for Ryanair FREE under-seat bag (40×30×20 cm) — requires Priority ticket.");
               }
             } else if (tightAxes) {
               warn = true;

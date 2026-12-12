@@ -1,0 +1,120 @@
+{
+  "id": "portable-oxygen-concentrator",
+  "slug": "portable-oxygen-concentrator",
+  "name": "Portable Oxygen Concentrator (POC)",
+  "category": "Medicine",
+  "subcategory": "Medical Devices",
+  "aliases": [
+    "poc",
+    "oxygen concentrator",
+    "inogen",
+    "oxygen on a plane",
+    "can i bring oxygen on a plane",
+    "portable oxygen airline",
+    "faa approved oxygen concentrator",
+    "oxygen tank on plane"
+  ],
+  "keywords": [
+    "oxygen",
+    "concentrator",
+    "poc",
+    "inogen",
+    "medical oxygen",
+    "can i bring oxygen on a plane"
+  ],
+  "description": "FAA and airline rules for flying with a portable oxygen concentrator, including batteries and advance notice.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "FAA-approved portable oxygen concentrators can be carried on and used on board. The device needs a label showing it meets FAA requirements. Airlines usually ask for 48 hours' notice and require enough battery power for 150% of the flight time. Compressed oxygen cylinders cannot be brought; the airline must supply medical oxygen if needed.",
+    "conditions": [
+      "The device must carry an FAA compliance label.",
+      "Spare lithium batteries must be in carry-on with terminals protected.",
+      "Many airlines ask for a physician statement."
+    ],
+    "exceptions": [
+      "Personal compressed or liquid oxygen tanks are not allowed."
+    ]
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "A POC can be checked only if the airline accepts it and its lithium batteries are removed and carried in the cabin. Most travellers keep it with them because they need it in flight.",
+    "conditions": [
+      "Remove the battery and pack it in your carry-on."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/special-procedures",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring portable oxygen concentrator on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/special-procedures",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Non-US airlines publish their own approved POC lists and notice periods. Check before booking."
+  },
+  "travelTips": [
+    "Call the airline at least 48 hours before departure to register the POC.",
+    "Bring a charger; airline seat power can't be counted on.",
+    "Keep the battery calculation (flight time × 1.5) handy at check-in."
+  ],
+  "relatedItems": [
+    "cpap-machine",
+    "lithium-batteries",
+    "prescription-medicine",
+    "inhaler"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring portable oxygen concentrator in a carry-on bag?",
+      "answer": "Yes, with restrictions. FAA-approved portable oxygen concentrators can be carried on and used on board. The device needs a label showing it meets FAA requirements. Airlines usually ask for 48 hours' notice and require enough battery power for 150% of the flight time. Compressed oxygen cylinders cannot be brought; the airline must supply medical oxygen if needed."
+    },
+    {
+      "question": "Can you pack portable oxygen concentrator in checked baggage?",
+      "answer": "Yes, with restrictions. A POC can be checked only if the airline accepts it and its lithium batteries are removed and carried in the cabin. Most travellers keep it with them because they need it in flight."
+    },
+    {
+      "question": "Can I bring my own oxygen tank on a plane?",
+      "answer": "No. Compressed and liquid oxygen cylinders are not allowed in the cabin or checked bags. You can bring an FAA-approved portable oxygen concentrator, or ask the airline about supplying medical oxygen."
+    },
+    {
+      "question": "How many batteries do I need for a POC on a flight?",
+      "answer": "Most airlines require enough battery capacity for 150% of the scheduled flight time, including connections. Spare batteries go in carry-on only, with terminals protected."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/special-procedures"
+    }
+  ],
+  "restrictionType": "Medical Exemption",
+  "customNote": "",
+  "seoTitle": "Portable Oxygen Concentrator on a Plane: FAA Rules (2026)",
+  "seoDescription": "FAA-approved portable oxygen concentrators are allowed on board. Battery rules, airline notice and why oxygen tanks are banned."
+}

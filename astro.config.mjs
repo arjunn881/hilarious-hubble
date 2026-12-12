@@ -71,7 +71,7 @@ function getPriority(url) {
   if (path === '/' || path === '') return 1.0;
 
   // Core hub pages
-  if (['/faq', '/about', '/contact', '/checklist', '/compare', '/guides', '/tsa-rules', '/flights'].includes(path)) return 0.9;
+  if (['/faq', '/about', '/contact', '/checklist', '/compare', '/guides', '/tsa-rules', '/flights', '/packing-list-generator', '/carry-on-size-checker'].includes(path)) return 0.9;
 
   // Programmatic flight hubs (airlines & destinations)
   if (path.startsWith('/flights/')) return 0.8;

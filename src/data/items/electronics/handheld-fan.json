@@ -1,0 +1,102 @@
+{
+  "id": "handheld-fan",
+  "slug": "handheld-fan",
+  "name": "Handheld & Neck Fan",
+  "category": "Electronics",
+  "subcategory": "Personal Care",
+  "aliases": [
+    "portable fan",
+    "neck fan",
+    "mini fan",
+    "battery fan",
+    "can you bring a portable fan on a plane",
+    "handheld fan tsa",
+    "can i use a fan on a plane"
+  ],
+  "keywords": [
+    "handheld fan",
+    "neck fan",
+    "portable fan",
+    "battery fan",
+    "can you bring a portable fan on a plane",
+    "can i use a fan on a plane"
+  ],
+  "description": "Rules for flying with a handheld, neck or clip-on battery fan.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Handheld and neck fans are allowed in carry-on. Their small built-in lithium batteries are well below the 100 Wh limit. You can usually use them quietly during the flight.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Fans can go in checked bags if switched off and protected from turning on. Spare batteries must be in your carry-on.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electric-fans",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring handheld & neck fan on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electric-fans",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed worldwide."
+  },
+  "travelTips": [
+    "Charge the fan before you fly; not every seat has power.",
+    "Keep it on a low setting so it doesn't disturb your neighbours.",
+    "Larger plug-in fans are also allowed if they fit the overhead bin."
+  ],
+  "relatedItems": [
+    "power-bank",
+    "phone-charger",
+    "water-bottle"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring handheld & neck fan in a carry-on bag?",
+      "answer": "Yes. Handheld and neck fans are allowed in carry-on. Their small built-in lithium batteries are well below the 100 Wh limit. You can usually use them quietly during the flight."
+    },
+    {
+      "question": "Can you pack handheld & neck fan in checked baggage?",
+      "answer": "Yes. Fans can go in checked bags if switched off and protected from turning on. Spare batteries must be in your carry-on."
+    },
+    {
+      "question": "Can I use a handheld fan during the flight?",
+      "answer": "Usually yes. Small battery-powered fans are personal electronics; the crew may ask you to switch off during take-off and landing."
+    },
+    {
+      "question": "Is a neck fan allowed through TSA?",
+      "answer": "Yes. Neck fans are allowed in carry-on and checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electric-fans"
+    }
+  ],
+  "restrictionType": "Electronic",
+  "customNote": ""
+}

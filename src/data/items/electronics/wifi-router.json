@@ -1,0 +1,109 @@
+{
+  "id": "wifi-router",
+  "slug": "wifi-router",
+  "name": "Wi-Fi Router & Starlink Mini",
+  "category": "Electronics",
+  "subcategory": "Networking",
+  "aliases": [
+    "travel router",
+    "starlink",
+    "starlink mini",
+    "starlink dish",
+    "mobile hotspot",
+    "can i bring a router on a plane",
+    "starlink on plane",
+    "can you bring starlink on a plane"
+  ],
+  "keywords": [
+    "router",
+    "wifi",
+    "starlink",
+    "hotspot",
+    "travel router",
+    "can i bring a router on a plane",
+    "can you bring starlink on a plane"
+  ],
+  "description": "Can you fly with a Wi-Fi router, mobile hotspot or Starlink dish? Packing and in-flight use rules.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Wi-Fi routers, mobile hotspots and Starlink dishes, including the Starlink Mini, are allowed in carry-on. They are ordinary electronics. Hotspots with built-in lithium batteries should stay in the cabin.",
+    "conditions": [
+      "Remove large electronics for screening if asked."
+    ],
+    "exceptions": [
+      "Using your own Starlink or router on board is not allowed."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Routers and Starlink dishes can be checked. Pack the dish in its original box or a padded case; the face is easily scratched.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring Wi-Fi router & Starlink Mini on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Some countries, such as India, restrict satellite terminals. Check before you travel."
+  },
+  "travelTips": [
+    "The Starlink Mini fits in most backpacks; the standard dish usually needs to be checked.",
+    "Pack the power supply and cables in the same bag as the dish.",
+    "Check that Starlink service is licensed in your destination country."
+  ],
+  "relatedItems": [
+    "laptop",
+    "extension-cord",
+    "phone-charger",
+    "power-bank"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring Wi-Fi router & Starlink Mini in a carry-on bag?",
+      "answer": "Yes. Wi-Fi routers, mobile hotspots and Starlink dishes, including the Starlink Mini, are allowed in carry-on. They are ordinary electronics. Hotspots with built-in lithium batteries should stay in the cabin."
+    },
+    {
+      "question": "Can you pack Wi-Fi router & Starlink Mini in checked baggage?",
+      "answer": "Yes. Routers and Starlink dishes can be checked. Pack the dish in its original box or a padded case; the face is easily scratched."
+    },
+    {
+      "question": "Can I bring a Starlink dish on a plane?",
+      "answer": "Yes. Starlink dishes are allowed in carry-on and checked bags. The Mini fits in carry-on; the standard dish is usually checked."
+    },
+    {
+      "question": "Can I use Starlink on the plane?",
+      "answer": "No. Passengers can't operate their own satellite terminals in flight; use the airline's Wi-Fi instead."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Electronic",
+  "customNote": ""
+}

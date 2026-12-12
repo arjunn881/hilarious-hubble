@@ -1,0 +1,104 @@
+{
+  "id": "baby-powder",
+  "slug": "baby-powder",
+  "name": "Baby Powder & Talc",
+  "category": "Personal Care",
+  "subcategory": "Toiletries",
+  "aliases": [
+    "talcum powder",
+    "talc",
+    "body powder",
+    "dry shampoo powder",
+    "can you bring baby powder on a plane",
+    "powder tsa 12 oz",
+    "powder rule tsa"
+  ],
+  "keywords": [
+    "baby powder",
+    "talc",
+    "powder",
+    "12 oz rule",
+    "can you bring baby powder on a plane"
+  ],
+  "description": "TSA's 12 oz powder rule explained for baby powder, talc and other powders.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Baby powder is allowed in carry-on. Powders over 12 oz (350 ml) must be placed in a separate bin for X-ray screening and may need extra checks; if they can't be cleared, they won't be allowed. Smaller containers have no special rules.",
+    "conditions": [
+      "Powders over 12 oz (350 ml) go in a separate bin."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags in any amount; TSA suggests packing non-essential powders there.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-powder",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring baby powder & talc on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-powder",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Australia and New Zealand cap inorganic powders at 350 ml per passenger in cabin bags on international flights."
+  },
+  "travelTips": [
+    "Buy a travel-size container under 12 oz to avoid extra screening.",
+    "Seal powder in a zip bag in case the lid opens.",
+    "Flights from Australia and New Zealand limit inorganic powders in the cabin to 350 ml."
+  ],
+  "relatedItems": [
+    "protein-powder",
+    "baby-formula",
+    "dry-shampoo",
+    "spices"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring baby powder & talc in a carry-on bag?",
+      "answer": "Yes, with restrictions. Baby powder is allowed in carry-on. Powders over 12 oz (350 ml) must be placed in a separate bin for X-ray screening and may need extra checks; if they can't be cleared, they won't be allowed. Smaller containers have no special rules."
+    },
+    {
+      "question": "Can you pack baby powder & talc in checked baggage?",
+      "answer": "Yes. Allowed in checked bags in any amount; TSA suggests packing non-essential powders there."
+    },
+    {
+      "question": "What is TSA's powder rule?",
+      "answer": "Powder-like substances over 12 oz (350 ml) in carry-on need separate screening and may be refused. Smaller amounts are screened normally."
+    },
+    {
+      "question": "Is baby powder a liquid?",
+      "answer": "No. Powder isn't counted as a liquid, but large amounts are screened separately."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-powder"
+    }
+  ],
+  "restrictionType": "Powder Rule (12 oz limit)",
+  "customNote": ""
+}

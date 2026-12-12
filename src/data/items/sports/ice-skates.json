@@ -1,0 +1,103 @@
+{
+  "id": "ice-skates",
+  "slug": "ice-skates",
+  "name": "Ice Skates & Roller Skates",
+  "category": "Sports",
+  "subcategory": "Winter Sports",
+  "aliases": [
+    "figure skates",
+    "hockey skates",
+    "roller skates",
+    "inline skates",
+    "rollerblades",
+    "can you bring ice skates on a plane",
+    "ice skates carry on"
+  ],
+  "keywords": [
+    "ice skates",
+    "figure skates",
+    "hockey skates",
+    "roller skates",
+    "can you bring ice skates on a plane"
+  ],
+  "description": "Can you bring ice skates or roller skates in carry-on? TSA rules and blade guards.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Ice skates, figure skates, hockey skates and roller skates are allowed in carry-on in the US. Use blade guards. Some airports outside the US treat skate blades as sharp objects.",
+    "conditions": [
+      "Use blade guards."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring ice skates & roller skates on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Some European airports require skates in checked bags."
+  },
+  "travelTips": [
+    "Carry skates on: they're expensive and hard to replace on competition trips.",
+    "Pack skate sharpening tools in checked bags.",
+    "Outside the US, check the departure airport's rules."
+  ],
+  "relatedItems": [
+    "hockey-stick",
+    "ski-equipment",
+    "skateboard"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring ice skates & roller skates in a carry-on bag?",
+      "answer": "Yes. Ice skates, figure skates, hockey skates and roller skates are allowed in carry-on in the US. Use blade guards. Some airports outside the US treat skate blades as sharp objects."
+    },
+    {
+      "question": "Can you pack ice skates & roller skates in checked baggage?",
+      "answer": "Yes. Allowed in checked bags."
+    },
+    {
+      "question": "Can I take ice skates in my carry-on?",
+      "answer": "Yes. TSA allows ice skates in carry-on. Keep blade guards on."
+    },
+    {
+      "question": "Are roller skates allowed on planes?",
+      "answer": "Yes. Roller skates and inline skates are allowed in carry-on and checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Sporting Goods",
+  "customNote": ""
+}

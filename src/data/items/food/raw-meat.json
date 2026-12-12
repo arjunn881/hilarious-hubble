@@ -1,0 +1,114 @@
+{
+  "id": "raw-meat",
+  "slug": "raw-meat",
+  "name": "Raw Meat & Seafood",
+  "category": "Food",
+  "subcategory": "Fresh Food",
+  "aliases": [
+    "frozen meat",
+    "fresh fish",
+    "seafood",
+    "live lobster",
+    "steak",
+    "can you bring meat on a plane",
+    "frozen fish checked bag",
+    "seafood cooler airline"
+  ],
+  "keywords": [
+    "meat",
+    "seafood",
+    "fish",
+    "lobster",
+    "frozen meat",
+    "can you bring meat on a plane"
+  ],
+  "description": "How to fly with raw meat, frozen fish and seafood in a cooler.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Raw meat, fish and seafood are allowed in carry-on. Keep them cold with ice or ice packs frozen solid at screening. Live lobsters must be in a clear plastic spill-proof container.",
+    "conditions": [
+      "Ice must be frozen solid at the checkpoint."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags, packed in a sealed cooler with frozen gel packs or up to 5.5 lb (2.5 kg) of dry ice. Many airlines also accept fish boxes.",
+    "conditions": [
+      "Coolers must be leak-proof."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring raw meat & seafood on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Meat imports are among the most heavily restricted items at customs worldwide."
+  },
+  "travelTips": [
+    "Freeze meat and fish solid before packing.",
+    "Ask your fishing lodge or fish market for an airline-approved fish box.",
+    "Bringing meat into another country is often banned; check customs rules."
+  ],
+  "relatedItems": [
+    "ice-pack",
+    "ice-cream",
+    "beef-jerky",
+    "dry-ice"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring raw meat & seafood in a carry-on bag?",
+      "answer": "Yes. Raw meat, fish and seafood are allowed in carry-on. Keep them cold with ice or ice packs frozen solid at screening. Live lobsters must be in a clear plastic spill-proof container."
+    },
+    {
+      "question": "Can you pack raw meat & seafood in checked baggage?",
+      "answer": "Yes. Allowed in checked bags, packed in a sealed cooler with frozen gel packs or up to 5.5 lb (2.5 kg) of dry ice. Many airlines also accept fish boxes."
+    },
+    {
+      "question": "Can I bring frozen fish on a plane?",
+      "answer": "Yes. Pack it in a leak-proof cooler with frozen gel packs or dry ice in checked bags, or in carry-on with solidly frozen ice."
+    },
+    {
+      "question": "Can I bring meat back from another country?",
+      "answer": "Usually not. The US, UK, EU and Australia ban most fresh and cured meat imports from abroad."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    }
+  ],
+  "restrictionType": "Solid Food",
+  "customNote": ""
+}

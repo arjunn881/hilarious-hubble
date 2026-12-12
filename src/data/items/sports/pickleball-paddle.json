@@ -1,0 +1,99 @@
+{
+  "id": "pickleball-paddle",
+  "slug": "pickleball-paddle",
+  "name": "Pickleball Paddle",
+  "category": "Sports",
+  "subcategory": "Racket Sports",
+  "aliases": [
+    "pickleball",
+    "pickleball balls",
+    "padel racket",
+    "can you bring a pickleball paddle on a plane",
+    "pickleball paddle carry on",
+    "pickleball paddle tsa"
+  ],
+  "keywords": [
+    "pickleball",
+    "paddle",
+    "padel",
+    "can you bring a pickleball paddle on a plane"
+  ],
+  "description": "Can you bring a pickleball paddle and balls on a plane?",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Pickleball paddles and balls are allowed in carry-on, like tennis rackets. Padel rackets are allowed too.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Paddles are allowed in checked bags. Use a paddle cover to protect the edge guard.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring pickleball paddle on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed worldwide."
+  },
+  "travelTips": [
+    "Slide paddles into your backpack's laptop sleeve.",
+    "Bring a couple of balls; outdoor balls are hard to find abroad.",
+    "Paddle bags usually count as a personal item if they fit under the seat."
+  ],
+  "relatedItems": [
+    "tennis-racket",
+    "backpack",
+    "sneakers"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring pickleball paddle in a carry-on bag?",
+      "answer": "Yes. Pickleball paddles and balls are allowed in carry-on, like tennis rackets. Padel rackets are allowed too."
+    },
+    {
+      "question": "Can you pack pickleball paddle in checked baggage?",
+      "answer": "Yes. Paddles are allowed in checked bags. Use a paddle cover to protect the edge guard."
+    },
+    {
+      "question": "Is a pickleball paddle allowed in carry-on?",
+      "answer": "Yes. TSA treats pickleball paddles like tennis rackets, which are allowed in carry-on."
+    },
+    {
+      "question": "Can I bring pickleball balls on a plane?",
+      "answer": "Yes, in carry-on or checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Sporting Goods",
+  "customNote": ""
+}

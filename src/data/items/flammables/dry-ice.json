@@ -1,0 +1,109 @@
+{
+  "id": "dry-ice",
+  "slug": "dry-ice",
+  "name": "Dry Ice",
+  "category": "Flammables",
+  "subcategory": "Cooling",
+  "aliases": [
+    "dry ice in carry on",
+    "dry ice in checked bag",
+    "how much dry ice can i bring on a plane",
+    "dry ice for frozen food",
+    "dry ice airline rules"
+  ],
+  "keywords": [
+    "dry ice",
+    "carbon dioxide",
+    "cooling"
+  ],
+  "description": "FAA dry ice rules: how much you can bring and how to pack it.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "You may bring up to 5.5 lb (2.5 kg) of dry ice per person in carry-on, with airline approval, to keep perishables cold. The package must let carbon dioxide gas escape.",
+    "conditions": [
+      "Maximum 5.5 lb (2.5 kg) per person.",
+      "Package must be vented, not airtight."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "Up to 5.5 lb (2.5 kg) per person is allowed in checked bags, with airline approval. The bag must be labelled 'Dry Ice' or 'Carbon Dioxide, Solid' with the net weight.",
+    "conditions": [
+      "Label the bag with the net weight of dry ice."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring dry ice on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "The 2.5 kg limit comes from IATA and applies worldwide."
+  },
+  "travelTips": [
+    "Tell the airline at check-in that you're carrying dry ice.",
+    "Use a polystyrene cooler with a loose lid, never a sealed one.",
+    "Dry ice lasts about 24 hours in a good cooler."
+  ],
+  "relatedItems": [
+    "ice-cream",
+    "raw-meat",
+    "ice-pack",
+    "ice"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring dry ice in a carry-on bag?",
+      "answer": "Yes, with restrictions. You may bring up to 5.5 lb (2.5 kg) of dry ice per person in carry-on, with airline approval, to keep perishables cold. The package must let carbon dioxide gas escape."
+    },
+    {
+      "question": "Can you pack dry ice in checked baggage?",
+      "answer": "Yes, with restrictions. Up to 5.5 lb (2.5 kg) per person is allowed in checked bags, with airline approval. The bag must be labelled 'Dry Ice' or 'Carbon Dioxide, Solid' with the net weight."
+    },
+    {
+      "question": "How much dry ice can I take on a plane?",
+      "answer": "Up to 5.5 lb (2.5 kg) per person, in carry-on or checked bags, with airline approval."
+    },
+    {
+      "question": "Does dry ice need to be labelled?",
+      "answer": "Yes, in checked bags: mark the package 'Dry Ice' and its net weight."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Hazardous",
+  "customNote": ""
+}

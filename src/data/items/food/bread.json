@@ -1,0 +1,109 @@
+{
+  "id": "bread",
+  "slug": "bread",
+  "name": "Bread & Baked Goods",
+  "category": "Food",
+  "subcategory": "Baked Goods",
+  "aliases": [
+    "bagels",
+    "croissants",
+    "pastries",
+    "sourdough",
+    "muffins",
+    "can you bring bread on a plane",
+    "bagels in carry on",
+    "bread through customs"
+  ],
+  "keywords": [
+    "bread",
+    "bagels",
+    "pastries",
+    "baked goods",
+    "can you bring bread on a plane"
+  ],
+  "description": "Can you bring bread, bagels and pastries on a plane?",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Bread, bagels, croissants and other baked goods are allowed in carry-on. Spreads such as cream cheese, butter or jam that come with them must follow the 3.4 oz liquids limit.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring bread & baked goods on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Commercially baked bread is generally allowed through customs; fillings with meat may not be."
+  },
+  "travelTips": [
+    "New York bagels travel well in a paper bag inside your carry-on.",
+    "Freeze bread before a long trip; it thaws on the way.",
+    "Sourdough starter is a paste, so it's limited to 3.4 oz in carry-on."
+  ],
+  "relatedItems": [
+    "sandwich",
+    "cheese",
+    "jam",
+    "cake"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring bread & baked goods in a carry-on bag?",
+      "answer": "Yes. Bread, bagels, croissants and other baked goods are allowed in carry-on. Spreads such as cream cheese, butter or jam that come with them must follow the 3.4 oz liquids limit."
+    },
+    {
+      "question": "Can you pack bread & baked goods in checked baggage?",
+      "answer": "Yes. Allowed in checked bags."
+    },
+    {
+      "question": "Can I bring bagels on a plane?",
+      "answer": "Yes. Bagels are solid food and allowed in carry-on. Cream cheese over 3.4 oz must be checked."
+    },
+    {
+      "question": "Is sourdough starter allowed in carry-on?",
+      "answer": "Only in amounts of 3.4 oz or less, because it counts as a gel. Dried starter flakes have no limit."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    }
+  ],
+  "restrictionType": "Solid Food",
+  "customNote": ""
+}

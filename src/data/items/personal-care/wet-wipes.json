@@ -1,0 +1,102 @@
+{
+  "id": "wet-wipes",
+  "slug": "wet-wipes",
+  "name": "Wet Wipes",
+  "category": "Personal Care",
+  "subcategory": "Toiletries",
+  "aliases": [
+    "makeup wipes",
+    "disinfecting wipes",
+    "clorox wipes",
+    "antibacterial wipes",
+    "face wipes",
+    "are wet wipes a liquid tsa",
+    "can you bring wipes on a plane"
+  ],
+  "keywords": [
+    "wet wipes",
+    "makeup wipes",
+    "disinfecting wipes",
+    "wipes",
+    "can you bring wipes on a plane"
+  ],
+  "description": "Are wet wipes a liquid under TSA's 3-1-1 rule? Rules for makeup, baby and disinfecting wipes.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Wet wipes, makeup wipes and disinfecting wipes are not counted as liquids, so they don't need to go in your liquids bag and have no size limit in carry-on.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Wipes are allowed in checked bags in any quantity.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring wet wipes on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Wipes are not treated as liquids anywhere."
+  },
+  "travelTips": [
+    "Wipe down your tray table, armrests and seatbelt buckle after boarding.",
+    "Resealable packs stop wipes drying out in dry cabin air.",
+    "Makeup-remover wipes replace a bottle of liquid remover."
+  ],
+  "relatedItems": [
+    "baby-wipes",
+    "hand-sanitizer",
+    "face-wash",
+    "makeup"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring wet wipes in a carry-on bag?",
+      "answer": "Yes. Wet wipes, makeup wipes and disinfecting wipes are not counted as liquids, so they don't need to go in your liquids bag and have no size limit in carry-on."
+    },
+    {
+      "question": "Can you pack wet wipes in checked baggage?",
+      "answer": "Yes. Wipes are allowed in checked bags in any quantity."
+    },
+    {
+      "question": "Do wet wipes count as a liquid at TSA?",
+      "answer": "No. Pre-moistened wipes are not liquids, so they don't need to fit in your quart-size bag."
+    },
+    {
+      "question": "Can I bring Clorox wipes on a plane?",
+      "answer": "Yes. Disinfecting wipes are allowed in carry-on and checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Solid/Liquid",
+  "customNote": ""
+}

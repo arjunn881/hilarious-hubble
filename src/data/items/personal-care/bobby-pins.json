@@ -1,0 +1,101 @@
+{
+  "id": "bobby-pins",
+  "slug": "bobby-pins",
+  "name": "Bobby Pins & Hair Clips",
+  "category": "Personal Care",
+  "subcategory": "Hair Care",
+  "aliases": [
+    "hair clips",
+    "claw clip",
+    "hair ties",
+    "hair pins",
+    "can you bring bobby pins on a plane",
+    "do bobby pins set off metal detector"
+  ],
+  "keywords": [
+    "bobby pins",
+    "hair clips",
+    "claw clip",
+    "hair accessories",
+    "can you bring bobby pins on a plane",
+    "do bobby pins set off metal detector"
+  ],
+  "description": "Can you wear or pack bobby pins and hair clips through airport security?",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Bobby pins, hair clips, claw clips and hair ties are allowed in carry-on and can be worn through screening. Metal pins may show up on the body scanner and lead to a quick hair pat-down.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring bobby pins & hair clips on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed worldwide."
+  },
+  "travelTips": [
+    "Plastic claw clips avoid extra screening.",
+    "Keep a few pins in your personal item for long flights.",
+    "Large decorative hairpieces may need a visual check."
+  ],
+  "relatedItems": [
+    "hair-spray",
+    "hair-dryer",
+    "hair-straightener"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring bobby pins & hair clips in a carry-on bag?",
+      "answer": "Yes. Bobby pins, hair clips, claw clips and hair ties are allowed in carry-on and can be worn through screening. Metal pins may show up on the body scanner and lead to a quick hair pat-down."
+    },
+    {
+      "question": "Can you pack bobby pins & hair clips in checked baggage?",
+      "answer": "Yes. Allowed in checked bags."
+    },
+    {
+      "question": "Do bobby pins set off airport metal detectors?",
+      "answer": "Usually not, but body scanners can flag them, and an officer may pat down your hair."
+    },
+    {
+      "question": "Are hair clips allowed on a plane?",
+      "answer": "Yes. All hair clips are allowed."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Personal Accessory",
+  "customNote": ""
+}

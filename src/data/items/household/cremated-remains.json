@@ -1,0 +1,111 @@
+{
+  "id": "cremated-remains",
+  "slug": "cremated-remains",
+  "name": "Cremated Remains (Ashes)",
+  "category": "Household",
+  "subcategory": "Personal",
+  "aliases": [
+    "ashes",
+    "urn",
+    "cremains",
+    "can you take ashes on a plane",
+    "flying with ashes",
+    "urn carry on",
+    "tsa cremated remains",
+    "pet ashes on plane"
+  ],
+  "keywords": [
+    "cremated remains",
+    "ashes",
+    "urn",
+    "cremains",
+    "can you take ashes on a plane"
+  ],
+  "description": "How to fly with a loved one's or pet's ashes: TSA screening of urns, airline policies and international paperwork.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Cremated remains are allowed in carry-on, but the container must pass through the X-ray machine and show clear contents. Choose a temporary or permanent urn made of wood, plastic or cardboard. If officers can't see inside, the urn will not be allowed. Out of respect, officers will not open the container, even if you ask.",
+    "conditions": [
+      "The urn must be X-ray readable (wood, plastic, cardboard or thin metal).",
+      "Bring the cremation certificate and death certificate."
+    ],
+    "exceptions": [
+      "Lead-lined, stone or thick metal urns can't be screened and will be refused."
+    ]
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "Some airlines accept ashes in checked bags and others do not. Even where it's allowed, most families carry them on to avoid loss or damage.",
+    "conditions": [
+      "Check your airline's policy first."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/special-procedures",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring cremated remains on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/special-procedures",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Many countries require a death certificate, a cremation certificate and sometimes a consulate letter. Contact the destination country's embassy before you fly."
+  },
+  "travelTips": [
+    "Ask the funeral home for an X-ray friendly temporary container and transfer the ashes later.",
+    "Carry the death and cremation certificates in your hand luggage.",
+    "You can ask for private screening if you would prefer."
+  ],
+  "relatedItems": [
+    "picture-frame",
+    "jewelry",
+    "passport"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring cremated remains in a carry-on bag?",
+      "answer": "Yes, with restrictions. Cremated remains are allowed in carry-on, but the container must pass through the X-ray machine and show clear contents. Choose a temporary or permanent urn made of wood, plastic or cardboard. If officers can't see inside, the urn will not be allowed. Out of respect, officers will not open the container, even if you ask."
+    },
+    {
+      "question": "Can you pack cremated remains in checked baggage?",
+      "answer": "Yes, with restrictions. Some airlines accept ashes in checked bags and others do not. Even where it's allowed, most families carry them on to avoid loss or damage."
+    },
+    {
+      "question": "Will TSA open an urn with ashes?",
+      "answer": "No. TSA officers won't open a container of cremated remains, even if you ask. If the urn can't be cleared by X-ray, it won't be allowed through."
+    },
+    {
+      "question": "Can I take my pet's ashes on a plane?",
+      "answer": "Yes. Pet ashes follow the same rule: the container must be X-ray readable. Pet ashes rarely need certificates, but they help on international trips."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/special-procedures"
+    }
+  ],
+  "restrictionType": "Special Screening",
+  "customNote": "",
+  "seoTitle": "Can You Take Ashes on a Plane? TSA Rules for Urns (2026)",
+  "seoDescription": "Yes, cremated remains can fly in carry-on if the urn passes X-ray. TSA won't open the urn. Paperwork and airline rules explained."
+}

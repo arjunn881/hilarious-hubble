@@ -1,0 +1,101 @@
+{
+  "id": "tripod",
+  "slug": "tripod",
+  "name": "Tripod & Monopod",
+  "category": "Electronics",
+  "subcategory": "Photography",
+  "aliases": [
+    "camera tripod",
+    "monopod",
+    "travel tripod",
+    "gorillapod",
+    "can you bring a tripod on a plane",
+    "tripod carry on tsa"
+  ],
+  "keywords": [
+    "tripod",
+    "monopod",
+    "camera tripod",
+    "can you bring a tripod on a plane"
+  ],
+  "description": "Are tripods allowed in carry-on? TSA rules for camera tripods and monopods.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Tripods and monopods are generally allowed in carry-on in the US, but the final decision rests with the officer. Very long or heavy tripods may be refused as a potential weapon. Some airports outside the US require tripods to be checked.",
+    "conditions": [
+      "Final decision rests with the screening officer."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring tripod & monopod on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Some airports, including several in Europe and Asia, require large tripods to be checked."
+  },
+  "travelTips": [
+    "A compact travel tripod is rarely questioned.",
+    "Pack the tripod inside your bag rather than strapped outside.",
+    "If unsure, check it to avoid confiscation."
+  ],
+  "relatedItems": [
+    "camera",
+    "selfie-stick",
+    "drone"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring tripod & monopod in a carry-on bag?",
+      "answer": "Yes. Tripods and monopods are generally allowed in carry-on in the US, but the final decision rests with the officer. Very long or heavy tripods may be refused as a potential weapon. Some airports outside the US require tripods to be checked."
+    },
+    {
+      "question": "Can you pack tripod & monopod in checked baggage?",
+      "answer": "Yes. Allowed in checked bags."
+    },
+    {
+      "question": "Can I take a tripod in my carry-on?",
+      "answer": "Usually yes in the US. Large tripods may be refused at the officer's discretion."
+    },
+    {
+      "question": "Are monopods allowed on planes?",
+      "answer": "Yes, though long monopods are sometimes treated like walking sticks or clubs."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Photography",
+  "customNote": ""
+}

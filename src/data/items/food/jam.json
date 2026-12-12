@@ -1,0 +1,105 @@
+{
+  "id": "jam",
+  "slug": "jam",
+  "name": "Jam, Jelly & Spreads",
+  "category": "Food",
+  "subcategory": "Spreads",
+  "aliases": [
+    "jelly",
+    "marmalade",
+    "preserves",
+    "honey jar",
+    "can you bring jam on a plane",
+    "is jam a liquid tsa",
+    "jam in checked luggage"
+  ],
+  "keywords": [
+    "jam",
+    "jelly",
+    "spreads",
+    "preserves",
+    "can you bring jam on a plane",
+    "is jam a liquid tsa"
+  ],
+  "description": "Is jam a liquid at airport security? Rules for jam, jelly and other spreads.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Jam, jelly, marmalade and preserves count as liquids or gels, so they are limited to 3.4 oz (100 ml) per container in your carry-on liquids bag. Larger jars must be checked.",
+    "conditions": [
+      "Containers 3.4 oz (100 ml) or less."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Jam is allowed in checked bags in any amount. Wrap jars in bubble wrap and a zip bag.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring jam, jelly & spreads on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "The 100 ml rule applies at airports worldwide."
+  },
+  "travelTips": [
+    "Mini jam jars from hotels and cafés fit the 3.4 oz limit.",
+    "Wrap glass jars in clothing in the middle of your suitcase.",
+    "Jam bought after security can be carried on board."
+  ],
+  "relatedItems": [
+    "nutella",
+    "honey",
+    "peanut-butter",
+    "bread"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring jam, jelly & spreads in a carry-on bag?",
+      "answer": "Yes, with restrictions. Jam, jelly, marmalade and preserves count as liquids or gels, so they are limited to 3.4 oz (100 ml) per container in your carry-on liquids bag. Larger jars must be checked."
+    },
+    {
+      "question": "Can you pack jam, jelly & spreads in checked baggage?",
+      "answer": "Yes. Jam is allowed in checked bags in any amount. Wrap jars in bubble wrap and a zip bag."
+    },
+    {
+      "question": "Is jam considered a liquid by TSA?",
+      "answer": "Yes. Jam and jelly are treated as gels and are limited to 3.4 oz in carry-on."
+    },
+    {
+      "question": "Can I put a jar of jam in my checked bag?",
+      "answer": "Yes. Pack it in a sealed bag and cushion it with clothing."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+    }
+  ],
+  "restrictionType": "Liquid/Solid",
+  "customNote": ""
+}

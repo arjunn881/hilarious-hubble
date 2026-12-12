@@ -1,0 +1,98 @@
+{
+  "id": "hockey-stick",
+  "slug": "hockey-stick",
+  "name": "Hockey Stick",
+  "category": "Sports",
+  "subcategory": "Team Sports",
+  "aliases": [
+    "hockey sticks",
+    "field hockey stick",
+    "lacrosse stick",
+    "can you bring a hockey stick on a plane",
+    "hockey bag checked luggage"
+  ],
+  "keywords": [
+    "hockey stick",
+    "lacrosse stick",
+    "hockey bag",
+    "can you bring a hockey stick on a plane"
+  ],
+  "description": "Hockey and lacrosse sticks must be checked. How to fly with a hockey bag.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Hockey sticks and lacrosse sticks are not allowed in carry-on because they could be used as a bludgeon.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags. Many airlines accept a hockey bag plus a stick bag as one sports item.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring hockey stick on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Banned in cabins worldwide."
+  },
+  "travelTips": [
+    "Tape sticks together and pack them in a stick bag.",
+    "Carry skates on and check the sticks.",
+    "Check oversize fees for long hockey bags."
+  ],
+  "relatedItems": [
+    "ice-skates",
+    "baseball-bat",
+    "golf-clubs"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring hockey stick in a carry-on bag?",
+      "answer": "No. Hockey sticks and lacrosse sticks are not allowed in carry-on because they could be used as a bludgeon."
+    },
+    {
+      "question": "Can you pack hockey stick in checked baggage?",
+      "answer": "Yes. Allowed in checked bags. Many airlines accept a hockey bag plus a stick bag as one sports item."
+    },
+    {
+      "question": "Can I carry on a hockey stick?",
+      "answer": "No. Hockey sticks must be checked."
+    },
+    {
+      "question": "Is a hockey bag a checked bag?",
+      "answer": "Yes. Most airlines treat it as standard or sports baggage."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Blunt Object",
+  "customNote": ""
+}

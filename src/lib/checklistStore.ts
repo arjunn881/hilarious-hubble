@@ -110,6 +110,13 @@ export const LIQUID_SLUGS = new Set([
   "wine-bottle",
   "beer",
   "whiskey",
+  "nail-polish-remover",
+  "jam",
+  "nutella",
+  "maple-syrup",
+  "vape-juice",
+  "zamzam-water",
+  "duty-free-alcohol",
 ]);
 
 export const MEDICAL_EXEMPT_SLUGS = new Set([
@@ -126,6 +133,9 @@ export const MEDICAL_EXEMPT_SLUGS = new Set([
   "eye-drops",
   "epipen",
   "inhaler",
+  "ozempic",
+  "nasal-spray",
+  "insulin-pump",
 ]);
 
 export const LARGE_ELECTRONIC_SLUGS = new Set([
@@ -151,6 +161,10 @@ export const LITHIUM_BATTERY_SLUGS = new Set([
   "camera-battery",
   "vape",
   "e-cigarette",
+  "massage-gun",
+  "handheld-fan",
+  "e-bike-battery",
+  "smart-luggage",
 ]);
 
 export const CLOTHING_SLUGS = new Set([

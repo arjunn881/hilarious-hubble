@@ -1,0 +1,100 @@
+{
+  "id": "snowboard",
+  "slug": "snowboard",
+  "name": "Snowboard",
+  "category": "Sports",
+  "subcategory": "Winter Sports",
+  "aliases": [
+    "snowboard bag",
+    "snowboard boots",
+    "can you bring a snowboard on a plane",
+    "snowboard checked bag fee",
+    "snowboard carry on"
+  ],
+  "keywords": [
+    "snowboard",
+    "snowboard bag",
+    "snowboard boots",
+    "can you bring a snowboard on a plane"
+  ],
+  "description": "How to fly with a snowboard: carry-on vs checked and airline snowboard bag rules.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "TSA allows snowboards through security, but they are too large for carry-on on almost every airline. Snowboard boots, bindings and helmets are fine in carry-on.",
+    "conditions": [
+      "Check your airline's carry-on size limits."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Snowboards are allowed in checked bags. Many airlines treat a snowboard bag and a boot bag as one checked item at the standard fee.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring snowboard on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Treated as sports baggage by most international airlines."
+  },
+  "travelTips": [
+    "Remove or loosen bindings to reduce damage.",
+    "Pack clothing around the board for padding and to save space.",
+    "Bring the screwdriver tool for bindings in your checked bag."
+  ],
+  "relatedItems": [
+    "ski-equipment",
+    "skateboard",
+    "bicycle-helmet"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring snowboard in a carry-on bag?",
+      "answer": "Yes. TSA allows snowboards through security, but they are too large for carry-on on almost every airline. Snowboard boots, bindings and helmets are fine in carry-on."
+    },
+    {
+      "question": "Can you pack snowboard in checked baggage?",
+      "answer": "Yes. Snowboards are allowed in checked bags. Many airlines treat a snowboard bag and a boot bag as one checked item at the standard fee."
+    },
+    {
+      "question": "Can I bring a snowboard as carry-on?",
+      "answer": "TSA permits it, but airlines don't: it won't fit the overhead bin. Check it instead."
+    },
+    {
+      "question": "How much does it cost to check a snowboard?",
+      "answer": "On most airlines, the same as a standard checked bag."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Sporting Goods",
+  "customNote": ""
+}

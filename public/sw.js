@@ -1,6 +1,6 @@
 // Service Worker for BringOnPlane — Offline Airport & Gate Access PWA
-const CACHE_NAME = "bop-offline-v3";
-const DATA_CACHE = "bop-data-v3";
+const CACHE_NAME = "bop-offline-v4";
+const DATA_CACHE = "bop-data-v4";
 
 const CORE_ASSETS = [
   "/",

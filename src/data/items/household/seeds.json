@@ -1,0 +1,107 @@
+{
+  "id": "seeds",
+  "slug": "seeds",
+  "name": "Seeds",
+  "category": "Household",
+  "subcategory": "Plants",
+  "aliases": [
+    "garden seeds",
+    "seed packets",
+    "flower seeds",
+    "can you bring seeds on a plane",
+    "seeds through customs",
+    "bringing seeds into us"
+  ],
+  "keywords": [
+    "seeds",
+    "garden seeds",
+    "seed packets",
+    "can you bring seeds on a plane"
+  ],
+  "description": "Can you fly with seeds? TSA, customs and agricultural rules.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Seeds are allowed in carry-on and checked bags on domestic flights.",
+    "conditions": [],
+    "exceptions": [
+      "International rules on seeds are strict."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags on domestic flights.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring seeds on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Australia, New Zealand and the US strictly control seed imports."
+  },
+  "travelTips": [
+    "Keep seeds in labelled commercial packets.",
+    "Declare all seeds on international arrival.",
+    "The US allows some seed packets for personal use but may need a permit."
+  ],
+  "relatedItems": [
+    "plants",
+    "nuts",
+    "spices"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring seeds in a carry-on bag?",
+      "answer": "Yes. Seeds are allowed in carry-on and checked bags on domestic flights."
+    },
+    {
+      "question": "Can you pack seeds in checked baggage?",
+      "answer": "Yes. Allowed in checked bags on domestic flights."
+    },
+    {
+      "question": "Can I bring seeds through TSA?",
+      "answer": "Yes. TSA allows seeds in carry-on and checked bags."
+    },
+    {
+      "question": "Can I bring seeds into another country?",
+      "answer": "Often only with a permit or phytosanitary certificate; undeclared seeds can lead to fines."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    }
+  ],
+  "restrictionType": "Agricultural",
+  "customNote": ""
+}

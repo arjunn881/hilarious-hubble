@@ -161,6 +161,24 @@ const localizedKeywords = t('guide.keywords', {
     }
   })} />
 
+  {/* Optional ItemList for comparison/alternatives guides (frontmatter `itemList`). */}
+  {post.frontmatter.itemList?.items?.length > 0 && (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": post.frontmatter.itemList.name || guideTitle,
+      "url": pageUrl,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "numberOfItems": post.frontmatter.itemList.items.length,
+      "itemListElement": post.frontmatter.itemList.items.map((it: { name: string; url?: string }, i: number) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "name": it.name,
+        ...(it.url ? { "url": it.url } : {}),
+      })),
+    })} />
+  )}
+
   <Header slot="header" lang={lang} />
 
   <div class="max-w-[1200px] w-full mx-auto px-4 md:px-6 lg:px-8 py-10 flex-1">

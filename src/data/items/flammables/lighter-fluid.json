@@ -1,0 +1,111 @@
+{
+  "id": "lighter-fluid",
+  "slug": "lighter-fluid",
+  "name": "Lighter Fluid & Butane Refills",
+  "category": "Flammables",
+  "subcategory": "Fuels",
+  "aliases": [
+    "butane",
+    "butane refill",
+    "zippo fluid",
+    "lighter refill",
+    "can you bring butane on a plane",
+    "can you bring lighter fluid on a plane",
+    "zippo on a plane"
+  ],
+  "keywords": [
+    "lighter fluid",
+    "butane",
+    "zippo fluid",
+    "lighter refill",
+    "can you bring butane on a plane",
+    "can you bring lighter fluid on a plane"
+  ],
+  "description": "Why lighter fluid and butane refills are banned on planes, and how to fly with a Zippo.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Lighter fluid, Zippo fuel and butane refill canisters are banned in carry-on. You may carry one ordinary lighter, such as an empty or fuelled Zippo, on your person or in carry-on.",
+    "conditions": [],
+    "exceptions": [
+      "One disposable or Zippo lighter is allowed in carry-on."
+    ]
+  },
+  "checkedBag": {
+    "status": "NOT_ALLOWED",
+    "reason": "Lighter fluid and butane canisters are also banned in checked bags. Lighters in checked bags are allowed only if empty or in a DOT-approved lighter case.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring lighter fluid & butane refills on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Banned on passenger aircraft worldwide."
+  },
+  "travelTips": [
+    "Buy butane or lighter fluid at your destination.",
+    "Torch lighters are banned in carry-on; an ordinary lighter is fine.",
+    "A Zippo must be in a DOT-approved case to go in checked luggage."
+  ],
+  "relatedItems": [
+    "lighter",
+    "torch-lighter",
+    "matches",
+    "camping-stove"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring lighter fluid & butane refills in a carry-on bag?",
+      "answer": "No. Lighter fluid, Zippo fuel and butane refill canisters are banned in carry-on. You may carry one ordinary lighter, such as an empty or fuelled Zippo, on your person or in carry-on."
+    },
+    {
+      "question": "Can you pack lighter fluid & butane refills in checked baggage?",
+      "answer": "No. Lighter fluid and butane canisters are also banned in checked bags. Lighters in checked bags are allowed only if empty or in a DOT-approved lighter case."
+    },
+    {
+      "question": "Can I bring a Zippo on a plane?",
+      "answer": "Yes, one Zippo is allowed in carry-on, but not spare fluid. Checked Zippos need a DOT-approved case."
+    },
+    {
+      "question": "Can butane go in checked luggage?",
+      "answer": "No. Butane refill canisters are banned in both carry-on and checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Hazardous",
+  "customNote": ""
+}

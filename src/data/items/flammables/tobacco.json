@@ -1,0 +1,108 @@
+{
+  "id": "tobacco",
+  "slug": "tobacco",
+  "name": "Loose Tobacco & Pipes",
+  "category": "Flammables",
+  "subcategory": "Tobacco",
+  "aliases": [
+    "pipe tobacco",
+    "rolling tobacco",
+    "chewing tobacco",
+    "snus",
+    "tobacco pipe",
+    "can you bring tobacco on a plane",
+    "tobacco customs allowance"
+  ],
+  "keywords": [
+    "tobacco",
+    "pipe",
+    "rolling tobacco",
+    "chewing tobacco",
+    "can you bring tobacco on a plane"
+  ],
+  "description": "Rules for loose tobacco, pipes and chewing tobacco, plus customs allowances.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Loose tobacco, rolling tobacco, chewing tobacco, snus and tobacco pipes are allowed in carry-on. Smoking is banned on all flights.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring loose tobacco & pipes on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Customs limits on tobacco differ widely; some countries, like Bhutan, restrict it heavily."
+  },
+  "travelTips": [
+    "Empty pipe bowls of ash before screening.",
+    "Pack tobacco in a sealed pouch to contain the smell.",
+    "Check customs limits: the EU allows 250 g of tobacco from outside the EU."
+  ],
+  "relatedItems": [
+    "cigarettes",
+    "cigars",
+    "lighter",
+    "hookah"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring loose tobacco & pipes in a carry-on bag?",
+      "answer": "Yes. Loose tobacco, rolling tobacco, chewing tobacco, snus and tobacco pipes are allowed in carry-on. Smoking is banned on all flights."
+    },
+    {
+      "question": "Can you pack loose tobacco & pipes in checked baggage?",
+      "answer": "Yes. Allowed in checked bags."
+    },
+    {
+      "question": "Can I bring a tobacco pipe on a plane?",
+      "answer": "Yes. Tobacco pipes are allowed in carry-on and checked bags."
+    },
+    {
+      "question": "How much tobacco can I bring into another country?",
+      "answer": "It varies. The EU allows 250 g from non-EU countries, and the US charges duty on tobacco above its personal exemption."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Tobacco / Smoking",
+  "customNote": ""
+}

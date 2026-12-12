@@ -1,0 +1,109 @@
+{
+  "id": "firearms",
+  "slug": "firearms",
+  "name": "Firearms (Guns)",
+  "category": "Tools",
+  "subcategory": "Firearms",
+  "aliases": [
+    "gun",
+    "handgun",
+    "pistol",
+    "rifle",
+    "shotgun",
+    "can you bring a gun on a plane",
+    "how to fly with a gun",
+    "gun in checked luggage",
+    "declare firearm airline"
+  ],
+  "keywords": [
+    "firearm",
+    "gun",
+    "handgun",
+    "rifle",
+    "pistol",
+    "can you bring a gun on a plane"
+  ],
+  "description": "How to legally fly with a firearm in checked baggage: TSA and airline rules.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Firearms are never allowed in carry-on or through the checkpoint, loaded or unloaded. Bringing a gun to security can lead to civil penalties of up to about $15,000, arrest, and loss of TSA PreCheck.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "Unloaded firearms are allowed in checked bags if they are in a locked, hard-sided container and you declare them to the airline at check-in. Only you should keep the key or combination. Firearm parts and replicas follow the same rule.",
+    "conditions": [
+      "Unloaded, in a locked hard-sided case.",
+      "Declare at the airline counter.",
+      "Check state and local laws at your destination."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/transporting-firearms-and-ammunition",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring firearms on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/transporting-firearms-and-ammunition",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Flying internationally with firearms requires import permits from the destination. Many countries ban it entirely."
+  },
+  "travelTips": [
+    "Arrive early: declaring a firearm adds time at check-in.",
+    "Ammunition can be packed in the same locked case if securely boxed.",
+    "Check every state you'll pass through, as gun laws vary widely."
+  ],
+  "relatedItems": [
+    "ammunition",
+    "knife",
+    "pepper-spray",
+    "lock"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring firearms in a carry-on bag?",
+      "answer": "No. Firearms are never allowed in carry-on or through the checkpoint, loaded or unloaded. Bringing a gun to security can lead to civil penalties of up to about $15,000, arrest, and loss of TSA PreCheck."
+    },
+    {
+      "question": "Can you pack firearms in checked baggage?",
+      "answer": "Yes, with restrictions. Unloaded firearms are allowed in checked bags if they are in a locked, hard-sided container and you declare them to the airline at check-in. Only you should keep the key or combination. Firearm parts and replicas follow the same rule."
+    },
+    {
+      "question": "How do I fly with a gun?",
+      "answer": "Unload it, lock it in a hard-sided case, pack it in checked baggage, and declare it at the airline counter."
+    },
+    {
+      "question": "What happens if I bring a gun to airport security?",
+      "answer": "TSA will call police, and you can face civil penalties up to about $15,000 and criminal charges, even with a carry permit."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/transporting-firearms-and-ammunition"
+    }
+  ],
+  "restrictionType": "Firearm",
+  "customNote": ""
+}

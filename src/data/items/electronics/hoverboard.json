@@ -1,0 +1,112 @@
+{
+  "id": "hoverboard",
+  "slug": "hoverboard",
+  "name": "Hoverboard & Electric Unicycle",
+  "category": "Electronics",
+  "subcategory": "Personal Transport",
+  "aliases": [
+    "self-balancing scooter",
+    "electric unicycle",
+    "onewheel",
+    "segway",
+    "can you bring a hoverboard on a plane",
+    "hoverboard checked bag",
+    "electric skateboard on plane"
+  ],
+  "keywords": [
+    "hoverboard",
+    "onewheel",
+    "electric unicycle",
+    "self balancing",
+    "can you bring a hoverboard on a plane"
+  ],
+  "description": "Why hoverboards, Onewheels and electric unicycles are banned by almost every airline.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Nearly all airlines ban hoverboards, self-balancing boards, Onewheels and electric unicycles in the cabin. Their lithium batteries are usually well over 100 Wh and often can't be removed, so they fall outside what passenger aircraft can carry.",
+    "conditions": [],
+    "exceptions": [
+      "Mobility devices used because of a disability follow wheelchair rules instead."
+    ]
+  },
+  "checkedBag": {
+    "status": "NOT_ALLOWED",
+    "reason": "Hoverboards are also banned in checked bags. Lithium batteries in the hold are a fire risk, and the device can't be checked even with the battery removed on most airlines.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-more-100-watt-hours",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring hoverboard & electric unicycle on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-more-100-watt-hours",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "IATA rules ban these devices on passenger aircraft worldwide."
+  },
+  "travelTips": [
+    "Ship a hoverboard by ground freight as a hazardous-goods shipment instead.",
+    "Rent one at your destination instead of flying with it.",
+    "Electric skateboards with small removable batteries under 100 Wh are sometimes allowed; check the airline."
+  ],
+  "relatedItems": [
+    "e-bike-battery",
+    "lithium-batteries",
+    "skateboard",
+    "power-bank"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring hoverboard & electric unicycle in a carry-on bag?",
+      "answer": "No. Nearly all airlines ban hoverboards, self-balancing boards, Onewheels and electric unicycles in the cabin. Their lithium batteries are usually well over 100 Wh and often can't be removed, so they fall outside what passenger aircraft can carry."
+    },
+    {
+      "question": "Can you pack hoverboard & electric unicycle in checked baggage?",
+      "answer": "No. Hoverboards are also banned in checked bags. Lithium batteries in the hold are a fire risk, and the device can't be checked even with the battery removed on most airlines."
+    },
+    {
+      "question": "Can I put a hoverboard in checked luggage?",
+      "answer": "No. Airlines ban hoverboards in both checked and carry-on bags because of their large lithium-ion batteries."
+    },
+    {
+      "question": "Is an electric skateboard allowed on a plane?",
+      "answer": "Usually only if its battery is removable and under 160 Wh, carried in the cabin. Most boards have larger batteries and are banned."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-more-100-watt-hours"
+    }
+  ],
+  "restrictionType": "Electronic",
+  "customNote": "",
+  "seoTitle": "Can You Bring a Hoverboard on a Plane? (No: Here's Why)",
+  "seoDescription": "Hoverboards, Onewheels and electric unicycles are banned in carry-on and checked bags by almost every airline because of their lithium batteries."
+}

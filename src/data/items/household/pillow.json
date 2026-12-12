@@ -1,0 +1,100 @@
+{
+  "id": "pillow",
+  "slug": "pillow",
+  "name": "Pillow & Travel Neck Pillow",
+  "category": "Household",
+  "subcategory": "Comfort",
+  "aliases": [
+    "neck pillow",
+    "travel pillow",
+    "memory foam pillow",
+    "can you bring a pillow on a plane",
+    "does a pillow count as a carry on",
+    "inflatable pillow"
+  ],
+  "keywords": [
+    "pillow",
+    "neck pillow",
+    "travel pillow",
+    "can you bring a pillow on a plane",
+    "does a pillow count as a carry on"
+  ],
+  "description": "Can you bring a pillow on a plane, and does it count as a carry-on? Rules for bed pillows and neck pillows.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Pillows, including neck pillows and full-size bed pillows, are allowed in carry-on. Many airlines let you carry a small pillow in addition to your bag allowance, though budget airlines may count it as your personal item.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Pillows are allowed in checked bags. Vacuum-compression bags can shrink a bed pillow to a fraction of its size.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring pillow & travel neck pillow on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Pillows are allowed everywhere; budget airlines are the strictest about counting them."
+  },
+  "travelTips": [
+    "Clip a neck pillow to the outside of your backpack to save space.",
+    "Inflatable neck pillows pack flat and pass X-ray easily.",
+    "On Ryanair, Spirit and other low-cost carriers, assume a pillow counts toward your one free bag."
+  ],
+  "relatedItems": [
+    "blanket",
+    "backpack",
+    "sleeping-bag"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring pillow & travel neck pillow in a carry-on bag?",
+      "answer": "Yes. Pillows, including neck pillows and full-size bed pillows, are allowed in carry-on. Many airlines let you carry a small pillow in addition to your bag allowance, though budget airlines may count it as your personal item."
+    },
+    {
+      "question": "Can you pack pillow & travel neck pillow in checked baggage?",
+      "answer": "Yes. Pillows are allowed in checked bags. Vacuum-compression bags can shrink a bed pillow to a fraction of its size."
+    },
+    {
+      "question": "Does a pillow count as a personal item?",
+      "answer": "On most full-service airlines a small pillow carried loose is not counted. Low-cost airlines with strict one-bag rules may count it, so put it inside your bag if you're unsure."
+    },
+    {
+      "question": "Can I bring my bed pillow on a plane?",
+      "answer": "Yes. TSA allows full-size pillows. The only limit is your airline's space and bag rules."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Comfort Item",
+  "customNote": ""
+}

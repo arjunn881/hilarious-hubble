@@ -1,0 +1,104 @@
+{
+  "id": "seashells",
+  "slug": "seashells",
+  "name": "Seashells & Coral",
+  "category": "Household",
+  "subcategory": "Souvenirs",
+  "aliases": [
+    "shells",
+    "sea shells",
+    "coral",
+    "sand dollar",
+    "can you bring seashells on a plane",
+    "seashells through customs",
+    "can i take shells from the beach"
+  ],
+  "keywords": [
+    "seashells",
+    "shells",
+    "coral",
+    "souvenirs",
+    "can you bring seashells on a plane",
+    "can i take shells from the beach"
+  ],
+  "description": "Can you bring seashells and coral home on a plane? TSA rules and countries that ban it.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Seashells are allowed in carry-on and checked bags. Clean them first. Live shells with animals inside are not allowed by most countries.",
+    "conditions": [],
+    "exceptions": [
+      "Coral and shells from protected species may be banned."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags; wrap fragile shells.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring seashells & coral on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "The Bahamas, the Philippines, Hawaii (coral) and many marine parks restrict collecting shells and coral."
+  },
+  "travelTips": [
+    "Rinse and dry shells to remove sand and organisms.",
+    "Never take live shells.",
+    "Buy coral only with export papers."
+  ],
+  "relatedItems": [
+    "sand",
+    "snow-globe",
+    "christmas-gifts"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring seashells & coral in a carry-on bag?",
+      "answer": "Yes. Seashells are allowed in carry-on and checked bags. Clean them first. Live shells with animals inside are not allowed by most countries."
+    },
+    {
+      "question": "Can you pack seashells & coral in checked baggage?",
+      "answer": "Yes. Allowed in checked bags; wrap fragile shells."
+    },
+    {
+      "question": "Is it illegal to take seashells?",
+      "answer": "In some places, yes. Several countries and many national parks ban removing shells or coral."
+    },
+    {
+      "question": "Can I bring coral home?",
+      "answer": "Often not without CITES permits; many coral species are protected."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Souvenir",
+  "customNote": ""
+}

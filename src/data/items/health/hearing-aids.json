@@ -1,0 +1,101 @@
+{
+  "id": "hearing-aids",
+  "slug": "hearing-aids",
+  "name": "Hearing Aids",
+  "category": "Health",
+  "subcategory": "Medical Devices",
+  "aliases": [
+    "hearing aid",
+    "cochlear implant",
+    "hearing aid batteries",
+    "can i wear hearing aids through airport security",
+    "hearing aids on plane",
+    "hearing aid tsa"
+  ],
+  "keywords": [
+    "hearing aid",
+    "cochlear",
+    "hearing aid batteries",
+    "can i wear hearing aids through airport security"
+  ],
+  "description": "How to go through airport security and fly with hearing aids, cochlear implants and their batteries.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Hearing aids and cochlear implant processors are allowed, and you can keep them in through screening. Tell the officer you are wearing them. Spare zinc-air or rechargeable batteries and chargers are allowed in carry-on.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Spare hearing aids can be checked, but lithium-ion spare batteries must stay in the cabin. Keep your main and backup devices with you.",
+    "conditions": [
+      "Spare lithium batteries go in carry-on only."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/special-procedures",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring hearing aids on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/special-procedures",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Hearing aids are allowed worldwide."
+  },
+  "travelTips": [
+    "You don't need to remove hearing aids for metal detectors or body scanners.",
+    "You can leave them on during the flight; airlines allow them in all phases of flight.",
+    "A TSA notification card can help you explain your device quietly."
+  ],
+  "relatedItems": [
+    "lithium-batteries",
+    "coin-cell-batteries",
+    "earbuds"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring hearing aids in a carry-on bag?",
+      "answer": "Yes. Hearing aids and cochlear implant processors are allowed, and you can keep them in through screening. Tell the officer you are wearing them. Spare zinc-air or rechargeable batteries and chargers are allowed in carry-on."
+    },
+    {
+      "question": "Can you pack hearing aids in checked baggage?",
+      "answer": "Yes. Spare hearing aids can be checked, but lithium-ion spare batteries must stay in the cabin. Keep your main and backup devices with you."
+    },
+    {
+      "question": "Do I have to take out my hearing aids at airport security?",
+      "answer": "No. You can wear hearing aids and cochlear implant processors through screening. Tell the officer you have them; they may check them visually."
+    },
+    {
+      "question": "Can I wear hearing aids during the flight?",
+      "answer": "Yes. Hearing aids are allowed throughout the flight, including take-off and landing."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/special-procedures"
+    }
+  ],
+  "restrictionType": "Medical Exemption",
+  "customNote": ""
+}

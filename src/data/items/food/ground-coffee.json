@@ -1,0 +1,112 @@
+{
+  "id": "ground-coffee",
+  "slug": "ground-coffee",
+  "name": "Ground Coffee & Brewed Coffee",
+  "category": "Food",
+  "subcategory": "Drinks",
+  "aliases": [
+    "coffee",
+    "instant coffee",
+    "cold brew",
+    "coffee grounds",
+    "can you bring coffee on a plane",
+    "can i bring coffee through tsa",
+    "ground coffee carry on"
+  ],
+  "keywords": [
+    "coffee",
+    "ground coffee",
+    "instant coffee",
+    "cold brew",
+    "can you bring coffee on a plane",
+    "can i bring coffee through tsa"
+  ],
+  "description": "TSA rules for ground, instant and brewed coffee, and coffee you buy at the airport.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Ground and instant coffee are allowed in carry-on. Powders over 12 oz (350 ml) may need separate screening. Brewed coffee and cold brew are liquids, so only 3.4 oz (100 ml) can pass through security; buy drinks after the checkpoint instead.",
+    "conditions": [
+      "Over 12 oz of grounds: separate screening.",
+      "Liquid coffee: 3.4 oz limit."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Ground coffee, instant coffee and sealed bottled coffee are allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring ground coffee & brewed coffee on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Roasted coffee is accepted by customs in most countries."
+  },
+  "travelTips": [
+    "Keep coffee in a sealed bag in case screeners open it.",
+    "Empty your travel mug before security and refill it after.",
+    "Coffee bought after screening is allowed on board."
+  ],
+  "relatedItems": [
+    "coffee-beans",
+    "tea-bags",
+    "thermos",
+    "water-bottle"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring ground coffee & brewed coffee in a carry-on bag?",
+      "answer": "Yes, with restrictions. Ground and instant coffee are allowed in carry-on. Powders over 12 oz (350 ml) may need separate screening. Brewed coffee and cold brew are liquids, so only 3.4 oz (100 ml) can pass through security; buy drinks after the checkpoint instead."
+    },
+    {
+      "question": "Can you pack ground coffee & brewed coffee in checked baggage?",
+      "answer": "Yes. Ground coffee, instant coffee and sealed bottled coffee are allowed in checked bags."
+    },
+    {
+      "question": "Can I bring coffee through airport security?",
+      "answer": "Ground coffee, yes. A cup of coffee, no: liquids over 3.4 oz can't pass the checkpoint. Buy it after security."
+    },
+    {
+      "question": "Can I bring ground coffee on an international flight?",
+      "answer": "Yes. Roasted coffee is usually allowed through customs; declare it if your destination asks about plant products."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    }
+  ],
+  "restrictionType": "Solid/Liquid",
+  "customNote": ""
+}

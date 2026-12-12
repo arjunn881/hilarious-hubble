@@ -1,0 +1,110 @@
+{
+  "id": "ammunition",
+  "slug": "ammunition",
+  "name": "Ammunition",
+  "category": "Tools",
+  "subcategory": "Firearms",
+  "aliases": [
+    "bullets",
+    "ammo",
+    "shotgun shells",
+    "cartridges",
+    "can you bring ammo on a plane",
+    "ammunition checked luggage",
+    "how much ammo can you fly with"
+  ],
+  "keywords": [
+    "ammunition",
+    "ammo",
+    "bullets",
+    "cartridges",
+    "can you bring ammo on a plane"
+  ],
+  "description": "TSA and FAA rules for ammunition in checked baggage, including the 11 lb limit.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Ammunition is banned in carry-on.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "Ammunition is allowed in checked bags in its original box or a fibre, wood or metal box made for ammunition. The FAA limit is 11 lb (5 kg) per passenger, and many airlines set lower limits.",
+    "conditions": [
+      "Maximum 11 lb (5 kg) per person.",
+      "Must be securely boxed."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/transporting-firearms-and-ammunition",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring ammunition on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/transporting-firearms-and-ammunition",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Most countries require import permits for ammunition."
+  },
+  "travelTips": [
+    "Check your airline's ammunition limit and packing rules.",
+    "Loose bullets in a magazine must be boxed or the magazine fully covered.",
+    "Gunpowder and black powder are banned."
+  ],
+  "relatedItems": [
+    "firearms",
+    "knife",
+    "lock"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring ammunition in a carry-on bag?",
+      "answer": "No. Ammunition is banned in carry-on."
+    },
+    {
+      "question": "Can you pack ammunition in checked baggage?",
+      "answer": "Yes, with restrictions. Ammunition is allowed in checked bags in its original box or a fibre, wood or metal box made for ammunition. The FAA limit is 11 lb (5 kg) per passenger, and many airlines set lower limits."
+    },
+    {
+      "question": "How much ammunition can I bring on a plane?",
+      "answer": "Up to 11 lb (5 kg) per passenger in checked bags, if the airline allows it."
+    },
+    {
+      "question": "Can a single bullet go in carry-on?",
+      "answer": "No. Even one round is banned in carry-on."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/transporting-firearms-and-ammunition"
+    }
+  ],
+  "restrictionType": "Firearm",
+  "customNote": ""
+}

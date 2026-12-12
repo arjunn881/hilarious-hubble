@@ -1,0 +1,111 @@
+{
+  "id": "cpap-machine",
+  "slug": "cpap-machine",
+  "name": "CPAP Machine",
+  "category": "Medicine",
+  "subcategory": "Medical Devices",
+  "aliases": [
+    "cpap",
+    "bipap",
+    "apap",
+    "resmed airsense",
+    "sleep apnea machine",
+    "can you bring a cpap on a plane",
+    "does cpap count as carry on",
+    "cpap machine tsa",
+    "flying with a cpap"
+  ],
+  "keywords": [
+    "cpap",
+    "bipap",
+    "sleep apnea",
+    "medical device",
+    "resmed",
+    "can you bring a cpap on a plane",
+    "does cpap count as carry on"
+  ],
+  "description": "How to fly with a CPAP, BiPAP or APAP machine: TSA screening, carry-on allowance and using it on board.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "CPAP, BiPAP and APAP machines are allowed in carry-on bags. Under US disability rules, a medical device like a CPAP does not count toward your carry-on or personal item allowance. At screening, take the machine out of its case; you can put it in a clear plastic bag. The mask and tubing can stay in the case.",
+    "conditions": [
+      "Remove the machine from its bag for X-ray screening.",
+      "Empty the humidifier water chamber before the checkpoint."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "CPAP machines are allowed in checked bags, but airlines and manufacturers recommend carrying them on. A damaged or lost machine can leave you without therapy at your destination.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/special-procedures",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring CPAP machine on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/special-procedures",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Most airlines worldwide allow CPAP machines as an extra medical item, but battery and in-flight-use rules vary. Check your airline's medical device page."
+  },
+  "travelTips": [
+    "Pack distilled water at your destination instead of carrying it through security.",
+    "To use a CPAP in flight, tell the airline at least 48 hours ahead and bring a battery charged for 150% of the flight time.",
+    "Bring a copy of the FAA compliance label or the manufacturer's letter if you plan to use it on board."
+  ],
+  "relatedItems": [
+    "prescription-medicine",
+    "inhaler",
+    "extension-cord",
+    "lithium-batteries"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring CPAP machine in a carry-on bag?",
+      "answer": "Yes. CPAP, BiPAP and APAP machines are allowed in carry-on bags. Under US disability rules, a medical device like a CPAP does not count toward your carry-on or personal item allowance. At screening, take the machine out of its case; you can put it in a clear plastic bag. The mask and tubing can stay in the case."
+    },
+    {
+      "question": "Can you pack CPAP machine in checked baggage?",
+      "answer": "Yes. CPAP machines are allowed in checked bags, but airlines and manufacturers recommend carrying them on. A damaged or lost machine can leave you without therapy at your destination."
+    },
+    {
+      "question": "Does a CPAP count as a carry-on bag?",
+      "answer": "No. US airlines must allow medical devices like CPAP machines in addition to your normal carry-on and personal item. Most international airlines follow the same practice, but confirm with yours."
+    },
+    {
+      "question": "Can I use my CPAP on the plane?",
+      "answer": "Yes, if the machine has an FAA compliance label and you tell the airline in advance. Most seats do not have power for CPAPs, so bring a battery that lasts at least 150% of the flight."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/special-procedures"
+    }
+  ],
+  "restrictionType": "Medical Exemption",
+  "customNote": "",
+  "seoTitle": "Can You Bring a CPAP on a Plane? TSA & Airline Rules (2026)",
+  "seoDescription": "Yes. A CPAP machine is allowed in carry-on and doesn't count toward your bag allowance. How to get it through TSA and use it in flight."
+}

@@ -1,0 +1,113 @@
+{
+  "id": "smart-luggage",
+  "slug": "smart-luggage",
+  "name": "Smart Luggage",
+  "category": "Electronics",
+  "subcategory": "Luggage",
+  "aliases": [
+    "smart suitcase",
+    "suitcase with battery",
+    "luggage with charger",
+    "can you bring smart luggage on a plane",
+    "smart bag battery removable",
+    "away suitcase battery"
+  ],
+  "keywords": [
+    "smart luggage",
+    "smart suitcase",
+    "luggage battery",
+    "can you bring smart luggage on a plane"
+  ],
+  "description": "Airline rules for smart luggage with built-in lithium batteries or charging ports.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Smart luggage is allowed as carry-on if the battery can be removed. If the bag is gate-checked or sent to the hold, you must remove the battery and keep it with you. Bags with non-removable batteries are banned by most airlines.",
+    "conditions": [
+      "The battery must be removable.",
+      "Battery must be 100 Wh or less."
+    ],
+    "exceptions": [
+      "Non-removable batteries: banned."
+    ]
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "You can check smart luggage only after taking out the lithium battery and carrying it in the cabin.",
+    "conditions": [
+      "Remove the battery before check-in."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring smart luggage on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "IATA smart-baggage rules apply on nearly all international airlines."
+  },
+  "travelTips": [
+    "Learn how to pop out the battery before you get to the airport.",
+    "Pack the removed battery in your personal item.",
+    "Many brands now sell the same cases without batteries."
+  ],
+  "relatedItems": [
+    "power-bank",
+    "lithium-batteries",
+    "airtag",
+    "backpack"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring smart luggage in a carry-on bag?",
+      "answer": "Yes, with restrictions. Smart luggage is allowed as carry-on if the battery can be removed. If the bag is gate-checked or sent to the hold, you must remove the battery and keep it with you. Bags with non-removable batteries are banned by most airlines."
+    },
+    {
+      "question": "Can you pack smart luggage in checked baggage?",
+      "answer": "Yes, with restrictions. You can check smart luggage only after taking out the lithium battery and carrying it in the cabin."
+    },
+    {
+      "question": "What happens if my smart luggage battery isn't removable?",
+      "answer": "Most airlines will not accept it in the cabin or the hold."
+    },
+    {
+      "question": "Do I have to remove the battery from a carry-on smart suitcase?",
+      "answer": "Not if it stays with you, but if it's gate-checked you'll need to remove the battery quickly."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Electronic",
+  "customNote": ""
+}

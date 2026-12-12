@@ -1,0 +1,101 @@
+{
+  "id": "tampons",
+  "slug": "tampons",
+  "name": "Tampons, Pads & Menstrual Cups",
+  "category": "Personal Care",
+  "subcategory": "Hygiene",
+  "aliases": [
+    "pads",
+    "sanitary pads",
+    "menstrual cup",
+    "period underwear",
+    "can you bring tampons on a plane",
+    "tampons tsa",
+    "menstrual products on plane"
+  ],
+  "keywords": [
+    "tampons",
+    "pads",
+    "menstrual cup",
+    "period products",
+    "can you bring tampons on a plane"
+  ],
+  "description": "Can you take tampons, pads and menstrual cups through airport security?",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Tampons, pads, panty liners, menstrual cups and period underwear are all allowed in carry-on with no limit. They don't need to be declared or removed for screening.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags in any amount.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring tampons, pads & menstrual cups on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed worldwide."
+  },
+  "travelTips": [
+    "Pack more than you need in your carry-on in case your checked bag is delayed.",
+    "A menstrual cup can be rinsed with bottled water in the airplane lavatory.",
+    "Period products can be hard to find in some countries; bring your preferred brand."
+  ],
+  "relatedItems": [
+    "wet-wipes",
+    "ibuprofen",
+    "toothbrush"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring tampons, pads & menstrual cups in a carry-on bag?",
+      "answer": "Yes. Tampons, pads, panty liners, menstrual cups and period underwear are all allowed in carry-on with no limit. They don't need to be declared or removed for screening."
+    },
+    {
+      "question": "Can you pack tampons, pads & menstrual cups in checked baggage?",
+      "answer": "Yes. Allowed in checked bags in any amount."
+    },
+    {
+      "question": "Do tampons show up on the airport scanner?",
+      "answer": "They may appear on body scanners, which can lead to a quick pat-down. This is routine."
+    },
+    {
+      "question": "Can I bring a menstrual cup in carry-on?",
+      "answer": "Yes. Menstrual cups and discs are allowed in carry-on and checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Personal Hygiene",
+  "customNote": ""
+}

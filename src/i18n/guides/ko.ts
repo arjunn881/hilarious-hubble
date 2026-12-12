@@ -225,4 +225,16 @@ export const ko: GuideMetaMap = {
     title: 'TSA가 땅콩버터를 액체로 분류하는 이유: 49 CFR § 1540.111 연방 규정',
     description: '왜 공항 보안검색대에서 땅콩버터가 압수될까요? 페이스트류 액체 기준, 샌드위치 발라 가기 예외 및 대체 방법을 설명합니다.',
   },
+  'tsa-what-can-i-bring-vs-bringonplane': {
+    title: 'TSA \'What Can I Bring?\' vs BringOnPlane: 비행 전 어떤 도구를 써야 할까? (2026)',
+    description: 'TSA 공식 도구와 MyTSA 앱을 BringOnPlane과 비교: 공식 규정, 항공사 제한, 세관, 8개 언어, 오프라인 짐 체크리스트.',
+  },
+  'best-can-i-bring-it-on-a-plane-checkers': {
+    title: '\'비행기에 가져가도 되나요?\' 검사 도구 비교 (2026)',
+    description: '무료 도구 8가지 비교: 공식 여부, 품목 수, 항공사 규정, 세관, 지원 언어, 짐 목록, 오프라인 사용. 출처 포함.',
+  },
+  'packpoint-alternatives': {
+    title: 'PackPoint 대안: TSA 규정까지 확인하는 짐 싸기 앱 (2026)',
+    description: 'PackPoint와 BringOnPlane 무료 체크리스트 및 다른 앱 비교: 가격, 플랫폼, 날씨, 기내 반입 규정, 오프라인 사용.',
+  },
 };

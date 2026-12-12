@@ -184,6 +184,34 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "dog",
+    "slug": "dog",
+    "name": "Dog or Cat (Pets in Cabin)",
+    "category": "Baby",
+    "aliases": [
+      "pet",
+      "cat",
+      "puppy",
+      "pet in cabin",
+      "can i bring my dog on a plane",
+      "can i bring my cat on a plane",
+      "pet fee airline",
+      "dog under seat"
+    ],
+    "keywords": [
+      "dog",
+      "cat",
+      "pet",
+      "pet in cabin",
+      "pet travel",
+      "can i bring my dog on a plane",
+      "can i bring my cat on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "fish",
     "slug": "fish",
     "name": "Fish",
@@ -243,6 +271,31 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "service-dog",
+    "slug": "service-dog",
+    "name": "Service Dog & Emotional Support Animal",
+    "category": "Baby",
+    "aliases": [
+      "service animal",
+      "emotional support animal",
+      "esa",
+      "psychiatric service dog",
+      "can i bring my emotional support dog on a plane",
+      "dot service animal form",
+      "service dog flight rules"
+    ],
+    "keywords": [
+      "service dog",
+      "service animal",
+      "emotional support animal",
+      "esa",
+      "can i bring my emotional support dog on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "stroller",
@@ -714,6 +767,29 @@
     "carryOn": "NOT_ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "tent",
+    "slug": "tent",
+    "name": "Tent & Tent Poles",
+    "category": "Camping",
+    "aliases": [
+      "tent poles",
+      "camping tent",
+      "backpacking tent",
+      "can you bring a tent on a plane",
+      "tent poles carry on",
+      "tent in checked luggage"
+    ],
+    "keywords": [
+      "tent",
+      "tent poles",
+      "camping",
+      "can you bring a tent on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "boarding-pass",
@@ -1268,6 +1344,33 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "camera-film",
+    "slug": "camera-film",
+    "name": "Camera Film",
+    "category": "Electronics",
+    "aliases": [
+      "35mm film",
+      "undeveloped film",
+      "film x-ray airport",
+      "does airport x-ray damage film",
+      "instax film",
+      "polaroid film",
+      "film hand check tsa",
+      "120 film"
+    ],
+    "keywords": [
+      "film",
+      "35mm",
+      "undeveloped film",
+      "x-ray",
+      "hand check",
+      "does airport x-ray damage film"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "camera",
     "slug": "camera",
     "name": "Camera",
@@ -1384,6 +1487,32 @@
     "carryOn": "ALLOWED",
     "checked": "RESTRICTED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "e-bike-battery",
+    "slug": "e-bike-battery",
+    "name": "E-Bike & E-Scooter Battery",
+    "category": "Electronics",
+    "aliases": [
+      "ebike battery",
+      "electric bike battery",
+      "e-scooter battery",
+      "can i take my e-bike on a plane",
+      "electric scooter on plane",
+      "ebike battery checked luggage",
+      "bike battery watt hours airline"
+    ],
+    "keywords": [
+      "e-bike",
+      "ebike battery",
+      "electric scooter",
+      "lithium battery",
+      "watt hours",
+      "can i take my e-bike on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "NOT_ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "e-cigarette",
@@ -1646,6 +1775,32 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "flashlight",
+    "slug": "flashlight",
+    "name": "Flashlight & Headlamp",
+    "category": "Electronics",
+    "aliases": [
+      "torch",
+      "headlamp",
+      "tactical flashlight",
+      "led flashlight",
+      "can you bring a flashlight on a plane",
+      "can i bring a headlamp on a plane",
+      "flashlight batteries airplane"
+    ],
+    "keywords": [
+      "flashlight",
+      "headlamp",
+      "torch",
+      "tactical flashlight",
+      "can you bring a flashlight on a plane",
+      "can i bring a headlamp on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "gaming-console",
     "slug": "gaming-console",
     "name": "Gaming Console",
@@ -1720,6 +1875,32 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "handheld-fan",
+    "slug": "handheld-fan",
+    "name": "Handheld & Neck Fan",
+    "category": "Electronics",
+    "aliases": [
+      "portable fan",
+      "neck fan",
+      "mini fan",
+      "battery fan",
+      "can you bring a portable fan on a plane",
+      "handheld fan tsa",
+      "can i use a fan on a plane"
+    ],
+    "keywords": [
+      "handheld fan",
+      "neck fan",
+      "portable fan",
+      "battery fan",
+      "can you bring a portable fan on a plane",
+      "can i use a fan on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "headphones",
     "slug": "headphones",
     "name": "Headphones",
@@ -1752,6 +1933,31 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "hoverboard",
+    "slug": "hoverboard",
+    "name": "Hoverboard & Electric Unicycle",
+    "category": "Electronics",
+    "aliases": [
+      "self-balancing scooter",
+      "electric unicycle",
+      "onewheel",
+      "segway",
+      "can you bring a hoverboard on a plane",
+      "hoverboard checked bag",
+      "electric skateboard on plane"
+    ],
+    "keywords": [
+      "hoverboard",
+      "onewheel",
+      "electric unicycle",
+      "self balancing",
+      "can you bring a hoverboard on a plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "NOT_ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "ipad",
@@ -2153,6 +2359,30 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "massage-gun",
+    "slug": "massage-gun",
+    "name": "Massage Gun",
+    "category": "Electronics",
+    "aliases": [
+      "theragun",
+      "hypervolt",
+      "percussion massager",
+      "can you bring a massage gun on a plane",
+      "massage gun carry on",
+      "massage gun tsa"
+    ],
+    "keywords": [
+      "massage gun",
+      "theragun",
+      "hypervolt",
+      "percussion massager",
+      "can you bring a massage gun on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "phone-charger",
     "slug": "phone-charger",
     "name": "Phone Charger",
@@ -2337,6 +2567,51 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "selfie-stick",
+    "slug": "selfie-stick",
+    "name": "Selfie Stick",
+    "category": "Electronics",
+    "aliases": [
+      "gopro pole",
+      "phone gimbal",
+      "selfie tripod",
+      "can you bring a selfie stick on a plane",
+      "selfie stick carry on"
+    ],
+    "keywords": [
+      "selfie stick",
+      "gopro pole",
+      "gimbal",
+      "can you bring a selfie stick on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "smart-luggage",
+    "slug": "smart-luggage",
+    "name": "Smart Luggage",
+    "category": "Electronics",
+    "aliases": [
+      "smart suitcase",
+      "suitcase with battery",
+      "luggage with charger",
+      "can you bring smart luggage on a plane",
+      "smart bag battery removable",
+      "away suitcase battery"
+    ],
+    "keywords": [
+      "smart luggage",
+      "smart suitcase",
+      "luggage battery",
+      "can you bring smart luggage on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "smartphone",
     "slug": "smartphone",
     "name": "Smartphone / Cell Phone",
@@ -2416,6 +2691,29 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "tripod",
+    "slug": "tripod",
+    "name": "Tripod & Monopod",
+    "category": "Electronics",
+    "aliases": [
+      "camera tripod",
+      "monopod",
+      "travel tripod",
+      "gorillapod",
+      "can you bring a tripod on a plane",
+      "tripod carry on tsa"
+    ],
+    "keywords": [
+      "tripod",
+      "monopod",
+      "camera tripod",
+      "can you bring a tripod on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "vape",
     "slug": "vape",
     "name": "Vape",
@@ -2453,6 +2751,56 @@
     "carryOn": "ALLOWED",
     "checked": "NOT_ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "wifi-router",
+    "slug": "wifi-router",
+    "name": "Wi-Fi Router & Starlink Mini",
+    "category": "Electronics",
+    "aliases": [
+      "travel router",
+      "starlink",
+      "starlink mini",
+      "starlink dish",
+      "mobile hotspot",
+      "can i bring a router on a plane",
+      "starlink on plane",
+      "can you bring starlink on a plane"
+    ],
+    "keywords": [
+      "router",
+      "wifi",
+      "starlink",
+      "hotspot",
+      "travel router",
+      "can i bring a router on a plane",
+      "can you bring starlink on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "bear-spray",
+    "slug": "bear-spray",
+    "name": "Bear Spray",
+    "category": "Flammables",
+    "aliases": [
+      "bear mace",
+      "counter assault",
+      "can you bring bear spray on a plane",
+      "bear spray checked luggage",
+      "bear spray alaska flight"
+    ],
+    "keywords": [
+      "bear spray",
+      "bear mace",
+      "pepper spray",
+      "can you bring bear spray on a plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "NOT_ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "cigarettes",
@@ -2622,6 +2970,52 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "dry-ice",
+    "slug": "dry-ice",
+    "name": "Dry Ice",
+    "category": "Flammables",
+    "aliases": [
+      "dry ice in carry on",
+      "dry ice in checked bag",
+      "how much dry ice can i bring on a plane",
+      "dry ice for frozen food",
+      "dry ice airline rules"
+    ],
+    "keywords": [
+      "dry ice",
+      "carbon dioxide",
+      "cooling"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "fireworks",
+    "slug": "fireworks",
+    "name": "Fireworks & Sparklers",
+    "category": "Flammables",
+    "aliases": [
+      "sparklers",
+      "firecrackers",
+      "party poppers",
+      "can you bring fireworks on a plane",
+      "sparklers on plane",
+      "can you bring sparklers in checked luggage"
+    ],
+    "keywords": [
+      "fireworks",
+      "sparklers",
+      "firecrackers",
+      "explosives",
+      "can you bring fireworks on a plane",
+      "can you bring sparklers in checked luggage"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "NOT_ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "hookah",
     "slug": "hookah",
     "name": "Hookah",
@@ -2647,6 +3041,32 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "lighter-fluid",
+    "slug": "lighter-fluid",
+    "name": "Lighter Fluid & Butane Refills",
+    "category": "Flammables",
+    "aliases": [
+      "butane",
+      "butane refill",
+      "zippo fluid",
+      "lighter refill",
+      "can you bring butane on a plane",
+      "can you bring lighter fluid on a plane",
+      "zippo on a plane"
+    ],
+    "keywords": [
+      "lighter fluid",
+      "butane",
+      "zippo fluid",
+      "lighter refill",
+      "can you bring butane on a plane",
+      "can you bring lighter fluid on a plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "NOT_ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "lighter",
@@ -2996,6 +3416,31 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "tobacco",
+    "slug": "tobacco",
+    "name": "Loose Tobacco & Pipes",
+    "category": "Flammables",
+    "aliases": [
+      "pipe tobacco",
+      "rolling tobacco",
+      "chewing tobacco",
+      "snus",
+      "tobacco pipe",
+      "can you bring tobacco on a plane",
+      "tobacco customs allowance"
+    ],
+    "keywords": [
+      "tobacco",
+      "pipe",
+      "rolling tobacco",
+      "chewing tobacco",
+      "can you bring tobacco on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "torch-lighter",
     "slug": "torch-lighter",
     "name": "Torch Lighter",
@@ -3016,6 +3461,31 @@
     "carryOn": "NOT_ALLOWED",
     "checked": "NOT_ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "vape-juice",
+    "slug": "vape-juice",
+    "name": "Vape Juice (E-Liquid)",
+    "category": "Flammables",
+    "aliases": [
+      "e-liquid",
+      "e-juice",
+      "nic salt",
+      "vape oil",
+      "can you bring vape juice on a plane",
+      "vape juice checked bag",
+      "e liquid carry on"
+    ],
+    "keywords": [
+      "vape juice",
+      "e-liquid",
+      "e-juice",
+      "nicotine liquid",
+      "can you bring vape juice on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "apples",
@@ -3203,6 +3673,59 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "bread",
+    "slug": "bread",
+    "name": "Bread & Baked Goods",
+    "category": "Food",
+    "aliases": [
+      "bagels",
+      "croissants",
+      "pastries",
+      "sourdough",
+      "muffins",
+      "can you bring bread on a plane",
+      "bagels in carry on",
+      "bread through customs"
+    ],
+    "keywords": [
+      "bread",
+      "bagels",
+      "pastries",
+      "baked goods",
+      "can you bring bread on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "cake",
+    "slug": "cake",
+    "name": "Cake & Pie",
+    "category": "Food",
+    "aliases": [
+      "birthday cake",
+      "pie",
+      "cupcakes",
+      "cheesecake",
+      "pumpkin pie",
+      "can you bring a cake on a plane",
+      "can i bring a pie through tsa",
+      "wedding cake on plane"
+    ],
+    "keywords": [
+      "cake",
+      "pie",
+      "cupcakes",
+      "baked goods",
+      "can you bring a cake on a plane",
+      "can i bring a pie through tsa"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "candy",
     "slug": "candy",
     "name": "Candy",
@@ -3329,6 +3852,33 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "cheese",
+    "slug": "cheese",
+    "name": "Cheese",
+    "category": "Food",
+    "aliases": [
+      "hard cheese",
+      "soft cheese",
+      "brie",
+      "cream cheese",
+      "cheddar",
+      "parmesan",
+      "can you bring cheese on a plane",
+      "cheese in carry on",
+      "cheese through customs"
+    ],
+    "keywords": [
+      "cheese",
+      "hard cheese",
+      "soft cheese",
+      "dairy",
+      "can you bring cheese on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "chips",
@@ -3541,6 +4091,29 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "eggs",
+    "slug": "eggs",
+    "name": "Eggs",
+    "category": "Food",
+    "aliases": [
+      "hard boiled eggs",
+      "raw eggs",
+      "boiled eggs",
+      "can you bring eggs on a plane",
+      "hard boiled eggs carry on",
+      "eggs through customs"
+    ],
+    "keywords": [
+      "eggs",
+      "boiled eggs",
+      "raw eggs",
+      "can you bring eggs on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "energy-drink",
     "slug": "energy-drink",
     "name": "Energy Drink",
@@ -3668,6 +4241,55 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "ground-coffee",
+    "slug": "ground-coffee",
+    "name": "Ground Coffee & Brewed Coffee",
+    "category": "Food",
+    "aliases": [
+      "coffee",
+      "instant coffee",
+      "cold brew",
+      "coffee grounds",
+      "can you bring coffee on a plane",
+      "can i bring coffee through tsa",
+      "ground coffee carry on"
+    ],
+    "keywords": [
+      "coffee",
+      "ground coffee",
+      "instant coffee",
+      "cold brew",
+      "can you bring coffee on a plane",
+      "can i bring coffee through tsa"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "gum",
+    "slug": "gum",
+    "name": "Chewing Gum",
+    "category": "Food",
+    "aliases": [
+      "chewing gum",
+      "nicotine gum",
+      "bubble gum",
+      "can you bring gum on a plane",
+      "gum for ear pressure",
+      "gum singapore"
+    ],
+    "keywords": [
+      "gum",
+      "chewing gum",
+      "nicotine gum",
+      "can you bring gum on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "honey",
     "slug": "honey",
     "name": "Honey",
@@ -3771,6 +4393,30 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "ice-cream",
+    "slug": "ice-cream",
+    "name": "Ice Cream & Frozen Food",
+    "category": "Food",
+    "aliases": [
+      "frozen food",
+      "frozen meals",
+      "frozen breast milk",
+      "can you bring ice cream on a plane",
+      "frozen food tsa",
+      "can i bring frozen food through airport security"
+    ],
+    "keywords": [
+      "ice cream",
+      "frozen food",
+      "frozen",
+      "can you bring ice cream on a plane",
+      "can i bring frozen food through airport security"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "instant-noodles",
     "slug": "instant-noodles",
     "name": "Instant Noodles",
@@ -3852,6 +4498,77 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "jam",
+    "slug": "jam",
+    "name": "Jam, Jelly & Spreads",
+    "category": "Food",
+    "aliases": [
+      "jelly",
+      "marmalade",
+      "preserves",
+      "honey jar",
+      "can you bring jam on a plane",
+      "is jam a liquid tsa",
+      "jam in checked luggage"
+    ],
+    "keywords": [
+      "jam",
+      "jelly",
+      "spreads",
+      "preserves",
+      "can you bring jam on a plane",
+      "is jam a liquid tsa"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "maple-syrup",
+    "slug": "maple-syrup",
+    "name": "Maple Syrup",
+    "category": "Food",
+    "aliases": [
+      "syrup",
+      "pancake syrup",
+      "can you bring maple syrup on a plane",
+      "maple syrup carry on",
+      "maple syrup from canada"
+    ],
+    "keywords": [
+      "maple syrup",
+      "syrup",
+      "can you bring maple syrup on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "nutella",
+    "slug": "nutella",
+    "name": "Nutella & Chocolate Spread",
+    "category": "Food",
+    "aliases": [
+      "chocolate spread",
+      "hazelnut spread",
+      "biscoff spread",
+      "can you bring nutella on a plane",
+      "is nutella a liquid tsa",
+      "nutella carry on"
+    ],
+    "keywords": [
+      "nutella",
+      "chocolate spread",
+      "hazelnut spread",
+      "can you bring nutella on a plane",
+      "is nutella a liquid tsa"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "nuts",
@@ -4101,6 +4818,33 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "raw-meat",
+    "slug": "raw-meat",
+    "name": "Raw Meat & Seafood",
+    "category": "Food",
+    "aliases": [
+      "frozen meat",
+      "fresh fish",
+      "seafood",
+      "live lobster",
+      "steak",
+      "can you bring meat on a plane",
+      "frozen fish checked bag",
+      "seafood cooler airline"
+    ],
+    "keywords": [
+      "meat",
+      "seafood",
+      "fish",
+      "lobster",
+      "frozen meat",
+      "can you bring meat on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "sandwich",
     "slug": "sandwich",
     "name": "Sandwich",
@@ -4268,6 +5012,31 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "vegetables",
+    "slug": "vegetables",
+    "name": "Fresh Vegetables",
+    "category": "Food",
+    "aliases": [
+      "fresh produce",
+      "carrots",
+      "salad",
+      "veggies",
+      "can you bring vegetables on a plane",
+      "can i bring vegetables from hawaii",
+      "produce through customs"
+    ],
+    "keywords": [
+      "vegetables",
+      "produce",
+      "fresh food",
+      "can you bring vegetables on a plane",
+      "can i bring vegetables from hawaii"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "bug-spray",
     "slug": "bug-spray",
     "name": "Bug Spray",
@@ -4371,6 +5140,34 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "crutches",
+    "slug": "crutches",
+    "name": "Crutches, Canes & Walkers",
+    "category": "Health",
+    "aliases": [
+      "cane",
+      "walking cane",
+      "walker",
+      "rollator",
+      "walking stick",
+      "knee scooter",
+      "can you bring crutches on a plane",
+      "can i bring a cane on a plane"
+    ],
+    "keywords": [
+      "crutches",
+      "cane",
+      "walker",
+      "mobility aid",
+      "walking stick",
+      "can you bring crutches on a plane",
+      "can i bring a cane on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "first-aid-kit",
     "slug": "first-aid-kit",
     "name": "First Aid Kit",
@@ -4397,6 +5194,29 @@
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "hearing-aids",
+    "slug": "hearing-aids",
+    "name": "Hearing Aids",
+    "category": "Health",
+    "aliases": [
+      "hearing aid",
+      "cochlear implant",
+      "hearing aid batteries",
+      "can i wear hearing aids through airport security",
+      "hearing aids on plane",
+      "hearing aid tsa"
+    ],
+    "keywords": [
+      "hearing aid",
+      "cochlear",
+      "hearing aid batteries",
+      "can i wear hearing aids through airport security"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "heating-pad",
@@ -4471,6 +5291,82 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "wheelchair",
+    "slug": "wheelchair",
+    "name": "Wheelchair & Mobility Scooter",
+    "category": "Health",
+    "aliases": [
+      "mobility scooter",
+      "electric wheelchair",
+      "power wheelchair",
+      "can i bring a wheelchair on a plane",
+      "wheelchair battery airline",
+      "gate check wheelchair",
+      "folding wheelchair carry on"
+    ],
+    "keywords": [
+      "wheelchair",
+      "mobility scooter",
+      "mobility aid",
+      "power chair",
+      "can i bring a wheelchair on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "backpack",
+    "slug": "backpack",
+    "name": "Backpack (as Personal Item)",
+    "category": "Household",
+    "aliases": [
+      "personal item backpack",
+      "can a backpack be a personal item",
+      "backpack carry on size",
+      "is a backpack a carry on",
+      "laptop backpack on plane",
+      "under seat backpack"
+    ],
+    "keywords": [
+      "backpack",
+      "personal item",
+      "carry on",
+      "under seat bag",
+      "can a backpack be a personal item",
+      "is a backpack a carry on"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "blanket",
+    "slug": "blanket",
+    "name": "Blanket (incl. Weighted & Electric)",
+    "category": "Household",
+    "aliases": [
+      "travel blanket",
+      "weighted blanket",
+      "electric blanket",
+      "heated blanket",
+      "can you bring a blanket on a plane",
+      "does a blanket count as carry on",
+      "weighted blanket on plane"
+    ],
+    "keywords": [
+      "blanket",
+      "weighted blanket",
+      "electric blanket",
+      "travel blanket",
+      "can you bring a blanket on a plane",
+      "does a blanket count as carry on"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "candles",
     "slug": "candles",
     "name": "Candles",
@@ -4522,6 +5418,58 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "cremated-remains",
+    "slug": "cremated-remains",
+    "name": "Cremated Remains (Ashes)",
+    "category": "Household",
+    "aliases": [
+      "ashes",
+      "urn",
+      "cremains",
+      "can you take ashes on a plane",
+      "flying with ashes",
+      "urn carry on",
+      "tsa cremated remains",
+      "pet ashes on plane"
+    ],
+    "keywords": [
+      "cremated remains",
+      "ashes",
+      "urn",
+      "cremains",
+      "can you take ashes on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "guitar",
+    "slug": "guitar",
+    "name": "Guitar",
+    "category": "Household",
+    "aliases": [
+      "acoustic guitar",
+      "electric guitar",
+      "ukulele",
+      "bass guitar",
+      "can you bring a guitar on a plane",
+      "guitar carry on",
+      "guitar as personal item",
+      "musical instruments on plane"
+    ],
+    "keywords": [
+      "guitar",
+      "ukulele",
+      "musical instrument",
+      "guitar case",
+      "can you bring a guitar on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "mug",
@@ -4600,6 +5548,153 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "pillow",
+    "slug": "pillow",
+    "name": "Pillow & Travel Neck Pillow",
+    "category": "Household",
+    "aliases": [
+      "neck pillow",
+      "travel pillow",
+      "memory foam pillow",
+      "can you bring a pillow on a plane",
+      "does a pillow count as a carry on",
+      "inflatable pillow"
+    ],
+    "keywords": [
+      "pillow",
+      "neck pillow",
+      "travel pillow",
+      "can you bring a pillow on a plane",
+      "does a pillow count as a carry on"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "plants",
+    "slug": "plants",
+    "name": "Plants & Flowers",
+    "category": "Household",
+    "aliases": [
+      "flowers",
+      "bouquet",
+      "houseplant",
+      "succulents",
+      "cuttings",
+      "can you bring plants on a plane",
+      "flowers carry on",
+      "can i bring plants to hawaii"
+    ],
+    "keywords": [
+      "plants",
+      "flowers",
+      "bouquet",
+      "succulents",
+      "can you bring plants on a plane",
+      "can i bring plants to hawaii"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "sand",
+    "slug": "sand",
+    "name": "Sand",
+    "category": "Household",
+    "aliases": [
+      "beach sand",
+      "sand souvenir",
+      "can you bring sand on a plane",
+      "sardinia sand fine",
+      "sand in carry on"
+    ],
+    "keywords": [
+      "sand",
+      "beach sand",
+      "souvenir",
+      "can you bring sand on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "seashells",
+    "slug": "seashells",
+    "name": "Seashells & Coral",
+    "category": "Household",
+    "aliases": [
+      "shells",
+      "sea shells",
+      "coral",
+      "sand dollar",
+      "can you bring seashells on a plane",
+      "seashells through customs",
+      "can i take shells from the beach"
+    ],
+    "keywords": [
+      "seashells",
+      "shells",
+      "coral",
+      "souvenirs",
+      "can you bring seashells on a plane",
+      "can i take shells from the beach"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "seeds",
+    "slug": "seeds",
+    "name": "Seeds",
+    "category": "Household",
+    "aliases": [
+      "garden seeds",
+      "seed packets",
+      "flower seeds",
+      "can you bring seeds on a plane",
+      "seeds through customs",
+      "bringing seeds into us"
+    ],
+    "keywords": [
+      "seeds",
+      "garden seeds",
+      "seed packets",
+      "can you bring seeds on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "violin",
+    "slug": "violin",
+    "name": "Violin",
+    "category": "Household",
+    "aliases": [
+      "viola",
+      "violin case",
+      "cello",
+      "fiddle",
+      "can you bring a violin on a plane",
+      "violin carry on",
+      "cello seat on plane"
+    ],
+    "keywords": [
+      "violin",
+      "viola",
+      "cello",
+      "fiddle",
+      "can you bring a violin on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "costume-jewelry",
@@ -5458,6 +6553,30 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "duty-free-alcohol",
+    "slug": "duty-free-alcohol",
+    "name": "Duty-Free Alcohol",
+    "category": "Liquids",
+    "aliases": [
+      "duty free liquor",
+      "duty free on connecting flight",
+      "steb bag",
+      "can i take duty free alcohol on connecting flight",
+      "duty free perfume connecting flight",
+      "how much duty free alcohol"
+    ],
+    "keywords": [
+      "duty free",
+      "alcohol",
+      "connecting flight",
+      "steb",
+      "can i take duty free alcohol on connecting flight"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "glass-bottle",
     "slug": "glass-bottle",
     "name": "Glass Bottle",
@@ -5745,6 +6864,32 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "thermos",
+    "slug": "thermos",
+    "name": "Thermos & Insulated Bottle",
+    "category": "Liquids",
+    "aliases": [
+      "insulated bottle",
+      "hydro flask",
+      "stanley cup",
+      "yeti tumbler",
+      "travel mug",
+      "can you bring a thermos on a plane",
+      "stanley cup tsa"
+    ],
+    "keywords": [
+      "thermos",
+      "stanley",
+      "hydro flask",
+      "insulated bottle",
+      "travel mug",
+      "can you bring a thermos on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "water-bottle",
     "slug": "water-bottle",
     "name": "Empty Water Bottle",
@@ -5829,6 +6974,31 @@
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "zamzam-water",
+    "slug": "zamzam-water",
+    "name": "Zamzam Water",
+    "category": "Liquids",
+    "aliases": [
+      "zam zam water",
+      "zamzam water flight",
+      "can i bring zamzam water on plane",
+      "zamzam water saudia",
+      "zamzam 5 liter airline",
+      "umrah zamzam water"
+    ],
+    "keywords": [
+      "zamzam",
+      "zam zam",
+      "holy water",
+      "umrah",
+      "hajj",
+      "can i bring zamzam water on plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "acetaminophen",
@@ -5970,6 +7140,35 @@
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "cpap-machine",
+    "slug": "cpap-machine",
+    "name": "CPAP Machine",
+    "category": "Medicine",
+    "aliases": [
+      "cpap",
+      "bipap",
+      "apap",
+      "resmed airsense",
+      "sleep apnea machine",
+      "can you bring a cpap on a plane",
+      "does cpap count as carry on",
+      "cpap machine tsa",
+      "flying with a cpap"
+    ],
+    "keywords": [
+      "cpap",
+      "bipap",
+      "sleep apnea",
+      "medical device",
+      "resmed",
+      "can you bring a cpap on a plane",
+      "does cpap count as carry on"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "epipen",
@@ -6115,6 +7314,35 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "insulin-pump",
+    "slug": "insulin-pump",
+    "name": "Insulin Pump & CGM (Dexcom, Libre)",
+    "category": "Medicine",
+    "aliases": [
+      "cgm",
+      "continuous glucose monitor",
+      "dexcom",
+      "freestyle libre",
+      "omnipod",
+      "glucose meter",
+      "insulin pump through airport security",
+      "can dexcom go through airport scanner",
+      "diabetic supplies"
+    ],
+    "keywords": [
+      "insulin pump",
+      "cgm",
+      "dexcom",
+      "libre",
+      "glucose monitor",
+      "diabetes",
+      "can dexcom go through airport scanner"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "insulin-syringes",
     "slug": "insulin-syringes",
     "name": "Insulin and Syringes",
@@ -6172,6 +7400,39 @@
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "marijuana",
+    "slug": "marijuana",
+    "name": "Marijuana & Cannabis Edibles",
+    "category": "Medicine",
+    "aliases": [
+      "weed",
+      "cannabis",
+      "edibles",
+      "thc gummies",
+      "pre rolls",
+      "can you bring weed on a plane",
+      "can i fly with edibles",
+      "medical marijuana on plane",
+      "tsa weed",
+      "can you bring thc on a plane",
+      "delta 8"
+    ],
+    "keywords": [
+      "marijuana",
+      "cannabis",
+      "weed",
+      "edibles",
+      "thc",
+      "gummies",
+      "can you bring weed on a plane",
+      "can i fly with edibles",
+      "can you bring thc on a plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "NOT_ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "melatonin",
@@ -6376,6 +7637,65 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "nasal-spray",
+    "slug": "nasal-spray",
+    "name": "Nasal Spray",
+    "category": "Medicine",
+    "aliases": [
+      "flonase",
+      "afrin",
+      "saline nasal spray",
+      "decongestant spray",
+      "can you bring nasal spray on a plane",
+      "nasal spray carry on",
+      "nasal spray tsa"
+    ],
+    "keywords": [
+      "nasal spray",
+      "decongestant",
+      "saline spray",
+      "flonase",
+      "can you bring nasal spray on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "ozempic",
+    "slug": "ozempic",
+    "name": "Ozempic & GLP-1 Pens (Wegovy, Zepbound, Mounjaro)",
+    "category": "Medicine",
+    "aliases": [
+      "wegovy",
+      "zepbound",
+      "mounjaro",
+      "saxenda",
+      "glp-1 pen",
+      "semaglutide",
+      "tirzepatide",
+      "can you bring ozempic on a plane",
+      "can i take wegovy on a plane",
+      "flying with zepbound",
+      "ozempic carry on",
+      "glp-1 injection pen tsa"
+    ],
+    "keywords": [
+      "ozempic",
+      "wegovy",
+      "zepbound",
+      "mounjaro",
+      "glp-1",
+      "injection pen",
+      "weight loss injection",
+      "can you bring ozempic on a plane",
+      "can i take wegovy on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "pet-medication",
     "slug": "pet-medication",
     "name": "Pet Medication",
@@ -6393,6 +7713,59 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "pill-organizer",
+    "slug": "pill-organizer",
+    "name": "Pill Organizer",
+    "category": "Medicine",
+    "aliases": [
+      "pill box",
+      "weekly pill organizer",
+      "pill case",
+      "unlabeled pills",
+      "can i bring a pill organizer on a plane",
+      "do pills need to be in original bottle tsa",
+      "vitamins in pill organizer"
+    ],
+    "keywords": [
+      "pill organizer",
+      "pill box",
+      "pills",
+      "medication",
+      "can i bring a pill organizer on a plane",
+      "do pills need to be in original bottle tsa"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "portable-oxygen-concentrator",
+    "slug": "portable-oxygen-concentrator",
+    "name": "Portable Oxygen Concentrator (POC)",
+    "category": "Medicine",
+    "aliases": [
+      "poc",
+      "oxygen concentrator",
+      "inogen",
+      "oxygen on a plane",
+      "can i bring oxygen on a plane",
+      "portable oxygen airline",
+      "faa approved oxygen concentrator",
+      "oxygen tank on plane"
+    ],
+    "keywords": [
+      "oxygen",
+      "concentrator",
+      "poc",
+      "inogen",
+      "medical oxygen",
+      "can i bring oxygen on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "prescription-medicine",
@@ -6504,6 +7877,55 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "baby-powder",
+    "slug": "baby-powder",
+    "name": "Baby Powder & Talc",
+    "category": "Personal Care",
+    "aliases": [
+      "talcum powder",
+      "talc",
+      "body powder",
+      "dry shampoo powder",
+      "can you bring baby powder on a plane",
+      "powder tsa 12 oz",
+      "powder rule tsa"
+    ],
+    "keywords": [
+      "baby powder",
+      "talc",
+      "powder",
+      "12 oz rule",
+      "can you bring baby powder on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "bar-soap",
+    "slug": "bar-soap",
+    "name": "Bar Soap",
+    "category": "Personal Care",
+    "aliases": [
+      "soap",
+      "solid soap",
+      "soap bar",
+      "can you bring bar soap on a plane",
+      "is bar soap a liquid",
+      "soap sheets"
+    ],
+    "keywords": [
+      "bar soap",
+      "solid soap",
+      "soap",
+      "can you bring bar soap on a plane",
+      "is bar soap a liquid"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "beard-oil",
     "slug": "beard-oil",
     "name": "Beard Oil",
@@ -6561,6 +7983,31 @@
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "bobby-pins",
+    "slug": "bobby-pins",
+    "name": "Bobby Pins & Hair Clips",
+    "category": "Personal Care",
+    "aliases": [
+      "hair clips",
+      "claw clip",
+      "hair ties",
+      "hair pins",
+      "can you bring bobby pins on a plane",
+      "do bobby pins set off metal detector"
+    ],
+    "keywords": [
+      "bobby pins",
+      "hair clips",
+      "claw clip",
+      "hair accessories",
+      "can you bring bobby pins on a plane",
+      "do bobby pins set off metal detector"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "boots",
@@ -6946,6 +8393,32 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "lip-balm",
+    "slug": "lip-balm",
+    "name": "Lip Balm & Chapstick",
+    "category": "Personal Care",
+    "aliases": [
+      "chapstick",
+      "lip gloss",
+      "vaseline lip",
+      "lip oil",
+      "is chapstick a liquid tsa",
+      "can you bring chapstick on a plane",
+      "lip gloss carry on"
+    ],
+    "keywords": [
+      "lip balm",
+      "chapstick",
+      "lip gloss",
+      "lip oil",
+      "is chapstick a liquid tsa",
+      "can you bring chapstick on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "lotion",
     "slug": "lotion",
     "name": "Lotion",
@@ -7037,6 +8510,53 @@
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "nail-file",
+    "slug": "nail-file",
+    "name": "Nail File & Cuticle Nippers",
+    "category": "Personal Care",
+    "aliases": [
+      "metal nail file",
+      "emery board",
+      "glass nail file",
+      "cuticle nippers",
+      "cuticle pusher",
+      "can you bring a nail file on a plane",
+      "metal nail file tsa"
+    ],
+    "keywords": [
+      "nail file",
+      "emery board",
+      "cuticle nippers",
+      "manicure",
+      "can you bring a nail file on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "nail-polish-remover",
+    "slug": "nail-polish-remover",
+    "name": "Nail Polish Remover",
+    "category": "Personal Care",
+    "aliases": [
+      "acetone",
+      "acetone nail polish remover",
+      "nail polish remover pads",
+      "can you bring nail polish remover on a plane",
+      "acetone on plane"
+    ],
+    "keywords": [
+      "nail polish remover",
+      "acetone",
+      "remover pads",
+      "can you bring nail polish remover on a plane"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "nail-polish",
@@ -7503,6 +9023,54 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "tampons",
+    "slug": "tampons",
+    "name": "Tampons, Pads & Menstrual Cups",
+    "category": "Personal Care",
+    "aliases": [
+      "pads",
+      "sanitary pads",
+      "menstrual cup",
+      "period underwear",
+      "can you bring tampons on a plane",
+      "tampons tsa",
+      "menstrual products on plane"
+    ],
+    "keywords": [
+      "tampons",
+      "pads",
+      "menstrual cup",
+      "period products",
+      "can you bring tampons on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "toothbrush",
+    "slug": "toothbrush",
+    "name": "Toothbrush",
+    "category": "Personal Care",
+    "aliases": [
+      "manual toothbrush",
+      "travel toothbrush",
+      "dental floss",
+      "water flosser",
+      "can you bring a toothbrush on a plane",
+      "floss on plane"
+    ],
+    "keywords": [
+      "toothbrush",
+      "floss",
+      "dental care",
+      "can you bring a toothbrush on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "toothpaste",
     "slug": "toothpaste",
     "name": "Toothpaste",
@@ -7699,6 +9267,31 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "wet-wipes",
+    "slug": "wet-wipes",
+    "name": "Wet Wipes",
+    "category": "Personal Care",
+    "aliases": [
+      "makeup wipes",
+      "disinfecting wipes",
+      "clorox wipes",
+      "antibacterial wipes",
+      "face wipes",
+      "are wet wipes a liquid tsa",
+      "can you bring wipes on a plane"
+    ],
+    "keywords": [
+      "wet wipes",
+      "makeup wipes",
+      "disinfecting wipes",
+      "wipes",
+      "can you bring wipes on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "baseball-bat",
     "slug": "baseball-bat",
     "name": "Baseball Bat",
@@ -7842,6 +9435,28 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "golf-balls",
+    "slug": "golf-balls",
+    "name": "Golf Balls & Tees",
+    "category": "Sports",
+    "aliases": [
+      "golf tees",
+      "golf rangefinder",
+      "golf gloves",
+      "can you bring golf balls on a plane",
+      "golf balls carry on"
+    ],
+    "keywords": [
+      "golf balls",
+      "golf tees",
+      "rangefinder",
+      "can you bring golf balls on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "golf-clubs",
     "slug": "golf-clubs",
     "name": "Golf Clubs",
@@ -7885,6 +9500,53 @@
     "carryOn": "NOT_ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "hockey-stick",
+    "slug": "hockey-stick",
+    "name": "Hockey Stick",
+    "category": "Sports",
+    "aliases": [
+      "hockey sticks",
+      "field hockey stick",
+      "lacrosse stick",
+      "can you bring a hockey stick on a plane",
+      "hockey bag checked luggage"
+    ],
+    "keywords": [
+      "hockey stick",
+      "lacrosse stick",
+      "hockey bag",
+      "can you bring a hockey stick on a plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "ice-skates",
+    "slug": "ice-skates",
+    "name": "Ice Skates & Roller Skates",
+    "category": "Sports",
+    "aliases": [
+      "figure skates",
+      "hockey skates",
+      "roller skates",
+      "inline skates",
+      "rollerblades",
+      "can you bring ice skates on a plane",
+      "ice skates carry on"
+    ],
+    "keywords": [
+      "ice skates",
+      "figure skates",
+      "hockey skates",
+      "roller skates",
+      "can you bring ice skates on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "jump-rope",
@@ -7937,6 +9599,29 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "pickleball-paddle",
+    "slug": "pickleball-paddle",
+    "name": "Pickleball Paddle",
+    "category": "Sports",
+    "aliases": [
+      "pickleball",
+      "pickleball balls",
+      "padel racket",
+      "can you bring a pickleball paddle on a plane",
+      "pickleball paddle carry on",
+      "pickleball paddle tsa"
+    ],
+    "keywords": [
+      "pickleball",
+      "paddle",
+      "padel",
+      "can you bring a pickleball paddle on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "skateboard",
     "slug": "skateboard",
     "name": "Skateboard",
@@ -7961,6 +9646,54 @@
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "ski-equipment",
+    "slug": "ski-equipment",
+    "name": "Skis & Ski Poles",
+    "category": "Sports",
+    "aliases": [
+      "skis",
+      "ski poles",
+      "ski boots",
+      "ski bag",
+      "can you bring skis on a plane",
+      "do skis count as checked bag",
+      "ski poles carry on"
+    ],
+    "keywords": [
+      "skis",
+      "ski poles",
+      "ski boots",
+      "ski bag",
+      "can you bring skis on a plane",
+      "do skis count as checked bag"
+    ],
+    "carryOn": "RESTRICTED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
+    "id": "snowboard",
+    "slug": "snowboard",
+    "name": "Snowboard",
+    "category": "Sports",
+    "aliases": [
+      "snowboard bag",
+      "snowboard boots",
+      "can you bring a snowboard on a plane",
+      "snowboard checked bag fee",
+      "snowboard carry on"
+    ],
+    "keywords": [
+      "snowboard",
+      "snowboard bag",
+      "snowboard boots",
+      "can you bring a snowboard on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "tennis-racket",
@@ -8034,6 +9767,31 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "ammunition",
+    "slug": "ammunition",
+    "name": "Ammunition",
+    "category": "Tools",
+    "aliases": [
+      "bullets",
+      "ammo",
+      "shotgun shells",
+      "cartridges",
+      "can you bring ammo on a plane",
+      "ammunition checked luggage",
+      "how much ammo can you fly with"
+    ],
+    "keywords": [
+      "ammunition",
+      "ammo",
+      "bullets",
+      "cartridges",
+      "can you bring ammo on a plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "corkscrew",
     "slug": "corkscrew",
     "name": "Corkscrew",
@@ -8060,6 +9818,34 @@
     "carryOn": "NOT_ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "firearms",
+    "slug": "firearms",
+    "name": "Firearms (Guns)",
+    "category": "Tools",
+    "aliases": [
+      "gun",
+      "handgun",
+      "pistol",
+      "rifle",
+      "shotgun",
+      "can you bring a gun on a plane",
+      "how to fly with a gun",
+      "gun in checked luggage",
+      "declare firearm airline"
+    ],
+    "keywords": [
+      "firearm",
+      "gun",
+      "handgun",
+      "rifle",
+      "pistol",
+      "can you bring a gun on a plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "hammer",
@@ -8122,6 +9908,31 @@
     "carryOn": "NOT_ALLOWED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "knitting-needles",
+    "slug": "knitting-needles",
+    "name": "Knitting Needles & Crochet Hooks",
+    "category": "Tools",
+    "aliases": [
+      "crochet hooks",
+      "knitting",
+      "circular needles",
+      "yarn",
+      "can you bring knitting needles on a plane",
+      "crochet hook carry on",
+      "knitting on plane"
+    ],
+    "keywords": [
+      "knitting needles",
+      "crochet hooks",
+      "knitting",
+      "yarn",
+      "can you bring knitting needles on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "lock",
@@ -8224,6 +10035,32 @@
     "lastReviewed": "2026-11-14"
   },
   {
+    "id": "power-tools",
+    "slug": "power-tools",
+    "name": "Power Tools & Drills",
+    "category": "Tools",
+    "aliases": [
+      "drill",
+      "cordless drill",
+      "drill bits",
+      "impact driver",
+      "circular saw",
+      "can you bring a drill on a plane",
+      "power tools checked bag",
+      "cordless tool batteries airline"
+    ],
+    "keywords": [
+      "power tools",
+      "drill",
+      "drill bits",
+      "cordless tools",
+      "can you bring a drill on a plane"
+    ],
+    "carryOn": "NOT_ALLOWED",
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-12"
+  },
+  {
     "id": "razor",
     "slug": "razor",
     "name": "Razor",
@@ -8288,6 +10125,29 @@
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
     "lastReviewed": "2026-11-14"
+  },
+  {
+    "id": "sewing-kit",
+    "slug": "sewing-kit",
+    "name": "Sewing Kit & Needles",
+    "category": "Tools",
+    "aliases": [
+      "sewing needles",
+      "travel sewing kit",
+      "embroidery scissors",
+      "thread",
+      "can you bring a sewing kit on a plane",
+      "sewing needles carry on"
+    ],
+    "keywords": [
+      "sewing kit",
+      "sewing needles",
+      "thread",
+      "can you bring a sewing kit on a plane"
+    ],
+    "carryOn": "ALLOWED",
+    "checked": "ALLOWED",
+    "lastReviewed": "2026-12-12"
   },
   {
     "id": "straight-razor",

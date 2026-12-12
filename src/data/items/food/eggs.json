@@ -1,0 +1,108 @@
+{
+  "id": "eggs",
+  "slug": "eggs",
+  "name": "Eggs",
+  "category": "Food",
+  "subcategory": "Fresh Food",
+  "aliases": [
+    "hard boiled eggs",
+    "raw eggs",
+    "boiled eggs",
+    "can you bring eggs on a plane",
+    "hard boiled eggs carry on",
+    "eggs through customs"
+  ],
+  "keywords": [
+    "eggs",
+    "boiled eggs",
+    "raw eggs",
+    "can you bring eggs on a plane"
+  ],
+  "description": "Can you bring raw or hard-boiled eggs on a plane, and through customs?",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Eggs, raw or hard-boiled, are allowed in carry-on. TSA treats them as solid food.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Eggs are allowed in checked bags, but they break easily. Use a hard egg carrier.",
+    "conditions": [],
+    "exceptions": [
+      "Many countries ban bringing in eggs from abroad."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring eggs on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "The US, Australia, New Zealand, the EU and the UK restrict or ban egg imports."
+  },
+  "travelTips": [
+    "Hard-boiled eggs are a good protein snack for flights; eat them before you land abroad.",
+    "Peel eggs at home to reduce mess, but they smell; consider your neighbours.",
+    "Throw away leftover eggs before customs on international flights."
+  ],
+  "relatedItems": [
+    "sandwich",
+    "bread",
+    "fresh-fruits",
+    "beef-jerky"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring eggs in a carry-on bag?",
+      "answer": "Yes. Eggs, raw or hard-boiled, are allowed in carry-on. TSA treats them as solid food."
+    },
+    {
+      "question": "Can you pack eggs in checked baggage?",
+      "answer": "Yes. Eggs are allowed in checked bags, but they break easily. Use a hard egg carrier."
+    },
+    {
+      "question": "Can I take hard-boiled eggs through TSA?",
+      "answer": "Yes. Hard-boiled eggs are solid food and allowed in carry-on."
+    },
+    {
+      "question": "Can I bring eggs into the US from another country?",
+      "answer": "Usually not. US Customs bans eggs from many countries because of bird flu. Declare any eggs."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    }
+  ],
+  "restrictionType": "Solid Food",
+  "customNote": ""
+}

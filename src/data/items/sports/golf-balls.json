@@ -1,0 +1,100 @@
+{
+  "id": "golf-balls",
+  "slug": "golf-balls",
+  "name": "Golf Balls & Tees",
+  "category": "Sports",
+  "subcategory": "Golf",
+  "aliases": [
+    "golf tees",
+    "golf rangefinder",
+    "golf gloves",
+    "can you bring golf balls on a plane",
+    "golf balls carry on"
+  ],
+  "keywords": [
+    "golf balls",
+    "golf tees",
+    "rangefinder",
+    "can you bring golf balls on a plane"
+  ],
+  "description": "Can you bring golf balls, tees and rangefinders in carry-on?",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Golf balls, tees, gloves and rangefinders are allowed in carry-on. Golf clubs are not.",
+    "conditions": [],
+    "exceptions": [
+      "Golf clubs: checked only."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags, usually packed in the golf bag.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring golf balls & tees on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed worldwide."
+  },
+  "travelTips": [
+    "Pack balls in your golf bag to save carry-on space.",
+    "Rangefinder batteries are small and fine in carry-on.",
+    "Divot tools are allowed."
+  ],
+  "relatedItems": [
+    "golf-clubs",
+    "tennis-racket",
+    "baseball-bat"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring golf balls & tees in a carry-on bag?",
+      "answer": "Yes. Golf balls, tees, gloves and rangefinders are allowed in carry-on. Golf clubs are not."
+    },
+    {
+      "question": "Can you pack golf balls & tees in checked baggage?",
+      "answer": "Yes. Allowed in checked bags, usually packed in the golf bag."
+    },
+    {
+      "question": "Can I take golf balls in my carry-on?",
+      "answer": "Yes. Golf balls and tees are allowed in carry-on."
+    },
+    {
+      "question": "Can I carry on golf clubs?",
+      "answer": "No. Golf clubs must be checked."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Sporting Goods",
+  "customNote": ""
+}

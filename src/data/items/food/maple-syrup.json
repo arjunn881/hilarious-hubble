@@ -1,0 +1,100 @@
+{
+  "id": "maple-syrup",
+  "slug": "maple-syrup",
+  "name": "Maple Syrup",
+  "category": "Food",
+  "subcategory": "Condiments",
+  "aliases": [
+    "syrup",
+    "pancake syrup",
+    "can you bring maple syrup on a plane",
+    "maple syrup carry on",
+    "maple syrup from canada"
+  ],
+  "keywords": [
+    "maple syrup",
+    "syrup",
+    "can you bring maple syrup on a plane"
+  ],
+  "description": "Can you bring maple syrup in carry-on or checked bags?",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Maple syrup is a liquid, so it is limited to 3.4 oz (100 ml) per container in carry-on. Larger bottles must be checked, unless bought after security.",
+    "conditions": [
+      "Containers 3.4 oz (100 ml) or less."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags in any quantity. Tins and plastic jugs travel better than glass.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring maple syrup on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "The 100 ml cabin rule applies worldwide."
+  },
+  "travelTips": [
+    "Canadian airports sell maple syrup after security that you can carry on.",
+    "Double-bag syrup in zip bags; leaks are sticky.",
+    "Maple candy and maple butter are alternatives (butter counts as a gel)."
+  ],
+  "relatedItems": [
+    "honey",
+    "jam",
+    "olive-oil",
+    "hot-sauce"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring maple syrup in a carry-on bag?",
+      "answer": "Yes, with restrictions. Maple syrup is a liquid, so it is limited to 3.4 oz (100 ml) per container in carry-on. Larger bottles must be checked, unless bought after security."
+    },
+    {
+      "question": "Can you pack maple syrup in checked baggage?",
+      "answer": "Yes. Allowed in checked bags in any quantity. Tins and plastic jugs travel better than glass."
+    },
+    {
+      "question": "Can I bring maple syrup in my carry-on?",
+      "answer": "Only in containers of 3.4 oz (100 ml) or less. Larger bottles go in checked bags."
+    },
+    {
+      "question": "Can I bring maple syrup from Canada into the US?",
+      "answer": "Yes. Maple syrup is allowed through US customs; declare it."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+    }
+  ],
+  "restrictionType": "Liquid",
+  "customNote": ""
+}

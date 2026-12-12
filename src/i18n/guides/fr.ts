@@ -225,4 +225,16 @@ export const fr: GuideMetaMap = {
     title: 'Pourquoi le beurre de cacahuète est un liquide pour la TSA (49 CFR § 1540.111)',
     description: 'Pourquoi la TSA confisque le beurre de cacahuète au contrôle ? Découvrez la règle fédérale sur les pâtes, l’astuce du sandwich et les solutions.',
   },
+  'tsa-what-can-i-bring-vs-bringonplane': {
+    title: 'TSA « What Can I Bring? » vs BringOnPlane : quel outil utiliser avant de voler ? (2026)',
+    description: 'L\'outil « What Can I Bring? » et l\'appli MyTSA comparés à BringOnPlane : règles officielles, limites des compagnies, douane, 8 langues, liste hors ligne.',
+  },
+  'best-can-i-bring-it-on-a-plane-checkers': {
+    title: 'Meilleurs outils « Puis-je l\'emporter dans l\'avion ? » comparés (2026)',
+    description: '8 outils gratuits comparés : statut officiel, nombre d\'objets, règles des compagnies, douane, langues, listes de bagages et utilisation hors ligne.',
+  },
+  'packpoint-alternatives': {
+    title: 'Alternatives à PackPoint : listes de bagages qui vérifient aussi les règles TSA (2026)',
+    description: 'PackPoint face à la liste gratuite de BringOnPlane et à d\'autres applis : prix, plateformes, météo, règles du bagage cabine, usage hors ligne.',
+  },
 };

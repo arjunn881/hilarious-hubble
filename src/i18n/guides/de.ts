@@ -225,4 +225,16 @@ export const de: GuideMetaMap = {
     title: 'Warum Erdnussbutter für die TSA eine Flüssigkeit ist (49 CFR § 1540.111)',
     description: 'Warum zieht die TSA Erdnussbutter an der Sicherheitskontrolle ein? Die Rechtsgrundlage für Pasten, die Sandwich-Ausnahme und Alternativen.',
   },
+  'tsa-what-can-i-bring-vs-bringonplane': {
+    title: 'TSA „What Can I Bring?“ vs. BringOnPlane: Welcher Check vor dem Flug? (2026)',
+    description: 'TSA-Tool „What Can I Bring?“ und MyTSA-App im Vergleich mit BringOnPlane: offizielle Regeln, Airline-Limits, Zoll, 8 Sprachen und Offline-Packliste.',
+  },
+  'best-can-i-bring-it-on-a-plane-checkers': {
+    title: 'Die besten „Darf ich das mit ins Flugzeug nehmen?“-Checker im Vergleich (2026)',
+    description: '8 kostenlose Tools im Vergleich: offizieller Status, Anzahl der Gegenstände, Airline-Regeln, Zoll, Sprachen, Packlisten und Offline-Nutzung – mit Quellen.',
+  },
+  'packpoint-alternatives': {
+    title: 'PackPoint-Alternativen: Packlisten-Apps, die auch TSA-Regeln prüfen (2026)',
+    description: 'PackPoint im Vergleich mit der kostenlosen BringOnPlane-Packliste und weiteren Apps: Preis, Plattformen, Wetter, Handgepäck-Regeln, Offline-Nutzung.',
+  },
 };

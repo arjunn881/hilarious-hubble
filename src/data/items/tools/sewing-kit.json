@@ -1,0 +1,103 @@
+{
+  "id": "sewing-kit",
+  "slug": "sewing-kit",
+  "name": "Sewing Kit & Needles",
+  "category": "Tools",
+  "subcategory": "Crafts",
+  "aliases": [
+    "sewing needles",
+    "travel sewing kit",
+    "embroidery scissors",
+    "thread",
+    "can you bring a sewing kit on a plane",
+    "sewing needles carry on"
+  ],
+  "keywords": [
+    "sewing kit",
+    "sewing needles",
+    "thread",
+    "can you bring a sewing kit on a plane"
+  ],
+  "description": "TSA rules for sewing kits, needles and small scissors.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Sewing needles and travel sewing kits are allowed in carry-on. Scissors in the kit must have blades under 4 in (10 cm). Circular thread cutters and tools with blades must be checked.",
+    "conditions": [
+      "Scissors under 4 in (10 cm)."
+    ],
+    "exceptions": [
+      "Circular thread cutters: checked only."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/sewing-needles",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring sewing kit & needles on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/sewing-needles",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed in most countries."
+  },
+  "travelTips": [
+    "Hotel sewing kits are a compact travel option.",
+    "Keep a few safety pins for quick fixes.",
+    "Embroidery hoops are allowed."
+  ],
+  "relatedItems": [
+    "knitting-needles",
+    "scissors",
+    "tweezers"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring sewing kit & needles in a carry-on bag?",
+      "answer": "Yes. Sewing needles and travel sewing kits are allowed in carry-on. Scissors in the kit must have blades under 4 in (10 cm). Circular thread cutters and tools with blades must be checked."
+    },
+    {
+      "question": "Can you pack sewing kit & needles in checked baggage?",
+      "answer": "Yes. Allowed in checked bags."
+    },
+    {
+      "question": "Are sewing needles allowed on a plane?",
+      "answer": "Yes. TSA allows sewing needles in carry-on and checked bags."
+    },
+    {
+      "question": "Can I bring scissors in my sewing kit?",
+      "answer": "Yes, if the blades are shorter than 4 in (10 cm) from the pivot."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/sewing-needles"
+    }
+  ],
+  "restrictionType": "Sharp Object",
+  "customNote": ""
+}

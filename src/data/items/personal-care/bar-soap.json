@@ -1,0 +1,103 @@
+{
+  "id": "bar-soap",
+  "slug": "bar-soap",
+  "name": "Bar Soap",
+  "category": "Personal Care",
+  "subcategory": "Toiletries",
+  "aliases": [
+    "soap",
+    "solid soap",
+    "soap bar",
+    "can you bring bar soap on a plane",
+    "is bar soap a liquid",
+    "soap sheets"
+  ],
+  "keywords": [
+    "bar soap",
+    "solid soap",
+    "soap",
+    "can you bring bar soap on a plane",
+    "is bar soap a liquid"
+  ],
+  "description": "Is bar soap allowed in carry-on, and does it count toward the liquids limit?",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Bar soap is a solid, so it is allowed in carry-on in any size and doesn't go in your liquids bag. Liquid soap and body wash must be 3.4 oz (100 ml) or less.",
+    "conditions": [],
+    "exceptions": [
+      "Liquid soap: 3.4 oz (100 ml) limit."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring bar soap on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Solids are not covered by liquids rules anywhere."
+  },
+  "travelTips": [
+    "Solid toiletries (soap, shampoo bars, deodorant sticks) free up space in your liquids bag.",
+    "Let the bar dry before packing it in a soap tin.",
+    "Soap sheets weigh almost nothing."
+  ],
+  "relatedItems": [
+    "shampoo-bar",
+    "shampoo",
+    "face-wash",
+    "toothpaste"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring bar soap in a carry-on bag?",
+      "answer": "Yes. Bar soap is a solid, so it is allowed in carry-on in any size and doesn't go in your liquids bag. Liquid soap and body wash must be 3.4 oz (100 ml) or less."
+    },
+    {
+      "question": "Can you pack bar soap in checked baggage?",
+      "answer": "Yes. Allowed in checked bags."
+    },
+    {
+      "question": "Does bar soap count as a liquid?",
+      "answer": "No. Bar soap is a solid and isn't subject to the 3-1-1 rule."
+    },
+    {
+      "question": "Is liquid soap allowed in carry-on?",
+      "answer": "Yes, in containers of 3.4 oz (100 ml) or less, in your quart-size bag."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Solid",
+  "customNote": ""
+}

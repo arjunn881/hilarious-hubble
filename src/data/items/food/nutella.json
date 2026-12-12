@@ -1,0 +1,105 @@
+{
+  "id": "nutella",
+  "slug": "nutella",
+  "name": "Nutella & Chocolate Spread",
+  "category": "Food",
+  "subcategory": "Spreads",
+  "aliases": [
+    "chocolate spread",
+    "hazelnut spread",
+    "biscoff spread",
+    "can you bring nutella on a plane",
+    "is nutella a liquid tsa",
+    "nutella carry on"
+  ],
+  "keywords": [
+    "nutella",
+    "chocolate spread",
+    "hazelnut spread",
+    "can you bring nutella on a plane",
+    "is nutella a liquid tsa"
+  ],
+  "description": "Is Nutella a liquid? TSA rules for Nutella and other chocolate or hazelnut spreads.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Nutella and other chocolate or cookie spreads count as gels, so they are limited to 3.4 oz (100 ml) per container in carry-on. Single-serve Nutella packs and mini jars are fine.",
+    "conditions": [
+      "Containers 3.4 oz (100 ml) or less."
+    ],
+    "exceptions": [
+      "Full-size jars must go in checked bags."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Any size jar is allowed in checked bags. Seal it in a zip bag.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring Nutella & chocolate spread on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Airports worldwide treat spreads as liquids under the 100 ml rule."
+  },
+  "travelTips": [
+    "Buy Nutella & Go snack packs or 15 g portions for the flight.",
+    "Pack large jars in the middle of your suitcase.",
+    "Spreads bought after security can be taken on board."
+  ],
+  "relatedItems": [
+    "jam",
+    "peanut-butter",
+    "chocolate",
+    "honey"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring Nutella & chocolate spread in a carry-on bag?",
+      "answer": "Yes, with restrictions. Nutella and other chocolate or cookie spreads count as gels, so they are limited to 3.4 oz (100 ml) per container in carry-on. Single-serve Nutella packs and mini jars are fine."
+    },
+    {
+      "question": "Can you pack Nutella & chocolate spread in checked baggage?",
+      "answer": "Yes. Any size jar is allowed in checked bags. Seal it in a zip bag."
+    },
+    {
+      "question": "Is Nutella considered a liquid at the airport?",
+      "answer": "Yes. Spreads like Nutella are treated as gels, so carry-on jars must be 3.4 oz (100 ml) or less."
+    },
+    {
+      "question": "Can I bring Nutella in checked luggage?",
+      "answer": "Yes. Any size is allowed in checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+    }
+  ],
+  "restrictionType": "Liquid/Solid",
+  "customNote": ""
+}

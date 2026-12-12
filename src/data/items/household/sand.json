@@ -1,0 +1,101 @@
+{
+  "id": "sand",
+  "slug": "sand",
+  "name": "Sand",
+  "category": "Household",
+  "subcategory": "Souvenirs",
+  "aliases": [
+    "beach sand",
+    "sand souvenir",
+    "can you bring sand on a plane",
+    "sardinia sand fine",
+    "sand in carry on"
+  ],
+  "keywords": [
+    "sand",
+    "beach sand",
+    "souvenir",
+    "can you bring sand on a plane"
+  ],
+  "description": "Can you bring beach sand home on a plane? TSA's powder rule and where taking sand is illegal.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Sand is allowed in carry-on, but more than 12 oz (350 ml) counts as a powder and needs separate screening. Taking sand from some beaches is illegal.",
+    "conditions": [
+      "Over 12 oz: separate screening."
+    ],
+    "exceptions": [
+      "Sardinia and some other places fine tourists for taking sand."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags in sealed containers.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring sand on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Australia and New Zealand restrict soil and sand imports."
+  },
+  "travelTips": [
+    "Keep a small sealed jar rather than a large bag.",
+    "Sardinia can fine visitors up to several thousand euros for taking sand.",
+    "Declare sand and soil at customs; some countries ban soil."
+  ],
+  "relatedItems": [
+    "seashells",
+    "baby-powder"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring sand in a carry-on bag?",
+      "answer": "Yes, with restrictions. Sand is allowed in carry-on, but more than 12 oz (350 ml) counts as a powder and needs separate screening. Taking sand from some beaches is illegal."
+    },
+    {
+      "question": "Can you pack sand in checked baggage?",
+      "answer": "Yes. Allowed in checked bags in sealed containers."
+    },
+    {
+      "question": "Can I take sand home from the beach?",
+      "answer": "It depends where you are. Some places, like Sardinia, fine people for taking sand."
+    },
+    {
+      "question": "Is sand allowed in carry-on?",
+      "answer": "Yes, but more than 12 oz needs separate screening."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Powder Rule (12 oz limit)",
+  "customNote": ""
+}

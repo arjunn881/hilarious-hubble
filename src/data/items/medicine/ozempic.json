@@ -1,0 +1,122 @@
+{
+  "id": "ozempic",
+  "slug": "ozempic",
+  "name": "Ozempic & GLP-1 Pens (Wegovy, Zepbound, Mounjaro)",
+  "category": "Medicine",
+  "subcategory": "Injectables",
+  "aliases": [
+    "wegovy",
+    "zepbound",
+    "mounjaro",
+    "saxenda",
+    "glp-1 pen",
+    "semaglutide",
+    "tirzepatide",
+    "can you bring ozempic on a plane",
+    "can i take wegovy on a plane",
+    "flying with zepbound",
+    "ozempic carry on",
+    "glp-1 injection pen tsa"
+  ],
+  "keywords": [
+    "ozempic",
+    "wegovy",
+    "zepbound",
+    "mounjaro",
+    "glp-1",
+    "injection pen",
+    "weight loss injection",
+    "can you bring ozempic on a plane",
+    "can i take wegovy on a plane"
+  ],
+  "description": "TSA and airline rules for flying with Ozempic, Wegovy, Zepbound, Mounjaro and other GLP-1 injection pens, including cooling packs and needles.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "GLP-1 pens such as Ozempic, Wegovy, Zepbound and Mounjaro are medically necessary liquids, so they are exempt from the 3.4 oz (100 ml) limit and can go in your carry-on with their pen needles. Tell the TSA officer you are carrying medication at the start of screening.",
+    "conditions": [
+      "Declare the pens and any cooling packs to the officer before screening.",
+      "Ice packs or gel packs that keep medication cool are allowed even if partly melted.",
+      "Unused pen needles are allowed when packed with the medication."
+    ],
+    "exceptions": [
+      "Used needles must go in a sharps container."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Pens are allowed in checked bags, but the cargo hold can freeze, and freezing ruins GLP-1 medication. Lost bags also leave you without doses, so keep pens in your carry-on.",
+    "conditions": [],
+    "exceptions": [
+      "Never pack spare doses only in checked luggage."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/special-procedures",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring Ozempic & GLP-1 pens on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/special-procedures",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Some countries require a doctor's letter for injectable medicines, and GLP-1 drugs are prescription-only almost everywhere. Carry enough for the trip plus a few days, in original packaging."
+  },
+  "travelTips": [
+    "Keep pens in the original pharmacy box with the prescription label to speed up screening and customs.",
+    "Use an insulated case with a gel pack; most GLP-1 pens can stay at room temperature for a limited number of days, so check the leaflet.",
+    "For long trips abroad, carry a copy of your prescription or a doctor's letter."
+  ],
+  "relatedItems": [
+    "insulin",
+    "insulin-syringes",
+    "ice-pack",
+    "prescription-medicine",
+    "syringes"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring Ozempic & GLP-1 pens in a carry-on bag?",
+      "answer": "Yes. GLP-1 pens such as Ozempic, Wegovy, Zepbound and Mounjaro are medically necessary liquids, so they are exempt from the 3.4 oz (100 ml) limit and can go in your carry-on with their pen needles. Tell the TSA officer you are carrying medication at the start of screening."
+    },
+    {
+      "question": "Can you pack Ozempic & GLP-1 pens in checked baggage?",
+      "answer": "Yes. Pens are allowed in checked bags, but the cargo hold can freeze, and freezing ruins GLP-1 medication. Lost bags also leave you without doses, so keep pens in your carry-on."
+    },
+    {
+      "question": "Do I need a prescription to fly with Ozempic?",
+      "answer": "TSA does not require a prescription label, but carrying the pen in its labelled box or bringing a copy of the prescription makes screening and customs much easier, especially on international flights."
+    },
+    {
+      "question": "Can Ozempic go through the airport X-ray?",
+      "answer": "Yes. X-ray screening does not harm GLP-1 medication. If you prefer, you can ask TSA for a visual inspection instead."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/special-procedures"
+    }
+  ],
+  "restrictionType": "Medical Exemption",
+  "customNote": "",
+  "seoTitle": "Ozempic on a Plane: TSA Rules for GLP-1 Pens (2026)",
+  "seoDescription": "Yes, Ozempic, Wegovy, Zepbound and Mounjaro pens are allowed in carry-on bags above 3.4 oz. Keep them cool and out of the freezing cargo hold."
+}

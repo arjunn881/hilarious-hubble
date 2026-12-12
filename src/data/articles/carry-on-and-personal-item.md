@@ -56,7 +56,7 @@ Each airline defines its own personal item size limit. These are the most common
 | **Alaska Airlines** | 17" x 13" x 6" |
 | **Spirit Airlines** | 18" x 14" x 8" |
 | **Frontier Airlines** | 18" x 14" x 8" |
-| **Ryanair** | 40 x 20 x 25 cm (personal item is the FREE bag) |
+| **Ryanair** | 40 x 30 x 20 cm (personal item is the FREE bag) |
 | **easyJet** | 45 x 36 x 20 cm |
 | **Lufthansa** | 40 x 30 x 10 cm (second carry-on) |
 

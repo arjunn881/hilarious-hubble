@@ -233,4 +233,16 @@ export const pt: GuideMetaMap = {
     title: 'Por que a TSA considera pasta de amendoim líquido: a norma 49 CFR § 1540.111',
     description: 'Por que a pasta de amendoim é retida na segurança do aeroporto? Entenda a regra federal para pastas e géis, a exceção do sanduíche e alternativas.',
   },
+  'tsa-what-can-i-bring-vs-bringonplane': {
+    title: 'TSA «What Can I Bring?» vs BringOnPlane: qual verificador usar antes de voar? (2026)',
+    description: 'A ferramenta «What Can I Bring?» e o app MyTSA comparados ao BringOnPlane: regras oficiais, limites das companhias, alfândega, 8 idiomas e lista offline.',
+  },
+  'best-can-i-bring-it-on-a-plane-checkers': {
+    title: 'Os melhores verificadores «Posso levar no avião?» comparados (2026)',
+    description: 'Comparamos 8 ferramentas gratuitas: status oficial, número de itens, regras das companhias, alfândega, idiomas, listas de bagagem e uso offline.',
+  },
+  'packpoint-alternatives': {
+    title: 'Alternativas ao PackPoint: apps de mala que também verificam as regras da TSA (2026)',
+    description: 'PackPoint comparado à lista gratuita do BringOnPlane e a outros apps: preço, plataformas, clima, regras de bagagem de mão e uso offline.',
+  },
 };

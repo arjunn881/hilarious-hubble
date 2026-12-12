@@ -1,0 +1,107 @@
+{
+  "id": "flashlight",
+  "slug": "flashlight",
+  "name": "Flashlight & Headlamp",
+  "category": "Electronics",
+  "subcategory": "General",
+  "aliases": [
+    "torch",
+    "headlamp",
+    "tactical flashlight",
+    "led flashlight",
+    "can you bring a flashlight on a plane",
+    "can i bring a headlamp on a plane",
+    "flashlight batteries airplane"
+  ],
+  "keywords": [
+    "flashlight",
+    "headlamp",
+    "torch",
+    "tactical flashlight",
+    "can you bring a flashlight on a plane",
+    "can i bring a headlamp on a plane"
+  ],
+  "description": "Can you bring a flashlight or headlamp on a plane? TSA rules, tactical flashlights and battery limits.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Flashlights and headlamps are allowed in carry-on. Spare lithium batteries must be in carry-on too. Tactical flashlights with sharp, spiked or 'strike' bezels may be refused at the officer's discretion.",
+    "conditions": [
+      "Spare lithium batteries go in carry-on only."
+    ],
+    "exceptions": [
+      "Flashlights with sharp crenellated bezels may be refused."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Flashlights are allowed in checked bags with batteries installed. Reverse a battery or lock it out so it can't switch on.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring flashlight & headlamp on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed worldwide."
+  },
+  "travelTips": [
+    "Lock out the switch or reverse a cell to stop it lighting up in your bag.",
+    "AA and AAA batteries are allowed in either bag.",
+    "A headlamp is the most compact option for camping trips."
+  ],
+  "relatedItems": [
+    "aa-batteries",
+    "lithium-batteries",
+    "tent-stakes",
+    "camping-stove"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring flashlight & headlamp in a carry-on bag?",
+      "answer": "Yes. Flashlights and headlamps are allowed in carry-on. Spare lithium batteries must be in carry-on too. Tactical flashlights with sharp, spiked or 'strike' bezels may be refused at the officer's discretion."
+    },
+    {
+      "question": "Can you pack flashlight & headlamp in checked baggage?",
+      "answer": "Yes. Flashlights are allowed in checked bags with batteries installed. Reverse a battery or lock it out so it can't switch on."
+    },
+    {
+      "question": "Are tactical flashlights allowed on planes?",
+      "answer": "Usually, but if the bezel has sharp points designed for striking, TSA may treat it as a weapon. Pack those in checked bags."
+    },
+    {
+      "question": "Can I take a headlamp in my carry-on?",
+      "answer": "Yes. Headlamps are allowed in carry-on and checked bags."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Electronic",
+  "customNote": ""
+}

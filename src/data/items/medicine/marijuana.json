@@ -1,0 +1,114 @@
+{
+  "id": "marijuana",
+  "slug": "marijuana",
+  "name": "Marijuana & Cannabis Edibles",
+  "category": "Medicine",
+  "subcategory": "Controlled Substances",
+  "aliases": [
+    "weed",
+    "cannabis",
+    "edibles",
+    "thc gummies",
+    "pre rolls",
+    "can you bring weed on a plane",
+    "can i fly with edibles",
+    "medical marijuana on plane",
+    "tsa weed",
+    "can you bring thc on a plane",
+    "delta 8"
+  ],
+  "keywords": [
+    "marijuana",
+    "cannabis",
+    "weed",
+    "edibles",
+    "thc",
+    "gummies",
+    "can you bring weed on a plane",
+    "can i fly with edibles",
+    "can you bring thc on a plane"
+  ],
+  "description": "TSA's position on marijuana, THC edibles and medical cannabis on flights, including legal-state travel and international risk.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Marijuana and THC products remain illegal under US federal law, which governs airports, even when you fly between states where it is legal. TSA does not search for drugs, but if officers find cannabis they will refer it to police. Hemp products with no more than 0.3% THC and FDA-approved drugs are the exception.",
+    "conditions": [],
+    "exceptions": [
+      "Hemp-derived products with 0.3% THC or less, and FDA-approved cannabis medicines like Epidiolex, are allowed."
+    ]
+  },
+  "checkedBag": {
+    "status": "NOT_ALLOWED",
+    "reason": "The same federal rule applies to checked bags. A state medical marijuana card does not change TSA's position.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medical-marijuana",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring marijuana & cannabis edibles on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medical-marijuana",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Carrying cannabis across borders is a serious crime in most countries, including Japan, Singapore, the UAE and Indonesia, and even Canada bans taking it across its border."
+  },
+  "travelTips": [
+    "Local police decide what happens if cannabis is found, so outcomes differ between airports.",
+    "Several airports in legal states have 'amnesty boxes' to dispose of cannabis before security.",
+    "Never fly internationally with cannabis: penalties abroad can include long prison sentences."
+  ],
+  "relatedItems": [
+    "cbd-oil",
+    "vape",
+    "prescription-pills",
+    "candy"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring marijuana & cannabis edibles in a carry-on bag?",
+      "answer": "No. Marijuana and THC products remain illegal under US federal law, which governs airports, even when you fly between states where it is legal. TSA does not search for drugs, but if officers find cannabis they will refer it to police. Hemp products with no more than 0.3% THC and FDA-approved drugs are the exception."
+    },
+    {
+      "question": "Can you pack marijuana & cannabis edibles in checked baggage?",
+      "answer": "No. The same federal rule applies to checked bags. A state medical marijuana card does not change TSA's position."
+    },
+    {
+      "question": "Can I fly with weed between two legal states?",
+      "answer": "No. Airports and aircraft are under federal law, where marijuana is still illegal. TSA will refer any cannabis it finds to local police, even on a flight between two legal states."
+    },
+    {
+      "question": "Are THC gummies allowed on a plane?",
+      "answer": "No, unless they are hemp-derived and contain no more than 0.3% THC. Marijuana-derived gummies are treated the same as any other cannabis product."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medical-marijuana"
+    }
+  ],
+  "restrictionType": "Controlled Substance",
+  "customNote": "",
+  "seoTitle": "Can You Bring Weed on a Plane? TSA Marijuana Rules (2026)",
+  "seoDescription": "No. Marijuana and THC edibles are illegal under federal law, even between legal states. What TSA does if it finds cannabis."
+}

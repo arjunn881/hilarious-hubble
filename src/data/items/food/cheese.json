@@ -1,0 +1,112 @@
+{
+  "id": "cheese",
+  "slug": "cheese",
+  "name": "Cheese",
+  "category": "Food",
+  "subcategory": "Dairy",
+  "aliases": [
+    "hard cheese",
+    "soft cheese",
+    "brie",
+    "cream cheese",
+    "cheddar",
+    "parmesan",
+    "can you bring cheese on a plane",
+    "cheese in carry on",
+    "cheese through customs"
+  ],
+  "keywords": [
+    "cheese",
+    "hard cheese",
+    "soft cheese",
+    "dairy",
+    "can you bring cheese on a plane"
+  ],
+  "description": "Can you bring cheese on a plane? TSA rules for hard and soft cheese, and customs limits.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Hard and semi-soft cheeses such as cheddar, parmesan and gouda are allowed in carry-on in any amount. Soft and spreadable cheeses such as brie, cream cheese and cheese spreads count as gels, so they must be 3.4 oz (100 ml) or less.",
+    "conditions": [
+      "Spreadable cheese: 3.4 oz (100 ml) limit."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "All cheese is allowed in checked bags. Wrap it well and use a cool bag with frozen gel packs for long trips.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring cheese on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Australia and New Zealand restrict dairy imports. The EU and UK ban personal imports of dairy from most non-EU countries."
+  },
+  "travelTips": [
+    "Vacuum-packed cheese travels best and smells less.",
+    "Frozen gel packs must be frozen solid at screening.",
+    "Declare cheese at customs; most hard cheese is allowed into the US, but rules on dairy vary by country."
+  ],
+  "relatedItems": [
+    "sandwich",
+    "bread",
+    "wine",
+    "ice-pack"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring cheese in a carry-on bag?",
+      "answer": "Yes, with restrictions. Hard and semi-soft cheeses such as cheddar, parmesan and gouda are allowed in carry-on in any amount. Soft and spreadable cheeses such as brie, cream cheese and cheese spreads count as gels, so they must be 3.4 oz (100 ml) or less."
+    },
+    {
+      "question": "Can you pack cheese in checked baggage?",
+      "answer": "Yes. All cheese is allowed in checked bags. Wrap it well and use a cool bag with frozen gel packs for long trips."
+    },
+    {
+      "question": "Is brie allowed in carry-on?",
+      "answer": "Only in amounts of 3.4 oz (100 ml) or less, because soft cheese counts as a gel. Pack larger wheels in checked bags."
+    },
+    {
+      "question": "Can I bring cheese back from Europe to the US?",
+      "answer": "Hard cheese is generally allowed if declared. Soft cheeses are often restricted, and the EU, UK and Australia ban most dairy imports from outside their borders."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    }
+  ],
+  "restrictionType": "Solid/Liquid",
+  "customNote": ""
+}

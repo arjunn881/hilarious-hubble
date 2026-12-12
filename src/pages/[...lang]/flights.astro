@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import { langParams, localeMeta, resolveLang } from "../../i18n/config";
 import { useTranslations, useTranslatedPath, getCanonicalUrl, type Lang } from "../../i18n/utils";
 import { flightsI18n } from "../../i18n/flights";
+import { flightsSeoI18n, getFlightsSources, FLIGHTS_LAST_REVIEWED } from "../../i18n/flightsSeo";
 import { FLIGHT_AIRLINES_PSEO, FLIGHT_DESTINATIONS_PSEO } from "../../data/flightProgrammatic";
 import { getKiwiAffiliateUrl, buildAffiliateUrl } from "../../utils/getContextualAffiliates";
 import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX, HOTEL_PARTNERS } from "../../components/monetization/AffiliateConfig";
@@ -26,6 +27,26 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 const f = flightsI18n[lang] || flightsI18n.en;
 const meta = localeMeta[lang];
+// Additive SEO / AEO / GEO / E-E-A-T copy (original strings in flights.ts are untouched)
+const s = flightsSeoI18n[lang] || flightsSeoI18n.en;
+const officialSources = getFlightsSources(lang);
+const allFaqs = [...f.faqs, ...s.extraFaqs];
+const lastReviewedDisplay = new Intl.DateTimeFormat(meta.hreflang, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${FLIGHTS_LAST_REVIEWED}T00:00:00Z`));
+const relatedLinks = [
+  { href: translatePath("/carry-on-size-checker/"), label: s.related.sizeChecker },
+  { href: translatePath("/packing-list-generator/"), label: s.related.packingGenerator },
+  { href: translatePath("/airlines/"), label: s.related.airlines },
+  { href: translatePath("/tsa-rules/"), label: s.related.tsaRules },
+  { href: translatePath("/items/power-bank/"), label: s.related.powerBank },
+  { href: translatePath("/checklist/"), label: s.related.checklist },
+];
+const orgRef = {
+  "@type": "Organization",
+  "@id": "https://bringonplane.com/#organization",
+  name: "BringOnPlane",
+  url: "https://bringonplane.com/",
+  logo: "https://bringonplane.com/logo.png",
+};
 
 const currentUrl = getCanonicalUrl("/flights/", lang);
 const homeUrl = getCanonicalUrl("/", lang);
@@ -68,17 +89,38 @@ const graphSchema = {
       name: f.metaTitle,
       description: f.metaDescription,
       inLanguage: meta.hreflang,
-      dateModified: "2026-12-04",
+      dateModified: FLIGHTS_LAST_REVIEWED,
+      lastReviewed: FLIGHTS_LAST_REVIEWED,
       isPartOf: {
         "@type": "WebSite",
         name: "BringOnPlane",
         url: homeUrl,
       },
+      abstract: s.quickAnswer,
+      author: orgRef,
+      publisher: orgRef,
+      reviewedBy: orgRef,
+      primaryImageOfPage: { "@type": "ImageObject", url: "https://bringonplane.com/og-image.jpg" },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", ".speakable-answer"],
+      },
+      about: [
+        { "@type": "Thing", name: f.compareTableHeading },
+        { "@type": "Thing", name: s.keyFactsHeading },
+      ],
+      mentions: f.airlineRows.map((row) => ({
+        "@type": "Airline",
+        name: row.name,
+        url: getCanonicalUrl(`/flights/${row.slug}-baggage-and-tickets/`, lang),
+      })),
+      citation: officialSources.map((src) => src.url),
+      significantLink: relatedLinks.map((l) => getCanonicalUrl(l.href.replace(new RegExp(`^/${lang}/`), "/"), lang)),
     },
     {
       "@type": "FAQPage",
       inLanguage: meta.hreflang,
-      mainEntity: f.faqs.map((faq) => ({
+      mainEntity: allFaqs.map((faq) => ({
         "@type": "Question",
         name: faq.q,
         acceptedAnswer: {
@@ -100,6 +142,19 @@ const graphSchema = {
         { "@type": "ListItem", position: 6, name: "AirHelp", url: airhelpUrl },
         { "@type": "ListItem", position: 7, name: "Trip.com Hotels", url: tripHotelUrl },
       ],
+    },
+    {
+      "@type": "ItemList",
+      name: f.compareTableHeading,
+      description: s.tableCaption,
+      inLanguage: meta.hreflang,
+      numberOfItems: f.airlineRows.length,
+      itemListElement: f.airlineRows.map((row, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `${row.name}: ${row.carryOn}`,
+        url: getCanonicalUrl(`/flights/${row.slug}-baggage-and-tickets/`, lang),
+      })),
     },
   ],
 };
@@ -156,6 +211,13 @@ function getFeeToneClass(tone: "low" | "medium" | "high") {
       <p class="text-base text-body max-w-3xl leading-relaxed">
         {f.intro}
       </p>
+      <div class="mt-4 max-w-3xl p-4 rounded-xl border border-link/25 bg-link-bg-soft" role="note" aria-label={s.quickAnswerLabel}>
+        <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-link-deep mb-1">{s.quickAnswerLabel}</p>
+        <p class="speakable-answer text-sm text-ink leading-relaxed">{s.quickAnswer}</p>
+        <p class="mt-2 text-[11px] text-mute">
+          {s.publisherLabel} · {s.lastReviewedLabel}: <time datetime={FLIGHTS_LAST_REVIEWED}>{lastReviewedDisplay}</time>
+        </p>
+      </div>
     </header>
 
     {/* ── Kiwi / Travelpayouts Flight Search Widget (CLS < 0.05, Deferred, Offline-Safe) ── */}
@@ -197,13 +259,14 @@ function getFeeToneClass(tone: "low" | "medium" | "high") {
 
       <div class="overflow-x-auto border border-hairline rounded-lg">
         <table class="w-full text-left border-collapse min-w-[760px]">
+          <caption class="sr-only">{s.tableCaption}</caption>
           <thead>
             <tr class="bg-canvas-soft border-b border-hairline text-[11px] font-mono uppercase tracking-wider text-mute">
-              <th class="py-3 px-3.5">{f.thAirline}</th>
-              <th class="py-3 px-3.5">{f.thPersonalItem}</th>
-              <th class="py-3 px-3.5">{f.thCarryOn}</th>
-              <th class="py-3 px-3.5">{f.thFeeRisk}</th>
-              <th class="py-3 px-3.5 text-right">{f.thAction}</th>
+              <th scope="col" class="py-3 px-3.5">{f.thAirline}</th>
+              <th scope="col" class="py-3 px-3.5">{f.thPersonalItem}</th>
+              <th scope="col" class="py-3 px-3.5">{f.thCarryOn}</th>
+              <th scope="col" class="py-3 px-3.5">{f.thFeeRisk}</th>
+              <th scope="col" class="py-3 px-3.5 text-right">{f.thAction}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-hairline text-xs">
@@ -533,6 +596,27 @@ function getFeeToneClass(tone: "low" | "medium" | "high") {
       </div>
     </section>
 
+    {/* ── SECTION 4b: KEY FACTS WITH OFFICIAL SOURCES (GEO citability) ── */}
+    <section id="key-facts" class="mb-12 scroll-mt-24" aria-labelledby="heading-flights-key-facts">
+      <div class="mb-5 border-b border-hairline pb-3">
+        <h2 id="heading-flights-key-facts" class="text-xl sm:text-2xl font-bold text-ink tracking-tight">
+          {s.keyFactsHeading}
+        </h2>
+        <p class="text-xs text-mute mt-1">{s.keyFactsSub}</p>
+      </div>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {officialSources.map((src) => (
+          <li class="p-4 rounded-xl border border-hairline bg-canvas text-sm text-body leading-relaxed">
+            <p>{s.facts[src.id]}</p>
+            <p class="mt-2 text-[11px] text-mute">
+              {s.sourceLabel}:{" "}
+              <a href={src.url} target="_blank" rel="noopener noreferrer" class="text-link hover:underline">{src.publisher}</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     {/* ── SECTION 5: AEO / GEO DIRECT-ANSWER FAQS (<details>/<summary>) ── */}
     <section class="mb-12" aria-labelledby="heading-flights-faqs">
       <div class="mb-5 border-b border-hairline pb-3">
@@ -543,7 +627,7 @@ function getFeeToneClass(tone: "low" | "medium" | "high") {
       </div>
 
       <div class="space-y-3">
-        {f.faqs.map((faq, idx) => (
+        {allFaqs.map((faq, idx) => (
           <details class="group bg-canvas border border-hairline rounded-xl p-4 sm:p-5 transition-all" open={idx === 0}>
             <summary class="flex items-center justify-between gap-4 font-semibold text-sm text-ink cursor-pointer list-none">
               <span>{faq.q}</span>
@@ -556,6 +640,21 @@ function getFeeToneClass(tone: "low" | "medium" | "high") {
         ))}
       </div>
     </section>
+
+    {/* ── SECTION 5b: RELATED TOOLS & GUIDES (internal linking) ── */}
+    <nav class="mb-10 bg-canvas border border-hairline rounded-xl p-5 sm:p-6 shadow-xs" aria-labelledby="heading-flights-related">
+      <h2 id="heading-flights-related" class="text-base sm:text-lg font-bold text-ink mb-1">{s.relatedHeading}</h2>
+      <p class="text-xs text-body mb-4">{s.relatedSub}</p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        {relatedLinks.map((link) => (
+          <li>
+            <a href={link.href} class="block px-3 py-2 rounded-lg bg-canvas-soft hover:bg-link-bg-soft border border-hairline hover:border-link/40 text-sm font-medium text-ink hover:text-link-deep transition-colors">
+              {link.label} &rarr;
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     {/* ── SECTION 6: PROGRAMMATIC SEO DIRECTORY (25 AIRLINES + 15 DESTINATION HUBS) ── */}
     <section class="mb-10 space-y-8">
@@ -595,6 +694,32 @@ function getFeeToneClass(tone: "low" | "medium" | "high") {
             </a>
           ))}
         </div>
+      </div>
+    </section>
+
+    {/* ── SECTION 7: E-E-A-T — METHODOLOGY, AFFILIATE DISCLOSURE & OFFICIAL SOURCES ── */}
+    <section class="mb-10 bg-canvas border border-hairline rounded-xl p-5 sm:p-6 shadow-xs text-sm text-body leading-relaxed space-y-5" aria-labelledby="heading-flights-method">
+      <div>
+        <h2 id="heading-flights-method" class="text-base sm:text-lg font-bold text-ink mb-1">{s.methodHeading}</h2>
+        <p>{s.methodBody}</p>
+        <p class="mt-2 text-xs text-mute">
+          {s.publisherLabel} · {s.lastReviewedLabel}: <time datetime={FLIGHTS_LAST_REVIEWED}>{lastReviewedDisplay}</time>
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold text-ink mb-1">{s.disclosureTitle}</h3>
+        <p>{s.disclosureBody}</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-ink mb-1">{s.sourcesHeading}</h3>
+        <ul class="list-disc pl-5 space-y-1 text-xs">
+          {officialSources.map((src) => (
+            <li>
+              <a href={src.url} target="_blank" rel="noopener noreferrer" class="text-link hover:underline">{src.publisher}</a>
+              <span class="text-mute"> — {src.url.replace(/^https:\/\//, "")}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   </div>

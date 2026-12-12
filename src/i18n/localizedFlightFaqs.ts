@@ -488,13 +488,13 @@ const DEST_LOCALIZED_RULES: Record<string, LocalizedDestCopy> = {
   },
   rome: {
     customsSummary: {
-      es: 'Fiumicino T1/T3 dispone de carriles CT 3D donde líquidos y portátiles permanecen dentro en ciertos filtros, mientras Ciampino revisa estrictamente bolsas ≤40×20×25 cm y bolsas de 100 ml.',
-      ja: 'ローマ・フィウミチーノ空港T1/T3の一部CT検査レーンでは電子機器等を出さずに通過できますが、チャンピーノ空港等では40×20×25cmサイズ計測と100ml袋規定が厳格です。',
+      es: 'Fiumicino T1/T3 dispone de carriles CT 3D donde líquidos y portátiles permanecen dentro en ciertos filtros, mientras Ciampino revisa estrictamente bolsas ≤40×30×20 cm y bolsas de 100 ml.',
+      ja: 'ローマ・フィウミチーノ空港T1/T3の一部CT検査レーンでは電子機器等を出さずに通過できますが、チャンピーノ空港等では40×30×20cmサイズ計測と100ml袋規定が厳格です。',
       fr: 'Rome Fiumicino (T1/T3) dispose de files CT 3D sur certains contrôles, tandis que Ciampino applique strictement gabarits et pochettes de 100 ml.',
-      de: 'Rom Fiumicino besitzt teils moderne CT-Scanner, während in Ciampino streng auf das 100-ml-Limit und 40×20×25-cm-Handgepäckmaße geachtet wird.',
-      pt: 'Fiumicino (FCO) conta com raias CT 3D em partes do T1/T3, enquanto Ciampino (CIA) fiscaliza rigorosamente medidas de 40×20×25 cm e líquidos em 100 ml.',
+      de: 'Rom Fiumicino besitzt teils moderne CT-Scanner, während in Ciampino streng auf das 100-ml-Limit und 40×30×20-cm-Handgepäckmaße geachtet wird.',
+      pt: 'Fiumicino (FCO) conta com raias CT 3D em partes do T1/T3, enquanto Ciampino (CIA) fiscaliza rigorosamente medidas de 40×30×20 cm e líquidos em 100 ml.',
       ko: '로마 피우미치노(FCO) 공항 일부 3D CT 라인은 전자기기 수납 통과가 가능하지만 참피노(CIA) 등에서는 규격 측정 및 100ml 액체 기준이 엄격합니다.',
-      it: 'A Roma Fiumicino T1/T3 le corsie CT 3D consentono di lasciare liquidi ed elettronica in borsa su varchi abilitati; a Ciampino restano attivi controlli da 100 ml e misuratori 40×20×25 cm.',
+      it: 'A Roma Fiumicino T1/T3 le corsie CT 3D consentono di lasciare liquidi ed elettronica in borsa su varchi abilitati; a Ciampino restano attivi controlli da 100 ml e misuratori 40×30×20 cm.',
     },
     transitSummary: {
       es: 'El tren Leonardo Express une Fiumicino con Roma Termini en 32 minutos sin paradas.',

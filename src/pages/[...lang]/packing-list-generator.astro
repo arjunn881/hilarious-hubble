@@ -1,0 +1,541 @@
+---
+/**
+ * Smart Packing List Generator — PackPoint-style list built from trip length,
+ * expected weather and activities, with every item checked against the
+ * BringOnPlane TSA item database. Rendered for all 8 locales.
+ *
+ * The default trip is rendered at build time so the list is in the HTML; the
+ * client script re-renders it with the same engine (`lib/packingGenerator`).
+ */
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
+import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
+import { Sparkles, Printer, Copy, Link2, ClipboardCheck, ChevronDown, Info } from "@lucide/astro";
+import { langParams, resolveLang } from "../../i18n/config";
+import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
+import { getItemName } from "../../i18n/items";
+import { useToolStrings, toolStringsFor, type ToolKey } from "../../i18n/tools";
+import { getAllItems } from "../../lib/items";
+import { LIQUID_SLUGS } from "../../lib/checklistStore";
+import {
+  generatePackingList,
+  DEFAULT_TRIP,
+  CLIMATES,
+  ACTIVITIES,
+  GROUP_ORDER,
+  type PackEntry,
+  type TripInput,
+} from "../../lib/packingGenerator";
+
+export function getStaticPaths() {
+  return langParams.map((params) => ({ params }));
+}
+
+const lang: Lang = resolveLang(Astro.params.lang);
+const t = useTranslations(lang);
+const g = useToolStrings(lang);
+const translatePath = useTranslatedPath(lang);
+const pageUrl = getCanonicalUrl("/packing-list-generator/", lang);
+
+// ── Item data for every slug the engine can produce ──
+const allItems = new Map(getAllItems().map((i) => [i.slug, i]));
+const reachable = new Set<string>();
+for (const climate of CLIMATES) {
+  for (const international of [true, false]) {
+    const trip: TripInput = { days: 14, climate, rain: true, international, laundry: false, bag: "carry-on", activities: [...ACTIVITIES] };
+    for (const e of generatePackingList(trip)) if (e.slug) reachable.add(e.slug);
+  }
+}
+type ItemInfo = { name: string; href: string; carryOn: string; checked: string; liquid: boolean };
+const itemInfo: Record<string, ItemInfo> = {};
+for (const slug of reachable) {
+  const it = allItems.get(slug);
+  if (!it) continue;
+  itemInfo[slug] = {
+    name: getItemName(slug, it.name, lang),
+    href: translatePath(`/items/${slug}/`),
+    carryOn: it.carryOn,
+    checked: it.checked,
+    liquid: LIQUID_SLUGS.has(slug),
+  };
+}
+
+const strings = toolStringsFor(lang, "gen.");
+
+// ── Shared row logic (mirrored in the client script below) ──
+type Flag = "noCarry" | "liquid" | "cabinOnly" | "restricted" | "packChecked" | null;
+function flagFor(e: PackEntry, bag: TripInput["bag"]): Flag {
+  if (!e.slug) return null;
+  const info = itemInfo[e.slug];
+  if (!info) return null;
+  if (bag === "carry-on") {
+    if (info.carryOn === "NOT_ALLOWED") return "noCarry";
+    if (info.liquid) return "liquid";
+    if (info.checked === "NOT_ALLOWED") return "cabinOnly";
+    if (info.carryOn === "RESTRICTED") return "restricted";
+    return null;
+  }
+  if (info.carryOn === "NOT_ALLOWED") return "packChecked";
+  if (info.checked === "NOT_ALLOWED") return "cabinOnly";
+  if (info.liquid) return "liquid";
+  if (info.carryOn === "RESTRICTED") return "restricted";
+  return null;
+}
+const entryName = (e: PackEntry) =>
+  e.slug ? itemInfo[e.slug]?.name ?? e.slug : g(`gen.item.${e.key}` as ToolKey);
+
+const defaultList = generatePackingList(DEFAULT_TRIP);
+const grouped = GROUP_ORDER.map((group) => ({
+  group,
+  entries: defaultList.filter((e) => e.group === group),
+})).filter((x) => x.entries.length);
+const defaultFlags = defaultList.map((e) => flagFor(e, DEFAULT_TRIP.bag));
+const alertCounts = {
+  noCarry: defaultFlags.filter((f) => f === "noCarry").length,
+  liquid: defaultFlags.filter((f) => f === "liquid").length,
+  cabinOnly: defaultFlags.filter((f) => f === "cabinOnly").length,
+};
+
+const flagClass: Record<string, string> = {
+  noCarry: "text-red-700 dark:text-red-400",
+  packChecked: "text-amber-700 dark:text-amber-400",
+  liquid: "text-amber-700 dark:text-amber-400",
+  cabinOnly: "text-blue-700 dark:text-blue-400",
+  restricted: "text-mute",
+};
+
+const breadcrumbItems = [
+  { label: t("crumb.home"), href: translatePath("/") },
+  { label: g("gen.crumb") },
+];
+
+const faqs = [1, 2, 3, 4, 5].map((n) => ({
+  q: g(`gen.faq${n}q` as ToolKey),
+  a: g(`gen.faq${n}a` as ToolKey),
+}));
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: g("gen.h1"),
+  url: pageUrl,
+  description: g("gen.description"),
+  applicationCategory: "TravelApplication",
+  operatingSystem: "Any",
+  inLanguage: localeMeta[lang].hreflang,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: { "@type": "Organization", name: "BringOnPlane", url: "https://bringonplane.com/" },
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+const runtime = {
+  strings,
+  items: itemInfo,
+  checklistUrl: translatePath("/checklist/"),
+};
+---
+
+<Layout title={g("gen.title")} description={g("gen.description")} lang={lang} speakableSummary={g("gen.intro")}>
+  <Header slot="header" lang={lang} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(appSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <script type="application/json" id="gen-runtime" is:inline set:html={JSON.stringify(runtime).replace(/</g, "\\u003c")} />
+
+  <div class="max-w-[1100px] w-full mx-auto px-4 md:px-6 py-10 flex-1">
+    <div class="print:hidden"><Breadcrumbs items={breadcrumbItems} lang={lang} /></div>
+
+    <header class="mb-8">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center flex-shrink-0 print:hidden">
+          <Sparkles class="w-4 h-4" />
+        </div>
+        <h1 class="text-3xl font-semibold tracking-[-1.2px] text-ink">{g("gen.h1")}</h1>
+      </div>
+      <p class="text-sm text-body max-w-[720px] leading-relaxed print:hidden">{g("gen.intro")}</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-8 items-start">
+      <!-- ── Form ── -->
+      <form id="gen-form" class="bg-canvas border border-hairline rounded-md p-5 space-y-6 lg:sticky lg:top-24 print:hidden" onsubmit="return false">
+        <div>
+          <label for="gen-days" class="block text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-2">{g("gen.days")}</label>
+          <div class="flex items-center gap-3">
+            <input id="gen-days" name="days" type="range" min="1" max="30" value={DEFAULT_TRIP.days} class="flex-1 accent-current text-link" />
+            <output id="gen-days-out" for="gen-days" class="text-sm font-semibold text-ink min-w-[64px] text-right">{g("gen.daysValue", { n: DEFAULT_TRIP.days })}</output>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="block text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-2">{g("gen.climate")}</legend>
+          <div class="space-y-1.5">
+            {CLIMATES.map((c) => (
+              <label class="flex items-center gap-2 text-sm text-ink cursor-pointer">
+                <input type="radio" name="climate" value={c} checked={c === DEFAULT_TRIP.climate} />
+                {g(`gen.climate.${c}` as ToolKey)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="block text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-2">{g("gen.options")}</legend>
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 text-sm text-ink cursor-pointer"><input type="checkbox" name="rain" /> {g("gen.rain")}</label>
+            <label class="flex items-center gap-2 text-sm text-ink cursor-pointer"><input type="checkbox" name="international" /> {g("gen.international")}</label>
+            <label class="flex items-center gap-2 text-sm text-ink cursor-pointer"><input type="checkbox" name="laundry" /> {g("gen.laundry")}</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="block text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-2">{g("gen.bag")}</legend>
+          <div class="grid grid-cols-2 gap-2">
+            {(["carry-on", "checked"] as const).map((b) => (
+              <label class="flex items-center gap-2 text-sm text-ink cursor-pointer border border-hairline rounded-sm px-2.5 py-2 has-[:checked]:border-link">
+                <input type="radio" name="bag" value={b} checked={b === DEFAULT_TRIP.bag} />
+                {g(`gen.bag.${b}` as ToolKey)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="block text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-2">{g("gen.activities")}</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
+            {ACTIVITIES.map((a) => (
+              <label class="flex items-center gap-2 text-sm text-ink cursor-pointer">
+                <input type="checkbox" name="activity" value={a} />
+                {g(`gen.act.${a}` as ToolKey)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- ── Results ── -->
+      <section aria-labelledby="gen-results-title" class="min-w-0">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-3">
+          <h2 id="gen-results-title" class="text-xl font-semibold tracking-[-0.4px] text-ink">
+            {g("gen.results")} <span id="gen-count" class="text-sm font-normal text-mute">({g("gen.count", { n: defaultList.length })})</span>
+          </h2>
+          <div class="flex flex-wrap gap-2 print:hidden">
+            <button type="button" id="gen-add" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-sm bg-primary text-on-primary text-xs font-semibold hover:opacity-90">
+              <ClipboardCheck class="w-3.5 h-3.5" /> {g("gen.addAll")}
+            </button>
+            <button type="button" id="gen-print" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-sm border border-hairline text-xs text-ink hover:border-link">
+              <Printer class="w-3.5 h-3.5" /> {g("gen.print")}
+            </button>
+            <button type="button" id="gen-copy" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-sm border border-hairline text-xs text-ink hover:border-link">
+              <Copy class="w-3.5 h-3.5" /> <span>{g("gen.copy")}</span>
+            </button>
+            <button type="button" id="gen-share" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-sm border border-hairline text-xs text-ink hover:border-link">
+              <Link2 class="w-3.5 h-3.5" /> <span>{g("gen.share")}</span>
+            </button>
+          </div>
+        </div>
+        <p id="gen-added" class="hidden mb-3 text-sm text-ink bg-canvas-soft-2 border border-hairline rounded-sm px-3 py-2" role="status">
+          {g("gen.added")} <a href={translatePath("/checklist/")} class="text-link underline">{g("gen.openChecklist")}</a>
+        </p>
+        <p id="gen-note" class="text-xs text-mute mb-4 print:hidden">{g("gen.defaultNote")}</p>
+
+        <div id="gen-alerts" class="space-y-2 mb-5">
+          {alertCounts.noCarry > 0 && <p class="text-sm border-l-4 border-red-500 bg-red-50 dark:bg-red-950/30 text-ink px-3 py-2 rounded-sm">{g("gen.alert.noCarry", { n: alertCounts.noCarry })}</p>}
+          {alertCounts.liquid > 0 && <p class="text-sm border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-ink px-3 py-2 rounded-sm">{g("gen.alert.liquids", { n: alertCounts.liquid })}</p>}
+          {alertCounts.cabinOnly > 0 && <p class="text-sm border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-950/30 text-ink px-3 py-2 rounded-sm">{g("gen.alert.cabinOnly", { n: alertCounts.cabinOnly })}</p>}
+        </div>
+
+        <div id="gen-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {grouped.map(({ group, entries }) => (
+            <div class="bg-canvas border border-hairline rounded-md p-4 break-inside-avoid">
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-3">{g(`gen.group.${group}` as ToolKey)}</h3>
+              <ul class="space-y-2">
+                {entries.map((e) => {
+                  const flag = flagFor(e, DEFAULT_TRIP.bag);
+                  return (
+                    <li class="text-sm">
+                      <div class="flex items-baseline justify-between gap-3">
+                        {e.slug && itemInfo[e.slug]
+                          ? <a href={itemInfo[e.slug].href} class="text-ink hover:text-link hover:underline">{entryName(e)}</a>
+                          : <span class="text-ink">{entryName(e)}</span>}
+                        <span class="text-xs font-mono text-mute flex-shrink-0">×{e.qty}</span>
+                      </div>
+                      {flag && <p class={`text-xs mt-0.5 ${flagClass[flag]}`}>{g(`gen.flag.${flag}` as ToolKey)}</p>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-5 text-xs text-mute flex gap-1.5"><Info class="w-3.5 h-3.5 flex-shrink-0 mt-0.5" /> {g("gen.disclaimer")}</p>
+      </section>
+    </div>
+
+    <div class="mt-12 print:hidden">
+      <TravelServicesBar slug="packing-list-generator" />
+      <AdSenseVerdictUnit />
+    </div>
+
+    <section class="mt-12 max-w-[800px] print:hidden" aria-labelledby="gen-how">
+      <h2 id="gen-how" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-4">{g("gen.howTitle")}</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-sm text-body leading-relaxed">
+        <li>{g("gen.how1")}</li>
+        <li>{g("gen.how2")}</li>
+        <li>{g("gen.how3")}</li>
+      </ol>
+    </section>
+
+    <section class="mt-12 max-w-[800px] print:hidden" aria-labelledby="gen-faq">
+      <h2 id="gen-faq" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-4">{g("gen.faqTitle")}</h2>
+      <div class="space-y-3">
+        {faqs.map((f) => (
+          <details class="group bg-canvas border border-hairline rounded-md p-4">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-ink">
+              <h3>{f.q}</h3>
+              <ChevronDown class="w-4 h-4 text-mute transition-transform group-open:rotate-180 flex-shrink-0" />
+            </summary>
+            <p class="mt-3 text-sm text-body leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <nav class="mt-12 print:hidden" aria-labelledby="gen-related">
+      <h2 id="gen-related" class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-3">{g("gen.related")}</h2>
+      <ul class="flex flex-wrap gap-2 text-sm">
+        <li><a href={translatePath("/checklist/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("gen.relatedChecklist")}</a></li>
+        <li><a href={translatePath("/carry-on-size-checker/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("gen.relatedSize")}</a></li>
+        <li><a href={translatePath("/packing-list/weekend-trip/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("gen.relatedTemplates")}</a></li>
+        <li><a href={translatePath("/tsa-rules/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("gen.relatedTsa")}</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <Footer slot="footer" lang={lang} />
+</Layout>
+
+<script>
+  import {
+    generatePackingList,
+    tripFromParams,
+    tripToParams,
+    DEFAULT_TRIP,
+    GROUP_ORDER,
+    type PackEntry,
+    type TripInput,
+    type Activity,
+    type Climate,
+    type GroupId,
+  } from "../../lib/packingGenerator";
+  import {
+    addItemToActiveChecklist,
+    loadTripStore,
+    saveTripStore,
+    getActiveTrip,
+    type GroupKey,
+  } from "../../lib/checklistStore";
+
+  type ItemInfo = { name: string; href: string; carryOn: string; checked: string; liquid: boolean };
+  type Runtime = { strings: Record<string, string>; items: Record<string, ItemInfo>; checklistUrl: string };
+
+  const STORAGE = "bop_packgen_v1";
+  const runtime: Runtime = JSON.parse(document.getElementById("gen-runtime")?.textContent || "{}");
+  const S = (key: string, vars?: Record<string, string | number>) => {
+    let s = runtime.strings[key] ?? key;
+    if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
+    return s;
+  };
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+  const form = document.getElementById("gen-form") as HTMLFormElement | null;
+  const listEl = document.getElementById("gen-list");
+  const alertsEl = document.getElementById("gen-alerts");
+  const countEl = document.getElementById("gen-count");
+  const noteEl = document.getElementById("gen-note");
+  const daysOut = document.getElementById("gen-days-out");
+
+  const flagClass: Record<string, string> = {
+    noCarry: "text-red-700 dark:text-red-400",
+    packChecked: "text-amber-700 dark:text-amber-400",
+    liquid: "text-amber-700 dark:text-amber-400",
+    cabinOnly: "text-blue-700 dark:text-blue-400",
+    restricted: "text-mute",
+  };
+
+  function flagFor(e: PackEntry, bag: TripInput["bag"]): string | null {
+    const info = e.slug ? runtime.items[e.slug] : undefined;
+    if (!info) return null;
+    if (bag === "carry-on") {
+      if (info.carryOn === "NOT_ALLOWED") return "noCarry";
+      if (info.liquid) return "liquid";
+      if (info.checked === "NOT_ALLOWED") return "cabinOnly";
+      if (info.carryOn === "RESTRICTED") return "restricted";
+      return null;
+    }
+    if (info.carryOn === "NOT_ALLOWED") return "packChecked";
+    if (info.checked === "NOT_ALLOWED") return "cabinOnly";
+    if (info.liquid) return "liquid";
+    if (info.carryOn === "RESTRICTED") return "restricted";
+    return null;
+  }
+  const nameOf = (e: PackEntry) => (e.slug ? runtime.items[e.slug]?.name ?? e.slug : S(`gen.item.${e.key}`));
+
+  function readForm(): TripInput {
+    if (!form) return DEFAULT_TRIP;
+    const fd = new FormData(form);
+    return {
+      days: Number(fd.get("days")) || DEFAULT_TRIP.days,
+      climate: (fd.get("climate") as Climate) || DEFAULT_TRIP.climate,
+      rain: fd.has("rain"),
+      international: fd.has("international"),
+      laundry: fd.has("laundry"),
+      bag: fd.get("bag") === "checked" ? "checked" : "carry-on",
+      activities: fd.getAll("activity") as Activity[],
+    };
+  }
+
+  function writeForm(trip: TripInput) {
+    if (!form) return;
+    (form.elements.namedItem("days") as HTMLInputElement).value = String(trip.days);
+    form.querySelectorAll<HTMLInputElement>('input[name="climate"]').forEach((i) => (i.checked = i.value === trip.climate));
+    form.querySelectorAll<HTMLInputElement>('input[name="bag"]').forEach((i) => (i.checked = i.value === trip.bag));
+    (form.elements.namedItem("rain") as HTMLInputElement).checked = trip.rain;
+    (form.elements.namedItem("international") as HTMLInputElement).checked = trip.international;
+    (form.elements.namedItem("laundry") as HTMLInputElement).checked = trip.laundry;
+    form.querySelectorAll<HTMLInputElement>('input[name="activity"]').forEach((i) => (i.checked = trip.activities.includes(i.value as Activity)));
+  }
+
+  let current: { trip: TripInput; list: PackEntry[] } = { trip: DEFAULT_TRIP, list: [] };
+
+  function render(trip: TripInput) {
+    const list = generatePackingList(trip);
+    current = { trip, list };
+    if (daysOut) daysOut.textContent = S("gen.daysValue", { n: trip.days });
+    if (countEl) countEl.textContent = `(${S("gen.count", { n: list.length })})`;
+
+    const flags = list.map((e) => flagFor(e, trip.bag));
+    const n = (f: string) => flags.filter((x) => x === f).length;
+    if (alertsEl) {
+      const parts: string[] = [];
+      if (n("noCarry")) parts.push(`<p class="text-sm border-l-4 border-red-500 bg-red-50 dark:bg-red-950/30 text-ink px-3 py-2 rounded-sm">${esc(S("gen.alert.noCarry", { n: n("noCarry") }))}</p>`);
+      if (trip.bag === "carry-on" && n("liquid")) parts.push(`<p class="text-sm border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-ink px-3 py-2 rounded-sm">${esc(S("gen.alert.liquids", { n: n("liquid") }))}</p>`);
+      if (n("cabinOnly")) parts.push(`<p class="text-sm border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-950/30 text-ink px-3 py-2 rounded-sm">${esc(S("gen.alert.cabinOnly", { n: n("cabinOnly") }))}</p>`);
+      alertsEl.innerHTML = parts.join("");
+    }
+
+    if (listEl) {
+      listEl.innerHTML = GROUP_ORDER.map((group: GroupId) => {
+        const rows = list.map((e, i) => ({ e, flag: flags[i] })).filter((r) => r.e.group === group);
+        if (!rows.length) return "";
+        const items = rows
+          .map(({ e, flag }) => {
+            const info = e.slug ? runtime.items[e.slug] : undefined;
+            const label = info
+              ? `<a href="${esc(info.href)}" class="text-ink hover:text-link hover:underline">${esc(nameOf(e))}</a>`
+              : `<span class="text-ink">${esc(nameOf(e))}</span>`;
+            const note = flag ? `<p class="text-xs mt-0.5 ${flagClass[flag]}">${esc(S(`gen.flag.${flag}`))}</p>` : "";
+            return `<li class="text-sm"><div class="flex items-baseline justify-between gap-3">${label}<span class="text-xs font-mono text-mute flex-shrink-0">×${e.qty}</span></div>${note}</li>`;
+          })
+          .join("");
+        return `<div class="bg-canvas border border-hairline rounded-md p-4 break-inside-avoid"><h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-3">${esc(S(`gen.group.${group}`))}</h3><ul class="space-y-2">${items}</ul></div>`;
+      }).join("");
+    }
+    try { localStorage.setItem(STORAGE, JSON.stringify(trip)); } catch {}
+  }
+
+  function update() {
+    noteEl?.classList.add("hidden");
+    document.getElementById("gen-added")?.classList.add("hidden");
+    render(readForm());
+  }
+
+  // Initial state: shared link > last session > default (already in the HTML).
+  let initial: TripInput | null = tripFromParams(new URLSearchParams(location.search));
+  if (!initial) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE) || "null");
+      if (saved && typeof saved === "object") initial = tripFromParams(new URLSearchParams(tripToParams({ ...DEFAULT_TRIP, ...saved })));
+    } catch {}
+  }
+  if (initial) {
+    writeForm(initial);
+    noteEl?.classList.add("hidden");
+    render(initial);
+  } else {
+    current = { trip: DEFAULT_TRIP, list: generatePackingList(DEFAULT_TRIP) };
+  }
+
+  form?.addEventListener("input", update);
+  form?.addEventListener("change", update);
+
+  const GROUP_TO_CHECKLIST: Record<GroupId, GroupKey> = {
+    documents: "Documents",
+    clothing: "Clothing",
+    toiletries: "Liquids / Toiletries",
+    electronics: "Electronics",
+    health: "Essentials",
+    gear: "Essentials",
+    baby: "Essentials",
+  };
+
+  document.getElementById("gen-add")?.addEventListener("click", () => {
+    for (const e of current.list) {
+      const info = e.slug ? runtime.items[e.slug] : undefined;
+      if (e.slug && info) {
+        addItemToActiveChecklist({ slug: e.slug, name: info.name, category: GROUP_TO_CHECKLIST[e.group], carryOn: info.carryOn, checked: info.checked });
+      }
+    }
+    // Quantities and generic (non-item) entries go straight into the active trip.
+    const store = loadTripStore();
+    const trip = getActiveTrip(store);
+    for (const e of current.list) {
+      if (e.slug && runtime.items[e.slug]) {
+        const row = trip.items.find((x) => x.slug === e.slug);
+        if (row && (row.qty ?? 1) < e.qty) row.qty = e.qty;
+      } else {
+        const name = nameOf(e);
+        if (!trip.items.some((x) => x.custom && x.name === name)) {
+          trip.items.push({ name, category: GROUP_TO_CHECKLIST[e.group], custom: true, checked: false, qty: e.qty });
+        }
+      }
+    }
+    trip.updatedAt = new Date().toISOString();
+    saveTripStore(store);
+    document.getElementById("gen-added")?.classList.remove("hidden");
+  });
+
+  document.getElementById("gen-print")?.addEventListener("click", () => window.print());
+
+  function flash(btn: HTMLElement | null) {
+    const span = btn?.querySelector("span");
+    if (!span) return;
+    const prev = span.textContent;
+    span.textContent = S("gen.copied");
+    setTimeout(() => (span.textContent = prev), 1600);
+  }
+
+  document.getElementById("gen-copy")?.addEventListener("click", async (ev) => {
+    const lines: string[] = [document.querySelector("h1")?.textContent?.trim() || "", ""];
+    for (const group of GROUP_ORDER) {
+      const rows = current.list.filter((e) => e.group === group);
+      if (!rows.length) continue;
+      lines.push(S(`gen.group.${group}`));
+      for (const e of rows) lines.push(`[ ] ${nameOf(e)} ×${e.qty}`);
+      lines.push("");
+    }
+    try { await navigator.clipboard.writeText(lines.join("\n")); flash(ev.currentTarget as HTMLElement); } catch {}
+  });
+
+  document.getElementById("gen-share")?.addEventListener("click", async (ev) => {
+    const url = `${location.origin}${location.pathname}?${tripToParams(current.trip)}`;
+    try { await navigator.clipboard.writeText(url); flash(ev.currentTarget as HTMLElement); } catch {}
+  });
+</script>

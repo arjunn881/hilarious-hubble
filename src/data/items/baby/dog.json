@@ -1,0 +1,111 @@
+{
+  "id": "dog",
+  "slug": "dog",
+  "name": "Dog or Cat (Pets in Cabin)",
+  "category": "Baby",
+  "subcategory": "Pets",
+  "aliases": [
+    "pet",
+    "cat",
+    "puppy",
+    "pet in cabin",
+    "can i bring my dog on a plane",
+    "can i bring my cat on a plane",
+    "pet fee airline",
+    "dog under seat"
+  ],
+  "keywords": [
+    "dog",
+    "cat",
+    "pet",
+    "pet in cabin",
+    "pet travel",
+    "can i bring my dog on a plane",
+    "can i bring my cat on a plane"
+  ],
+  "description": "Can you bring your dog or cat on a plane? In-cabin pet rules, fees and TSA screening.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Most US airlines allow small dogs and cats in the cabin in an approved carrier that fits under the seat, for a fee (often $95 to $150 each way). At security, you carry the pet through the metal detector while the empty carrier goes through the X-ray.",
+    "conditions": [
+      "Pet must stay in the carrier under the seat.",
+      "Book early: airlines limit pets per flight."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "Many airlines no longer carry pets as checked baggage; larger pets may need to travel as cargo. Rules depend on breed, temperature and destination.",
+    "conditions": [],
+    "exceptions": [
+      "Many airlines ban snub-nosed breeds in the hold."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/small-pets",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring dog or cat on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/small-pets",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "The UK, Australia, New Zealand, Hawaii and many others have strict pet import rules, including quarantine."
+  },
+  "travelTips": [
+    "Bring a harness and leash for the security checkpoint.",
+    "Line the carrier with an absorbent pad.",
+    "International trips need health certificates and often microchips and rabies records."
+  ],
+  "relatedItems": [
+    "pet-carrier",
+    "leash",
+    "service-dog",
+    "dog-food",
+    "pet-medication"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring dog or cat in a carry-on bag?",
+      "answer": "Yes, with restrictions. Most US airlines allow small dogs and cats in the cabin in an approved carrier that fits under the seat, for a fee (often $95 to $150 each way). At security, you carry the pet through the metal detector while the empty carrier goes through the X-ray."
+    },
+    {
+      "question": "Can you pack dog or cat in checked baggage?",
+      "answer": "Yes, with restrictions. Many airlines no longer carry pets as checked baggage; larger pets may need to travel as cargo. Rules depend on breed, temperature and destination."
+    },
+    {
+      "question": "How does a pet go through airport security?",
+      "answer": "You take the pet out of the carrier and carry it through the metal detector. The empty carrier is X-rayed."
+    },
+    {
+      "question": "How much does it cost to bring a dog on a plane?",
+      "answer": "Typically $95 to $150 each way on US airlines for an in-cabin pet."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/small-pets"
+    }
+  ],
+  "restrictionType": "Pet",
+  "customNote": ""
+}

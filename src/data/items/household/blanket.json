@@ -1,0 +1,105 @@
+{
+  "id": "blanket",
+  "slug": "blanket",
+  "name": "Blanket (incl. Weighted & Electric)",
+  "category": "Household",
+  "subcategory": "Comfort",
+  "aliases": [
+    "travel blanket",
+    "weighted blanket",
+    "electric blanket",
+    "heated blanket",
+    "can you bring a blanket on a plane",
+    "does a blanket count as carry on",
+    "weighted blanket on plane"
+  ],
+  "keywords": [
+    "blanket",
+    "weighted blanket",
+    "electric blanket",
+    "travel blanket",
+    "can you bring a blanket on a plane",
+    "does a blanket count as carry on"
+  ],
+  "description": "Can you bring a blanket on a plane? Rules for travel, weighted and battery-heated blankets.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Blankets are allowed in carry-on. Some airlines let you carry a blanket or pillow in addition to your bag allowance, but most count it toward your carry-on or personal item if it's packed in a bag. Weighted blankets are allowed but count toward cabin weight limits.",
+    "conditions": [
+      "Heated blankets with lithium batteries must keep the battery in the cabin."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Blankets of any kind can go in checked bags. For battery-heated blankets, remove spare lithium batteries and carry them on.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring blanket on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Blankets are allowed on all airlines. Weight limits on carry-on bags are stricter on many non-US airlines."
+  },
+  "travelTips": [
+    "Roll a blanket into a compression sack to save space.",
+    "Weighted blankets are heavy; pack them in checked luggage if your airline has a strict cabin weight limit.",
+    "Bring a blanket on red-eye flights; many airlines no longer hand them out in economy."
+  ],
+  "relatedItems": [
+    "pillow",
+    "sleeping-bag",
+    "heating-pad",
+    "backpack"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring blanket in a carry-on bag?",
+      "answer": "Yes. Blankets are allowed in carry-on. Some airlines let you carry a blanket or pillow in addition to your bag allowance, but most count it toward your carry-on or personal item if it's packed in a bag. Weighted blankets are allowed but count toward cabin weight limits."
+    },
+    {
+      "question": "Can you pack blanket in checked baggage?",
+      "answer": "Yes. Blankets of any kind can go in checked bags. For battery-heated blankets, remove spare lithium batteries and carry them on."
+    },
+    {
+      "question": "Does a blanket count as a carry-on item?",
+      "answer": "It depends on the airline. Carried loose over your arm, many airlines don't count it; packed in a bag, it counts as part of your allowance."
+    },
+    {
+      "question": "Can I bring a weighted blanket on a plane?",
+      "answer": "Yes. Weighted blankets are allowed in carry-on and checked bags. Watch the weight: a 15 lb blanket uses much of a strict cabin weight limit."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Comfort Item",
+  "customNote": ""
+}

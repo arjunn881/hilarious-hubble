@@ -1,0 +1,106 @@
+{
+  "id": "vape-juice",
+  "slug": "vape-juice",
+  "name": "Vape Juice (E-Liquid)",
+  "category": "Flammables",
+  "subcategory": "Vaping",
+  "aliases": [
+    "e-liquid",
+    "e-juice",
+    "nic salt",
+    "vape oil",
+    "can you bring vape juice on a plane",
+    "vape juice checked bag",
+    "e liquid carry on"
+  ],
+  "keywords": [
+    "vape juice",
+    "e-liquid",
+    "e-juice",
+    "nicotine liquid",
+    "can you bring vape juice on a plane"
+  ],
+  "description": "TSA rules for vape juice and e-liquid in carry-on and checked bags.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Vape juice is allowed in carry-on in bottles of 3.4 oz (100 ml) or less, inside your quart-size liquids bag. The vape device itself must travel in the cabin, never in checked bags.",
+    "conditions": [
+      "Bottles 3.4 oz (100 ml) or less."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "E-liquid bottles of any size are allowed in checked bags. Pack them in a sealed bag in case of leaks caused by pressure changes.",
+    "conditions": [],
+    "exceptions": [
+      "The vape device and its batteries cannot be checked."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring vape juice on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Thailand, Singapore, Brunei, Qatar and others ban e-cigarettes and e-liquids, with heavy fines."
+  },
+  "travelTips": [
+    "Empty or half-fill tanks before flying; pressure changes cause leaks.",
+    "Vaping is banned on all commercial flights.",
+    "Vape liquids with nicotine are banned in several countries."
+  ],
+  "relatedItems": [
+    "vape",
+    "e-cigarette",
+    "nicotine-pouches",
+    "cigarettes"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring vape juice in a carry-on bag?",
+      "answer": "Yes, with restrictions. Vape juice is allowed in carry-on in bottles of 3.4 oz (100 ml) or less, inside your quart-size liquids bag. The vape device itself must travel in the cabin, never in checked bags."
+    },
+    {
+      "question": "Can you pack vape juice in checked baggage?",
+      "answer": "Yes. E-liquid bottles of any size are allowed in checked bags. Pack them in a sealed bag in case of leaks caused by pressure changes."
+    },
+    {
+      "question": "Can I put vape juice in checked luggage?",
+      "answer": "Yes. Vape juice is allowed in checked bags; only the device and batteries must stay in the cabin."
+    },
+    {
+      "question": "How much vape juice can I bring in carry-on?",
+      "answer": "As many 3.4 oz (100 ml) bottles as fit in your quart-size liquids bag."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+    }
+  ],
+  "restrictionType": "Liquids Rule (3-1-1)",
+  "customNote": ""
+}

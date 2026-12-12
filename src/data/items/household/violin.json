@@ -1,0 +1,102 @@
+{
+  "id": "violin",
+  "slug": "violin",
+  "name": "Violin",
+  "category": "Household",
+  "subcategory": "Musical Instruments",
+  "aliases": [
+    "viola",
+    "violin case",
+    "cello",
+    "fiddle",
+    "can you bring a violin on a plane",
+    "violin carry on",
+    "cello seat on plane"
+  ],
+  "keywords": [
+    "violin",
+    "viola",
+    "cello",
+    "fiddle",
+    "can you bring a violin on a plane"
+  ],
+  "description": "How to fly with a violin, viola or cello: carry-on rights and buying a seat.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Violins and violas are allowed in carry-on and usually fit in the overhead bin. US airlines must accept them if they fit and space is available. Cellos need a purchased seat.",
+    "conditions": [
+      "Must fit the overhead bin."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Violins can be checked in a hard flight case, but most musicians keep them with them because of temperature swings and handling.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring violin on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Bows with ivory, tortoiseshell or Brazilian rosewood may need CITES documentation."
+  },
+  "travelTips": [
+    "Board early to secure overhead space.",
+    "Rosin is a solid and is allowed in carry-on.",
+    "Bows with ivory or certain woods may need CITES permits for international travel."
+  ],
+  "relatedItems": [
+    "guitar",
+    "backpack"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring violin in a carry-on bag?",
+      "answer": "Yes. Violins and violas are allowed in carry-on and usually fit in the overhead bin. US airlines must accept them if they fit and space is available. Cellos need a purchased seat."
+    },
+    {
+      "question": "Can you pack violin in checked baggage?",
+      "answer": "Yes. Violins can be checked in a hard flight case, but most musicians keep them with them because of temperature swings and handling."
+    },
+    {
+      "question": "Can I bring a violin on a plane?",
+      "answer": "Yes. Violins are allowed in carry-on and usually fit the overhead bin."
+    },
+    {
+      "question": "How do I fly with a cello?",
+      "answer": "Buy a seat for it; most airlines sell 'cabin baggage' seats for instruments."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Musical Instrument",
+  "customNote": ""
+}

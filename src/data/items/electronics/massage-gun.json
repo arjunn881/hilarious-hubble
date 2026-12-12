@@ -1,0 +1,115 @@
+{
+  "id": "massage-gun",
+  "slug": "massage-gun",
+  "name": "Massage Gun",
+  "category": "Electronics",
+  "subcategory": "Personal Care",
+  "aliases": [
+    "theragun",
+    "hypervolt",
+    "percussion massager",
+    "can you bring a massage gun on a plane",
+    "massage gun carry on",
+    "massage gun tsa"
+  ],
+  "keywords": [
+    "massage gun",
+    "theragun",
+    "hypervolt",
+    "percussion massager",
+    "can you bring a massage gun on a plane"
+  ],
+  "description": "TSA and battery rules for flying with a Theragun, Hypervolt or other massage gun.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Massage guns are allowed in carry-on. Their built-in lithium-ion batteries are almost always under 100 Wh, which is fine. Spare batteries must also be in carry-on. Officers may ask you to take the massage gun out for screening.",
+    "conditions": [
+      "Spare batteries go in carry-on with terminals protected."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Massage guns can go in checked bags if the battery is installed and the device is switched off and protected from turning on. Remove any spare batteries.",
+    "conditions": [
+      "Make sure it can't switch on in the bag."
+    ],
+    "exceptions": [
+      "Spare batteries are not allowed in checked bags."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring massage gun on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Lithium battery rules for massage guns are the same worldwide."
+  },
+  "travelTips": [
+    "Use the travel lock or remove the battery so it can't start vibrating in your bag.",
+    "Pack it in its case; the attachments can look odd on X-ray.",
+    "A mini massage gun saves space and weight."
+  ],
+  "relatedItems": [
+    "lithium-batteries",
+    "power-bank",
+    "heating-pad",
+    "yoga-mat"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring massage gun in a carry-on bag?",
+      "answer": "Yes. Massage guns are allowed in carry-on. Their built-in lithium-ion batteries are almost always under 100 Wh, which is fine. Spare batteries must also be in carry-on. Officers may ask you to take the massage gun out for screening."
+    },
+    {
+      "question": "Can you pack massage gun in checked baggage?",
+      "answer": "Yes. Massage guns can go in checked bags if the battery is installed and the device is switched off and protected from turning on. Remove any spare batteries."
+    },
+    {
+      "question": "Is a Theragun allowed in carry-on?",
+      "answer": "Yes. Theragun and other massage guns have batteries well under 100 Wh, so they are allowed in carry-on bags."
+    },
+    {
+      "question": "Can I pack a massage gun in checked luggage?",
+      "answer": "Yes, if the battery is installed and it's protected from switching on. Spare batteries must go in your carry-on."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Electronic",
+  "customNote": "",
+  "seoTitle": "Can You Bring a Massage Gun on a Plane? Theragun Rules (2026)",
+  "seoDescription": "Yes, massage guns like Theragun and Hypervolt are allowed in carry-on and checked bags. Battery rules and how to stop it switching on."
+}

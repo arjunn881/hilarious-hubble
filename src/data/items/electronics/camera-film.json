@@ -1,0 +1,108 @@
+{
+  "id": "camera-film",
+  "slug": "camera-film",
+  "name": "Camera Film",
+  "category": "Electronics",
+  "subcategory": "Photography",
+  "aliases": [
+    "35mm film",
+    "undeveloped film",
+    "film x-ray airport",
+    "does airport x-ray damage film",
+    "instax film",
+    "polaroid film",
+    "film hand check tsa",
+    "120 film"
+  ],
+  "keywords": [
+    "film",
+    "35mm",
+    "undeveloped film",
+    "x-ray",
+    "hand check",
+    "does airport x-ray damage film"
+  ],
+  "description": "Will airport X-rays damage camera film? How to get a hand inspection and why film never goes in checked bags.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Film is allowed in carry-on. The newer CT scanners at many checkpoints can fog undeveloped film, so ask the officer for a hand inspection. Film rated ISO 800 and above is most sensitive. Instant film (Instax, Polaroid) and disposable cameras can also be hand-checked.",
+    "conditions": [
+      "Ask for a hand inspection of undeveloped film."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Film may be packed in checked bags, but the high-powered scanners for checked luggage will damage undeveloped film. Always carry it on.",
+    "conditions": [],
+    "exceptions": [
+      "Never pack undeveloped film in checked luggage."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring camera film on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "EU and UK airports do not have to hand-check film, but many will if asked."
+  },
+  "travelTips": [
+    "Take film out of the canisters and put it in a clear bag for quicker hand checks.",
+    "Developed film and prints are not harmed by X-ray.",
+    "Outside the US, hand inspections are not guaranteed; ask politely."
+  ],
+  "relatedItems": [
+    "camera",
+    "camera-battery",
+    "camera-batteries",
+    "drone"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring camera film in a carry-on bag?",
+      "answer": "Yes. Film is allowed in carry-on. The newer CT scanners at many checkpoints can fog undeveloped film, so ask the officer for a hand inspection. Film rated ISO 800 and above is most sensitive. Instant film (Instax, Polaroid) and disposable cameras can also be hand-checked."
+    },
+    {
+      "question": "Can you pack camera film in checked baggage?",
+      "answer": "Yes. Film may be packed in checked bags, but the high-powered scanners for checked luggage will damage undeveloped film. Always carry it on."
+    },
+    {
+      "question": "Does airport X-ray ruin film?",
+      "answer": "Carry-on X-ray rarely harms film below ISO 800, but CT scanners and checked-bag scanners can fog it. Ask for a hand inspection and never check film."
+    },
+    {
+      "question": "Can I ask TSA to hand check my film?",
+      "answer": "Yes. TSA will hand inspect film on request at US checkpoints."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Special Screening",
+  "customNote": ""
+}

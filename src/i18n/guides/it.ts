@@ -225,4 +225,16 @@ export const it: GuideMetaMap = {
     title: 'Perché il burro di arachidi è un liquido per la TSA (norma 49 CFR § 1540.111)',
     description: 'Perché la TSA blocca i barattoli di burro di arachidi in cabina? Scopri la regola federale su creme e gel, l’eccezione del panino e i rimedi.',
   },
+  'tsa-what-can-i-bring-vs-bringonplane': {
+    title: 'TSA «What Can I Bring?» vs BringOnPlane: quale strumento usare prima del volo? (2026)',
+    description: 'Lo strumento «What Can I Bring?» e l\'app MyTSA a confronto con BringOnPlane: regole ufficiali, limiti delle compagnie, dogana, 8 lingue, lista offline.',
+  },
+  'best-can-i-bring-it-on-a-plane-checkers': {
+    title: 'I migliori strumenti «Posso portarlo in aereo?» a confronto (2026)',
+    description: '8 strumenti gratuiti a confronto: ufficialità, numero di oggetti, regole delle compagnie, dogana, lingue, liste bagagli e uso offline, con fonti.',
+  },
+  'packpoint-alternatives': {
+    title: 'Alternative a PackPoint: app per la valigia che controllano anche le regole TSA (2026)',
+    description: 'PackPoint a confronto con la lista gratuita di BringOnPlane e altre app: prezzo, piattaforme, meteo, regole del bagaglio a mano, uso offline.',
+  },
 };

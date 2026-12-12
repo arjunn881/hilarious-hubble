@@ -1,0 +1,112 @@
+{
+  "id": "service-dog",
+  "slug": "service-dog",
+  "name": "Service Dog & Emotional Support Animal",
+  "category": "Baby",
+  "subcategory": "Pets",
+  "aliases": [
+    "service animal",
+    "emotional support animal",
+    "esa",
+    "psychiatric service dog",
+    "can i bring my emotional support dog on a plane",
+    "dot service animal form",
+    "service dog flight rules"
+  ],
+  "keywords": [
+    "service dog",
+    "service animal",
+    "emotional support animal",
+    "esa",
+    "can i bring my emotional support dog on a plane"
+  ],
+  "description": "US airline rules for trained service dogs and why emotional support animals are now treated as pets.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Trained service dogs fly in the cabin free of charge under US DOT rules. Airlines can ask you to complete the DOT service animal form before the flight. Emotional support animals are no longer recognised and are treated as pets.",
+    "conditions": [
+      "Complete the DOT Service Animal Air Transportation Form if the airline asks.",
+      "The dog must fit on your lap or in your foot space."
+    ],
+    "exceptions": [
+      "Emotional support animals are treated as pets."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Service dogs travel with you in the cabin, not as baggage.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring service dog & emotional support animal on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "US DOT Service Animals",
+      "url": "https://www.transportation.gov/individuals/aviation-consumer-protection/service-animals",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "International destinations have their own import rules for service dogs."
+  },
+  "travelTips": [
+    "Submit the DOT form when booking to avoid delays.",
+    "Bring proof of vaccinations for international trips.",
+    "Psychiatric service dogs count as service dogs if individually trained."
+  ],
+  "relatedItems": [
+    "dog",
+    "pet-carrier",
+    "leash"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring service dog & emotional support animal in a carry-on bag?",
+      "answer": "Yes. Trained service dogs fly in the cabin free of charge under US DOT rules. Airlines can ask you to complete the DOT service animal form before the flight. Emotional support animals are no longer recognised and are treated as pets."
+    },
+    {
+      "question": "Can you pack service dog & emotional support animal in checked baggage?",
+      "answer": "Yes. Service dogs travel with you in the cabin, not as baggage."
+    },
+    {
+      "question": "Do airlines still allow emotional support animals?",
+      "answer": "No. Since 2021, US airlines can treat emotional support animals as pets, with pet fees and carrier rules."
+    },
+    {
+      "question": "Do service dogs fly free?",
+      "answer": "Yes. Trained service dogs fly in the cabin free of charge."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Pet",
+  "customNote": ""
+}

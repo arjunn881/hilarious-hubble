@@ -1,0 +1,115 @@
+{
+  "id": "duty-free-alcohol",
+  "slug": "duty-free-alcohol",
+  "name": "Duty-Free Alcohol",
+  "category": "Liquids",
+  "subcategory": "Alcohol",
+  "aliases": [
+    "duty free liquor",
+    "duty free on connecting flight",
+    "steb bag",
+    "can i take duty free alcohol on connecting flight",
+    "duty free perfume connecting flight",
+    "how much duty free alcohol"
+  ],
+  "keywords": [
+    "duty free",
+    "alcohol",
+    "connecting flight",
+    "steb",
+    "can i take duty free alcohol on connecting flight"
+  ],
+  "description": "Can you carry duty-free alcohol and liquids through security on a connecting flight?",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Duty-free liquids bought after security can be taken on board. If you connect in the US after an international flight, bottles over 3.4 oz can pass security again only if they're in a sealed, tamper-evident bag (STEB) with the receipt, bought within the last 48 hours.",
+    "conditions": [
+      "Keep the STEB sealed until your final destination.",
+      "Bottle must be transparent enough for screening."
+    ],
+    "exceptions": [
+      "You can't drink your own alcohol on board."
+    ]
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Alcohol between 24% and 70% ABV is allowed in checked bags, up to 5 L per person, in unopened retail packaging. Drinks under 24% have no FAA limit.",
+    "conditions": [],
+    "exceptions": [
+      "Over 70% ABV (140 proof) is banned."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring Duty-Free alcohol on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "EU, UK and many other airports accept STEB bags, but rules for connections differ. Check the connecting airport."
+  },
+  "travelTips": [
+    "If your connection has a security re-check, consider packing duty-free bottles in checked bags at the transfer.",
+    "Check customs allowances: the US allows 1 L duty-free per adult.",
+    "Wrap bottles in clothing or use bottle protectors."
+  ],
+  "relatedItems": [
+    "whiskey",
+    "wine",
+    "wine-bottle",
+    "perfume",
+    "beer"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring Duty-Free alcohol in a carry-on bag?",
+      "answer": "Yes, with restrictions. Duty-free liquids bought after security can be taken on board. If you connect in the US after an international flight, bottles over 3.4 oz can pass security again only if they're in a sealed, tamper-evident bag (STEB) with the receipt, bought within the last 48 hours."
+    },
+    {
+      "question": "Can you pack Duty-Free alcohol in checked baggage?",
+      "answer": "Yes. Alcohol between 24% and 70% ABV is allowed in checked bags, up to 5 L per person, in unopened retail packaging. Drinks under 24% have no FAA limit."
+    },
+    {
+      "question": "Can I take duty-free alcohol on a connecting flight?",
+      "answer": "Yes, if it's sealed in a tamper-evident bag with the receipt and bought within 48 hours. Opened bags may be confiscated at the transfer checkpoint."
+    },
+    {
+      "question": "Can I drink duty-free alcohol on the plane?",
+      "answer": "No. FAA rules only allow alcohol served by the airline."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+    }
+  ],
+  "restrictionType": "Liquids Rule (3-1-1)",
+  "customNote": ""
+}

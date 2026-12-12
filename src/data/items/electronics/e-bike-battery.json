@@ -1,0 +1,114 @@
+{
+  "id": "e-bike-battery",
+  "slug": "e-bike-battery",
+  "name": "E-Bike & E-Scooter Battery",
+  "category": "Electronics",
+  "subcategory": "Batteries",
+  "aliases": [
+    "ebike battery",
+    "electric bike battery",
+    "e-scooter battery",
+    "can i take my e-bike on a plane",
+    "electric scooter on plane",
+    "ebike battery checked luggage",
+    "bike battery watt hours airline"
+  ],
+  "keywords": [
+    "e-bike",
+    "ebike battery",
+    "electric scooter",
+    "lithium battery",
+    "watt hours",
+    "can i take my e-bike on a plane"
+  ],
+  "description": "Can you fly with an e-bike or e-scooter battery? Watt-hour limits and why most bike batteries can't fly.",
+  "carryOn": {
+    "status": "RESTRICTED",
+    "reason": "Lithium batteries up to 100 Wh are allowed in carry-on. Batteries from 101 to 160 Wh need airline approval, with a maximum of two spares. Most e-bike batteries are 300 to 750 Wh, so they are not allowed on passenger planes at all. Small e-scooter batteries under 160 Wh may qualify.",
+    "conditions": [
+      "Terminals must be taped or the battery kept in a protective case.",
+      "Batteries over 160 Wh are forbidden."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "NOT_ALLOWED",
+    "reason": "Spare lithium batteries are never allowed in checked baggage. You can check an e-bike frame only with the battery removed.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-more-100-watt-hours",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring E-Bike & E-Scooter battery on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-more-100-watt-hours",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "IATA watt-hour limits apply worldwide."
+  },
+  "travelTips": [
+    "Check the Wh rating on the battery label, or multiply volts by amp-hours.",
+    "Ship the bike without its battery and rent or buy a battery at your destination.",
+    "Many bike shops can ship lithium batteries as dangerous goods by ground."
+  ],
+  "relatedItems": [
+    "lithium-batteries",
+    "bicycle",
+    "hoverboard",
+    "power-bank"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring E-Bike & E-Scooter battery in a carry-on bag?",
+      "answer": "Yes, with restrictions. Lithium batteries up to 100 Wh are allowed in carry-on. Batteries from 101 to 160 Wh need airline approval, with a maximum of two spares. Most e-bike batteries are 300 to 750 Wh, so they are not allowed on passenger planes at all. Small e-scooter batteries under 160 Wh may qualify."
+    },
+    {
+      "question": "Can you pack E-Bike & E-Scooter battery in checked baggage?",
+      "answer": "No. Spare lithium batteries are never allowed in checked baggage. You can check an e-bike frame only with the battery removed."
+    },
+    {
+      "question": "Can I take an e-bike battery on a plane?",
+      "answer": "Only if it's 160 Wh or less, which is rare. Most e-bike batteries are 300 Wh or more and are banned from passenger aircraft entirely."
+    },
+    {
+      "question": "How do I calculate my battery's watt-hours?",
+      "answer": "Multiply the voltage by the amp-hours: a 36 V, 10 Ah battery is 360 Wh, which is too big to fly."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-more-100-watt-hours"
+    }
+  ],
+  "restrictionType": "Electronic",
+  "customNote": "",
+  "seoTitle": "Can You Fly With an E-Bike Battery? Watt-Hour Limits (2026)",
+  "seoDescription": "Most e-bike batteries (300-750 Wh) are banned on planes. Only batteries up to 160 Wh can fly, in carry-on. How to check your battery."
+}

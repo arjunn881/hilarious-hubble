@@ -225,4 +225,16 @@ export const ja: GuideMetaMap = {
     title: 'ピーナッツバターがTSAで液体扱いになる理由：49 CFR § 1540.111規定',
     description: 'なぜピーナッツバターは保安検査で没収されるのか？ペースト類を規制する連邦規則、サンドイッチに塗る特例、持ち運びの工夫を解説します。',
   },
+  'tsa-what-can-i-bring-vs-bringonplane': {
+    title: 'TSA「What Can I Bring?」とBringOnPlaneの比較：搭乗前にどちらを使うべき？（2026年）',
+    description: 'TSA公式ツールとMyTSAアプリをBringOnPlaneと比較。公式ルール、航空会社の制限、税関、8言語対応、オフラインの持ち物リスト。',
+  },
+  'best-can-i-bring-it-on-a-plane-checkers': {
+    title: '「飛行機に持ち込める？」チェッカー比較ガイド（2026年版）',
+    description: '無料ツール8つを比較：公式かどうか、対象アイテム数、航空会社ルール、税関、対応言語、持ち物リスト、オフライン利用。出典付き。',
+  },
+  'packpoint-alternatives': {
+    title: 'PackPointの代替アプリ：TSAルールも確認できる持ち物リスト（2026年）',
+    description: 'PackPointとBringOnPlaneの無料持ち物リストや他のアプリを比較：価格、対応端末、天気、機内持ち込みルール、オフライン利用。',
+  },
 };

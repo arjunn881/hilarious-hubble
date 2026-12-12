@@ -1,0 +1,101 @@
+{
+  "id": "toothbrush",
+  "slug": "toothbrush",
+  "name": "Toothbrush",
+  "category": "Personal Care",
+  "subcategory": "Oral Care",
+  "aliases": [
+    "manual toothbrush",
+    "travel toothbrush",
+    "dental floss",
+    "water flosser",
+    "can you bring a toothbrush on a plane",
+    "floss on plane"
+  ],
+  "keywords": [
+    "toothbrush",
+    "floss",
+    "dental care",
+    "can you bring a toothbrush on a plane"
+  ],
+  "description": "TSA rules for manual toothbrushes, dental floss and water flossers.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Manual toothbrushes, floss and floss picks are allowed in carry-on. Toothpaste is a gel, so it must be 3.4 oz (100 ml) or less and go in your liquids bag. Water flossers are allowed if they're empty.",
+    "conditions": [
+      "Empty water flossers before screening."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags without limits.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring toothbrush on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed worldwide."
+  },
+  "travelTips": [
+    "Use a toothbrush cover or travel case to keep bristles clean.",
+    "Toothpaste tablets avoid the liquids rule.",
+    "Brush after a long-haul flight to feel fresher on arrival."
+  ],
+  "relatedItems": [
+    "toothpaste",
+    "electric-toothbrush",
+    "mouthwash"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring toothbrush in a carry-on bag?",
+      "answer": "Yes. Manual toothbrushes, floss and floss picks are allowed in carry-on. Toothpaste is a gel, so it must be 3.4 oz (100 ml) or less and go in your liquids bag. Water flossers are allowed if they're empty."
+    },
+    {
+      "question": "Can you pack toothbrush in checked baggage?",
+      "answer": "Yes. Allowed in checked bags without limits."
+    },
+    {
+      "question": "Is dental floss allowed in carry-on?",
+      "answer": "Yes. Floss, floss picks and interdental brushes are allowed in carry-on."
+    },
+    {
+      "question": "Can I take a water flosser on a plane?",
+      "answer": "Yes, emptied. Rechargeable models follow the same rules as an electric toothbrush."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Personal Hygiene",
+  "customNote": ""
+}

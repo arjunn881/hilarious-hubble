@@ -1,0 +1,112 @@
+{
+  "id": "cake",
+  "slug": "cake",
+  "name": "Cake & Pie",
+  "category": "Food",
+  "subcategory": "Baked Goods",
+  "aliases": [
+    "birthday cake",
+    "pie",
+    "cupcakes",
+    "cheesecake",
+    "pumpkin pie",
+    "can you bring a cake on a plane",
+    "can i bring a pie through tsa",
+    "wedding cake on plane"
+  ],
+  "keywords": [
+    "cake",
+    "pie",
+    "cupcakes",
+    "baked goods",
+    "can you bring a cake on a plane",
+    "can i bring a pie through tsa"
+  ],
+  "description": "Can you bring a cake, pie or cupcakes through airport security?",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Cakes, pies and cupcakes are allowed in carry-on. Officers may screen them separately. Frosting and fillings are fine as part of the cake.",
+    "conditions": [
+      "Separate jars of frosting, syrup or cream over 3.4 oz are not allowed."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Allowed in checked bags, but cakes rarely survive the baggage hold. Carry them on in a sturdy box.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring cake & pie on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "U.S. Customs and Border Protection",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "verified": "2026-12-12",
+      "priority": 3
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Allowed in cabins worldwide, though customs may restrict fillings made with meat or dairy."
+  },
+  "travelTips": [
+    "Use a hard-sided cake carrier that fits the overhead bin or under the seat.",
+    "Ask the gate agent if you can put a large cake box in an empty overhead bin.",
+    "Pies with liquid fillings (like custard) are still allowed."
+  ],
+  "relatedItems": [
+    "cookies",
+    "bread",
+    "chocolate",
+    "candy"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring cake & pie in a carry-on bag?",
+      "answer": "Yes. Cakes, pies and cupcakes are allowed in carry-on. Officers may screen them separately. Frosting and fillings are fine as part of the cake."
+    },
+    {
+      "question": "Can you pack cake & pie in checked baggage?",
+      "answer": "Yes. Allowed in checked bags, but cakes rarely survive the baggage hold. Carry them on in a sturdy box."
+    },
+    {
+      "question": "Can you take a pie through TSA?",
+      "answer": "Yes. TSA allows pies, including fruit and pumpkin pies, in carry-on. They may get extra screening."
+    },
+    {
+      "question": "Can I bring a wedding cake on a plane?",
+      "answer": "Yes. Carry it on in a box; tell the airline in advance if it's very large."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    }
+  ],
+  "restrictionType": "Solid Food",
+  "customNote": ""
+}

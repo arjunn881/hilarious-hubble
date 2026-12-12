@@ -1,0 +1,113 @@
+{
+  "id": "power-tools",
+  "slug": "power-tools",
+  "name": "Power Tools & Drills",
+  "category": "Tools",
+  "subcategory": "Power Tools",
+  "aliases": [
+    "drill",
+    "cordless drill",
+    "drill bits",
+    "impact driver",
+    "circular saw",
+    "can you bring a drill on a plane",
+    "power tools checked bag",
+    "cordless tool batteries airline"
+  ],
+  "keywords": [
+    "power tools",
+    "drill",
+    "drill bits",
+    "cordless tools",
+    "can you bring a drill on a plane"
+  ],
+  "description": "Power tools and drill bits must be checked; cordless tool batteries must be carried on.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Power tools, drills and drill bits are not allowed in carry-on. Spare cordless tool batteries must be carried in carry-on, not checked.",
+    "conditions": [],
+    "exceptions": [
+      "Spare lithium-ion tool batteries: carry-on only."
+    ]
+  },
+  "checkedBag": {
+    "status": "RESTRICTED",
+    "reason": "Power tools and drill bits are allowed in checked bags. A tool can stay with its battery installed if it can't switch on, but spare batteries must be carried on.",
+    "conditions": [
+      "Remove spare batteries and put them in carry-on."
+    ],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-tools",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring power tools & drills on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-tools",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Most international airports follow the same rule."
+  },
+  "travelTips": [
+    "Most tool batteries are under 100 Wh; check the label.",
+    "Gas-powered tools must be completely drained of fuel.",
+    "Tape battery terminals or use battery covers."
+  ],
+  "relatedItems": [
+    "screwdriver",
+    "hammer",
+    "lithium-batteries",
+    "multi-tool"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring power tools & drills in a carry-on bag?",
+      "answer": "No. Power tools, drills and drill bits are not allowed in carry-on. Spare cordless tool batteries must be carried in carry-on, not checked."
+    },
+    {
+      "question": "Can you pack power tools & drills in checked baggage?",
+      "answer": "Yes, with restrictions. Power tools and drill bits are allowed in checked bags. A tool can stay with its battery installed if it can't switch on, but spare batteries must be carried on."
+    },
+    {
+      "question": "Can I bring a drill in my carry-on?",
+      "answer": "No. TSA requires power tools and drill bits to be in checked bags."
+    },
+    {
+      "question": "Where do I pack cordless tool batteries?",
+      "answer": "Spare batteries must be in carry-on with terminals protected."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-tools"
+    }
+  ],
+  "restrictionType": "Sharp Weapons / Tools",
+  "customNote": ""
+}

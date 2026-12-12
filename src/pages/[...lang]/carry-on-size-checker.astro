@@ -1,0 +1,455 @@
+---
+/**
+ * Carry-On Size Checker — one bag against every airline in
+ * `data/carryOnSizes.ts`, with a CSS 3D comparison against any airline's
+ * limit and a region filter. Rendered for all 8 locales.
+ *
+ * The size chart and the default bag's results are rendered at build time
+ * (indexable); the client script re-checks as the visitor types.
+ */
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
+import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
+import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
+import { Ruler, ChevronDown, Info } from "@lucide/astro";
+import { langParams, resolveLang } from "../../i18n/config";
+import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
+import { useToolStrings, toolStringsFor, type ToolKey } from "../../i18n/tools";
+import { CARRY_ON_SPECS, REGION_ORDER, type CarryOnSpec } from "../../data/carryOnSizes";
+import { checkFit, type BagInput, type FitResult } from "../../lib/carryOnFit";
+
+export function getStaticPaths() {
+  return langParams.map((params) => ({ params }));
+}
+
+const lang: Lang = resolveLang(Astro.params.lang);
+const t = useTranslations(lang);
+const g = useToolStrings(lang);
+const translatePath = useTranslatedPath(lang);
+const pageUrl = getCanonicalUrl("/carry-on-size-checker/", lang);
+const n = CARRY_ON_SPECS.length;
+
+const lastChecked = CARRY_ON_SPECS.map((s) => s.checked).sort().at(-1)!;
+const checkedDate = new Date(`${lastChecked}T12:00:00Z`).toLocaleDateString(localeMeta[lang].dateLocale, {
+  year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+});
+
+const specs = [...CARRY_ON_SPECS].sort(
+  (a, b) => REGION_ORDER.indexOf(a.region) - REGION_ORDER.indexOf(b.region) || a.name.localeCompare(b.name),
+);
+const rulesHref = (s: CarryOnSpec) => (s.flightsPage ? translatePath(`/flights/${s.slug}-baggage-and-tickets/`) : s.source!);
+
+const fmtDims = (d: [number, number, number] | null) => (d ? `${d.join(" × ")} cm` : "—");
+const fmtKg = (s: CarryOnSpec) => (s.cabinKg ? `${s.cabinKg} kg${s.combinedKg ? "*" : ""}` : g("sz.noWeight"));
+const notesFor = (s: CarryOnSpec) => {
+  const out: string[] = [];
+  if (s.cabinFare === "paid") out.push(g("sz.note.paid"));
+  if (s.cabinFare === "basic") out.push(g("sz.note.basic"));
+  if (s.combinedKg) out.push(g("sz.note.combined"));
+  if (s.linearCm) out.push(g("sz.note.linear", { n: s.linearCm }));
+  return out;
+};
+
+const DEFAULT_BAG: BagInput = { dims: [55, 35, 20], kg: 7, kind: "cabin" };
+const dimNames = [g("sz.length"), g("sz.width"), g("sz.height")];
+function resultText(r: FitResult): string {
+  if (r.status === "fits") return g("sz.fits");
+  if (r.status === "notPublished") return g("sz.notPublished");
+  if (r.status === "tooHeavy") return `${g("sz.tooHeavy")}: ${g("sz.overWeightBy", { n: `${r.kgOver} kg` })}`;
+  if (r.status === "tooBig") {
+    const why = r.over.map((o, i) => (o > 0 ? g("sz.overBy", { dim: dimNames[i], n: `${o} cm` }) : "")).filter(Boolean);
+    if (r.linearOver && !why.length) why.push(g("sz.tooBig"));
+    return `${g("sz.tooBig")}: ${why.join(", ")}`;
+  }
+  return "";
+}
+const badgeClass: Record<string, string> = {
+  fits: "text-green-700 dark:text-green-400",
+  tooBig: "text-red-700 dark:text-red-400",
+  tooHeavy: "text-amber-700 dark:text-amber-400",
+  notPublished: "text-mute",
+  empty: "text-mute",
+};
+const defaultResults = specs.map((s) => checkFit(s, DEFAULT_BAG));
+const defaultFit = defaultResults.filter((r) => r.status === "fits").length;
+
+const breadcrumbItems = [
+  { label: t("crumb.home"), href: translatePath("/") },
+  { label: g("sz.crumb") },
+];
+const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: g(`sz.faq${i}q` as ToolKey), a: g(`sz.faq${i}a` as ToolKey) }));
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: g("sz.h1", { n }),
+  url: pageUrl,
+  description: g("sz.description", { n }),
+  applicationCategory: "TravelApplication",
+  operatingSystem: "Any",
+  inLanguage: localeMeta[lang].hreflang,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: { "@type": "Organization", name: "BringOnPlane", url: "https://bringonplane.com/" },
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+const runtime = {
+  strings: toolStringsFor(lang, "sz."),
+  specs: specs.map((s) => ({ ...s, href: rulesHref(s) })),
+};
+---
+
+<Layout title={g("sz.title", { n })} description={g("sz.description", { n })} lang={lang} speakableSummary={g("sz.intro")}>
+  <Header slot="header" lang={lang} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(appSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <script type="application/json" id="sz-runtime" is:inline set:html={JSON.stringify(runtime).replace(/</g, "\\u003c")} />
+
+  <div class="max-w-[1100px] w-full mx-auto px-4 md:px-6 py-10 flex-1">
+    <Breadcrumbs items={breadcrumbItems} lang={lang} />
+
+    <header class="mb-8">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center flex-shrink-0">
+          <Ruler class="w-4 h-4" />
+        </div>
+        <h1 class="text-3xl font-semibold tracking-[-1.2px] text-ink">{g("sz.h1", { n })}</h1>
+      </div>
+      <p class="text-sm text-body max-w-[720px] leading-relaxed">{g("sz.intro")}</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 items-stretch">
+      <!-- ── Form ── -->
+      <form id="sz-form" class="bg-canvas border border-hairline rounded-md p-5 space-y-5" onsubmit="return false">
+        <fieldset>
+          <legend class="block text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-2">{g("sz.bagType")}</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {(["cabin", "personal"] as const).map((k) => (
+              <label class="flex items-center gap-2 text-sm text-ink cursor-pointer border border-hairline rounded-sm px-2.5 py-2 has-[:checked]:border-link">
+                <input type="radio" name="kind" value={k} checked={k === "cabin"} />
+                {g(`sz.type.${k}` as ToolKey)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="block text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-2">{g("sz.units")}</legend>
+          <div class="inline-flex border border-hairline rounded-sm overflow-hidden text-sm">
+            <label class="px-3 py-1.5 cursor-pointer has-[:checked]:bg-primary has-[:checked]:text-on-primary"><input type="radio" name="units" value="metric" class="sr-only" checked /> cm · kg</label>
+            <label class="px-3 py-1.5 cursor-pointer has-[:checked]:bg-primary has-[:checked]:text-on-primary"><input type="radio" name="units" value="imperial" class="sr-only" /> in · lb</label>
+          </div>
+        </fieldset>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {([["l", "sz.length", 55], ["w", "sz.width", 35], ["h", "sz.height", 20], ["kg", "sz.weight", 7]] as const).map(([name, key, val]) => (
+            <label class="flex flex-col gap-1">
+              <span class="text-xs font-mono font-semibold uppercase tracking-wider text-mute">{g(key)} <span class="sz-unit normal-case" data-kind={name === "kg" ? "w" : "d"}>({name === "kg" ? "kg" : "cm"})</span></span>
+              <input name={name} type="number" inputmode="decimal" min="0" step="0.5" value={val} class="h-11 px-3 bg-canvas border border-hairline rounded-sm text-sm text-ink outline-none focus:border-link" />
+            </label>
+          ))}
+        </div>
+        <p class="text-xs text-mute">{g("sz.measureHint")}</p>
+
+        <label class="flex flex-col gap-1 max-w-[260px]">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-mute">{g("sz.region")}</span>
+          <select name="region" class="h-11 px-3 bg-canvas border border-hairline rounded-sm text-sm text-ink outline-none focus:border-link">
+            <option value="all">{g("sz.region.all")}</option>
+            {REGION_ORDER.map((r) => <option value={r}>{g(`sz.region.${r}` as ToolKey)}</option>)}
+          </select>
+        </label>
+
+        <p id="sz-summary" class="text-base font-semibold text-ink" role="status" aria-live="polite">
+          {g("sz.summary", { fit: defaultFit, total: specs.length })}
+        </p>
+      </form>
+
+      <!-- ── 3D comparison ── -->
+      <section class="bg-canvas border border-hairline rounded-md p-5 flex flex-col" aria-labelledby="sz-3d-title">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <h2 id="sz-3d-title" class="text-xs font-mono font-semibold uppercase tracking-wider text-mute">{g("sz.view3d")}</h2>
+          <label class="flex items-center gap-2 text-xs text-mute">
+            {g("sz.compareWith")}
+            <select id="sz-compare" class="h-9 px-2 bg-canvas border border-hairline rounded-sm text-sm text-ink">
+              {specs.map((s) => <option value={s.slug} selected={s.slug === "american"}>{s.name}</option>)}
+            </select>
+          </label>
+        </div>
+        <div id="sz-scene" class="relative flex-1 min-h-[300px] select-none cursor-grab overflow-hidden" style="perspective: 1000px" aria-hidden="true">
+          <div id="sz-stage" class="absolute left-1/2 top-1/2" style="transform-style: preserve-3d"></div>
+        </div>
+        <input id="sz-rotate" type="range" min="-180" max="180" value="-35" aria-label={g("sz.rotate")} class="w-full mt-2" />
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-2 text-xs text-mute">
+          <span class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-xs bg-blue-500/60 border border-blue-600"></span>{g("sz.legendBag")}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-xs border-2 border-dashed border-emerald-600"></span>{g("sz.legendLimit")}</span>
+          </span>
+          <span>{g("sz.rotate")}</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── Results / size chart ── -->
+    <section class="mt-10" aria-labelledby="sz-chart">
+      <h2 id="sz-chart" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-2">{g("sz.chartTitle")}</h2>
+      <p class="text-sm text-body mb-4 max-w-[760px]">{g("sz.chartIntro")}</p>
+      <div class="overflow-x-auto border border-hairline rounded-md">
+        <table class="w-full text-sm">
+          <thead class="bg-canvas-soft-2 text-left">
+            <tr>
+              <th scope="col" class="px-3 py-2 font-semibold text-ink">{g("sz.col.airline")}</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-ink whitespace-nowrap">{g("sz.col.cabin")}</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-ink">{g("sz.col.weight")}</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-ink whitespace-nowrap">{g("sz.col.personal")}</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-ink">{g("sz.col.result")}</th>
+            </tr>
+          </thead>
+          <tbody id="sz-rows">
+            {specs.map((s, i) => {
+              const r = defaultResults[i];
+              const notes = notesFor(s);
+              return (
+                <tr class="border-t border-hairline align-top" data-slug={s.slug} data-region={s.region}>
+                  <th scope="row" class="px-3 py-2 text-left font-normal">
+                    <a href={rulesHref(s)} class="text-ink font-semibold hover:text-link hover:underline notranslate" {...(s.flightsPage ? {} : { rel: "nofollow noopener", target: "_blank" })}>{s.name}</a>
+                    <span class="block text-[11px] text-mute">{s.iata} · {g(`sz.region.${s.region}` as ToolKey)}</span>
+                    {notes.length > 0 && <span class="block text-[11px] text-mute mt-0.5">{notes.join(" · ")}</span>}
+                  </th>
+                  <td class="px-3 py-2 whitespace-nowrap sz-cabin">{fmtDims(s.cabin)}</td>
+                  <td class="px-3 py-2 whitespace-nowrap sz-kg">{fmtKg(s)}</td>
+                  <td class="px-3 py-2 whitespace-nowrap sz-personal">{fmtDims(s.personal)}</td>
+                  <td class={`px-3 py-2 sz-result font-semibold ${badgeClass[r.status]}`}>{resultText(r)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-mute flex gap-1.5"><Info class="w-3.5 h-3.5 flex-shrink-0 mt-0.5" /> {g("sz.checked", { date: checkedDate })} * {g("sz.note.combined")}</p>
+    </section>
+
+    <div class="mt-12">
+      <TravelServicesBar slug="carry-on-size-checker" />
+      <AdSenseVerdictUnit />
+    </div>
+
+    <section class="mt-12 max-w-[800px]" aria-labelledby="sz-how">
+      <h2 id="sz-how" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-4">{g("sz.howTitle")}</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-sm text-body leading-relaxed">
+        <li>{g("sz.how1")}</li>
+        <li>{g("sz.how2")}</li>
+        <li>{g("sz.how3")}</li>
+      </ol>
+    </section>
+
+    <section class="mt-12 max-w-[800px]" aria-labelledby="sz-faq">
+      <h2 id="sz-faq" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-4">{g("sz.faqTitle")}</h2>
+      <div class="space-y-3">
+        {faqs.map((f) => (
+          <details class="group bg-canvas border border-hairline rounded-md p-4">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-ink">
+              <h3>{f.q}</h3>
+              <ChevronDown class="w-4 h-4 text-mute transition-transform group-open:rotate-180 flex-shrink-0" />
+            </summary>
+            <p class="mt-3 text-sm text-body leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <nav class="mt-12" aria-labelledby="sz-related">
+      <h2 id="sz-related" class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-3">{g("sz.related")}</h2>
+      <ul class="flex flex-wrap gap-2 text-sm">
+        <li><a href={translatePath("/airlines/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("sz.relatedAirlines")}</a></li>
+        <li><a href={translatePath("/packing-list-generator/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("sz.relatedGenerator")}</a></li>
+        <li><a href={translatePath("/checklist/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("sz.relatedChecklist")}</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <Footer slot="footer" lang={lang} />
+</Layout>
+
+<script>
+  import { checkFit, sortDesc, type BagInput, type FitResult } from "../../lib/carryOnFit";
+  import { cmToIn, LB_PER_KG, CM_PER_IN, type CarryOnSpec } from "../../data/carryOnSizes";
+
+  type Spec = CarryOnSpec & { href: string };
+  const runtime: { strings: Record<string, string>; specs: Spec[] } = JSON.parse(
+    document.getElementById("sz-runtime")?.textContent || "{}",
+  );
+  const S = (key: string, vars?: Record<string, string | number>) => {
+    let s = runtime.strings[key] ?? key;
+    if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
+    return s;
+  };
+
+  const form = document.getElementById("sz-form") as HTMLFormElement | null;
+  const summary = document.getElementById("sz-summary");
+  const compare = document.getElementById("sz-compare") as HTMLSelectElement | null;
+  const stage = document.getElementById("sz-stage");
+  const scene = document.getElementById("sz-scene");
+  const rotate = document.getElementById("sz-rotate") as HTMLInputElement | null;
+  const rows = new Map<string, HTMLTableRowElement>();
+  document.querySelectorAll<HTMLTableRowElement>("#sz-rows tr[data-slug]").forEach((tr) => rows.set(tr.dataset.slug!, tr));
+
+  const badge: Record<string, string> = {
+    fits: "text-green-700 dark:text-green-400",
+    tooBig: "text-red-700 dark:text-red-400",
+    tooHeavy: "text-amber-700 dark:text-amber-400",
+    notPublished: "text-mute",
+    empty: "text-mute",
+  };
+
+  let imperial = false;
+  let lastBag: BagInput = { dims: [55, 35, 20], kg: 7, kind: "cabin" };
+
+  const fmtLen = (cm: number) => (imperial ? `${cmToIn(cm)} in` : `${Math.round(cm * 10) / 10} cm`);
+  const fmtDims = (d: [number, number, number] | null) =>
+    d ? (imperial ? `${d.map(cmToIn).join(" × ")} in` : `${d.join(" × ")} cm`) : "—";
+  const fmtW = (kg: number) => (imperial ? `${Math.round(kg * LB_PER_KG * 10) / 10} lb` : `${kg} kg`);
+
+  function resultText(r: FitResult): string {
+    const names = [S("sz.length"), S("sz.width"), S("sz.height")];
+    if (r.status === "fits") return S("sz.fits");
+    if (r.status === "notPublished") return S("sz.notPublished");
+    if (r.status === "tooHeavy") return `${S("sz.tooHeavy")}: ${S("sz.overWeightBy", { n: fmtW(r.kgOver) })}`;
+    if (r.status === "tooBig") {
+      const why = r.over.map((o, i) => (o > 0 ? S("sz.overBy", { dim: names[i], n: fmtLen(o) }) : "")).filter(Boolean);
+      if (r.linearOver && !why.length) why.push(S("sz.tooBig"));
+      return `${S("sz.tooBig")}: ${why.join(", ")}`;
+    }
+    return "";
+  }
+
+  function readBag(): { bag: BagInput; region: string } {
+    const fd = new FormData(form!);
+    imperial = fd.get("units") === "imperial";
+    const f = imperial ? CM_PER_IN : 1;
+    const num = (k: string) => Number(String(fd.get(k) || "").replace(",", ".")) || 0;
+    const kg = imperial ? num("kg") / LB_PER_KG : num("kg");
+    return {
+      bag: { dims: [num("l") * f, num("w") * f, num("h") * f], kg, kind: fd.get("kind") === "personal" ? "personal" : "cabin" },
+      region: String(fd.get("region") || "all"),
+    };
+  }
+
+  function update() {
+    if (!form) return;
+    const { bag, region } = readBag();
+    lastBag = bag;
+    document.querySelectorAll<HTMLElement>(".sz-unit").forEach((el) => {
+      el.textContent = el.dataset.kind === "w" ? (imperial ? "(lb)" : "(kg)") : imperial ? "(in)" : "(cm)";
+    });
+    let fit = 0;
+    let total = 0;
+    let anyEntered = false;
+    for (const s of runtime.specs) {
+      const tr = rows.get(s.slug);
+      if (!tr) continue;
+      const visible = region === "all" || s.region === region;
+      tr.hidden = !visible;
+      const r = checkFit(s, bag);
+      if (r.status !== "empty") anyEntered = true;
+      if (visible) {
+        total++;
+        if (r.status === "fits") fit++;
+      }
+      tr.querySelector(".sz-cabin")!.textContent = fmtDims(s.cabin);
+      tr.querySelector(".sz-personal")!.textContent = fmtDims(s.personal);
+      tr.querySelector(".sz-kg")!.textContent = s.cabinKg ? `${fmtW(s.cabinKg)}${s.combinedKg ? "*" : ""}` : S("sz.noWeight");
+      const cell = tr.querySelector<HTMLElement>(".sz-result")!;
+      cell.className = `px-3 py-2 sz-result font-semibold ${badge[r.status]}`;
+      cell.textContent = resultText(r);
+    }
+    if (summary) summary.textContent = anyEntered ? S("sz.summary", { fit, total }) : S("sz.summaryNone");
+    draw();
+  }
+
+  // ── CSS 3D boxes ──
+  function box(w: number, h: number, d: number, cls: string, dy: number, dx: number): string {
+    const face = (fw: number, fh: number, tf: string) =>
+      `<div class="${cls}" style="position:absolute;width:${fw}px;height:${fh}px;left:${-fw / 2}px;top:${-fh / 2}px;transform:translate3d(${dx}px,${dy}px,0) ${tf}"></div>`;
+    return [
+      face(w, h, `translateZ(${d / 2}px)`),
+      face(w, h, `rotateY(180deg) translateZ(${d / 2}px)`),
+      face(d, h, `rotateY(90deg) translateZ(${w / 2}px)`),
+      face(d, h, `rotateY(-90deg) translateZ(${w / 2}px)`),
+      face(w, d, `rotateX(90deg) translateZ(${h / 2}px)`),
+      face(w, d, `rotateX(-90deg) translateZ(${h / 2}px)`),
+    ].join("");
+  }
+
+  function draw() {
+    if (!stage || !scene) return;
+    const spec = runtime.specs.find((s) => s.slug === compare?.value) ?? runtime.specs[0];
+    const limitCm = lastBag.kind === "cabin" ? spec.cabin : spec.personal;
+    const bag = sortDesc(lastBag.dims);
+    const lim = limitCm ? sortDesc(limitCm) : null;
+    const maxCm = Math.max(...bag, ...(lim ?? [0]), 1);
+    const scale = Math.min(scene.clientHeight * 0.62, 240) / maxCm;
+    const [bh, bw, bd] = bag.map((v) => v * scale);
+    const parts: string[] = [];
+    // Upright bag: longest side is height, then width, then depth. Bottoms aligned.
+    const floor = (Math.max(bh, lim ? lim[0] * scale : 0)) / 2;
+    if (lim) {
+      const [lh, lw, ld] = lim.map((v) => v * scale);
+      parts.push(box(lw, lh, ld, "sz-face-limit", floor - lh / 2, 0));
+    }
+    if (bag.every((v) => v > 0)) parts.push(box(bw, bh, bd, "sz-face-bag", floor - bh / 2, 0));
+    stage.innerHTML = parts.join("");
+    stage.style.transform = `rotateX(-16deg) rotateY(${rotate?.value ?? -35}deg)`;
+  }
+
+  // Switching units converts what the visitor already typed instead of re-reading it.
+  form?.querySelectorAll<HTMLInputElement>('input[name="units"]').forEach((radio) =>
+    radio.addEventListener("input", () => {
+      const toImperial = radio.value === "imperial";
+      if (toImperial === imperial) return;
+      for (const name of ["l", "w", "h", "kg"]) {
+        const input = form.elements.namedItem(name) as HTMLInputElement;
+        const v = Number(input.value.replace(",", "."));
+        if (!(v > 0)) continue;
+        const factor = name === "kg" ? LB_PER_KG : 1 / CM_PER_IN;
+        input.value = String(Math.round((toImperial ? v * factor : v / factor) * 10) / 10);
+      }
+    }, { capture: true }),
+  );
+  form?.addEventListener("input", update);
+  form?.addEventListener("change", update);
+  compare?.addEventListener("change", draw);
+  rotate?.addEventListener("input", draw);
+
+  // Drag to rotate
+  let dragX: number | null = null;
+  scene?.addEventListener("pointerdown", (e) => { dragX = e.clientX; scene.setPointerCapture(e.pointerId); });
+  scene?.addEventListener("pointermove", (e) => {
+    if (dragX === null || !rotate) return;
+    const next = Math.max(-180, Math.min(180, Number(rotate.value) + (e.clientX - dragX) * 0.6));
+    rotate.value = String(next);
+    dragX = e.clientX;
+    draw();
+  });
+  scene?.addEventListener("pointerup", () => (dragX = null));
+  window.addEventListener("resize", draw);
+
+  update();
+</script>
+
+<style is:global>
+  .sz-face-bag {
+    background: rgba(59, 130, 246, 0.38);
+    border: 1px solid rgba(37, 99, 235, 0.9);
+  }
+  .sz-face-limit {
+    background: rgba(16, 185, 129, 0.06);
+    border: 2px dashed rgba(5, 150, 105, 0.85);
+  }
+</style>

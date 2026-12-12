@@ -5,6 +5,7 @@ import LanguagePicker from "./LanguagePicker.astro";
 import { CATEGORIES, POPULAR_AIRLINES, GUIDES } from "../lib/relatedEngine";
 import { getLangFromUrl, isEnglishOnlyPath, useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
 import { localizeCategories } from "../i18n/categories";
+import { useToolStrings } from "../i18n/tools";
 
 interface Props {
   lang?: Lang;
@@ -14,6 +15,7 @@ const { lang: langProp } = Astro.props;
 
 const lang: Lang = langProp ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const tt = useToolStrings(lang);
 const translatePath = useTranslatedPath(lang);
 const englishOnly = isEnglishOnlyPath(Astro.url.pathname);
 
@@ -63,6 +65,8 @@ const topGuides = GUIDES.slice(0, 5);
         <ul class="flex flex-col gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           <li><a href={translatePath("/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.tsaItemSearch")}</a></li>
           <li><a href={translatePath("/checklist/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.packingAssistant")}</a></li>
+          <li><a href={translatePath("/packing-list-generator/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{tt("tools.footerGenerator")}</a></li>
+          <li><a href={translatePath("/carry-on-size-checker/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{tt("tools.footerSize")}</a></li>
           <li><a href={translatePath("/faq/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.faqGuide")}</a></li>
           <li><a href={translatePath("/guides/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.travelGuides")}</a></li>
           <li><a href={translatePath("/items/page/1/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.allItemsAZ")}</a></li>

@@ -1,0 +1,106 @@
+{
+  "id": "bear-spray",
+  "slug": "bear-spray",
+  "name": "Bear Spray",
+  "category": "Flammables",
+  "subcategory": "Self Defense",
+  "aliases": [
+    "bear mace",
+    "counter assault",
+    "can you bring bear spray on a plane",
+    "bear spray checked luggage",
+    "bear spray alaska flight"
+  ],
+  "keywords": [
+    "bear spray",
+    "bear mace",
+    "pepper spray",
+    "can you bring bear spray on a plane"
+  ],
+  "description": "Is bear spray allowed on planes? Why it's banned and what to do instead.",
+  "carryOn": {
+    "status": "NOT_ALLOWED",
+    "reason": "Bear spray is banned in carry-on.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "NOT_ALLOWED",
+    "reason": "Bear spray is banned in checked bags too. Unlike small pepper spray, its large pressurised canister exceeds what airlines can carry.",
+    "conditions": [],
+    "exceptions": [
+      "Small personal pepper spray (4 oz or less) is a separate case."
+    ]
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring bear spray on a plane?"
+  },
+  "faa": {
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe",
+    "applicable": true
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
+      "verified": "2026-12-12",
+      "priority": 1
+    },
+    {
+      "name": "FAA PackSafe",
+      "url": "https://www.faa.gov/hazmat/packsafe",
+      "verified": "2026-12-12",
+      "priority": 2
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Banned on passenger aircraft worldwide."
+  },
+  "travelTips": [
+    "Buy bear spray at your destination; outfitters near national parks sell and rent it.",
+    "Some park gift shops have bear spray drop-off or donation programs.",
+    "Small floatplane operators in Alaska may carry it in an external compartment; ask them."
+  ],
+  "relatedItems": [
+    "pepper-spray",
+    "camping-stove",
+    "hiking-poles"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring bear spray in a carry-on bag?",
+      "answer": "No. Bear spray is banned in carry-on."
+    },
+    {
+      "question": "Can you pack bear spray in checked baggage?",
+      "answer": "No. Bear spray is banned in checked bags too. Unlike small pepper spray, its large pressurised canister exceeds what airlines can carry."
+    },
+    {
+      "question": "Can bear spray go in checked luggage?",
+      "answer": "No. Bear spray is banned in both carry-on and checked bags."
+    },
+    {
+      "question": "Why is pepper spray allowed but not bear spray?",
+      "answer": "Pepper spray up to 4 oz with a safety lock is allowed in checked bags; bear spray canisters are larger and too dangerous."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
+    }
+  ],
+  "restrictionType": "Hazardous",
+  "customNote": ""
+}

@@ -1,0 +1,104 @@
+{
+  "id": "nasal-spray",
+  "slug": "nasal-spray",
+  "name": "Nasal Spray",
+  "category": "Medicine",
+  "subcategory": "Medication",
+  "aliases": [
+    "flonase",
+    "afrin",
+    "saline nasal spray",
+    "decongestant spray",
+    "can you bring nasal spray on a plane",
+    "nasal spray carry on",
+    "nasal spray tsa"
+  ],
+  "keywords": [
+    "nasal spray",
+    "decongestant",
+    "saline spray",
+    "flonase",
+    "can you bring nasal spray on a plane"
+  ],
+  "description": "TSA rules for nasal sprays such as Flonase, Afrin and saline spray in carry-on and checked bags.",
+  "carryOn": {
+    "status": "ALLOWED",
+    "reason": "Nasal sprays are allowed in carry-on. Bottles of 3.4 oz (100 ml) or less go in your quart-size liquids bag. Larger medicated sprays are allowed as medically necessary liquids if you declare them at screening.",
+    "conditions": [
+      "Declare medicated sprays over 3.4 oz to the officer."
+    ],
+    "exceptions": []
+  },
+  "checkedBag": {
+    "status": "ALLOWED",
+    "reason": "Nasal sprays have no size limit in checked bags. Pressurised sprays fall under FAA's limits on medicinal and toiletry aerosols.",
+    "conditions": [],
+    "exceptions": []
+  },
+  "tsa": {
+    "officialUrl": "https://www.tsa.gov/travel/special-procedures",
+    "lastVerified": "2026-12-12",
+    "pageTitle": "Can I bring nasal spray on a plane?"
+  },
+  "faa": {
+    "officialUrl": "",
+    "applicable": false
+  },
+  "sources": [
+    {
+      "name": "TSA",
+      "url": "https://www.tsa.gov/travel/special-procedures",
+      "verified": "2026-12-12",
+      "priority": 1
+    }
+  ],
+  "airlines": [],
+  "international": {
+    "note": "Nasal sprays are allowed in cabin bags worldwide within the 100 ml liquids rule."
+  },
+  "travelTips": [
+    "A decongestant spray before descent can ease ear pressure; check with your pharmacist first.",
+    "Put the cap on firmly; cabin pressure changes can push liquid out.",
+    "Some countries regulate pseudoephedrine products, but sprays are rarely an issue."
+  ],
+  "relatedItems": [
+    "eye-drops",
+    "liquid-medicine",
+    "cough-syrup",
+    "prescription-medicine"
+  ],
+  "faq": [
+    {
+      "question": "Can you bring nasal spray in a carry-on bag?",
+      "answer": "Yes. Nasal sprays are allowed in carry-on. Bottles of 3.4 oz (100 ml) or less go in your quart-size liquids bag. Larger medicated sprays are allowed as medically necessary liquids if you declare them at screening."
+    },
+    {
+      "question": "Can you pack nasal spray in checked baggage?",
+      "answer": "Yes. Nasal sprays have no size limit in checked bags. Pressurised sprays fall under FAA's limits on medicinal and toiletry aerosols."
+    },
+    {
+      "question": "Does nasal spray need to go in the liquids bag?",
+      "answer": "Yes, if it's 3.4 oz (100 ml) or less. Most nasal sprays are far smaller, so they fit easily."
+    },
+    {
+      "question": "Is it OK to use nasal spray on a plane?",
+      "answer": "Yes. Many travellers use a decongestant spray before take-off or descent to ease ear pressure."
+    }
+  ],
+  "metadata": {
+    "lastReviewed": "2026-12-12",
+    "nextReviewDue": "2027-12-12",
+    "reviewIntervalMonths": 12,
+    "editor": "BringOnPlane Editorial Team",
+    "version": "1.0.0"
+  },
+  "ruleHistory": [
+    {
+      "effectiveDate": "2026-12-12",
+      "change": "Initial item database entry.",
+      "source": "https://www.tsa.gov/travel/special-procedures"
+    }
+  ],
+  "restrictionType": "Liquids Rule (3-1-1)",
+  "customNote": ""
+}
