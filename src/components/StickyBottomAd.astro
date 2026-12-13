@@ -57,7 +57,10 @@ const isDev = import.meta.env.DEV;
     }
   >
     {isDev && (
-      <span style="font-size: 10px; font-family: monospace; color: #94a3b8; pointer-events: none; user-select: none;">
+      <span
+        data-bop-dev-label
+        style="font-size: 10px; font-family: monospace; color: #94a3b8; pointer-events: none; user-select: none;"
+      >
         Adsterra 320&times;50 (localhost preview)
       </span>
     )}
@@ -82,7 +85,7 @@ const isDev = import.meta.env.DEV;
       if (!bar || !slot) return;
 
       function collapseStickyBar() {
-        bar.dataset.bopDismissed = "true";
+        bar.dataset.bopUserDismissed = "true";
         bar.style.display = "none";
         if (document.body) {
           document.body.style.paddingBottom = "0px";
@@ -91,7 +94,11 @@ const isDev = import.meta.env.DEV;
 
       function syncBodyPadding() {
         if (!document.body) return;
-        if (bar.dataset.bopDismissed === "true" || !mq.matches) {
+        if (
+          bar.dataset.bopUserDismissed === "true" ||
+          bar.dataset.bopHiddenEmpty === "true" ||
+          !mq.matches
+        ) {
           bar.style.display = "none";
           document.body.style.paddingBottom = "0px";
         } else {
@@ -100,9 +107,14 @@ const isDev = import.meta.env.DEV;
         }
       }
 
+      window.__bopSyncStickyPadding = syncBodyPadding;
       syncBodyPadding();
 
-      if (window.__bopAdsInitialized && typeof window.__bopInitAdsterraIfMobile === "function" && mq.matches) {
+      if (
+        window.__bopAdsInitialized &&
+        typeof window.__bopInitAdsterraIfMobile === "function" &&
+        mq.matches
+      ) {
         window.__bopInitAdsterraIfMobile();
       }
 
@@ -117,7 +129,11 @@ const isDev = import.meta.env.DEV;
 
       var onViewportChange = function () {
         syncBodyPadding();
-        if (mq.matches && window.__bopAdsInitialized && typeof window.__bopInitAdsterraIfMobile === "function") {
+        if (
+          mq.matches &&
+          window.__bopAdsInitialized &&
+          typeof window.__bopInitAdsterraIfMobile === "function"
+        ) {
           window.__bopInitAdsterraIfMobile();
         }
       };
@@ -133,6 +149,11 @@ const isDev = import.meta.env.DEV;
     setupStickyBottomAd();
     if (!window.__bopStickyNavBound) {
       window.__bopStickyNavBound = true;
+      document.addEventListener("astro:after-swap", function () {
+        if (typeof window.__bopSyncStickyPadding === "function") {
+          window.__bopSyncStickyPadding();
+        }
+      });
       document.addEventListener("astro:page-load", setupStickyBottomAd);
     }
   })();

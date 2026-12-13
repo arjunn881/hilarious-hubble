@@ -872,11 +872,43 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
           if (!bar || !slot) return;
 
           var mq = window.matchMedia("(max-width: 768px)");
-          if (!mq.matches || bar.dataset.bopDismissed === "true") return;
+          if (
+            !mq.matches ||
+            bar.dataset.bopUserDismissed === "true" ||
+            bar.dataset.bopHiddenEmpty === "true"
+          ) {
+            return;
+          }
           if (slot.dataset.bopAdLoaded === "true") return;
           slot.dataset.bopAdLoaded = "true";
 
           var isDevMode = bar.getAttribute("data-bop-dev") === "true";
+
+          function syncAdSlotState() {
+            var adEl = slot.querySelector("iframe, [id^='atContainer-']");
+            if (!adEl) return false;
+            var devLabel = slot.querySelector("[data-bop-dev-label]");
+            if (devLabel) devLabel.style.display = "none";
+            if (
+              bar.dataset.bopHiddenEmpty === "true" &&
+              bar.dataset.bopUserDismissed !== "true"
+            ) {
+              delete bar.dataset.bopHiddenEmpty;
+              if (typeof window.__bopSyncStickyPadding === "function") {
+                window.__bopSyncStickyPadding();
+              }
+            }
+            return true;
+          }
+
+          if ("MutationObserver" in window && slot.dataset.bopObserver !== "true") {
+            slot.dataset.bopObserver = "true";
+            var observer = new MutationObserver(function () {
+              syncAdSlotState();
+            });
+            observer.observe(slot, { childList: true, subtree: true });
+          }
+
           window.atOptions = {
             key: "f32928dccb7828141d330c2a45375a29",
             format: "iframe",
@@ -892,7 +924,7 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
             "https://bauval.org/22/f32928dccb7828141d330c2a45375a29";
           adScript.addEventListener("error", function () {
             if (!isDevMode) {
-              bar.dataset.bopDismissed = "true";
+              bar.dataset.bopHiddenEmpty = "true";
               bar.style.display = "none";
               if (document.body) document.body.style.paddingBottom = "0px";
             }
@@ -900,12 +932,12 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
           adScript.addEventListener("load", function () {
             if (!isDevMode) {
               window.setTimeout(function () {
-                if (!slot.querySelector("iframe")) {
-                  bar.dataset.bopDismissed = "true";
+                if (!syncAdSlotState()) {
+                  bar.dataset.bopHiddenEmpty = "true";
                   bar.style.display = "none";
                   if (document.body) document.body.style.paddingBottom = "0px";
                 }
-              }, 5000);
+              }, 8000);
             }
           });
           slot.appendChild(adScript);
