@@ -1,13 +1,15 @@
 ---
 title: "ORD TSA Wait Times: Chicago O'Hare Security Lines & Terminal Guide (2026)"
 description: "Live Chicago O'Hare (ORD) TSA wait times by terminal. Breakdown of Terminals 1, 2, 3 & 5 checkpoints, peak hours, PreCheck & CLEAR lines, and tips to skip lines."
+seoTitle: "ORD TSA Wait Times: Chicago O'Hare Security Lines (2026)"
+seoDescription: "Chicago O'Hare TSA wait times by terminal: peak hours, PreCheck and CLEAR lines, which terminals connect airside, and where to check live waits before you go."
 category: "Security"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
 ---
 
-O'Hare is one of the most complex airports in the world to navigate, and security lines reflect that. As a dual hub for United and American, the airport handles over 80 million passengers a year across four terminals. Lines can swing from 10 minutes at midday to over 80 minutes on Monday mornings. Here's how to track wait times and which checkpoints to target.
+O'Hare is one of the most complex airports in the world to navigate, and security lines reflect that. As a dual hub for United and American, the airport handled nearly 85 million passengers in 2025 across four terminals. Lines can swing from 10 minutes at midday to over 80 minutes on Monday mornings. Here's how to track wait times and which checkpoints to target.
 
 This complete guide details real-time wait time tracking tools, security checkpoint layouts across Terminals 1, 2, 3, and 5, peak congestion hours, and proven methods to breeze through O'Hare security.
 
@@ -15,12 +17,14 @@ This complete guide details real-time wait time tracking tools, security checkpo
 
 ## ORD TSA Wait Times Overview
 
-| Checkpoint / Terminal | Primary Carriers | Standard Peak Wait | TSA PreCheck Wait | CLEAR Available? |
+| Checkpoint / Terminal | Primary Carriers (Dec 2026) | Standard Peak Wait | TSA PreCheck Wait | CLEAR Available? |
 |---|---|---|---|---|
-| **Terminal 1** (Checkpoints 1, 2, 3) | United Airlines, Lufthansa | 25–65 min | < 10 min | ✅ Yes (Checkpoint 2) |
-| **Terminal 2** (Checkpoints 5, 6) | Air Canada, Alaska, JetBlue, Southern Airways | 20–45 min | < 10 min | ❌ No (use T1/T3) |
-| **Terminal 3** (Checkpoints 7, 8, 9) | American Airlines, Spirit, Iberia, Japan Airlines | 30–70 min | < 10 min | ✅ Yes (Checkpoint 8) |
-| **Terminal 5** (International Main Checkpoint) | Delta, Southwest, Frontier + All International Carriers | 35–85 min | < 10 min | ✅ Yes |
+| **Terminal 1** (Checkpoints 1, 2, 3) | United Airlines, Lufthansa, ANA | 25–65 min | < 10 min | ✅ Yes (Checkpoint 2) |
+| **Terminal 2** (Checkpoints 5, 6) | Air Canada, JetBlue, United Express | 20–45 min | < 10 min | ❌ No (use T1/T3) |
+| **Terminal 3** (Checkpoints 7, 8, 9) | American Airlines, Alaska, British Airways, Iberia, Japan Airlines, Aer Lingus | 30–70 min | < 10 min | ✅ Yes (Checkpoint 8) |
+| **Terminal 5** (International Main Checkpoint) | Delta, Frontier + most international carriers | 35–85 min | < 10 min | ✅ Yes |
+
+*Wait ranges are typical patterns, not live data, and checkpoint and lane assignments change during O'Hare's rebuild. Airline terminals last checked 14 December 2026; confirm yours on [FlyChicago](https://www.flychicago.com/ohare/) before you leave. Spirit stopped flying in May 2026.*
 
 ---
 
@@ -52,7 +56,7 @@ Searching `"ORD TSA wait times"` or `"O'Hare security wait times"` in Google pul
     │         └─────────── Post-Security Airside ────┘        │
     │                         Walkways                        │
     │                                                         │
-    │   [ Terminal 5 - International / Delta / Southwest ]    │
+    │   [ Terminal 5 - International / Delta / Frontier  ]    │
     │   Separate building connected via Airport Transit System │
     └─────────────────────────────────────────────────────────┘
 ```
@@ -71,9 +75,9 @@ Searching `"ORD TSA wait times"` or `"O'Hare security wait times"` in Google pul
 - **TSA PreCheck Location:** Checkpoint 8 is designated as the primary PreCheck and CLEAR hub.
 - **Congestion Profile:** Heavy volume between 6:00 AM – 9:00 AM and 4:00 PM – 7:30 PM on Sundays and Mondays.
 
-### Terminal 5: International Arrivals & Departures (plus Delta & Southwest)
+### Terminal 5: International Arrivals & Departures (plus Delta & Frontier)
 - **Checkpoints:** Main Central Concourse M checkpoint.
-- **Special Dynamics:** Following O'Hare's modernization project, Delta and Southwest now operate out of Terminal 5 alongside major international carriers (British Airways, Emirates, Qatar, Air France). Because wide-body international departures cluster in the late afternoon and evening (3:00 PM – 8:00 PM), Terminal 5 security lines can spike rapidly during these windows.
+- **Special Dynamics:** Delta and Frontier operate out of Terminal 5 alongside most international carriers (for example Emirates, Qatar, Air France and Turkish). British Airways, Iberia, Japan Airlines, Lufthansa and ANA depart from Terminals 1 or 3, but their arriving passengers clear US customs in Terminal 5. Because wide-body international departures cluster in the late afternoon and evening (3:00 PM – 8:00 PM), Terminal 5 security lines can spike rapidly during these windows.
 - **Note:** Terminal 5 is physically separated from Terminals 1–3 and is connected via the 24/7 automated **Airport Transit System (ATS / People Mover)**.
 
 ---
@@ -104,7 +108,7 @@ Hour of Day (Mon/Fri)    Typical Standard Wait    Typical PreCheck Wait
 ## Top Strategies to Beat O'Hare Security Lines
 
 ### 1. Enroll in TSA PreCheck or Global Entry
-The single most impactful upgrade you can make for flying out of ORD is [TSA PreCheck](/guide/tsa-precheck-guide/). Even when Terminal 1 or Terminal 3 standard lines wind through the ticketing lobby, TSA PreCheck lanes average **under 8 minutes**. PreCheck members keep their [shoes](/items/shoes/) on and leave their [3-1-1 liquids](/guide/tsa-311-liquids-rule/) and laptops in their [carry-on baggage](/guide/carry-on-and-personal-item/).
+The single most impactful upgrade you can make for flying out of ORD is [TSA PreCheck](/guide/tsa-precheck-guide/). Even when Terminal 1 or Terminal 3 standard lines wind through the ticketing lobby, TSA PreCheck lanes average **under 8 minutes**. PreCheck members leave their [3-1-1 liquids](/guide/tsa-311-liquids-rule/) and laptops in their [carry-on baggage](/guide/carry-on-and-personal-item/). (Since July 2025, TSA no longer requires anyone to remove [shoes](/items/shoes/), in PreCheck or standard lanes.)
 
 If you also take international trips, [Global Entry](/guide/global-entry-vs-tsa-precheck/) includes TSA PreCheck and gives you expedited re-entry upon landing at Terminal 5.
 
@@ -129,7 +133,20 @@ A single bag pull for manual inspection adds 5–15 minutes per passenger. Ensur
 Yes. Dedicated TSA PreCheck lanes are operational across all active passenger terminals at ORD (Terminal 1 Checkpoint 2, Terminal 2 Checkpoint 5, Terminal 3 Checkpoint 8, and Terminal 5 Main Checkpoint). Learn all the perks in our guide on [What Is TSA PreCheck](/guide/what-is-tsa-precheck/).
 
 ### Can I walk between Terminals 1, 2, and 3 without exiting security?
-Yes. Terminals 1, 2, and 3 are connected via indoor secure pedestrian walkways behind security. Terminal 5, however, is a separate building; moving between Terminal 5 and the domestic terminals requires riding the ATS train and clearing TSA security.
+Yes. Terminals 1, 2, and 3 are connected via indoor secure pedestrian walkways behind security. Terminal 5, however, is a separate building. The ATS train runs outside security, so riding it means clearing TSA again. Connecting passengers can instead use the airside shuttle bus between Terminal 5 and Terminals 1 and 3, which runs about every 15 minutes from late morning to evening; follow the connection signs after you land.
+
+### Is O'Hare under construction?
+Yes. O'Hare is in the middle of its O'Hare 21 rebuild. Concourse D, the first new satellite concourse (19 gates), broke ground in August 2025 and is due in 2028, and Terminal 2 is to be replaced by the new O'Hare Global Terminal. Expect walkway detours and checkpoint changes near Terminal 2 while the work continues.
 
 ### How does ORD wait time compare to other major airports?
 ORD wait times are comparable to other giant hub airports like [ATL](/guide/atl-tsa-wait-times/), [MIA](/guide/mia-tsa-wait-times/), LAX, and JFK. Compare nationwide airport patterns in our master [TSA Wait Times Guide](/guide/tsa-wait-times-guide/).
+
+---
+
+## Sources
+
+- Chicago Department of Aviation, [FlyChicago O'Hare](https://www.flychicago.com/ohare/): live wait times, airline directory and terminal maps.
+- [O'Hare International Airport](https://en.wikipedia.org/wiki/O%27Hare_International_Airport): 2025 passenger count, terminal assignments, Concourse D and O'Hare Global Terminal timeline.
+- NPR, [TSA will no longer require travelers to remove shoes](https://www.npr.org/2025/07/08/nx-s1-5460978/tsa-shoes-stay-on-airport-security-screening) (8 July 2025).
+
+*Facts last checked 14 December 2026.*

@@ -112,6 +112,7 @@ export const en = {
     '{carryOn} & {checked}. Official TSA rules for {item}: exact limits and the one packing catch to check before your flight.',
   'item.h1': 'Can you bring {item} on a plane?',
   'item.quickAnswer': 'Quick answer',
+  'item.fullGuide': 'Full guide:',
   'item.alsoKnownAs': 'Also known as:',
   'item.tsaVerified': 'TSA verified • high confidence',
   'item.airlineVerified': '{airline} verified • high confidence',

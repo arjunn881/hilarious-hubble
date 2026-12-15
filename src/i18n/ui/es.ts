@@ -114,6 +114,7 @@ export const es = {
     '{carryOn} y {checked}. Reglas TSA e IATA para {item}: límite de 100 ml, baterías de litio y normas de equipaje.',
   'item.h1': '¿Se puede llevar {item} en el avión?',
   'item.quickAnswer': 'Respuesta rápida',
+  'item.fullGuide': 'Guía completa:',
   'item.alsoKnownAs': 'También conocido como:',
   'item.tsaVerified': 'Verificado por la TSA • alta fiabilidad',
   'item.airlineVerified': 'Verificado por {airline} • alta fiabilidad',

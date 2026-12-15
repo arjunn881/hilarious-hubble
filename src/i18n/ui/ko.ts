@@ -112,6 +112,7 @@ export const ko = {
     '{carryOn}, {checked}. {item} 비행기 반입 기준·100ml 액체 제한·배터리 안전 규정을 최신 기준으로 안내합니다.',
   'item.h1': '{item}, 비행기에 가져갈 수 있나요?',
   'item.quickAnswer': '한눈에 보는 답',
+  'item.fullGuide': '자세한 가이드:',
   'item.alsoKnownAs': '다른 이름:',
   'item.tsaVerified': 'TSA 확인 완료 • 신뢰도 높음',
   'item.airlineVerified': '{airline} 확인 완료 • 신뢰도 높음',

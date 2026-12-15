@@ -9,6 +9,8 @@ isLegal: true
 
 The TSA's 3-1-1 rule is one of those policies that's simple once you understand it, but creates real confusion before you do. Here's the plain-English version: liquids in your carry-on must be in containers of 3.4 oz (100 ml) or less, all fitting in a single quart-sized clear bag. One bag per person.
 
+For the full rulebook (exemptions, checked-bag aerosol limits, CT scanners and international airports), see [TSA 3-1-1 Liquids Rule Explained](/guide/tsa-liquids-rule-explained/).
+
 Understanding how to pack these items before you arrive at the airport checkpoint will save you time, prevent security officers from confiscating your personal care items, and ensure you remain compliant with federal aviation regulations. 
 
 ---

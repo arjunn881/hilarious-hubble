@@ -1,6 +1,8 @@
 ---
 title: "Can You Bring Honey on a Plane? TSA Rules & Canada Customs"
 description: "Can you bring honey on a plane? Learn TSA carry-on limits, international rules, and how to bring honey to Canada, Australia, and other countries."
+seoTitle: "Can You Bring Honey on a Plane? TSA Rules & Canada Customs"
+seoDescription: "Liquid honey counts as a liquid: 3.4 oz in carry-on, any amount in checked bags. How to bring honey to Canada, Australia and other countries."
 category: "Food & Snacks"
 lastUpdated: "2026-11-14"
 isMedical: false

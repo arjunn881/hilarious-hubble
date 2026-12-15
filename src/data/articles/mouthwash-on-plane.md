@@ -1,6 +1,8 @@
 ﻿---
 title: "Can You Bring Mouthwash on a Plane? TSA Liquid Rules Explained"
 description: "Can you bring mouthwash on a plane? Learn the TSA liquid limits for mouthwash in carry-on bags and how to pack it in checked luggage for your trip."
+seoTitle: "Can You Bring Mouthwash on a Plane? TSA Liquid Rules Explained"
+seoDescription: "Only bottles of 3.4 oz (100 ml) or less in your carry-on liquids bag; full-size mouthwash goes in checked luggage. What to pack for your trip."
 category: "Liquids"
 lastUpdated: "2026-11-14"
 isMedical: false

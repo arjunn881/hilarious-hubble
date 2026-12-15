@@ -1,6 +1,8 @@
 ---
 title: "Can You Bring a Box Cutter on a Plane? TSA Rules Explained"
 description: "Can you bring a box cutter on a plane? Learn TSA rules for box cutters and utility knives in carry-on vs. checked baggage, and what happens at security."
+seoTitle: "Can You Bring a Box Cutter on a Plane? TSA Rules Explained"
+seoDescription: "No: box cutters and utility knives are banned in carry-on but allowed in checked baggage if sheathed. What happens if TSA finds one at security."
 category: "Tools & Sharp Objects"
 lastUpdated: "2026-11-14"
 isMedical: false

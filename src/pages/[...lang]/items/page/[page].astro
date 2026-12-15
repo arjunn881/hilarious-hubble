@@ -1,5 +1,6 @@
 ---
 import Layout from "../../../../layouts/Layout.astro";
+import { getDisplayAliases } from "../../../../lib/itemAliases";
 import Header from "../../../../components/Header.astro";
 import Footer from "../../../../components/Footer.astro";
 import { getAllItems } from "../../../../lib/items";
@@ -128,9 +129,9 @@ function statusLabel(status: 'ALLOWED' | 'NOT_ALLOWED' | 'RESTRICTED' | 'UNKNOWN
               <h2 class="text-base font-medium tracking-[-0.2px] text-ink mb-1">
                 {item.name}
               </h2>
-              {item.aliases.length > 0 && (
+              {getDisplayAliases(item.aliases, item.name, 2).length > 0 && (
                 <p class="text-xs text-mute line-clamp-1">
-                  {t("items.also")} {item.aliases.slice(0, 2).join(", ")}
+                  {t("items.also")} {getDisplayAliases(item.aliases, item.name, 2).join(", ")}
                 </p>
               )}
             </div>

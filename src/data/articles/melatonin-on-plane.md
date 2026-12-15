@@ -1,6 +1,8 @@
 ---
 title: "Can You Bring Melatonin on a Plane? TSA, UK, France & Singapore Customs Rules"
 description: "Comprehensive guide to flying with melatonin tablets and gummies. TSA rules, UK CAA prescription status, France regulations, and Singapore HSA customs rules."
+seoTitle: "Can You Bring Melatonin on a Plane? TSA, UK & Singapore Rules"
+seoDescription: "Yes in the US, with no TSA limit on tablets or gummies. The UK treats melatonin as prescription-only, and France and Singapore have their own customs rules."
 category: "Medicine & Health"
 lastUpdated: "2026-11-14"
 isMedical: true

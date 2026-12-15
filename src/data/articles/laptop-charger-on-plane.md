@@ -1,6 +1,8 @@
 ---
 title: "Can You Put a Laptop Charger in Checked Luggage? TSA & Airline Power Brick Rules"
 description: "Can you check a laptop charger or must it go in carry-on? Direct explanation of power brick vs power bank rules, lithium battery confusion, and airline safety."
+seoTitle: "Laptop Charger in Checked Luggage? TSA & Airline Power Brick Rules"
+seoDescription: "Can you put a laptop charger in checked luggage? Yes: a power brick has no battery, so it can go in checked or carry-on bags. It isn't a power bank."
 category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false

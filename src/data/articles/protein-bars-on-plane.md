@@ -1,6 +1,8 @@
 ﻿---
 title: "Can You Bring Protein Bars on a Plane? TSA Rules for Snacks"
 description: "Can you bring protein bars on a plane? TSA rules for protein bars, energy bars, and snacks in carry-on and checked baggage on domestic and international flights."
+seoTitle: "Can You Bring Protein Bars on a Plane? TSA Rules for Snacks"
+seoDescription: "Yes, protein bars, energy bars and solid snacks are allowed in carry-on and checked bags with no limit. Customs rules for international flights explained."
 category: "Food & Snacks"
 lastUpdated: "2026-11-14"
 isMedical: false

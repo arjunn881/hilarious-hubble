@@ -114,6 +114,7 @@ export const fr = {
     '{carryOn} et {checked}. Règles TSA et IATA pour {item} : limite des 100 ml, batteries lithium et consignes bagage.',
   'item.h1': 'Peut-on emporter {item} en avion ?',
   'item.quickAnswer': 'Réponse rapide',
+  'item.fullGuide': 'Guide complet :',
   'item.alsoKnownAs': 'Aussi appelé :',
   'item.tsaVerified': 'Vérifié TSA • fiabilité élevée',
   'item.airlineVerified': 'Vérifié {airline} • fiabilité élevée',

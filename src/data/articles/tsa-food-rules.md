@@ -1,6 +1,8 @@
 ﻿---
 title: "TSA Food Rules Guide: What Snacks & Meals Can You Fly With? (2026)"
 description: "Comprehensive guide to TSA food rules: solid snacks, sandwiches, fresh fruits, canned foods, baked goods, powders, and international customs restrictions."
+seoTitle: "TSA Food Rules Guide: What Snacks & Meals Can You Fly With? (2026)"
+seoDescription: "Solid food flies in carry-on with no limit; spreads, dips and creamy cheese follow the 3.4 oz rule. TSA food rules for snacks, meals, canned food and alcohol."
 category: "Food"
 lastUpdated: "2026-11-14"
 isMedical: false
@@ -33,7 +35,8 @@ Any food item that is pourable, spreadable, squeezable, or viscous must adhere s
 * **Dips & Condiments:** Salsa, hummus, guacamole, salad dressing, mayonnaise, ketchup, mustard, [hot sauce](/items/hot-sauce/), and [syrup](/items/honey/).
 * **Spreads:** [Peanut butter](/items/peanut-butter/), Nutella, jam, jelly, cream cheese, and [honey](/items/honey/).
 * **Desserts & Dairy:** Yogurt, pudding, ice cream, soft/melted cheeses (brie, camembert, cottage cheese), and soups.
-* **Canned Goods:** [Canned soup](/items/canned-food/), tuna in oil/water, canned beans, and canned fruit with syrup.
+* **Canned Goods:** [Canned soup](/items/canned-food/), tuna in oil/water, canned beans, and canned fruit with syrup. TSA notes that canned food may need extra screening that can end with it not being allowed through, and suggests packing cans in checked bags.
+* **Creamy Cheese:** TSA lists solid cheese as fine in any amount, but creamy cheese (cream cheese, brie, spreadable cheese) at 3.4 oz (100 ml) or less in carry-on.
 
 ---
 
@@ -55,7 +58,7 @@ While TSA permits almost all domestic foods through U.S. security screening, **i
 
 ## Checkpoint Speed Tips for Packing Food
 
-1. **Keep Food Accessible:** Food items can look dense on X-ray scanners, often prompting TSA officers to request a manual bag search. Pack food in a separate clear bag at the top of your carry-on to pull it out if asked.
+1. **Keep Food Accessible:** Food items can look dense on X-ray scanners, and TSA says officers may ask you to take foods and powders out of your bag for separate screening. Pack food in a separate clear bag at the top of your carry-on to pull it out if asked.
 2. **Use Clear Plastic Containers:** Clear reusable storage bags or transparent Tupperware allow officers to quickly inspect your lunch without unsealing containers.
 3. **[Empty Water Bottles](/items/water-bottle/) First:** Bring an empty reusable water bottle through security, then fill it at airport water refill stations once you are past the checkpoint.
 
@@ -103,7 +106,7 @@ Purchasing food after clearing TSA security is an excellent strategy for avoidin
 Alcohol has specific TSA rules that differ from regular food and beverage guidelines:
 
 * **Miniature Liquor Bottles (Nips):** Bottles under 3.4 oz (100ml) of alcohol under 140 proof (70% ABV) are permitted in your carry-on quart bag under the standard 3-1-1 rule.
-* **Full-Sized Bottles:** Alcohol between 24% and 70% ABV in containers exceeding 3.4 oz must go in checked baggage. TSA permits up to 5 liters per passenger in checked bags in original sealed retail packaging.
+* **Full-Sized Bottles:** Alcohol in containers over 3.4 oz must go in checked baggage. For drinks over 24% and up to 70% ABV, TSA limits you to 5 liters (1.3 gallons) per passenger, in unopened retail packaging. Beer and wine at 24% ABV or less have no TSA limit in checked bags. Anything over 70% ABV (over 140 proof, such as grain alcohol or 151 rum) is banned in both carry-on and checked bags.
 * **Duty-Free Alcohol Purchases:** Alcohol purchased at airport duty-free shops after clearing security is generally allowed in carry-on bags when stored in the original sealed, tamper-evident duty-free bag with the receipt. However, connecting airports may confiscate it at secondary security checks if the seal is broken.
 * **Drinking Onboard:** U.S. Federal law (49 U.S. Code § 46318) prohibits passengers from drinking their own alcohol onboard commercial aircraft. Only alcohol served by airline crew members is permitted.
 
@@ -137,3 +140,11 @@ Yes. TSA permits parents to bring allergy-safe food for children in reasonable q
 
 **Can I bring a Starbucks or coffee drink through security?**
 No — beverages purchased before the checkpoint are subject to the liquid rule and will be confiscated. Beverages purchased inside the secure area after clearing TSA are fully allowed on the aircraft.
+
+---
+
+## Sources
+
+- TSA, [Food and beverages](https://www.tsa.gov/traveler-information/food-and-beverages) and [What Can I Bring? Food](https://www.tsa.gov/travel/security-screening/whatcanibring/food): solid vs. creamy cheese, canned food, alcohol limits, baby food.
+
+*Rules last checked against TSA's site on 14 December 2026.*

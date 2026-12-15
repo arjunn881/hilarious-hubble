@@ -38,6 +38,9 @@ import { getItemName } from "../../../i18n/items";
 import { getItemProse, localizeItemProse } from "../../../i18n/prose";
 import { categorySlug, getCategoryName } from "../../../i18n/categories";
 import { buildIntlProgrammaticMeta } from "../../../i18n/itemMetaIntl";
+import { getGuideMeta } from "../../../i18n/guides";
+import { getDisplayAliases } from "../../../lib/itemAliases";
+import { isCtrTestItem, buildCtrTestTitle, buildCtrTestDescription } from "../../../lib/ctrTitleTest";
 import type { NonEnLang } from "../../../i18n/config";
 import {
   getLocalizedWhatIsThis,
@@ -90,7 +93,25 @@ const itemDates = getItemDates(item.slug);
 
 /** English-only: how this page differs from look-alike items, and the long-form guide on the same question. */
 const variant = lang === "en" ? ITEM_VARIANTS[item.slug] : undefined;
+/** Real alternative names only; the full alias list stays in the JSON for site search. */
+const displayAliases = getDisplayAliases(item.aliases, item.name);
 const guideFrontmatter = import.meta.glob("../../../data/articles/*.md", { eager: true, import: "frontmatter" }) as Record<string, { title?: string }>;
+/** The long-form guide for this item, linked right under the quick answer in every language. */
+const primaryGuide = (() => {
+  // Items without their own guide point at the hub guide for their rule:
+  // 3-1-1 liquids/gels/aerosols -> liquids guide, battery items -> batteries guide.
+  const ruleText = `${item.category} ${item.carryOn.reason ?? ""}`.toLowerCase();
+  const hubGuide = /3-1-1|3\.4 ?oz|100 ?ml/.test(ruleText) || item.category === "Liquids"
+    ? "tsa-liquids-rule-explained"
+    : /batter/.test(item.slug)
+    ? "batteries-on-plane"
+    : undefined;
+  const g = getGuidesForItem(item.slug)[0] ?? hubGuide;
+  if (!g) return undefined;
+  const fm = (guideFrontmatter[`../../../data/articles/${g}.md`] ?? {}) as { title?: string; description?: string };
+  if (!fm.title) return undefined;
+  return { url: translatePath(`/guide/${g}/`), title: getGuideMeta(g, fm.title, fm.description ?? "", lang).title };
+})();
 const deepGuides = lang === "en"
   ? getGuidesForItem(item.slug).map((g) => ({
       slug: g,
@@ -258,11 +279,17 @@ const checkedVerdict = item.checkedBag.status === 'ALLOWED' ? t("verdict.yes")
 const intlAutoMeta = lang !== 'en'
   ? buildIntlProgrammaticMeta(source, itemName, lang as NonEnLang, currentYear)
   : null;
+// English items without their own seoTitle are split into a CTR test (see src/lib/ctrTitleTest.ts).
+const inCtrTest = lang === 'en' && !source.seoTitle && isCtrTestItem(item.slug);
 const _generatedTitle = intlAutoMeta
   ? intlAutoMeta.title
+  : inCtrTest
+  ? buildCtrTestTitle(itemName, item.carryOn.status, currentYear)
   : t("item.title", { item: itemName, verdict: carryOnVerdict, year: currentYear });
+// `{year}` in an item JSON seoTitle/seoDescription is replaced with the current year.
+const withYear = (s: string) => s.replace(/\{year\}/g, String(currentYear));
 const seoTitle = (lang === 'en' && source.seoTitle)
-  ? source.seoTitle
+  ? withYear(source.seoTitle)
   : (prose?.seoTitle ?? _generatedTitle);
 
 // ── SEO: High-Converting Meta Description (<155 chars) ─────────────────────────
@@ -276,10 +303,12 @@ const checkedShort = item.checkedBag.status === 'ALLOWED' ? t("short.checkedAllo
 const rawDesc = t("item.description", { carryOn: carryOnShort, checked: checkedShort, item: itemName, year: currentYear });
 const _generatedDesc = intlAutoMeta
   ? intlAutoMeta.description
+  : (lang === 'en' && !source.seoDescription && isCtrTestItem(item.slug))
+  ? buildCtrTestDescription(carryOnShort, checkedShort, itemName, currentYear)
   : (rawDesc.length > 155 ? rawDesc.slice(0, 152) + '...' : rawDesc);
 // Per-item seoDescription override (English from item JSON, non-English from localized ItemProse overlay).
 const seoDescription = (lang === 'en' && source.seoDescription)
-  ? source.seoDescription
+  ? withYear(source.seoDescription)
   : (prose?.seoDescription ?? _generatedDesc);
 
 
@@ -301,7 +330,7 @@ const itemKeywords = lang === 'en' ? [
   `is ${item.name.toLowerCase()} allowed on a plane`,
   `tsa ${item.name.toLowerCase()}`,
   `${item.name.toLowerCase()} on a plane`,
-  ...(item.aliases || []).map((a: string) => `can i bring ${a.toLowerCase()} on a plane`),
+  ...displayAliases.map((a: string) => `can i bring ${a.toLowerCase()} on a plane`),
   `${item.name.toLowerCase()} air france`,
   `${item.name.toLowerCase()} emirates`,
   `${item.name.toLowerCase()} ryanair`,
@@ -315,7 +344,7 @@ const itemKeywords = lang === 'en' ? [
   t('guide.keywords', { title: itemName.toLowerCase(), category: categoryLabel.toLowerCase(), year: String(currentYear) }),
   itemName.toLowerCase(),
   `${itemName.toLowerCase()} ${t('item.cabinBaggage').toLowerCase()}`,
-  ...(item.aliases || []).map((a: string) => a.toLowerCase()),
+  ...displayAliases.map((a: string) => a.toLowerCase()),
 ].join(', ');
 
 /**
@@ -406,7 +435,7 @@ const i18n = {
         "name": itemName,
         "description": item.description,
         "url": pageUrl,
-        "alternateName": item.aliases,
+        "alternateName": displayAliases,
         "category": item.category,
         "subjectOf": item.tsa && item.tsa.officialUrl ? {
           "@type": "WebPage",
@@ -504,11 +533,16 @@ const i18n = {
         <p class="speakable-answer text-sm text-body leading-[1.7] text-pretty">
           {featuredSnippetAnswer}
         </p>
+        {primaryGuide && (
+          <p class="text-sm text-body leading-[1.7] mt-2">
+            {t("item.fullGuide")} <a href={primaryGuide.url} class="underline text-link-deep">{primaryGuide.title}</a>
+          </p>
+        )}
       </div>
 
-      {item.aliases.length > 0 && (
+      {displayAliases.length > 0 && (
         <p class="text-sm text-body mt-2">
-          <span class="text-mute">{t("item.alsoKnownAs")}</span> {item.aliases.join(", ")}
+          <span class="text-mute">{t("item.alsoKnownAs")}</span> {displayAliases.join(", ")}
         </p>
       )}
 

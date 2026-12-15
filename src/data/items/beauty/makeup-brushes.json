@@ -48,7 +48,9 @@
   "travelTips": [
     "Cosmetic and makeup brushes are allowed in carry-on baggage."
   ],
-  "relatedItems": [],
+  "relatedItems": [
+    "tweezers"
+  ],
   "faq": [
     {
       "question": "Is makeup brushes allowed in carry-on bags?",

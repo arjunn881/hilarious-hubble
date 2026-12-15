@@ -1,6 +1,8 @@
 ﻿---
 title: "Can You Bring Shampoo and Conditioner on a Plane? TSA Rules"
 description: "Can you bring shampoo and conditioner on a plane? TSA carry-on liquid limits, travel-size rules, and how to pack full-size bottles in checked bags."
+seoTitle: "Can You Bring Shampoo and Conditioner on a Plane? TSA Rules"
+seoDescription: "Shampoo and conditioner: 3.4 oz (100 ml) travel-size bottles in carry-on, full-size bottles in checked bags. How to pack them so they don't leak."
 category: "Liquids"
 lastUpdated: "2026-11-14"
 isMedical: false

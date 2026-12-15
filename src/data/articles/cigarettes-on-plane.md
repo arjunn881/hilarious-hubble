@@ -1,6 +1,8 @@
 ﻿---
 title: "Can You Bring Cigarettes on a Plane? TSA Rules for Tobacco & Vapes"
 description: "Can you bring cigarettes on a plane? Full TSA rules for cigarettes, tobacco, and e-cigarettes in carry-on and checked baggage, plus customs limits."
+seoTitle: "Can You Bring Cigarettes on a Plane? TSA Rules, Vapes & Customs"
+seoDescription: "Yes, TSA allows cigarettes and tobacco in carry-on and checked bags with no limit. Vapes and lighters have their own rules, and Singapore taxes every stick."
 category: "Tobacco & Smoking"
 lastUpdated: "2026-11-14"
 isMedical: false

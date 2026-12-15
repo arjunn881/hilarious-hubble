@@ -8,11 +8,8 @@
     "smartwatch",
     "wrist watch",
     "can you bring a watch on a plane",
-    "スマートウォッチ 飛行機 持ち込み",
     "애플워치 위탁수하물",
-    "スマートウォッチ 飛行機",
     "can i bring a watch on a plane",
-    "can i carry analog watch in checked luggage",
     "is watch allowed in check in baggage",
     "can i put smart watch in checked luggage international",
     "are watches allowed in check in baggage",
@@ -102,5 +99,7 @@
     }
   ],
   "restrictionType": "Liquid/Solid",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring a Watch on a Plane? Yes, Carry-On ({year} TSA Rules)",
+  "seoDescription": "Analog, digital and smart watches are allowed in carry-on and checked bags. Why not to check a valuable watch, and when security asks you to remove it."
 }

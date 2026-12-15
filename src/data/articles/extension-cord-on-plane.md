@@ -1,6 +1,8 @@
 ﻿---
 title: "Can You Bring an Extension Cord on a Plane? TSA Rules"
 description: "Can you bring an extension cord on a plane? TSA rules for power strips, surge protectors, and extension cords in carry-on and checked baggage explained."
+seoTitle: "Can You Bring an Extension Cord on a Plane? TSA Rules"
+seoDescription: "Yes, extension cords are allowed in carry-on and checked bags. Surge protectors and power strips too, though some airlines want them in carry-on."
 category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false

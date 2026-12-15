@@ -34,7 +34,10 @@
   "carryOn": {
     "status": "ALLOWED",
     "reason": "Gaming consoles (Nintendo Switch, Steam Deck, PlayStation, Xbox) are allowed in carry-on bags. Handhelds with built-in lithium batteries must travel in the cabin.",
-    "conditions": [],
+    "conditions": [
+      "Full-size consoles (PS5, Xbox Series X/S) have no battery, so TSA only needs them X-rayed: take the console out of your bag and put it in its own bin in standard lanes.",
+      "Handhelds (Nintendo Switch, Switch 2, Steam Deck) have built-in lithium-ion batteries well under the 100 Wh limit, so they are fine in carry-on."
+    ],
     "exceptions": []
   },
   "checkedBag": {
@@ -63,7 +66,10 @@
   "airlines": [],
   "international": {},
   "travelTips": [
-    "Gaming consoles (Nintendo Switch, Steam Deck, PlayStation, Xbox) are allowed in carry-on bags. Handhelds with built-in lithium batteries must travel in the cabin."
+    "Gaming consoles (Nintendo Switch, Steam Deck, PlayStation, Xbox) are allowed in carry-on bags. Handhelds with built-in lithium batteries must travel in the cabin.",
+    "Bag fit: a standard PS5 measures about 39 x 26 x 10 cm and weighs about 4.5 kg; the PS5 Slim is about 36 x 22 x 10 cm. An Xbox Series X is about 30 x 15 x 15 cm (4.45 kg) and a Series S about 28 x 15 x 6.5 cm. All fit a standard 22 x 14 x 9 in (56 x 36 x 23 cm) carry-on, but count the weight on airlines with a 7 to 10 kg cabin limit.",
+    "If you check a full-size console, use its original box or a padded hard case: checked bags are thrown and stacked, and consoles are a common theft target.",
+    "Pack controllers in the same bag. Controllers with built-in rechargeable batteries are allowed in carry-on and checked bags; spare battery packs and power banks must stay in carry-on."
   ],
   "relatedItems": [],
   "faq": [
@@ -78,6 +84,18 @@
     {
       "question": "Can you take an Xbox or PlayStation on a plane as carry-on?",
       "answer": "Yes! Full-size gaming consoles (PS5, Xbox Series X/S) and portable consoles (Nintendo Switch) are allowed in carry-on bags. Remove from your bag for separate X-ray screening at TSA checkpoints."
+    },
+    {
+      "question": "Can you bring a PS5 on a plane as a carry-on?",
+      "answer": "Yes. TSA allows the PS5, PS5 Slim and PS5 Pro in carry-on bags. Take the console out for its own X-ray bin in standard lanes. At about 4.5 kg (3.2 kg for the Slim) it fits a standard carry-on, but check your airline's cabin weight limit."
+    },
+    {
+      "question": "Can you bring an Xbox on a plane?",
+      "answer": "Yes. The Xbox Series X and Series S are allowed in carry-on and checked bags. They have no internal battery, so there is no lithium limit; just remove the console from your bag at security."
+    },
+    {
+      "question": "Can I put a gaming console in checked luggage?",
+      "answer": "Yes, full-size consoles are allowed in checked baggage. Pack them in the original box or a hard case. Handheld consoles with built-in lithium batteries (Switch, Steam Deck) are safer in the cabin, and spare power banks must stay in carry-on."
     }
   ],
   "metadata": {

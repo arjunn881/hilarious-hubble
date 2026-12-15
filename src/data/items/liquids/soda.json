@@ -12,7 +12,8 @@
     "can of soda",
     "carbonated drinks on plane",
     "비행기 탄산음료",
-    "can i bring can soda on a plane"
+    "can i bring can soda on a plane",
+    "can you bring carbonated drinks on a plane"
   ],
   "keywords": [
     "soda",
@@ -84,5 +85,7 @@
     }
   ],
   "restrictionType": "Liquid",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Soda on a Plane? Carry-On Limits ({year} TSA Rules)",
+  "seoDescription": "Soda cans over 3.4 oz can't pass TSA security, but you can buy soda airside or pack sealed cans in checked bags. How to pack cans so they don't burst."
 }

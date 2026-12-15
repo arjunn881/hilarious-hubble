@@ -1,6 +1,8 @@
 ﻿---
 title: "Can You Bring Hot Sauce on a Plane? TSA Liquid Rules for Condiments"
 description: "Can you bring hot sauce on a plane? TSA carry-on limits for hot sauce bottles, and how to pack full-size hot sauce in checked baggage without issues."
+seoTitle: "Can You Bring Hot Sauce on a Plane? TSA Liquid Rules for Condiments"
+seoDescription: "Hot sauce in carry-on: 3.4 oz (100 ml) bottles or less. Full-size bottles go in checked baggage; here's how to pack them so they don't break or leak."
 category: "Food & Snacks"
 lastUpdated: "2026-11-14"
 isMedical: false

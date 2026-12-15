@@ -1,6 +1,8 @@
 ﻿---
 title: "TSA 3-1-1 Liquids Rule Explained: Complete Carry-On Limits (2026)"
 description: "Everything you need to know about the TSA 3-1-1 liquids rule: container size limits, quart-sized bags, medical exemptions, and checkpoint screening procedures."
+seoTitle: "TSA 3-1-1 Liquids Rule Explained: Carry-On Limits (2026)"
+seoDescription: "TSA liquid rules: 3.4 oz (100 ml) containers, 1 quart-sized bag, 1 bag per person. What counts as a liquid, medical exemptions, and checked-bag limits."
 category: "Liquids"
 lastUpdated: "2026-11-14"
 isMedical: false
@@ -14,6 +16,22 @@ The 3-1-1 rule is TSA's shorthand for its carry-on liquid limits: containers mus
 The Transportation Security Administration (TSA) enforces strict limits on liquids, gels, pastes, and aerosols in carry-on baggage. This policy is universally known as the **3-1-1 Liquids Rule**.
 
 Understanding exactly how the 3-1-1 rule works before arriving at airport security prevents delays, unnecessary bag searches, and having your personal care items confiscated at the checkpoint.
+
+
+## TSA Liquid Rules at a Glance
+
+| Question | Carry-on | Checked bag |
+|---|---|---|
+| Container size | 3.4 oz (100 ml) or less each | Any size (aerosols: see below) |
+| How many | As many as fit in 1 quart-sized clear bag | No TSA limit |
+| Bags per person | 1 | Not applicable |
+| Medication, baby formula, breast milk | Larger amounts allowed; declare at the checkpoint | Allowed |
+| Toiletry aerosols (hair spray, deodorant) | 3.4 oz (100 ml) or less, in your liquids bag | Up to 18 oz (500 ml) per container, 70 oz (2 kg) total per person (FAA) |
+| Duty-free liquids bought abroad | Allowed in a sealed tamper-evident bag with receipt when connecting in the US | Allowed |
+
+**Is it a liquid?** If you can spill, spray, spread, pump or pour it, TSA treats it as one. Quick verdicts for the items people ask about most: [lotion](/items/lotion/), [toothpaste](/items/toothpaste/), [hair gel](/items/hair-gel/), [shampoo](/items/shampoo/), [mouthwash](/items/mouthwash/), [face wash](/items/face-wash/), [shaving cream](/items/shaving-cream/), [dry shampoo](/items/dry-shampoo/), [soda](/items/soda/), [energy drinks](/items/energy-drink/), [honey](/items/honey/), [hot sauce](/items/hot-sauce/) and [peanut butter](/items/peanut-butter/). Solid versions (bar soap, shampoo bars, stick deodorant, powder) are not limited.
+
+**2026 status:** the 3.4 oz (100 ml) limit is still the rule at US checkpoints. TSA has said publicly that it is looking at relaxing it as CT scanners roll out, but no change applies until TSA announces one, so pack to 3-1-1.
 
 ---
 

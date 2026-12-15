@@ -40,7 +40,8 @@
     "is airpods allowed in checked luggage",
     "can i bring airpods on plane",
     "can you take airpods on a plane",
-    "what about airpods"
+    "what about airpods",
+    "airpods allowed in checked luggage"
   ],
   "keywords": [
     "airpods",
@@ -185,5 +186,7 @@
     }
   ],
   "restrictionType": "Electronic",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring AirPods on a Plane? Carry-On vs Checked ({year} TSA)",
+  "seoDescription": "Yes, AirPods are allowed in carry-on. In checked bags the lithium charging case is the catch: what TSA and the FAA say, and how to use them in flight."
 }

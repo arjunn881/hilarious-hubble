@@ -1,6 +1,8 @@
 ---
 title: "Can You Bring Candy on a Plane? TSA Rules for Sweets & Chocolate"
 description: "Can you bring candy on a plane? TSA rules for candy, chocolate, gummies, and sweets in carry-on bags and checked luggage on domestic and international flights."
+seoTitle: "Can You Bring Candy on a Plane? TSA Rules for Sweets & Chocolate"
+seoDescription: "Yes, solid candy, gummies and chocolate fly in carry-on and checked bags. Liquid-filled sweets and customs rules on international flights are the catch."
 category: "Food & Snacks"
 lastUpdated: "2026-11-14"
 isMedical: false

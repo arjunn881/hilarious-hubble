@@ -112,6 +112,7 @@ export const ja = {
     '{carryOn}・{checked}。{item}の飛行機ルールを最新基準で解説：100ml制限・リチウム電池規定・海外税関の注意点。',
   'item.h1': '{item}は飛行機に持ち込めますか？',
   'item.quickAnswer': '結論',
+  'item.fullGuide': '詳しいガイド：',
   'item.alsoKnownAs': '別称:',
   'item.tsaVerified': 'TSA確認済み • 信頼度高',
   'item.airlineVerified': '{airline}確認済み • 信頼度高',

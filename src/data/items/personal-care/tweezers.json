@@ -74,9 +74,16 @@
   "airlines": [],
   "international": {},
   "travelTips": [
-    "Tweezers are fully allowed in carry-on baggage (they are not considered dangerous sharp items)."
+    "Tweezers are fully allowed in carry-on baggage (they are not considered dangerous sharp items).",
+    "All common tweezers are fine in carry-on: slant tip, pointed tip, flat tip, eyebrow tweezers and splinter tweezers.",
+    "Pack tweezers with a tip cover or in your toiletry pouch so the points don't snag or poke through a bag during hand searches."
   ],
-  "relatedItems": [],
+  "relatedItems": [
+    "nail-clippers",
+    "nail-file",
+    "scissors",
+    "disposable-razor"
+  ],
   "faq": [
     {
       "question": "Is tweezers allowed in carry-on bags?",

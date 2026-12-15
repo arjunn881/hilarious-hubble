@@ -1,6 +1,8 @@
 ---
 title: "Can You Put an Apple AirTag in Checked Luggage? FAA & Airline Rules Explained"
 description: "Are Apple AirTags allowed in checked baggage? Learn official FAA, EASA, TSA, Air France, Lufthansa, and Emirates rules for Bluetooth luggage trackers."
+seoTitle: "Can You Put an AirTag in Checked Luggage? FAA & Airline Rules"
+seoDescription: "Yes: the FAA allows Apple AirTags in checked baggage and carry-on. What EASA, TSA, Lufthansa, Air France and Emirates say about Bluetooth luggage trackers."
 category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false

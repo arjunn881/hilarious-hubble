@@ -1,6 +1,8 @@
 ﻿---
 title: "Can You Bring Matches on a Plane? TSA Rules for Safety Matches & Lighters"
 description: "Can you bring matches on a plane? TSA rules for safety matches, strike-anywhere matches, and matchbooks in carry-on and checked baggage explained."
+seoTitle: "Can You Bring Matches on a Plane? TSA Rules for Safety Matches"
+seoDescription: "One book of safety matches in carry-on only; never in checked bags; strike-anywhere matches are banned. Plus matchbooks and lighters, explained."
 category: "Fire & Hazardous"
 lastUpdated: "2026-11-14"
 isMedical: false

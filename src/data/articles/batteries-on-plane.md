@@ -1,6 +1,8 @@
 ---
 title: "Can You Bring Batteries on a Plane? TSA Rules for AA, AAA & Lithium"
 description: "Can you bring batteries on a plane? Full TSA rules for AA, AAA, lithium, and rechargeable batteries in carry-on and checked bags — with airline limits."
+seoTitle: "Can You Bring Batteries on a Plane? TSA Rules for AA, AAA & Lithium"
+seoDescription: "AA and AAA batteries: carry-on or checked. Spare lithium and power banks: carry-on only, up to 100 Wh. Full TSA rules for rechargeable batteries."
 category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false

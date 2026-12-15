@@ -113,6 +113,7 @@ export const pt = {
     '{carryOn} e {checked}. Regras para {item}: limites de 100 ml, baterias de lítio e normas ANAC, TSA e IATA.',
   'item.h1': 'Pode levar {item} no avião?',
   'item.quickAnswer': 'Resposta rápida',
+  'item.fullGuide': 'Guia completo:',
   'item.alsoKnownAs': 'Também conhecido como:',
   'item.tsaVerified': 'Verificado pela TSA • Alta confiança',
   'item.airlineVerified': 'Verificado pela {airline} • Alta confiança',

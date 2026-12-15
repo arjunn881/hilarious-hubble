@@ -1,6 +1,8 @@
 ﻿---
 title: "Can You Bring a Screwdriver on a Plane? TSA Rules for Tools"
 description: "Can you bring a screwdriver on a plane? TSA rules for screwdrivers, multi-tools, and hand tools in carry-on and checked baggage — full guide."
+seoTitle: "Can You Bring a Screwdriver on a Plane? TSA Rules for Tools"
+seoDescription: "Screwdrivers under 7 inches are allowed in carry-on; longer ones and most hand tools go in checked bags. Multi-tools with blades are a different story."
 category: "Tools & Sharp Objects"
 lastUpdated: "2026-11-14"
 isMedical: false

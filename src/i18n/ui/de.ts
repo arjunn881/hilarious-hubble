@@ -113,6 +113,7 @@ export const de = {
     '{carryOn} und {checked}. Regeln für {item}: 100-ml-Flüssigkeitsgrenze, Akku-Limits und Zollbestimmungen.',
   'item.h1': 'Darf {item} ins Flugzeug?',
   'item.quickAnswer': 'Kurze Antwort',
+  'item.fullGuide': 'Ausführlicher Ratgeber:',
   'item.alsoKnownAs': 'Auch bekannt als:',
   'item.tsaVerified': 'TSA-geprüft • hohe Verlässlichkeit',
   'item.airlineVerified': '{airline}-geprüft • hohe Verlässlichkeit',
