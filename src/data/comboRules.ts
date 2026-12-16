@@ -19,21 +19,25 @@ type Flag =
   | "fire" | "alcohol" | "liquid" | "aerosol" | "sharp" | "blunt" | "sports" | "food"
   | "meatDairy" | "produce" | "plantProduct" | "medicine" | "controlledMedicine" | "cbd"
   | "medicalDevice" | "baby" | "babyMilk" | "pets" | "cash" | "documents" | "valuables"
-  | "pepperSpray" | "drone" | "knife";
+  | "pepperSpray" | "drone" | "knife" | "grooming" | "candle";
 
 const SETS: Partial<Record<Flag, string[]>> = {
   powerBank: ["power-bank", "portable-charger", "battery-pack"],
   spareBattery: ["aa-batteries", "aaa-batteries", "camera-batteries", "camera-battery", "coin-cell-batteries", "lithium-batteries", "rechargeable-batteries"],
   heatingAppliance: ["curling-iron", "hair-straightener", "hair-dryer", "electric-kettle", "heating-pad"],
   vape: ["e-cigarette", "vape"],
-  tobacco: ["cigarettes", "cigars", "hookah", "nicotine-pouches"],
-  fire: ["lighter", "torch-lighter", "matches", "matchbox", "fire-starter", "camping-stove", "propane-canister", "candles"],
+  tobacco: ["cigarettes", "cigars", "hookah", "nicotine-pouches", "tobacco"],
+  batteryDevice: ["beard-trimmer", "electric-razor"],
+  fire: ["lighter", "torch-lighter", "matches", "matchbox", "fire-starter", "camping-stove", "propane-canister", "candles", "lighter-fluid"],
+  candle: ["candles"],
+  grooming: ["nail-clippers", "tweezers", "nail-file", "disposable-razor"],
   alcohol: ["beer", "wine", "wine-bottle", "whiskey"],
   liquid: [
     "shampoo", "conditioner", "lotion", "mouthwash", "perfume", "cologne", "hair-gel", "hair-spray", "face-wash",
     "toothpaste", "shaving-cream", "nail-polish", "beard-oil", "dry-shampoo", "baby-lotion", "contact-lens-solution",
     "eye-drops", "cough-syrup", "liquid-medicine", "honey", "hot-sauce", "peanut-butter", "energy-drink", "mascara",
     "cbd-oil", "insulin", "bug-spray", "breast-milk", "baby-milk", "baby-wipes", "deodorant",
+    "makeup", "nail-polish-remover", "vape-juice",
   ],
   aerosol: ["hair-spray", "aerosol-insect-repellent", "bug-spray", "dry-shampoo", "shaving-cream", "pepper-spray"],
   sharp: [
@@ -417,7 +421,9 @@ export function getAirlineContent(item: ItemLike, airlineSlug: string): ComboCon
     notes.push({ title: `Liquids in your ${a.name} cabin bag`, body: `On ${a.name} departures, containers over 100 ml (3.4 oz) go in checked baggage unless they are medicines, baby food or bought after security. Pack all small containers in one clear, resealable 1-litre bag.` });
   }
 
-  if (f.has("fire")) {
+  if (f.has("candle")) {
+    notes.push({ title: `Candles on ${a.name}`, body: `Solid wax candles can go in your ${a.name} cabin bag or checked bag. Gel candles count as liquids at security, so in the cabin they must be 100 ml (3.4 oz) or less and fit in your liquids bag; larger gel candles go in checked baggage. Never light a candle on board.` });
+  } else if (f.has("fire")) {
     notes.push({ title: `Lighters and matches on ${a.name}`, body: `International rules allow one small cigarette lighter or one book of safety matches, carried on your person, not in a bag. Torch (jet) lighters, strike-anywhere matches and fuel canisters are not allowed on ${a.name} in any bag.` });
   }
   if (f.has("tobacco")) {
@@ -426,6 +432,10 @@ export function getAirlineContent(item: ItemLike, airlineSlug: string): ComboCon
 
   if (f.has("sharp")) {
     notes.push({ title: `Sharp items on ${a.name}`, body: `On US departures TSA bans knives and loose razor blades of any length in carry-on bags, while tools under 7 inches are allowed. Most airports outside the US ban blades over 6 cm in the cabin. Anything not allowed goes in checked baggage, sheathed or wrapped. The rules of your departure airport decide, not ${a.name}'s own policy.` });
+  }
+
+  if (f.has("grooming")) {
+    notes.push({ title: `Grooming tools on ${a.name}`, body: `Nail clippers, tweezers, nail files and disposable or cartridge razors are allowed in the cabin at most airports ${a.name} flies from, and under TSA rules on US departures. Loose razor blades are not allowed in the cabin, and officers can refuse any tool they consider sharp enough to be a weapon, so pack long metal files or clippers with a fold-out blade in your checked bag.` });
   }
 
   if (f.has("sports")) {
@@ -712,6 +722,11 @@ export function getCountryContent(item: ItemLike, countrySlug: string): ComboCon
   if (f.has("food")) notes.push({ title: `Declaring food in ${Name}`, body: c.food });
   if (f.has("cash")) notes.push({ title: `Cash limits in ${Name}`, body: c.cash });
   if (f.has("knife") || f.has("sharp")) notes.push({ title: `Knife laws in ${Name}`, body: c.knives });
+  if (f.has("candle")) notes.push({ title: `Candles at ${Name} airports`, body: `Solid wax candles are fine in either bag at ${Name} airports. Gel candles count as liquids. ${c.liquids} Larger gel candles belong in checked baggage.` });
+  else if (f.has("fire")) notes.push({ title: `Lighters and matches when flying from ${Name}`, body: c.slug === "usa"
+    ? "TSA allows disposable and Zippo lighters in carry-on bags, and one book of safety matches. Torch lighters, strike-anywhere matches and lighter fluid are banned in both bags. In checked bags, lighters must be empty of fuel unless they are in a DOT-approved case."
+    : `Airports in ${c.name} follow the international aviation rule: one small cigarette lighter or one book of safety matches, carried on your person, not in a bag. Torch (jet) lighters, strike-anywhere matches and lighter fluid aren't allowed in any bag. Lighters for personal use aren't a restricted import, so customs won't stop them.` });
+  if (f.has("grooming")) notes.push({ title: `Grooming tools at ${Name} airports`, body: `Nail clippers, tweezers and nail files aren't restricted imports in ${c.name}. At security, small grooming tools normally pass in your carry-on, but loose razor blades and long metal files are safer in checked baggage, since officers can refuse anything they see as sharp enough to be a weapon.` });
   if (f.has("pepperSpray")) notes.push({ title: `Pepper spray in ${Name}`, body: c.pepperSpray });
   if (f.has("drone")) notes.push({ title: `Drone rules in ${Name}`, body: c.drones });
   if (f.has("batteryDevice") || f.has("powerBank") || f.has("heatingAppliance") || f.has("spareBattery")) {
