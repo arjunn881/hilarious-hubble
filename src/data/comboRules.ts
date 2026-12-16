@@ -19,7 +19,10 @@ type Flag =
   | "fire" | "alcohol" | "liquid" | "aerosol" | "sharp" | "blunt" | "sports" | "food"
   | "meatDairy" | "produce" | "plantProduct" | "medicine" | "controlledMedicine" | "cbd"
   | "medicalDevice" | "baby" | "babyMilk" | "pets" | "cash" | "documents" | "valuables"
-  | "pepperSpray" | "drone" | "knife" | "grooming" | "candle";
+  | "pepperSpray" | "drone" | "knife" | "grooming" | "candle"
+  | "instrument" | "garment" | "fragile" | "footwear" | "umbrella"
+  | "livePlant" | "natureSouvenir" | "outdoorGear" | "wooden"
+  | "firearm" | "fireworks" | "dryIce" | "remains";
 
 const SETS: Partial<Record<Flag, string[]>> = {
   powerBank: ["power-bank", "portable-charger", "battery-pack"],
@@ -30,6 +33,19 @@ const SETS: Partial<Record<Flag, string[]>> = {
   batteryDevice: ["beard-trimmer", "electric-razor"],
   fire: ["lighter", "torch-lighter", "matches", "matchbox", "fire-starter", "camping-stove", "propane-canister", "candles", "lighter-fluid"],
   candle: ["candles"],
+  instrument: ["guitar", "violin"],
+  garment: ["suit", "wedding-dress"],
+  fragile: ["picture-frame", "mug"],
+  footwear: ["shoes", "high-heels", "boots", "sneakers"],
+  umbrella: ["umbrella"],
+  livePlant: ["plants", "seeds"],
+  firearm: ["firearms", "ammunition"],
+  fireworks: ["fireworks"],
+  dryIce: ["dry-ice"],
+  remains: ["cremated-remains"],
+  natureSouvenir: ["seashells", "sand"],
+  outdoorGear: ["boots", "shoes", "sneakers", "tent", "sleeping-bag", "bicycle", "fishing-rod", "golf-clubs", "golf-balls", "hiking-poles", "trekking-poles", "ski-equipment", "snowboard", "ice-skates", "hockey-stick", "tennis-racket", "pickleball-paddle", "skateboard"],
+  wooden: ["picture-frame", "guitar", "violin", "baseball-bat", "knitting-needles", "hockey-stick"],
   grooming: ["nail-clippers", "tweezers", "nail-file", "disposable-razor"],
   alcohol: ["beer", "wine", "wine-bottle", "whiskey"],
   liquid: [
@@ -54,7 +70,7 @@ const SETS: Partial<Record<Flag, string[]>> = {
   cbd: ["cbd-oil"],
   medicalDevice: ["inhaler", "epipen", "insulin", "insulin-syringes", "syringes", "thermometer", "face-mask", "contact-lenses", "first-aid-kit", "ice-pack"],
   babyMilk: ["formula", "baby-formula", "baby-milk", "breast-milk", "baby-food"],
-  pets: ["fish", "pet-carrier", "leash", "pet-medication", "dog-food", "cat-food"],
+  pets: ["fish", "pet-carrier", "leash", "pet-medication", "dog-food", "cat-food", "dog"],
   cash: ["cash", "gift-cards"],
   documents: ["passport", "drivers-license", "boarding-pass", "travel-insurance"],
   valuables: ["gold-ring", "diamond-necklace", "costume-jewelry", "jewelry", "metal-watch", "watch", "smartwatch"],
@@ -391,6 +407,19 @@ const possessive = (name: string) => (name.endsWith("s") ? `${name}'` : `${name}
 const statusWord = (s: string) =>
   s === "ALLOWED" ? "allowed" : s === "NOT_ALLOWED" ? "not allowed" : "allowed with restrictions";
 
+/** Airline rules for small instruments, from each airline's own baggage pages (checked 17 Dec 2026). */
+const INSTRUMENT_RULES: Record<string, string> = {
+  delta: "Delta accepts guitars and smaller instruments like violins as your free carry-on item if they fit in the overhead bin or another approved space, based on space on board; otherwise they can be checked at the gate. Larger instruments can be checked or travel on a full-fare seat you buy for them.",
+  united: "Under US law, United must let a small instrument travel as your carry-on if it fits in the overhead bin or under the seat and there is space when you board, so board early. Larger instruments can be checked or travel on a seat you buy.",
+  american: "American accepts a small instrument as a carry-on item on a first come, first served basis if it fits in the overhead bin or under the seat. If it doesn't fit, you can buy an extra seat next to yours at the adult fare (not in an exit row).",
+  lufthansa: "Lufthansa lets small instruments travel in the cabin only as part of your carry-on allowance, up to 125 cm in total (height + width + length) and 8 kg. Larger instruments need a seat of their own or go in the hold.",
+  "air-france": "On Air France a small instrument travels in the cabin as part of your cabin baggage allowance if it fits its size and weight limits. Larger instruments need a seat of their own or go in the hold; check Air France's musical instrument rules before you book.",
+  "british-airways": "British Airways allows violins, violas and small wind instruments in cases up to 80 x 45 x 25 cm in the cabin, as part of (not in addition to) your hand baggage allowance. Guitars can't go in the cabin as hand baggage: check them in a hard case or book them a seat, at least 48 hours before the flight.",
+  ryanair: "Ryanair carries musical equipment in the cabin only within your cabin bag allowance. If it doesn't fit, buy an extra seat for it (booked under the name EXTRA ITEM SEAT) or check it for a fee.",
+  emirates: "Emirates accepts instruments as checked baggage, as cabin baggage within its cabin limits, or on a seat you pay for. There is no extra free allowance for instruments.",
+  "singapore-airlines": "Singapore Airlines counts a small instrument such as a violin as cabin baggage within your normal allowance if the case is at most 115 cm in total (length + width + height) and 7 kg. Full-size guitars go in the hold unless you buy an extra seat for them.",
+};
+
 /** Airline-specific guidance for one item. */
 export { possessive };
 
@@ -432,6 +461,26 @@ export function getAirlineContent(item: ItemLike, airlineSlug: string): ComboCon
 
   if (f.has("sharp")) {
     notes.push({ title: `Sharp items on ${a.name}`, body: `On US departures TSA bans knives and loose razor blades of any length in carry-on bags, while tools under 7 inches are allowed. Most airports outside the US ban blades over 6 cm in the cabin. Anything not allowed goes in checked baggage, sheathed or wrapped. The rules of your departure airport decide, not ${a.name}'s own policy.` });
+  }
+
+  if (f.has("instrument") && INSTRUMENT_RULES[a.slug]) {
+    notes.push({ title: `Musical instruments on ${a.name}`, body: `${INSTRUMENT_RULES[a.slug]} Use a hard case, and loosen guitar strings slightly before a checked flight.` });
+  }
+  if (f.has("garment")) {
+    notes.push({ title: `Suits and garment bags on ${a.name}`, body: a.slug === "lufthansa"
+      ? "Lufthansa counts a folding garment bag (up to 57 x 54 x 15 cm and 8 kg) as your carry-on bag, not as an extra item. Jackets and coats can hang on the hook of the seat in front."
+      : `A garment bag usually counts as your ${a.name} carry-on bag, not as an extra item, so it has to fit your cabin allowance (${a.cabinBag}). Economy cabins rarely have a closet to hang clothes, so fold the garment bag in half or roll delicate fabrics, and ask the crew about hanging space only in premium cabins.` });
+  }
+  if (f.has("umbrella")) {
+    notes.push({ title: `Umbrellas on ${a.name}`, body: a.slug === "delta"
+      ? "Delta lists a jacket and/or umbrella as free items you can carry on in addition to your carry-on and personal item. Umbrellas are also allowed through TSA screening."
+      : `Umbrellas are allowed through security. To be sure a folding umbrella doesn't count as an extra piece on ${a.name}, pack it inside your cabin bag or personal item. Long golf umbrellas are safer in checked baggage.` });
+  }
+  if (f.has("fragile")) {
+    notes.push({ title: `Fragile items on ${a.name}`, body: `Airlines generally limit their liability for fragile items such as glass and ceramics in checked bags, so carry them in your ${a.name} cabin bag, wrapped in clothing. Frames with glass should have the glass taped or protected with cardboard.` });
+  }
+  if (f.has("footwear")) {
+    notes.push({ title: `Packing shoes for ${a.name}`, body: `Shoes you pack count toward your ${a.name} allowance (${a.cabinBag}). Wear your bulkiest pair, such as boots, on the plane, and put packed shoes in a bag to keep dirt off your clothes.` });
   }
 
   if (f.has("grooming")) {
@@ -511,6 +560,16 @@ export interface CountryProfile {
   drones: string;
   power: string;
   liquids: string;
+  /** Duty-free (or tax-relief) allowance for general goods bought abroad. */
+  goodsAllowance: string;
+  /** Rules for bringing live plants and seeds in. */
+  plants: string;
+  /** What a visitor needs to bring a personal firearm or ammunition in. */
+  firearms: string;
+  /** Passport validity and travel authorisation for visitors. */
+  passport: string;
+  /** What a visiting driver needs, when verified; empty = generic text. */
+  driving: string;
   officialUrl: string;
 }
 
@@ -536,6 +595,11 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     drones: "Drones from 250 g must be registered with Transport Canada, and pilots need a drone pilot certificate.",
     power: "Canada uses Type A/B plugs at 120 V, 60 Hz, the same as the US.",
     liquids: "CATSA applies the 100 ml (3.4 oz) liquids limit in carry-on bags.",
+    goodsAllowance: "Visitors can bring personal belongings for their own use on the trip. Canadian residents returning after more than 24 hours can claim goods worth up to CAN$200, and after more than 48 hours up to CAN$800; the two exemptions cannot be combined.",
+    plants: "Plants, seeds and soil must be declared to the CBSA on arrival. Depending on where they come from, many need a phytosanitary certificate or an import permit from the Canadian Food Inspection Agency, and items without the right papers are refused.",
+    firearms: "Visitors must be 18 or older and fill in the Non-Resident Firearms Declaration (RCMP 5589) before arriving. A CBSA officer must witness your signature at the border; the signed form then works as a temporary licence for 60 days, and the fee is CAN$25.",
+    passport: "You need a valid passport, and visitors from eTA countries flying in also need an approved eTA before they can board.",
+    driving: "",
     officialUrl: "https://www.cbsa-asfc.gc.ca/travel-voyage/",
   },
   japan: {
@@ -559,6 +623,11 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     drones: "Drones of 100 g or more must be registered in Japan before flying, and many areas need flight permission.",
     power: "Japan uses Type A/B plugs at 100 V, so check that chargers and hair tools accept 100–240 V.",
     liquids: "Japanese airports apply the 100 ml liquids limit on international flights.",
+    goodsAllowance: "Apart from alcohol, tobacco and perfume, goods you bought abroad are duty-free when their total overseas market value is under ¥200,000.",
+    plants: "Plants and seeds must be shown at the plant quarantine counter before customs. Many need an export inspection certificate from the country of origin, and plants with soil attached are not allowed.",
+    firearms: "Under Japan's Firearms and Swords Possession Control Law, possessing a gun needs a permit from the Prefectural Public Safety Commission, so don't bring a firearm or ammunition unless that permit is arranged before you travel.",
+    passport: "Carry the passport you will travel on and keep it with you in Japan. Visit Japan Web lets you prepare your arrival forms before you land.",
+    driving: "Visitors without a Japanese licence need either an International Driving Permit issued under the 1949 Geneva Convention, or, for licences from a few places such as Germany, France, Switzerland, Belgium, Monaco and Taiwan, their licence plus an official Japanese translation. Either is valid for up to one year from your entry into Japan, and only while your own licence is valid.",
     officialUrl: "https://www.customs.go.jp/english/",
   },
   uk: {
@@ -582,6 +651,11 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     drones: "Drones of 100 g or more need a Flyer ID and Operator ID from the CAA.",
     power: "The UK uses Type G plugs at 230 V.",
     liquids: "Most UK airports apply the 100 ml liquids limit, even those with new scanners.",
+    goodsAllowance: "Arriving in Great Britain, you can bring other goods worth up to £390 (£270 if you arrive by private plane or boat) on top of your alcohol and tobacco allowances, without paying tax or duty.",
+    plants: "Most plants and seeds from outside Great Britain need a phytosanitary certificate, and items without one are seized at the border.",
+    firearms: "Visitors need a UK visitor's firearm permit, which a UK sponsor applies for through their local police force before you travel.",
+    passport: "Your passport should be valid for the whole of your stay, and you must have your visa or ETA (electronic travel authorisation) before you travel to the UK.",
+    driving: "",
     officialUrl: "https://www.gov.uk/bringing-goods-into-uk-personal-use",
   },
   germany: {
@@ -605,6 +679,11 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     drones: "Drones of 250 g or more, or with a camera, need EU operator registration with the LBA.",
     power: "Germany uses Type C/F plugs at 230 V.",
     liquids: "German airports apply the EU 100 ml liquids limit.",
+    goodsAllowance: "Travellers arriving by air from outside the EU can bring other goods worth up to €430 without paying duty or import VAT; a lower limit can apply to children.",
+    plants: "Plants and seeds from outside the EU need a phytosanitary certificate; only a few fruits (bananas, pineapples, coconuts, dates and durians) are exempt.",
+    firearms: "You always need a specific licence to bring firearms or ammunition into Germany. Visitors from outside the EU apply to the local weapons authority where they will stay; EU residents use the European firearms passport.",
+    passport: "Visitors from outside the EU need a passport valid for at least 3 months after the date they intend to leave the EU, issued within the last 10 years.",
+    driving: "",
     officialUrl: "https://www.zoll.de/EN/",
   },
   france: {
@@ -628,6 +707,11 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     drones: "Drones of 250 g or more, or with a camera, need EU operator registration.",
     power: "France uses Type C/E plugs at 230 V.",
     liquids: "French airports apply the EU 100 ml liquids limit.",
+    goodsAllowance: "Travellers arriving by air from outside the EU can bring other goods worth up to €430 without paying duty or import VAT; a lower limit can apply to children.",
+    plants: "Plants and seeds from outside the EU need a phytosanitary certificate; only a few fruits (bananas, pineapples, coconuts, dates and durians) are exempt.",
+    firearms: "Visitors from outside the EU need an import authorisation (AIMG). Hunters and sport shooters can be exempt under conditions, for example up to two hunting guns and 100 cartridges per gun with a hunt invitation. Either way, declare the weapons at the first EU customs office you reach.",
+    passport: "Visitors from outside the EU need a passport valid for at least 3 months after the date they intend to leave the EU, issued within the last 10 years.",
+    driving: "",
     officialUrl: "https://www.douane.gouv.fr/",
   },
   usa: {
@@ -651,6 +735,11 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     drones: "Drones over 250 g must be registered with the FAA.",
     power: "The US uses Type A/B plugs at 120 V.",
     liquids: "TSA applies the 3-1-1 rule: 3.4 oz (100 ml) containers in one quart-size bag.",
+    goodsAllowance: "Returning US residents and visitors each have a personal duty-free exemption for goods acquired abroad. List everything you bought on your CBP declaration and the officer applies the exemption.",
+    plants: "All plants and seeds must be declared to CBP. Many need a USDA import permit or a phytosanitary certificate, and soil is not allowed, so undeclared or unpermitted plants are seized.",
+    firearms: "Visitors on non-immigrant status generally need an approved ATF Form 6NIA import permit before bringing firearms or ammunition into the US, and must declare them to CBP on arrival.",
+    passport: "Visa Waiver travellers need an e-passport valid for at least 6 months after their planned departure from the US (some countries are exempt from the 6-month rule by agreement) and an approved ESTA before boarding.",
+    driving: "",
     officialUrl: "https://www.cbp.gov/travel",
   },
   australia: {
@@ -674,6 +763,11 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     drones: "Follow CASA drone rules; commercial use needs registration.",
     power: "Australia uses Type I plugs at 230 V.",
     liquids: "Australian airports apply the 100 ml liquids limit on international flights.",
+    goodsAllowance: "General goods worth up to AUD 900 per adult and AUD 450 per child are duty-free, and families on the same flight can pool their limits. Go over the limit and duty is charged on all your general goods, not just the excess.",
+    plants: "Australia asks travellers not to carry any plants or seeds, and any you do bring must be declared on the Incoming Passenger Card. Biosecurity officers inspect them, and many need an import permit.",
+    firearms: "Firearms and ammunition are controlled imports in Australia and need permits arranged before you travel. Declare them on the Incoming Passenger Card.",
+    passport: "Visitors need a visa or electronic travel authority linked to their passport before they fly to Australia, and should carry that same passport.",
+    driving: "",
     officialUrl: "https://www.abf.gov.au/entering-and-leaving-australia",
   },
   singapore: {
@@ -697,6 +791,11 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     drones: "Drones over 250 g must be registered with CAAS.",
     power: "Singapore uses Type G plugs at 230 V.",
     liquids: "Changi applies the 100 ml liquids limit at the gate.",
+    goodsAllowance: "Singapore has GST import relief rather than a duty-free goods allowance: new goods worth up to S$500 are relieved if you were away 2 days or more, or S$100 if less. It applies to visitors and residents alike.",
+    plants: "Plants and seeds need an import permit from the National Parks Board (NParks) and a phytosanitary certificate, so declare them on arrival.",
+    firearms: "Arms and ammunition need a licence from the Singapore Police Force before they can be brought into Singapore.",
+    passport: "Submit the SG Arrival Card online through ICA, free of charge, within three days before you arrive, using the passport you will travel on.",
+    driving: "",
     officialUrl: "https://www.customs.gov.sg/individuals/",
   },
 };
@@ -728,6 +827,19 @@ export function getCountryContent(item: ItemLike, countrySlug: string): ComboCon
     : `Airports in ${c.name} follow the international aviation rule: one small cigarette lighter or one book of safety matches, carried on your person, not in a bag. Torch (jet) lighters, strike-anywhere matches and lighter fluid aren't allowed in any bag. Lighters for personal use aren't a restricted import, so customs won't stop them.` });
   if (f.has("grooming")) notes.push({ title: `Grooming tools at ${Name} airports`, body: `Nail clippers, tweezers and nail files aren't restricted imports in ${c.name}. At security, small grooming tools normally pass in your carry-on, but loose razor blades and long metal files are safer in checked baggage, since officers can refuse anything they see as sharp enough to be a weapon.` });
   if (f.has("pepperSpray")) notes.push({ title: `Pepper spray in ${Name}`, body: c.pepperSpray });
+  if (item.slug === "bear-spray") notes.push({ title: `Bear spray in ${Name}`, body: `Bear spray can't fly in carry-on or checked bags, so if you need it in ${c.name}, buy it after you land and leave it behind before you fly home. Local rules on pepper sprays still apply: ${c.pepperSpray}` });
+  if (f.has("firearm")) notes.push({ title: `Bringing firearms and ammunition into ${Name}`, body: `${c.firearms} Airlines add their own rules: guns travel unloaded in a locked hard case in checked baggage only, declared at check-in, and ammunition must be securely boxed, usually up to 5 kg per passenger.` });
+  if (f.has("fireworks")) notes.push({ title: `Fireworks and flights to ${Name}`, body: `Fireworks are explosives, so they can't go in carry-on or checked bags on any flight to or from ${c.name}. If you want them for a celebration there, buy them locally where they are legal.` });
+  if (f.has("dryIce")) notes.push({ title: `Dry ice on flights to ${Name}`, body: `International aviation rules allow up to 2.5 kg (5.5 lb) of dry ice per passenger to keep perishables cold, in a package that lets the gas escape and with your airline's approval. The food it keeps cold still counts at customs: ${c.food}` });
+  if (f.has("remains")) notes.push({ title: `Bringing ashes into ${Name}`, body: `Carry copies of the death certificate and the cremation certificate in your hand luggage, as officers in ${c.name} may ask to see them. Choose an urn that X-ray machines can see through, such as plastic, wood or thin metal, so it can pass security screening.` });
+  if (f.has("documents")) notes.push({ title: `Entry documents for ${Name}`, body: `${c.passport} Keep your passport and other travel documents in your carry-on, never in checked baggage.` });
+  if (item.slug === "drivers-license") notes.push({ title: `Driving in ${Name} as a visitor`, body: c.driving || `Bring your full driving licence, and check before you go whether ${c.name} or your car hire company also wants an International Driving Permit alongside it.` });
+  if (f.has("livePlant")) notes.push({ title: `Plants and seeds entering ${Name}`, body: c.plants });
+  if (f.has("natureSouvenir")) notes.push({ title: `Shells and sand entering ${Name}`, body: c.slug === "australia"
+    ? "Australia's Incoming Passenger Card asks about animal products and soil, so declare shells and sand and let a biosecurity officer inspect them. Coral and the shells of protected species such as giant clams and queen conch also need CITES permits."
+    : `Coral and the shells of protected species such as giant clams and queen conch need CITES permits to enter ${c.name}. Clean, ordinary shells for personal use are usually fine, but declare them if the arrival form asks about animal products; sand and soil count as agricultural risk items in many countries.` });
+  if (c.slug === "australia" && f.has("outdoorGear")) notes.push({ title: "Footwear and outdoor gear at Australian biosecurity", body: "Australia asks travellers to make sure footwear, sporting and recreational equipment is dry and clean, free from soil, seeds and grass. Clean it before you pack." });
+  if (c.slug === "australia" && f.has("wooden")) notes.push({ title: "Wooden items at Australian biosecurity", body: "Australia asks travellers to declare plant material, including wooden articles. If yours is made of wood, answer yes to that question on the Incoming Passenger Card so a biosecurity officer can check it." });
   if (f.has("drone")) notes.push({ title: `Drone rules in ${Name}`, body: c.drones });
   if (f.has("batteryDevice") || f.has("powerBank") || f.has("heatingAppliance") || f.has("spareBattery")) {
     notes.push({ title: `Plugs and voltage in ${Name}`, body: `${c.power}${f.has("heatingAppliance") ? ` Single-voltage ${name}s can overheat or underperform, so check the label before you pack.` : ""}` });
@@ -737,7 +849,7 @@ export function getCountryContent(item: ItemLike, countrySlug: string): ComboCon
   if (f.has("pets")) notes.push({ title: `Pets entering ${Name}`, body: `Live animals need an import permit and health certificates from the national agriculture authority before you fly; check well in advance, as some countries require quarantine.` });
 
   if (notes.length === 0) {
-    notes.push({ title: `Customs in ${Name}`, body: `${item.name} for personal use ${verb(item.name) === "are" ? "aren't" : "isn't"} a restricted import in ${c.name}. Declare anything you bought abroad above your duty-free allowance to ${c.customsAgency}.` });
+    notes.push({ title: `Customs in ${Name}`, body: `${item.name} for personal use ${verb(item.name) === "are" ? "aren't" : "isn't"} a restricted import in ${c.name}. Declare anything you bought abroad above your duty-free allowance to ${c.customsAgency}. ${c.goodsAllowance}` });
   }
   notes.push({ title: `Arriving in ${Name}`, body: (ARRIVAL_TIPS[c.slug] ?? []).join(" ") });
   notes.push({ title: `Who checks your bags in ${Name}`, body: `Departure screening follows ${c.screeningAuthority}; on arrival, customs is handled by ${c.customsAgency}. ${c.liquids}` });
