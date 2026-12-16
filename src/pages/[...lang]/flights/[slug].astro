@@ -19,10 +19,12 @@ import {
   type FlightDestinationPseo,
 } from "../../../data/flightProgrammatic";
 import { getKiwiAffiliateUrl, buildAffiliateUrl } from "../../../utils/getContextualAffiliates";
-import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX, HOTEL_PARTNERS } from "../../../components/monetization/AffiliateConfig";
+import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX, HOTEL_PARTNERS, NEW_PARTNER_LINKS } from "../../../components/monetization/AffiliateConfig";
+import { AIRLINE_EXTRA_PARTNERS } from "../../../i18n/airlineExtraPartners";
 import TopFlightSearchBar from "../../../components/TopFlightSearchBar.astro";
 import DestinationEssentials from "../../../components/DestinationEssentials.astro";
 import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
+import NewsletterSignup from "../../../components/NewsletterSignup.astro";
 import {
   Plane,
   Compass,
@@ -258,6 +260,17 @@ const kiwitaxiOffer = AFFILIATE_MATRIX.find((o) => o.id === "kiwitaxi")!;
 const kiwitaxiUrl = buildAffiliateUrl(kiwitaxiOffer.baseUrl, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
 const airhelpOffer = AFFILIATE_MATRIX.find((o) => o.id === "airhelp")!;
 const airhelpUrl = buildAffiliateUrl(airhelpOffer.baseUrl, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
+
+// Extra partner cards for airline pages: AirHelp + Compensair (delay claims),
+// GetTransfer (airport rides), Priority Pass (lounges). A card with an empty
+// link in NEW_PARTNER_LINKS is left out.
+const extraCopy = AIRLINE_EXTRA_PARTNERS[lang] || AIRLINE_EXTRA_PARTNERS.en;
+const airlineExtraCards = [
+  { key: "airhelp", url: airhelpUrl, badge: f.partners.airhelpBadge, title: f.partners.airhelpTitle, desc: f.partners.airhelpDesc, cta: f.partners.airhelpCta },
+  ...(NEW_PARTNER_LINKS.compensair ? [{ key: "compensair", url: buildAffiliateUrl(NEW_PARTNER_LINKS.compensair, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" }), ...extraCopy.compensair }] : []),
+  ...(NEW_PARTNER_LINKS.getTransfer ? [{ key: "gettransfer", url: buildAffiliateUrl(NEW_PARTNER_LINKS.getTransfer, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" }), ...extraCopy.getTransfer }] : []),
+  ...(NEW_PARTNER_LINKS.priorityPass ? [{ key: "prioritypass", url: buildAffiliateUrl(NEW_PARTNER_LINKS.priorityPass, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" }), ...extraCopy.priorityPass }] : []),
+];
 const kiwiLastMinuteUrl = buildAffiliateUrl(KIWI_AFFILIATE_LINKS.lastMinute, { slug: `pseo_${slug}`, slot: "footer_card", region: "GLOBAL" });
 const tripHotelUrl = buildAffiliateUrl(HOTEL_PARTNERS.tripCom.url, {
   slug: `pseo_${slug}_hotels`,
@@ -651,6 +664,35 @@ const relatedDestinations = FLIGHT_DESTINATIONS_PSEO.filter((d) => !destination 
         </a>
       </div>
 
+      {/* Airline pages: delay claims, airport rides and lounges */}
+      {isAirline && airline && airlineExtraCards.length > 0 && (
+        <div class="mt-6">
+          <h3 class="text-sm font-bold text-ink mb-3">{extraCopy.heading}</h3>
+          <div class:list={[
+            "grid grid-cols-1 sm:grid-cols-2 gap-4",
+            airlineExtraCards.length === 3 && "lg:grid-cols-3",
+            airlineExtraCards.length === 4 && "lg:grid-cols-4",
+          ]}>
+            {airlineExtraCards.map((card) => (
+              <a
+                href={card.url}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                data-partner={card.key}
+                class="group bg-canvas border border-hairline rounded-xl p-5 hover:border-emerald-400 transition-all shadow-xs flex flex-col justify-between"
+              >
+                <div>
+                  <span class="inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-surface-soft text-mute mb-3">{card.badge}</span>
+                  <p class="text-sm font-bold text-ink mb-1.5 group-hover:text-emerald-600 transition-colors">{card.title}</p>
+                  <p class="text-xs text-body leading-relaxed mb-3">{card.desc}</p>
+                </div>
+                <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">{card.cta} &rarr;</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Complementary Hotels & Airport Stays Bar (Trip.com — Zero Cannibalization with Flights/Passes) */}
       <a
         href={tripHotelUrl}
@@ -703,6 +745,9 @@ const relatedDestinations = FLIGHT_DESTINATIONS_PSEO.filter((d) => !destination 
         ))}
       </div>
     </section>
+
+    {/* Free monthly rule-change email (airline pages only). Hidden until NEWSLETTER_FORM_ACTION is set in src/data/shop.ts */}
+    {isAirline && <NewsletterSignup lang={lang} placement="airline" />}
 
     {/* ── INTERNAL LINK CLUSTER (RELATED CARRIERS & DESTINATION HUBS) ── */}
     <section class="mb-10 grid grid-cols-1 md:grid-cols-2 gap-6">

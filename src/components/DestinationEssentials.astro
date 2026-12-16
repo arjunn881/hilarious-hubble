@@ -19,7 +19,8 @@
  */
 
 import { type Lang } from "../i18n/config";
-import { resolveDestinationConfig } from "../data/countryEssentials";
+import { resolveDestinationConfig, buildTpUrl, COUNTRY_SLUG_ALIASES } from "../data/countryEssentials";
+import { NEW_PARTNER_LINKS, INSURANCE_LINK } from "./monetization/AffiliateConfig";
 
 interface Props {
   countrySlug?: string;
@@ -34,6 +35,19 @@ const detectedSlug = (countrySlug || match?.[1] || "").toLowerCase();
 
 const config = resolveDestinationConfig(detectedSlug);
 const esimLabel = config.esimButtonLabel || `${config.countryName} eSIM →`;
+
+// Travel insurance: VisitorsCoverage for trips to the USA (when set), the
+// sitewide insurance link (EKTA, else VisitorsCoverage) everywhere else. Hidden until a link is set in NEW_PARTNER_LINKS.
+const subSlug = (detectedSlug || "global").replace(/-/g, "_");
+const canonicalSlug = COUNTRY_SLUG_ALIASES[detectedSlug] || detectedSlug;
+const useVisitorsCoverage =
+  canonicalSlug === "united-states" && Boolean(NEW_PARTNER_LINKS.visitorsCoverage);
+const insuranceBase = useVisitorsCoverage ? NEW_PARTNER_LINKS.visitorsCoverage : INSURANCE_LINK;
+const insuranceUrl = insuranceBase
+  ? buildTpUrl(insuranceBase, `${subSlug}_${insuranceBase === NEW_PARTNER_LINKS.ekta ? "ekta" : "visitorscoverage"}`)
+  : "";
+const airaloUrl = NEW_PARTNER_LINKS.airalo ? buildTpUrl(NEW_PARTNER_LINKS.airalo, `${subSlug}_airalo`) : "";
+const insuranceLabel = useVisitorsCoverage ? "USA Visitor Insurance →" : "Travel Insurance →";
 
 // Preserve active locale prefix when navigating internally to `/flights/?to=<IATA>`
 const localizedFlightsHref =
@@ -70,6 +84,7 @@ const localizedFlightsHref =
     <div class="flex-1 min-w-0">
       <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2563eb] dark:text-blue-400 mb-1">
         DESTINATION ESSENTIALS
+        <span class="ml-1.5 inline-block align-middle rounded px-1.5 py-px text-[9px] font-semibold tracking-wide bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Sponsored</span>
       </div>
 
       <p class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug mb-3 text-pretty">
@@ -103,6 +118,28 @@ const localizedFlightsHref =
         >
           {esimLabel}
         </a>
+
+        {airaloUrl && (
+          <a
+            href={airaloUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="inline-flex items-center px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-[#2563eb] text-slate-800 dark:text-slate-100 hover:text-[#1d4ed8] text-xs font-medium transition-colors whitespace-nowrap"
+          >
+            Airalo eSIM &rarr;
+          </a>
+        )}
+
+        {insuranceUrl && (
+          <a
+            href={insuranceUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="inline-flex items-center px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-[#2563eb] text-slate-800 dark:text-slate-100 hover:text-[#1d4ed8] text-xs font-medium transition-colors whitespace-nowrap"
+          >
+            {insuranceLabel}
+          </a>
+        )}
 
         <a
           href={config.transferUrl}

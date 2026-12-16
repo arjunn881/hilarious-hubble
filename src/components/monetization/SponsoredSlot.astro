@@ -1,0 +1,93 @@
+---
+/**
+ * SponsoredSlot.astro: directly sold luggage-brand spots (src/data/sponsors.ts).
+ * Renders nothing until a sponsor is configured and inside its start/end dates.
+ * Clearly labelled "Sponsored"; links use rel="sponsored nofollow noopener".
+ * Not an AdSense unit: keep it away from AdSenseVerdictUnit on the page.
+ */
+import { activeSponsors, sponsorHref, type Sponsor } from "../../data/sponsors";
+import { CARRY_ON_SPECS } from "../../data/carryOnSizes";
+import { checkFit } from "../../lib/carryOnFit";
+
+interface Props {
+  lang?: string;
+  placement?: string;
+}
+const { lang = "en", placement = "carry-on-size-checker" } = Astro.props;
+const sponsors = activeSponsors();
+
+const COPY: Record<string, { label: string; visit: string; fits: string; advertise: string }> = {
+  en: { label: "Sponsored", visit: "Visit {brand}", fits: "Size fits the cabin limit of {fit} of {total} airlines we track", advertise: "Advertise here" },
+  de: { label: "Gesponsert", visit: "Zu {brand}", fits: "Maße passen bei {fit} von {total} Airlines, die wir prüfen, ins Handgepäck", advertise: "Hier werben" },
+  es: { label: "Patrocinado", visit: "Visitar {brand}", fits: "Por tamaño cabe en la cabina de {fit} de {total} aerolíneas que seguimos", advertise: "Anúnciate aquí" },
+  fr: { label: "Sponsorisé", visit: "Voir {brand}", fits: "Dimensions acceptées en cabine par {fit} des {total} compagnies suivies", advertise: "Annoncer ici" },
+  it: { label: "Sponsorizzato", visit: "Visita {brand}", fits: "Le misure rientrano nel limite cabina di {fit} su {total} compagnie monitorate", advertise: "Pubblicizza qui" },
+  ja: { label: "スポンサー", visit: "{brand} を見る", fits: "サイズは掲載 {total} 社中 {fit} 社の機内持ち込み制限内", advertise: "広告掲載について" },
+  ko: { label: "스폰서", visit: "{brand} 보기", fits: "크기가 확인한 항공사 {total}곳 중 {fit}곳의 기내 규정에 맞음", advertise: "광고 문의" },
+  pt: { label: "Patrocinado", visit: "Ver {brand}", fits: "O tamanho cabe na cabine de {fit} de {total} companhias que acompanhamos", advertise: "Anuncie aqui" },
+};
+const c = COPY[lang] || COPY.en;
+const fill = (s: string, v: Record<string, string | number>) => Object.entries(v).reduce((a, [k, x]) => a.split(`{${k}}`).join(String(x)), s);
+
+function fitLine(s: Sponsor): string | null {
+  if (!s.bag) return null;
+  const withLimit = CARRY_ON_SPECS.filter((spec) => spec.cabin);
+  const fit = withLimit.filter((spec) => checkFit(spec, { dims: s.bag!.dims, kg: 0, kind: "cabin" }).status === "fits").length;
+  return fill(c.fits, { fit, total: withLimit.length });
+}
+---
+
+{sponsors.length > 0 && (
+  <aside class="sp-slot mt-8" aria-label={c.label} data-placement={placement}>
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-mute">{c.label}</span>
+      <a href="/advertise/" class="text-[11px] text-mute hover:text-link hover:underline">{c.advertise}</a>
+    </div>
+    <div class={`grid grid-cols-1 ${sponsors.length > 1 ? "md:grid-cols-2" : ""} gap-3`}>
+      {sponsors.map((s) => {
+        const fits = fitLine(s);
+        return (
+          <a
+            href={sponsorHref(s, placement)}
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            class="sp-card flex items-center gap-4 bg-canvas border border-hairline rounded-md p-4 hover:border-link transition-colors"
+            data-sponsor={s.id}
+          >
+            {s.logo && <img src={s.logo} alt={s.brand} width="64" height="64" loading="lazy" decoding="async" class="w-16 h-16 object-contain flex-shrink-0 rounded-sm" />}
+            <span class="flex-1 min-w-0">
+              <span class="block text-[11px] text-mute notranslate">{s.brand}</span>
+              <span class="block text-sm font-semibold text-ink">{s.headline}</span>
+              <span class="block text-sm text-body mt-0.5">{s.text}</span>
+              {fits && <span class="block text-xs text-green-700 dark:text-green-400 mt-1">✓ {fits}</span>}
+            </span>
+            <span class="hidden sm:inline-block flex-shrink-0 text-sm font-semibold text-link whitespace-nowrap">{s.cta || fill(c.visit, { brand: s.brand })} ↗</span>
+          </a>
+        );
+      })}
+    </div>
+  </aside>
+)}
+
+<script>
+    // GA4 events for sponsor reports: one impression per card per page view, plus clicks.
+    const send = (name: string, id: string, placement: string) => {
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      w.gtag?.("event", name, { sponsor_id: id, placement });
+    };
+    document.querySelectorAll<HTMLElement>(".sp-slot").forEach((slot) => {
+      const placement = slot.dataset.placement || "";
+      const cards = slot.querySelectorAll<HTMLAnchorElement>(".sp-card");
+      cards.forEach((a) => a.addEventListener("click", () => send("sponsor_click", a.dataset.sponsor || "", placement)));
+      if (!("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const a = e.target as HTMLElement;
+          send("sponsor_impression", a.dataset.sponsor || "", placement);
+          io.unobserve(a);
+        }
+      }, { threshold: 0.5 });
+      cards.forEach((a) => io.observe(a));
+    });
+</script>

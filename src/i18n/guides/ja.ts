@@ -237,4 +237,40 @@ export const ja: GuideMetaMap = {
     title: 'PackPointの代替アプリ：TSAルールも確認できる持ち物リスト（2026年）',
     description: 'PackPointとBringOnPlaneの無料持ち物リストや他のアプリを比較：価格、対応端末、天気、機内持ち込みルール、オフライン利用。',
   },
+  'power-bank-rules-indian-flights': {
+    title: 'インド国内線のモバイルバッテリー規則（DGCA 2026年）：IndiGoで20,000mAhは持ち込める？',
+    description: 'IndiGoやエア・インディアに20,000mAhのモバイルバッテリーは持ち込める？DGCAの2026年規則：Wh制限、機内使用禁止、おすすめ製品。',
+  },
+  'cabin-bag-size-indian-airlines': {
+    title: 'IndiGo・エア・インディアの7kg機内持ち込み：サイズ規則と55×35×25cmのおすすめスーツケース',
+    description: 'IndiGoは7kg・55×35×25cmまで、エア・インディアは7kg・55×40×20cmまで。軽いスーツケースの選び方と米国・英国・欧州のサイズ。',
+  },
+  'personal-item-bag-size-by-airline': {
+    title: '航空会社別の身の回り品サイズ：Frontier 18x14x8、ライアンエアー 40x30x20 ほか（2026年）',
+    description: 'Frontier、アメリカン、ユナイテッド、ライアンエアー、イージージェット、ウィズエアー、英国航空、IndiGo、エア・インディアの身の回り品サイズと対応バッグ。',
+  },
+  'best-carry-on-luggage-by-airline-size': {
+    title: '航空会社サイズ別おすすめ機内持ち込みスーツケース：米国22x14x9、欧州55x40x20、インド55x35x25',
+    description: '米国・英国・欧州・中東・アジア・インドの航空会社の機内持ち込みサイズ、最も多くの航空会社に合うサイズ、購入前のチェックポイント。',
+  },
+  'avoid-excess-baggage-fees-luggage-scale': {
+    title: '超過手荷物料金を避ける方法：デジタルラゲッジスケールで自宅で計量',
+    description: '米国・英国・欧州・インドの航空会社の重量制限、自宅でのスーツケースの量り方、おすすめのデジタルラゲッジスケール。',
+  },
+  'tsa-luggage-locks': {
+    title: '海外旅行用TSAロック：必要？（米国・英国・EU・インド）',
+    description: 'TSA認証ロックとは何か、米国の受託手荷物で重要な理由、インド・英国・欧州発で必要か、どれを買うべきか。',
+  },
+  'india-to-usa-travel-checklist': {
+    title: 'インドから米国への旅行チェックリスト：両親が米国を訪問する際の持ち物（保険・eSIM・変換プラグ・食品・薬）',
+    description: 'インドから米国を訪れる両親や家族向けの実用チェックリスト：訪問者医療保険、米国eSIM、変換プラグ、米国税関での食品と薬、機内持ち込み。',
+  },
+  'indian-food-on-flights': {
+    title: 'インド料理を飛行機に持ち込む：ピクルス・ギー・お菓子・スパイス（漏れない容器も）',
+    description: 'インド発の便でピクルス、ギー、お菓子、マサラは持ち込める？機内・受託手荷物の規則、米国・英国・UAE・カナダ・オーストラリアの税関、漏れない梱包方法。',
+  },
+  'airport-luggage-storage': {
+    title: '近くの荷物預かり：フライト前（チェックアウト後）にスーツケースを預ける方法',
+    description: '空港や市内で荷物を預ける方法：ホテル、空港の手荷物預かり所、駅のコインロッカー、予約制の荷物預かり。料金、安全性、ルール。',
+  },
 };

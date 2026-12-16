@@ -19,6 +19,7 @@ import { indexArticleOverlay, pickArticle } from "../../../i18n/prose/articles";
 import { getArticleDates } from "../../../lib/contentDates";
 import { GUIDE_TO_ITEM } from "../../../data/guideItems";
 import { getItemBySlug } from "../../../lib/items";
+import { ESIM_PARTNERS, AIRPORT_PARTNERS, NEW_PARTNER_LINKS } from "../../../components/monetization/AffiliateConfig";
 
 export async function getStaticPaths() {
   const posts = import.meta.glob("../../../data/articles/*.md", { eager: true });
@@ -54,6 +55,19 @@ const { title, description, seoTitle, seoDescription, category = "Travel Securit
 const articleDates = getArticleDates(slug);
 const lastUpdated: string = articleDates?.modified ?? frontmatterUpdated;
 const datePublished: string = articleDates?.published ?? frontmatterUpdated;
+/**
+ * Optional partner offers named in frontmatter `partnerLinks` (keys below).
+ * URLs come from AffiliateConfig.ts so they stay in one place; an empty URL
+ * hides that offer.
+ */
+const PARTNER_OFFERS: Record<string, { name: string; url: string; pitch: string; cta: string }> = {
+  visitorsCoverage: { name: "VisitorsCoverage", url: NEW_PARTNER_LINKS.visitorsCoverage, pitch: "Compare visitor medical insurance for parents and guests visiting the USA, from many insurers, and buy online.", cta: "Get visitor insurance quotes" },
+  yesim: { name: "Yesim eSIM", url: ESIM_PARTNERS.yesim.url, pitch: "Buy a USA or worldwide data eSIM before you fly and switch it on when you land.", cta: "See eSIM plans" },
+  radicalStorage: { name: "Radical Storage", url: AIRPORT_PARTNERS.radicalStorage.url, pitch: AIRPORT_PARTNERS.radicalStorage.pitch, cta: "Find luggage storage" },
+};
+const partnerOffers = ((post.frontmatter.partnerLinks ?? []) as string[])
+  .map((k) => PARTNER_OFFERS[k])
+  .filter((o) => o && o.url);
 /** The item page that gives the quick verdict for this guide's question (English only). */
 const verdictItem = GUIDE_TO_ITEM[slug] ? getItemBySlug(GUIDE_TO_ITEM[slug]) : undefined;
 const statusText = (st?: string) => (st === "ALLOWED" ? "allowed" : st === "NOT_ALLOWED" ? "not allowed" : "restricted");
@@ -323,6 +337,22 @@ const localizedKeywords = t('guide.keywords', {
     <div id="guide-amazon-affiliate-box" class="my-8">
       <AmazonAffiliateBox links={affiliateLinks} heading="What You'll Need for This Trip" title={guideTitle} category={category} />
     </div>
+
+    {partnerOffers.length > 0 && (
+      <section class="my-8 no-print" aria-label="Travel services for this trip">
+        <h3 class="text-sm font-semibold tracking-[-0.3px] text-ink mb-3">Book before you fly</h3>
+        <div class="grid gap-2.5 grid-cols-1 sm:grid-cols-2">
+          {partnerOffers.map((o) => (
+            <a href={o.url} target="_blank" rel="nofollow sponsored noopener" class="block p-3 rounded-lg bg-canvas border border-hairline hover:border-link transition-colors">
+              <span class="block text-sm font-semibold text-ink">{o.name}</span>
+              <span class="block text-[11px] text-body leading-snug mt-1">{o.pitch}</span>
+              <span class="block text-[11px] font-mono font-semibold text-link-deep mt-1.5">{o.cta} →</span>
+            </a>
+          ))}
+        </div>
+        <p class="mt-1.5 text-[11px] text-gray-500 dark:text-neutral-500">We may earn a commission if you buy through these links, at no extra cost to you.</p>
+      </section>
+    )}
 
     <!-- Monetization Layer: eSIM + Insurance (Module C) -->
     <ChecklistAddon context="GUIDE_DEST" slug={slug} lang={lang} />

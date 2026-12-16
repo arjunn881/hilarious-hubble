@@ -8,7 +8,7 @@ import { flightsI18n } from "../../i18n/flights";
 import { flightsSeoI18n, getFlightsSources, FLIGHTS_LAST_REVIEWED } from "../../i18n/flightsSeo";
 import { FLIGHT_AIRLINES_PSEO, FLIGHT_DESTINATIONS_PSEO } from "../../data/flightProgrammatic";
 import { getKiwiAffiliateUrl, buildAffiliateUrl } from "../../utils/getContextualAffiliates";
-import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX, HOTEL_PARTNERS } from "../../components/monetization/AffiliateConfig";
+import { KIWI_AFFILIATE_LINKS, AFFILIATE_MATRIX, HOTEL_PARTNERS, INSURANCE_BRAND } from "../../components/monetization/AffiliateConfig";
 import TopFlightSearchBar from "../../components/TopFlightSearchBar.astro";
 import FlightSearchWidget from "../../components/FlightSearchWidget.astro";
 import DestinationEssentials from "../../components/DestinationEssentials.astro";
@@ -65,6 +65,10 @@ const airhelpOffer = AFFILIATE_MATRIX.find((o) => o.id === "airhelp")!;
 const airhelpUrl = buildAffiliateUrl(airhelpOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
 const insuranceOffer = AFFILIATE_MATRIX.find((o) => o.category === "INSURANCE" || o.id === "klook_insurance")!;
 const insuranceUrl = buildAffiliateUrl(insuranceOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
+// When a real insurance link is set, the card names that brand instead of Klook.
+const insuranceTitle = insuranceOffer.id === "partner_insurance"
+  ? f.partners.insTitle.replace("Klook", INSURANCE_BRAND)
+  : f.partners.insTitle;
 const kiwitaxiOffer = AFFILIATE_MATRIX.find((o) => o.id === "kiwitaxi")!;
 const kiwitaxiUrl = buildAffiliateUrl(kiwitaxiOffer.baseUrl, { slug: "flights_hub", slot: "footer_card", region: "GLOBAL" });
 const tripHotelUrl = buildAffiliateUrl(HOTEL_PARTNERS.tripCom.url, {
@@ -532,7 +536,7 @@ function getFeeToneClass(tone: "low" | "medium" | "high") {
               </span>
               <span class="text-xs font-mono text-mute">{f.partners.insBadge}</span>
             </div>
-            <h3 class="text-base font-bold text-ink mb-1.5">{f.partners.insTitle}</h3>
+            <h3 class="text-base font-bold text-ink mb-1.5">{insuranceTitle}</h3>
             <p class="text-xs text-body leading-relaxed mb-4">{f.partners.insDesc}</p>
           </div>
           <a

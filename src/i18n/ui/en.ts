@@ -939,7 +939,7 @@ export const en = {
   // ── Static pages ──────────────────────────────────────────────────────────
   'about.title': 'About BringOnPlane — our mission to make flying stress-free',
   'about.description':
-    'BringOnPlane is a free TSA baggage rules checker and packing list generator used by travellers worldwide. No ads, no login, no hassle.',
+    'BringOnPlane is a free TSA baggage rules checker and packing list generator used by travellers worldwide. Free, no login, no hassle.',
   'about.h1': 'We Make Packing for Flights Simple and Stress-Free',
   'about.heroSub':
     'BringOnPlane is a free TSA baggage rules engine and smart packing assistant built for the 900 million travelers who face baggage checkpoint confusion every year.',

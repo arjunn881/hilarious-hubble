@@ -25,6 +25,7 @@ import Breadcrumbs from "../../../components/seo/Breadcrumbs.astro";
 import RelatedLinksWidget from "../../../components/seo/RelatedLinksWidget.astro";
 import AirlineCountrySelector from "../../../components/AirlineCountrySelector.astro";
 import AffiliateRecommendationCard from "../../../components/monetization/AffiliateRecommendationCard.astro";
+import BuyingGuideBox from "../../../components/monetization/BuyingGuideBox.astro";
 import ChecklistAddon from "../../../components/monetization/ChecklistAddon.astro";
 import DestinationEssentials from "../../../components/DestinationEssentials.astro";
 import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
@@ -42,6 +43,8 @@ import { getGuideMeta } from "../../../i18n/guides";
 import { getDisplayAliases } from "../../../lib/itemAliases";
 import { isCtrTestItem, buildCtrTestTitle, buildCtrTestDescription } from "../../../lib/ctrTitleTest";
 import type { NonEnLang } from "../../../i18n/config";
+import SupportButton from "../../../components/SupportButton.astro";
+import NewsletterSignup from "../../../components/NewsletterSignup.astro";
 import {
   getLocalizedWhatIsThis,
   getLocalizedItemFAQs,
@@ -679,6 +682,9 @@ const i18n = {
     <!-- Contextual Verdict Action Utility Callout -->
     <VerdictActionCallout carryOnStatus={item.carryOn.status} slug={item.slug} lang={lang} />
 
+    <!-- Buying-intent section (English only): rule first, then products. Data: src/data/buyingGuides.ts -->
+    {lang === "en" && <BuyingGuideBox slug={item.slug} />}
+
     {(variant || deepGuides.length > 0) && (
       <section class="bg-canvas border border-hairline rounded-md p-6 mb-10" aria-labelledby="page-scope-heading">
         <h2 id="page-scope-heading" class="text-base font-semibold tracking-[-0.4px] text-ink mb-3">
@@ -1139,6 +1145,11 @@ const i18n = {
 
     <!-- Advanced SEO Interlinking Clusters -->
     <RelatedLinksWidget groups={relatedWidgetGroups} />
+
+    <!-- Free monthly rule-change email. Hidden until NEWSLETTER_FORM_ACTION is set in src/data/shop.ts -->
+    <NewsletterSignup lang={lang} placement="item" />
+
+    <SupportButton lang={lang} variant="inline" />
   </div>
 
   <Footer slot="footer" lang={lang} />

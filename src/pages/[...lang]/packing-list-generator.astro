@@ -13,6 +13,8 @@ import Footer from "../../components/Footer.astro";
 import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
 import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
+import PrintableKitPromo from "../../components/PrintableKitPromo.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import { Sparkles, Printer, Copy, Link2, ClipboardCheck, ChevronDown, Info } from "@lucide/astro";
 import { langParams, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
@@ -292,6 +294,9 @@ const runtime = {
         <li>{g("gen.how3")}</li>
       </ol>
     </section>
+
+    <div class="max-w-[800px]"><PrintableKitPromo lang={lang} placement="packing-list-generator" /></div>
+    <div class="max-w-[800px]"><NewsletterSignup lang={lang} placement="packing-list-generator" /></div>
 
     <section class="mt-12 max-w-[800px] print:hidden" aria-labelledby="gen-faq">
       <h2 id="gen-faq" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-4">{g("gen.faqTitle")}</h2>

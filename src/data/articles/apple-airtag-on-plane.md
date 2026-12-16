@@ -7,6 +7,21 @@ category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+affiliateLinks:
+  - title: "Apple AirTag (4-Pack)"
+    search: "apple airtag 4 pack"
+    why: "Best for iPhone users: one per checked bag and one in your carry-on."
+    badge: "iPhone"
+  - title: "Android Luggage Tracker (Google Find My Device)"
+    search: "luggage tracker google find my device android"
+    why: "Works with Google's Find My Device network on Android phones."
+    badge: "Android"
+  - title: "Samsung Galaxy SmartTag2"
+    search: "samsung galaxy smarttag2"
+    why: "Best for Samsung Galaxy phones."
+  - title: "AirTag Luggage Tag Holder"
+    search: "airtag luggage tag holder"
+    why: "Hides the tracker in a luggage tag so it's not obvious."
 ---
 
 [AirTags](/items/airtag/) changed the game for anxious travelers. There's something genuinely reassuring about watching your suitcase move through baggage sorting on your phone, especially when you're on a tight connection and can't get to the baggage claim to check yourself.
@@ -100,6 +115,20 @@ The scale of airline baggage mishandling makes tracking technology genuinely val
 - **SITA 2023 Baggage Report:** The global baggage mishandling rate was **4.35 bags per 1,000 passengers** — representing approximately 26 million bags mishandled worldwide in 2022.
 - **Delayed vs. lost:** Of all mishandled bags, approximately 80% are delayed (temporarily misdirected) rather than truly lost. AirTags help passengers pinpoint their bag's location and communicate this to airline baggage teams, significantly reducing resolution time.
 - **Routes with highest mishandling:** Short-haul connecting flights with tight layover windows (under 90 minutes) account for the majority of mishandled bags. These are precisely the scenarios where real-time tracking is most valuable.
+
+---
+
+## Best Luggage Tracker for Checked Bags
+
+The best tracker is the one that matches your phone, because it uses your phone maker's network to find the bag:
+
+- **iPhone:** Apple AirTag. It uses the Find My network, which is the largest, so it updates often in airports worldwide.
+- **Android (most brands):** a tracker that works with Google's Find My Device network.
+- **Samsung Galaxy:** Samsung SmartTag2, on the SmartThings Find network.
+
+All of them use a small CR2032 coin battery, which is allowed in checked bags on US, UK, EU and Indian airlines. Put one tracker inside each checked bag (in an inner pocket, not on the handle) and one in your carry-on.
+
+Trackers help you find a delayed bag, but you still need to file a report with the airline. Pair a tracker with [TSA-recognized locks](/guide/tsa-luggage-locks/) for checked bags.
 
 ---
 

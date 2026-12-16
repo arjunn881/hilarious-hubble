@@ -8,6 +8,8 @@ import RelatedLinksWidget from "../../../components/seo/RelatedLinksWidget.astro
 import ChecklistAddon from "../../../components/monetization/ChecklistAddon.astro";
 import TravelServicesBar from "../../../components/monetization/TravelServicesBar.astro";
 import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
+import PrintableKitPromo from "../../../components/PrintableKitPromo.astro";
+import NewsletterSignup from "../../../components/NewsletterSignup.astro";
 import { 
   ArrowLeft, Sparkles, ClipboardCheck, AlertTriangle, ShieldCheck, 
   CheckCircle2, XCircle, AlertCircle, FileText, ChevronDown, Calendar, 
@@ -547,6 +549,12 @@ const seoKeywords = lang === 'en'
         </table>
       </div>
     </section>
+
+    <!-- Paid printable checklist PDF (Gumroad). Hidden until PACKING_KIT_URL is set in src/data/shop.ts -->
+    <PrintableKitPromo lang={lang} placement="packing-list-template" />
+
+    <!-- Free monthly rule-change email. Hidden until NEWSLETTER_FORM_ACTION is set in src/data/shop.ts -->
+    <NewsletterSignup lang={lang} placement="packing-list-template" />
 
     <!-- Common Packing Mistakes Grid -->
     <section class="my-10">

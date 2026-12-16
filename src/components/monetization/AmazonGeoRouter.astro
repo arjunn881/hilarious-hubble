@@ -2,82 +2,20 @@
 /**
  * AmazonGeoRouter.astro
  * ─────────────────────────────────────────────────────────────────────────────
- * Client-side regional Amazon affiliate router supporting:
- *   • India: amazon.in with existing India Store ID (arjunanayak-21)
- *   • All Other Countries: amazon.com with bringonplane-20 so Amazon OneLink
- *     Global Earning (US, UK, CA, DE, FR, IT, ES, NL, PL, SE & linked stores)
- *     routes and attributes every country's affiliate program automatically.
+ * 16 Dec 2026: this component no longer rewrites Amazon links.
  *
- * Characteristics:
- *   • Pure client-side detection via timezone + navigator locales (zero external calls).
- *   • Runs on initial load, astro:after-swap, and astro:page-load without duplicate listeners.
- *   • Server-rendered HTML defaults to amazon.com + bringonplane-20 for OneLink + crawlers.
+ * It used to change every amazon.com link (tag bringonplan01-20) into an
+ * amazon.in link with the India Store ID for visitors who looked Indian
+ * (timezone / en-IN). That meant anyone checking the site from India,
+ * including Amazon's own reviewers, never saw a bringonplan01-20 link, and
+ * Amazon declined the store ID for "no tracking IDs in links".
+ *
+ * Now every visitor sees the amazon.com + bringonplan01-20 links exactly as
+ * they are server-rendered. India visitors get an EXTRA amazon.in link
+ * (arjunanayak-21) through the [data-india-only] blocks revealed by the
+ * India geo script in Layout.astro, never a replacement.
+ *
+ * Kept as an empty component so existing imports keep working.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import {
-  AMAZON_TAG_US,
-  AMAZON_DOMAIN_US,
-  AMAZON_TAG_IN,
-  AMAZON_DOMAIN_IN,
-} from "./AffiliateConfig";
 ---
-
-<script
-  is:inline
-  define:vars={{
-    usDomain: AMAZON_DOMAIN_US,
-    usTag: AMAZON_TAG_US,
-    inDomain: AMAZON_DOMAIN_IN,
-    inTag: AMAZON_TAG_IN,
-  }}
->
-  (function () {
-    function isIndiaVisitor() {
-      try {
-        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-        if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") return true;
-      } catch (e) {}
-
-      try {
-        var langs = navigator.languages || [navigator.language || ""];
-        for (var i = 0; i < langs.length; i++) {
-          if (/[-_]IN\b/i.test(langs[i])) return true;
-        }
-      } catch (e) {}
-
-      return false;
-    }
-
-    function routeAffiliateLinks() {
-      try {
-        var isIndia = isIndiaVisitor();
-        var targetDomain = isIndia ? inDomain : usDomain;
-        var targetTag = isIndia ? inTag : usTag;
-
-        var links = document.querySelectorAll('a[href*="amazon."]');
-        for (var i = 0; i < links.length; i++) {
-          try {
-            var url = new URL(links[i].href);
-            if (url.hostname.indexOf("amazon.") !== -1) {
-              url.hostname = "www." + targetDomain;
-              url.searchParams.set("tag", targetTag);
-              links[i].href = url.toString();
-            }
-          } catch (err) {}
-        }
-      } catch (err) {}
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", routeAffiliateLinks);
-    } else {
-      routeAffiliateLinks();
-    }
-
-    if (!window.__bopAmazonGeoRouterBound) {
-      window.__bopAmazonGeoRouterBound = true;
-      document.addEventListener("astro:after-swap", routeAffiliateLinks);
-      document.addEventListener("astro:page-load", routeAffiliateLinks);
-    }
-  })();
-</script>

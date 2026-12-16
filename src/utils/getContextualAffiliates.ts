@@ -1,5 +1,5 @@
 import type { RegionCode, PageContext, AffiliateOffer } from "../components/monetization/AffiliateConfig";
-import { AFFILIATE_MATRIX, KIWI_AFFILIATE_LINKS } from "../components/monetization/AffiliateConfig";
+import { AFFILIATE_MATRIX, KIWI_AFFILIATE_LINKS, INSURANCE_LINK } from "../components/monetization/AffiliateConfig";
 
 // Country code → RegionCode mapping
 const ASIA_CODES = new Set(["KR","JP","SG","HK","MY","TW","TH","VN","PH","ID"]);
@@ -74,6 +74,9 @@ export function getOffersForContext(
 ): AffiliateOffer[] {
   return AFFILIATE_MATRIX
     .filter(o => o.contexts.includes(context) && (o.regions.includes(region) || o.regions.includes("GLOBAL")))
+    // The "Klook Travel Insurance" card links to Klook's home page; once a real
+    // insurance program (EKTA or VisitorsCoverage) is set, show that instead.
+    .filter(o => !(o.id === "klook_insurance" && INSURANCE_LINK))
     .sort((a, b) => a.priority - b.priority)
     .slice(0, limit)
     .map(offer => {

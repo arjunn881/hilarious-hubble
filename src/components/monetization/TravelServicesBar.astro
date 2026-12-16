@@ -13,7 +13,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { AFFILIATE_MATRIX } from "./AffiliateConfig";
+import { AFFILIATE_MATRIX, INSURANCE_LINK, INSURANCE_BRAND } from "./AffiliateConfig";
 import { buildAffiliateUrl } from "../../utils/getContextualAffiliates";
 
 interface Props {
@@ -32,6 +32,10 @@ const flightsUrl = buildAffiliateUrl(kiwiOffer.baseUrl, { slug, slot: "pill", re
 const esimUrl = buildAffiliateUrl(yesimOffer.baseUrl, { slug, slot: "pill", region: "GLOBAL" });
 const trainsUrl = buildAffiliateUrl(klookOffer.baseUrl, { slug, slot: "pill", region: "GLOBAL" });
 const storageUrl = buildAffiliateUrl(storageOffer.baseUrl, { slug, slot: "pill", region: "GLOBAL" });
+// Travel insurance pill: shown only once an insurance link is set in NEW_PARTNER_LINKS.
+const insuranceUrl = INSURANCE_LINK
+  ? buildAffiliateUrl(INSURANCE_LINK, { slug, slot: "pill", region: "GLOBAL" })
+  : "";
 ---
 
 <aside
@@ -73,6 +77,23 @@ const storageUrl = buildAffiliateUrl(storageOffer.baseUrl, { slug, slot: "pill",
         Travel eSIM
       </a>
 
+      {/* 2b. Travel insurance (EKTA or VisitorsCoverage) */}
+      {insuranceUrl && (
+        <a
+          href={insuranceUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow sponsored"
+          class="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline bg-canvas hover:border-link/40 hover:bg-link-bg-soft transition-colors text-ink text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-2 whitespace-nowrap"
+          aria-label={`Travel insurance from ${INSURANCE_BRAND}`}
+        >
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-link" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+          Travel insurance
+        </a>
+      )}
+
       {/* 3. Airport trains & passes */}
       <a
         href={trainsUrl}
@@ -103,6 +124,7 @@ const storageUrl = buildAffiliateUrl(storageOffer.baseUrl, { slug, slot: "pill",
         Luggage storage
       </a>
     </div>
+    <span class="text-[10px] text-mute font-mono">Sponsored links</span>
   </div>
 </aside>
 

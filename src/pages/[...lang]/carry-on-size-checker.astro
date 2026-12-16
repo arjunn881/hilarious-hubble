@@ -13,6 +13,7 @@ import Footer from "../../components/Footer.astro";
 import Breadcrumbs from "../../components/seo/Breadcrumbs.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
 import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
+import SponsoredSlot from "../../components/monetization/SponsoredSlot.astro";
 import { Ruler, ChevronDown, Info } from "@lucide/astro";
 import { langParams, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
@@ -195,6 +196,9 @@ const runtime = {
         </div>
       </section>
     </div>
+
+    <!-- ── Sponsored luggage spots (src/data/sponsors.ts; hidden when empty, kept away from AdSense) ── -->
+    <SponsoredSlot lang={lang} placement="carry-on-size-checker" />
 
     <!-- ── Results / size chart ── -->
     <section class="mt-10" aria-labelledby="sz-chart">

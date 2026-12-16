@@ -1,6 +1,8 @@
 ---
 import { Plane, Sun, Moon, Menu, X, Search, ChevronRight } from "@lucide/astro";
 import LanguagePicker from "./LanguagePicker.astro";
+import SupportButton from "./SupportButton.astro";
+import { DONATION_URL } from "../data/support";
 import { getLangFromUrl, useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
 import { getCategoryName } from "../i18n/categories";
 import metadata from "../data/metadata-summary.json";
@@ -126,6 +128,11 @@ const policyLinks = [
 
     <!-- Right side actions -->
     <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+      {DONATION_URL ? (
+        /* Donation CTA takes the main button slot; search moves to the icon button below */
+        <SupportButton lang={lang} variant="header" transparent={transparent} />
+      ) : (
+        <Fragment>
       <!-- Search CTA -->
       <button
         type="button"
@@ -140,11 +147,26 @@ const policyLinks = [
           >Ctrl K</kbd
         >
       </button>
+        </Fragment>
+      )}
 
       <!-- Language switcher (single SSR instance; moves into mobile drawer when opened) -->
       <div id="header-lang-host" class="hidden md:block">
         <LanguagePicker lang={lang} transparent={transparent} idPrefix="header" />
       </div>
+
+      <!-- Search icon button (only when the donation CTA holds the main button slot) -->
+      {DONATION_URL && (
+        <button
+          type="button"
+          data-open-search
+          title={t("search.cta")}
+          class={`inline-flex items-center justify-center w-9 h-9 rounded-xl transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 select-none flex-shrink-0 ${transparent ? 'text-white hover:bg-white/20 border border-white/20 dark:border-white/15' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-800'}`}
+          aria-label={t("a11y.searchItems")}
+        >
+          <Search class="w-4 h-4" aria-hidden="true" />
+        </button>
+      )}
 
       <!-- Dark mode toggle -->
       <button

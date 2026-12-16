@@ -10,6 +10,7 @@ import { getItemName } from "../../i18n/items";
 import { categorySlug, getCategoryName } from "../../i18n/categories";
 import { indexArticleOverlay, pickArticle } from "../../i18n/prose/articles";
 import ChecklistAddon from "../../components/monetization/ChecklistAddon.astro";
+import AmazonAffiliateBox from "../../components/AmazonAffiliateBox.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
 import OfflineInstallPrompt from "../../components/OfflineInstallPrompt.astro";
 import AirlineSizeChecker from "../../components/AirlineSizeChecker.astro";
@@ -1976,6 +1977,18 @@ const homeKeywords = [...new Set(_rawHomeKeywords.map(k => k.trim().toLowerCase(
       </div>
     </div>
   </section>
+
+  <!-- Amazon Associates: tagged travel gear picks (amazon.com + bringonplan01-20 for everyone; India visitors also get amazon.in) -->
+  <div class="max-w-[1000px] w-full mx-auto px-4 md:px-6 pb-6">
+    <AmazonAffiliateBox
+      heading="Travel Gear We Recommend"
+      links={[
+        { title: "TSA-Approved Power Bank (under 100Wh)", search: "tsa approved power bank under 100wh", why: "Carry-on safe charging for long flights, within the airline 100Wh limit.", badge: "Carry-On Safe" },
+        { title: "Clear TSA-Approved Toiletry Bag", search: "clear tsa approved toiletry bag quart size", why: "Quart-size clear bag that gets your 3-1-1 liquids through security fast.", badge: "TSA 3-1-1" },
+        { title: "Digital Luggage Scale", search: "digital portable luggage scale travel", why: "Weigh your bags at home and avoid overweight baggage fees at check-in.", badge: "Fee Saver" },
+      ]}
+    />
+  </div>
 
   <!-- Monetization Layer: eSIM + Insurance (Module C) -->
   <div class="max-w-[1000px] w-full mx-auto px-4 md:px-6 pb-12">

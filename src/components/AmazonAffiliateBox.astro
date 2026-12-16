@@ -3,7 +3,7 @@
  * AmazonAffiliateBox.astro
  *
  * Renders a "What You'll Need" / recommended-products card on item and guide pages.
- * • All outbound links carry rel="nofollow sponsored noopener noreferrer" (Google + FTC compliant).
+ * • All outbound links carry rel="nofollow sponsored noopener" (Google + FTC compliant).
  * • The FTC disclosure sentence is always visible when the box renders.
  * • Pass an empty or undefined array to suppress the block entirely.
  *
@@ -93,7 +93,7 @@ function buildUrl(link: AffiliateLink): string {
 
 {activeLinks && activeLinks.length > 0 && (
   <>
-    {/* ── Global block: amazon.com (bringonplane-20) — visible everywhere ── */}
+    {/* ── Global block: amazon.com (bringonplan01-20) — visible everywhere ── */}
     <section class="amazon-affiliate-box mb-6 no-print" aria-label="Recommended products for this trip" data-global-amazon="true">
       <!-- Section Header -->
       <div class="flex items-center gap-2 mb-3">
@@ -125,7 +125,7 @@ function buildUrl(link: AffiliateLink): string {
             href = `https://www.${domain}/s?${new URLSearchParams({ k: q, tag }).toString()}`;
           }
           return (
-            <a href={href} target="_blank" rel="nofollow sponsored noopener noreferrer"
+            <a href={href} target="_blank" rel="nofollow sponsored noopener"
               class="affiliate-product-card group flex items-start gap-3 p-3 rounded-lg bg-canvas border border-hairline hover:border-[#FF9900]/50 hover:shadow-xs transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9900] focus-visible:ring-offset-2"
               aria-label={`View ${link.title} on Amazon`}>
               <div class="flex-shrink-0 w-8 h-8 rounded-md bg-[#FF9900]/8 border border-[#FF9900]/20 flex items-center justify-center group-hover:bg-[#FF9900]/15 transition-colors mt-0.5">
@@ -179,7 +179,7 @@ function buildUrl(link: AffiliateLink): string {
             href = `https://www.${domain}/s?${new URLSearchParams({ k: q, tag }).toString()}`;
           }
           return (
-            <a href={href} target="_blank" rel="nofollow sponsored noopener noreferrer"
+            <a href={href} target="_blank" rel="nofollow sponsored noopener"
               class="affiliate-product-card group flex items-start gap-3 p-3 rounded-lg bg-canvas border border-hairline hover:border-[#FF9900]/50 hover:shadow-xs transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9900] focus-visible:ring-offset-2"
               aria-label={`View ${link.title} on Amazon`}>
               <div class="flex-shrink-0 w-8 h-8 rounded-md bg-[#FF9900]/8 border border-[#FF9900]/20 flex items-center justify-center group-hover:bg-[#FF9900]/15 transition-colors mt-0.5">

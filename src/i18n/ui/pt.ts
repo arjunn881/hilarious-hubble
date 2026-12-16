@@ -943,7 +943,7 @@ export const pt = {
   // ── Static pages ──────────────────────────────────────────────────────────
   'about.title': 'Sobre o BringOnPlane — Viaje sem estresse',
   'about.description':
-    'O BringOnPlane é um verificador gratuito de regras de bagagem da TSA e um criador de listas de viagem usado por viajantes de todo o mundo. Sem anúncios, sem login.',
+    'O BringOnPlane é um verificador gratuito de regras de bagagem da TSA e um criador de listas de viagem usado por viajantes de todo o mundo. Grátis, sem login.',
   'about.h1': 'Tornamos a preparação da bagagem simples e sem estresse',
   'about.heroSub':
     'O BringOnPlane é um mecanismo gratuito de regras de bagagem da TSA e um assistente inteligente de bagagem, criado para os 900 milhões de viajantes que enfrentam a confusão do controle de segurança todos os anos.',

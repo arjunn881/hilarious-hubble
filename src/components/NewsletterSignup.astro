@@ -1,0 +1,107 @@
+---
+/**
+ * NewsletterSignup.astro
+ * Free monthly email: airline baggage rule changes + 1-2 partner deals.
+ * The form posts straight to the email provider (Brevo / MailerLite): no server, no provider script.
+ * Hidden until NEWSLETTER_FORM_ACTION is set in src/data/shop.ts. Never printed.
+ * Brevo form uses "No confirmation email" (user's choice, 15 Dec 2026): subscribers join the list at once.
+ */
+import { NEWSLETTER_FORM_ACTION, NEWSLETTER_EMAIL_FIELD, NEWSLETTER_PROVIDER } from "../data/shop";
+import { useTranslatedPath, type Lang } from "../i18n/utils";
+
+interface Props {
+  lang?: string;
+  /** Where the card sits (data attribute only, handy for click tracking) */
+  placement?: string;
+}
+
+const { lang = "en", placement = "site" } = Astro.props;
+
+type Copy = { kicker: string; title: string; body: string; label: string; placeholder: string; cta: string; sending: string; fine: string; privacy: string; ok: string; err: string };
+const COPY: Record<string, Copy> = {
+  en: { kicker: "Free monthly email", title: "Get airline baggage rule changes", body: "One short email a month: new carry-on size and weight limits, liquids and battery rule updates, and 1–2 hand-picked travel deals.", label: "Email address", placeholder: "you@example.com", cta: "Subscribe free", sending: "Sending…", fine: "Unsubscribe anytime. Some deals are affiliate links. Sent via {p}.", privacy: "Privacy policy", ok: "Thanks, you're subscribed! Look out for our monthly email.", err: "That didn't work. Please check the address and try again." },
+  de: { kicker: "Kostenlose Monats-E-Mail", title: "Änderungen bei Gepäckregeln der Airlines erhalten", body: "Eine kurze E-Mail pro Monat: neue Handgepäckmaße und Gewichtslimits, Updates zu Flüssigkeiten und Akkus sowie 1–2 ausgewählte Reiseangebote.", label: "E-Mail-Adresse", placeholder: "du@beispiel.de", cta: "Kostenlos abonnieren", sending: "Wird gesendet…", fine: "Jederzeit abbestellbar. Einige Angebote sind Affiliate-Links. Versand über {p}.", privacy: "Datenschutz", ok: "Danke, du bist angemeldet! Unsere Monats-E-Mail kommt bald.", err: "Das hat nicht geklappt. Bitte prüfe die Adresse und versuche es erneut." },
+  es: { kicker: "Email mensual gratis", title: "Recibe los cambios en las normas de equipaje", body: "Un email breve al mes: nuevas medidas y pesos del equipaje de mano, cambios en las normas de líquidos y baterías, y 1–2 ofertas de viaje seleccionadas.", label: "Correo electrónico", placeholder: "tu@ejemplo.com", cta: "Suscribirme gratis", sending: "Enviando…", fine: "Cancela cuando quieras. Algunas ofertas son enlaces de afiliado. Enviado con {p}.", privacy: "Política de privacidad", ok: "¡Gracias, ya estás suscrito! Pronto recibirás nuestro email mensual.", err: "No ha funcionado. Revisa la dirección e inténtalo de nuevo." },
+  fr: { kicker: "E-mail mensuel gratuit", title: "Recevez les changements de règles bagages", body: "Un court e-mail par mois : nouvelles dimensions et limites de poids en cabine, mises à jour sur les liquides et les batteries, et 1 à 2 bons plans voyage choisis.", label: "Adresse e-mail", placeholder: "vous@exemple.fr", cta: "S'abonner gratuitement", sending: "Envoi…", fine: "Désabonnement à tout moment. Certaines offres sont des liens affiliés. Envoyé via {p}.", privacy: "Politique de confidentialité", ok: "Merci, vous êtes inscrit ! Notre e-mail mensuel arrive bientôt.", err: "Cela n'a pas fonctionné. Vérifiez l'adresse et réessayez." },
+  it: { kicker: "Email mensile gratuita", title: "Ricevi i cambi alle regole bagagli delle compagnie", body: "Una breve email al mese: nuove misure e pesi del bagaglio a mano, aggiornamenti su liquidi e batterie e 1–2 offerte di viaggio selezionate.", label: "Indirizzo email", placeholder: "tu@esempio.it", cta: "Iscriviti gratis", sending: "Invio…", fine: "Disiscriviti quando vuoi. Alcune offerte sono link di affiliazione. Inviata tramite {p}.", privacy: "Privacy", ok: "Grazie, sei iscritto! A presto con la nostra email mensile.", err: "Non ha funzionato. Controlla l'indirizzo e riprova." },
+  ja: { kicker: "無料の月刊メール", title: "航空会社の手荷物ルール変更をメールで受け取る", body: "月1回の短いメール：機内持ち込みサイズ・重量制限の変更、液体物やバッテリー規則の更新、厳選した旅行のお得情報1〜2件。", label: "メールアドレス", placeholder: "you@example.com", cta: "無料で登録", sending: "送信中…", fine: "いつでも配信停止できます。一部の特典はアフィリエイトリンクです。{p}経由で配信。", privacy: "プライバシーポリシー", ok: "登録ありがとうございます！月刊メールをお届けします。", err: "登録できませんでした。アドレスを確認してもう一度お試しください。" },
+  ko: { kicker: "무료 월간 이메일", title: "항공사 수하물 규정 변경 소식 받기", body: "한 달에 한 번 짧은 이메일: 기내 수하물 크기·무게 제한 변경, 액체류·배터리 규정 업데이트, 엄선한 여행 혜택 1~2개.", label: "이메일 주소", placeholder: "you@example.com", cta: "무료 구독", sending: "보내는 중…", fine: "언제든 구독 해지 가능. 일부 혜택은 제휴 링크입니다. {p}로 발송.", privacy: "개인정보 처리방침", ok: "구독해 주셔서 감사합니다! 곧 월간 이메일을 보내 드릴게요.", err: "구독되지 않았어요. 주소를 확인하고 다시 시도해 주세요." },
+  pt: { kicker: "Email mensal grátis", title: "Receba as mudanças nas regras de bagagem", body: "Um email curto por mês: novos tamanhos e limites de peso da bagagem de mão, atualizações sobre líquidos e baterias e 1–2 ofertas de viagem selecionadas.", label: "Endereço de email", placeholder: "voce@exemplo.com", cta: "Assinar grátis", sending: "Enviando…", fine: "Cancele quando quiser. Algumas ofertas são links de afiliado. Enviado via {p}.", privacy: "Política de privacidade", ok: "Obrigado, você está inscrito! Em breve você recebe nosso email mensal.", err: "Não funcionou. Verifique o endereço e tente novamente." },
+};
+const c = COPY[lang] || COPY.en;
+const privacyHref = useTranslatedPath((COPY[lang] ? lang : "en") as Lang)("/privacy-policy/");
+const uid = `nl-${placement}`;
+---
+
+{NEWSLETTER_FORM_ACTION && (
+  <aside
+    class="no-print print:hidden my-10 rounded-xl border border-hairline bg-canvas-soft p-4 sm:p-5"
+    aria-labelledby={`${uid}-title`}
+    data-promo="newsletter"
+    data-placement={placement}
+  >
+    <p class="text-[10px] font-mono font-semibold uppercase tracking-wider text-link mb-1">✉ {c.kicker}</p>
+    <p id={`${uid}-title`} class="text-sm font-semibold text-ink mb-1">{c.title}</p>
+    <p class="text-xs text-body leading-relaxed mb-3">{c.body}</p>
+    <form
+      class="flex flex-col sm:flex-row gap-2"
+      method="POST"
+      action={NEWSLETTER_FORM_ACTION}
+      target="_blank"
+      data-newsletter-form
+      data-ok={c.ok}
+      data-err={c.err}
+      data-sending={c.sending}
+    >
+      <label for={`${uid}-email`} class="sr-only">{c.label}</label>
+      <input
+        id={`${uid}-email`}
+        type="email"
+        name={NEWSLETTER_EMAIL_FIELD}
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder={c.placeholder}
+        class="w-full min-w-0 sm:flex-1 h-10 px-3 rounded-md border border-hairline bg-canvas text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-link/40"
+      />
+      {/* Brevo spam trap (must stay empty) + fields from Brevo's "Simple HTML" embed; other providers ignore them */}
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+      <input type="hidden" name="locale" value="en" />
+      <input type="hidden" name="html_type" value="simple" />
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center whitespace-nowrap h-10 px-4 rounded-md bg-primary text-on-primary text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-60"
+      >
+        {c.cta}
+      </button>
+    </form>
+    <p class="text-sm text-ink font-medium mt-2 hidden" role="status" aria-live="polite" data-newsletter-status></p>
+    <p class="text-[11px] text-mute mt-2">
+      {c.fine.replace("{p}", NEWSLETTER_PROVIDER)} <a href={privacyHref} class="underline hover:text-ink">{c.privacy}</a>
+    </p>
+  </aside>
+)}
+
+<script>
+  // Post in the background so the reader stays on the page. "no-cors" sends a plain form post
+  // the provider accepts; the reply can't be read, so success = the request went out.
+  document.querySelectorAll<HTMLFormElement>("form[data-newsletter-form]").forEach((form) => {
+    if (form.dataset.bound) return;
+    form.dataset.bound = "1";
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = form.parentElement?.querySelector<HTMLElement>("[data-newsletter-status]");
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+      const label = button?.textContent ?? "";
+      if (button) { button.disabled = true; button.textContent = form.dataset.sending ?? label; }
+      try {
+        await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form) as any), mode: "no-cors" });
+        form.classList.add("hidden");
+        if (status) { status.textContent = form.dataset.ok ?? ""; status.classList.remove("hidden"); }
+      } catch {
+        if (status) { status.textContent = form.dataset.err ?? ""; status.classList.remove("hidden"); }
+        if (button) { button.disabled = false; button.textContent = label; }
+      }
+    });
+  });
+</script>

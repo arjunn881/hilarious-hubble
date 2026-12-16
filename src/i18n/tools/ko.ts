@@ -175,4 +175,5 @@ export const ko: Partial<Record<ToolKey, string>> = {
   "sz.relatedChecklist": "짐 싸기 체크리스트",
   "tools.footerGenerator": "짐 리스트 생성기",
   "tools.footerSize": "기내 수하물 크기 확인기",
+  "tools.footerAdvertise": "광고 문의",
 };

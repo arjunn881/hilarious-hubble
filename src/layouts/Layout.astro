@@ -791,7 +791,7 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
     <SearchModal lang={lang} />
     <AmazonGeoRouter />
 
-    <!-- India-only Amazon geo-filter: reveals [data-india-only] blocks only for IN visitors; hides [data-global-amazon] for IN visitors -->
+    <!-- India-only Amazon geo-filter: reveals extra [data-india-only] amazon.in blocks for IN visitors; [data-global-amazon] blocks always stay visible -->
     <script is:inline>
       (function () {
         function applyIndiaGeo() {
@@ -800,13 +800,8 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
           for (var i = 0; i < indiaEls.length; i++) {
             indiaEls[i].style.display = "";
           }
-          // Hide global amazon.com blocks (bringonplane-20) for India visitors
-          var globalEls = document.querySelectorAll(
-            '[data-global-amazon="true"]',
-          );
-          for (var j = 0; j < globalEls.length; j++) {
-            globalEls[j].style.display = "none";
-          }
+          // amazon.com blocks (bringonplan01-20) stay visible for everyone,
+          // India visitors included: Amazon must be able to see the tag.
         }
 
         function isIndia() {

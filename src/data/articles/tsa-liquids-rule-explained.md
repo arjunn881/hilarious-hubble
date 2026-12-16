@@ -7,6 +7,21 @@ category: "Liquids"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: true
+affiliateLinks:
+  - title: "TSA-Approved Clear Toiletry Bag (Quart Size)"
+    search: "tsa approved clear toiletry bag quart size"
+    why: "The 1 quart (1 litre) bag you need at security, with a zip that stays shut."
+    badge: "TSA Size"
+  - title: "100 ml / 3.4 oz Leakproof Travel Bottle Set"
+    search: "100ml travel bottles leak proof silicone set"
+    why: "Every bottle is at the limit, so security won't question them."
+    badge: "Travel Pick"
+  - title: "Refillable Travel Perfume Atomizer"
+    search: "refillable perfume atomizer travel"
+    why: "Take your fragrance in 5 to 10 ml instead of the full bottle."
+  - title: "Shampoo Bar With Travel Tin"
+    search: "shampoo bar travel tin case"
+    why: "Solid, so it doesn't take up space in your liquids bag."
 ---
 
 # TSA 3-1-1 Liquids Rule Explained
@@ -144,6 +159,20 @@ Many experienced travelers have shifted entirely to solid or solid-format altern
 * **Dry Shampoo Powder:** Powder dry shampoo (not aerosol spray cans) bypasses the 3-1-1 rule entirely.
 
 Switching just your [shampoo and conditioner](/items/shampoo/) to bar format can free up significant room in your quart bag for other essentials like toothpaste, sunscreen, and prescription liquids.
+
+---
+
+## TSA-Approved Clear Toiletry Bag and 100 ml Travel Bottles
+
+You don't need a special brand: any clear, resealable bag of about **1 quart (1 litre)** works, and bottles just need to be **3.4 oz (100 ml) or less**. A purpose-made set makes it easier:
+
+- **Clear quart-size toiletry bag:** a stiffer clear bag with a zip holds its shape and goes in the tray quickly. Check it's no bigger than about 20 x 20 cm, the 1 litre size UK and EU airports use.
+- **100 ml leakproof bottles:** silicone or PET bottles with a seal. The size printed on the bottle matters: a 150 ml bottle that's only half full is still refused.
+- **Solid swaps:** shampoo bars, stick sunscreen and solid deodorant don't count as liquids.
+
+**Flying in India?** Indian airports use the same rule: 100 ml per container, all in one clear resealable bag of about 1 litre. 100 ml travel bottle sets are easy to find on Amazon.in.
+
+**UK and Europe:** the same 100 ml and 1 litre bag rule applies. A few airports with new CT scanners have relaxed the limit, but your return airport may not have, so pack for 100 ml.
 
 ---
 

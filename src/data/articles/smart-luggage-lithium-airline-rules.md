@@ -7,6 +7,17 @@ isMedical: false
 isLegal: true
 image: "/images/discover/smart-luggage-lithium-airline-rules.webp"
 imageAlt: "Passenger removing lithium battery pack from smart carry-on luggage at boarding gate"
+affiliateLinks:
+  - title: "Carry-On Luggage With Removable Battery (USB Port)"
+    search: "carry on luggage removable battery usb port"
+    why: "The battery pops out in seconds, so the bag can be gate-checked."
+    badge: "Airline OK"
+  - title: "Carry-On Spinner With USB Port (No Built-in Battery)"
+    search: "carry on spinner usb port external power bank"
+    why: "Use your own power bank, which simply stays with you in the cabin."
+  - title: "20,000 mAh Power Bank (about 74 Wh)"
+    search: "20000mah power bank usb c pd"
+    why: "A separate power bank under 100 Wh, for bags without one."
 ---
 
 # Why Smart Luggage Is Getting Banned at Boarding Gates
@@ -78,6 +89,19 @@ Before you pack for your next flight, check these four specifications:
 | **Bluetooth Trackers (AirTags, Tiles)** | ✅ **ALLOWED** | Safe in both cabin and checked bags |
 | **Built-in Digital Weight Scale (CR2032/AAA)** | ✅ **ALLOWED** | Coin cells and alkaline batteries are safe |
 | **Motorized Ride-On Suitcases (> 100 Wh)** | ❌ **PROHIBITED** | Exceeds legal passenger battery capacity |
+
+---
+
+## Carry-On Luggage With a Removable Battery: What to Buy
+
+If you want a charging suitcase, buy one where the battery comes out without tools, and check:
+
+- **The battery ejects in a few seconds**, through an outside pocket or button. If you can't remove it at the gate, the bag can be refused.
+- **The battery is under 100 Wh** (about 27,000 mAh) and labelled with its Wh rating.
+- **Or skip the built-in battery**: many carry-ons have a USB port that connects to a power bank you put in yourself. When the bag is checked, you just take your power bank out.
+- **Size for your airline**: see [carry-on luggage sizes by airline](/guide/best-carry-on-luggage-by-airline-size/).
+
+These rules are the same in the US (FAA), UK, EU and India (DGCA). On Indian flights you also can't use a power bank during the flight. See [power bank rules on Indian flights](/guide/power-bank-rules-indian-flights/).
 
 ---
 

@@ -237,4 +237,40 @@ export const it: GuideMetaMap = {
     title: 'Alternative a PackPoint: app per la valigia che controllano anche le regole TSA (2026)',
     description: 'PackPoint a confronto con la lista gratuita di BringOnPlane e altre app: prezzo, piattaforme, meteo, regole del bagaglio a mano, uso offline.',
   },
+  'power-bank-rules-indian-flights': {
+    title: 'Regole per i power bank sui voli in India (DGCA 2026): un power bank da 20.000 mAh è ammesso su IndiGo?',
+    description: 'Si può portare un power bank da 20.000 mAh su IndiGo o Air India? Regole DGCA 2026: limiti in Wh, divieto di uso a bordo e i migliori power bank.',
+  },
+  'cabin-bag-size-indian-airlines': {
+    title: 'Bagaglio a mano da 7 kg su IndiGo e Air India: misure e i migliori trolley 55 x 35 x 25 cm',
+    description: 'IndiGo ammette un bagaglio a mano da 7 kg fino a 55 x 35 x 25 cm, Air India 7 kg a 55 x 40 x 20 cm. Come scegliere un trolley leggero, più le misure per USA, Regno Unito ed Europa.',
+  },
+  'personal-item-bag-size-by-airline': {
+    title: 'Misure dell’oggetto personale per compagnia: Frontier 18x14x8, Ryanair 40x30x20 e altre (2026)',
+    description: 'Misure dell’oggetto personale su Frontier, American, United, Ryanair, easyJet, Wizz Air, British Airways, IndiGo e Air India, con zaini e borse adatti.',
+  },
+  'best-carry-on-luggage-by-airline-size': {
+    title: 'Il miglior bagaglio a mano in base alla compagnia: USA 22x14x9, Europa 55x40x20, India 55x35x25',
+    description: 'Misure del bagaglio a mano per compagnie di USA, Regno Unito, Europa, Medio Oriente, Asia e India, quale misura va bene per più compagnie e cosa controllare prima di comprare.',
+  },
+  'avoid-excess-baggage-fees-luggage-scale': {
+    title: 'Come evitare i costi per bagaglio in eccesso: pesa le valigie a casa con una bilancia digitale',
+    description: 'Limiti di peso delle compagnie di USA, Regno Unito, Europa e India, come pesare le valigie a casa e le migliori bilance pesabagagli digitali.',
+  },
+  'tsa-luggage-locks': {
+    title: 'Lucchetti TSA per viaggi internazionali: ne hai bisogno (USA, Regno Unito, UE e India)?',
+    description: 'Cos’è un lucchetto riconosciuto TSA, perché conta per il bagaglio da stiva negli USA, se serve partendo da India, Regno Unito o Europa e quale comprare.',
+  },
+  'india-to-usa-travel-checklist': {
+    title: 'Checklist India–USA: cosa portare quando i genitori visitano gli USA (assicurazione, eSIM, adattatore, cibo, medicine)',
+    description: 'Checklist pratica per genitori e familiari in viaggio dall’India agli USA: assicurazione sanitaria per visitatori, eSIM, adattatore, cibo e medicine alla dogana, bagaglio a mano.',
+  },
+  'indian-food-on-flights': {
+    title: 'Portare cibo indiano in aereo: sottaceti, ghee, dolci e spezie (e contenitori a prova di perdite)',
+    description: 'Si possono portare pickle, ghee, dolci e masala su un volo dall’India? Regole per bagaglio a mano e da stiva, cosa permettono le dogane di USA, Regno Unito, EAU, Canada e Australia, e come imballare senza perdite.',
+  },
+  'airport-luggage-storage': {
+    title: 'Deposito bagagli vicino a me: cosa fare con le valigie prima di un volo (o dopo il check-out)',
+    description: 'Le opzioni per lasciare i bagagli vicino all’aeroporto o in città: hotel, deposito in aeroporto, armadietti in stazione e depositi prenotati, con prezzi, sicurezza e regole.',
+  },
 };

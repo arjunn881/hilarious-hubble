@@ -175,4 +175,5 @@ export const it: Partial<Record<ToolKey, string>> = {
   "sz.relatedChecklist": "Checklist di viaggio",
   "tools.footerGenerator": "Generatore di lista valigia",
   "tools.footerSize": "Dimensioni bagaglio a mano",
+  "tools.footerAdvertise": "Pubblicità",
 };

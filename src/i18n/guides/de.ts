@@ -237,4 +237,40 @@ export const de: GuideMetaMap = {
     title: 'PackPoint-Alternativen: Packlisten-Apps, die auch TSA-Regeln prüfen (2026)',
     description: 'PackPoint im Vergleich mit der kostenlosen BringOnPlane-Packliste und weiteren Apps: Preis, Plattformen, Wetter, Handgepäck-Regeln, Offline-Nutzung.',
   },
+  'power-bank-rules-indian-flights': {
+    title: 'Powerbank-Regeln auf Flügen in Indien (DGCA 2026): Ist eine 20.000-mAh-Powerbank bei IndiGo erlaubt?',
+    description: 'Darf eine 20.000-mAh-Powerbank mit IndiGo oder Air India fliegen? DGCA-Regeln 2026: Wh-Grenzen, Nutzungsverbot an Bord und die besten Powerbanks für Flüge.',
+  },
+  'cabin-bag-size-indian-airlines': {
+    title: '7-kg-Handgepäck bei IndiGo und Air India: Größenregeln und die besten Trolleys 55 x 35 x 25 cm',
+    description: 'IndiGo erlaubt ein 7-kg-Handgepäck bis 55 x 35 x 25 cm, Air India 7 kg bei 55 x 40 x 20 cm. So wählen Sie einen leichten Trolley, plus Maße für USA, UK und Europa.',
+  },
+  'personal-item-bag-size-by-airline': {
+    title: 'Größe des persönlichen Gegenstands nach Airline: Frontier 18x14x8, Ryanair 40x30x20 und mehr (2026)',
+    description: 'Maße für den persönlichen Gegenstand bei Frontier, American, United, Ryanair, easyJet, Wizz Air, British Airways, IndiGo und Air India, mit passenden Rucksäcken und Taschen.',
+  },
+  'best-carry-on-luggage-by-airline-size': {
+    title: 'Das beste Handgepäck nach Airline-Größe: USA 22x14x9, Europa 55x40x20, Indien 55x35x25',
+    description: 'Handgepäck-Maße für Airlines in den USA, UK, Europa, Nahost, Asien und Indien, welche Koffergröße zu den meisten Airlines passt und worauf Sie beim Kauf achten sollten.',
+  },
+  'avoid-excess-baggage-fees-luggage-scale': {
+    title: 'Übergepäckgebühren vermeiden: Koffer zu Hause mit einer digitalen Kofferwaage wiegen',
+    description: 'Gewichtsgrenzen bei Airlines in den USA, UK, Europa und Indien, wie Sie Koffer zu Hause wiegen und welche digitalen Kofferwaagen sich lohnen.',
+  },
+  'tsa-luggage-locks': {
+    title: 'TSA-Kofferschlösser für Auslandsreisen: Brauchen Sie eins (USA, UK, EU und Indien)?',
+    description: 'Was ein TSA-anerkanntes Schloss ist, warum es für aufgegebenes Gepäck in den USA wichtig ist, ob Sie es ab Indien, UK oder Europa brauchen und welches Sie kaufen sollten.',
+  },
+  'india-to-usa-travel-checklist': {
+    title: 'Reise-Checkliste Indien–USA: Packliste für Eltern zu Besuch in den USA (Versicherung, eSIM, Adapter, Essen, Medikamente)',
+    description: 'Checkliste für Eltern und Familie, die aus Indien in die USA reisen: Besucher-Krankenversicherung, USA-eSIM, Reiseadapter, Essen und Medikamente beim US-Zoll, Handgepäck.',
+  },
+  'indian-food-on-flights': {
+    title: 'Indisches Essen im Flugzeug: Pickles, Ghee, Süßigkeiten und Gewürze (und auslaufsichere Behälter)',
+    description: 'Dürfen Pickles, Ghee, Süßigkeiten und Masala mit ins Flugzeug? Regeln für Hand- und Aufgabegepäck in Indien, was der Zoll in USA, UK, VAE, Kanada und Australien erlaubt, und wie man auslaufsicher packt.',
+  },
+  'airport-luggage-storage': {
+    title: 'Gepäckaufbewahrung in der Nähe: Wohin mit dem Koffer vor dem Flug (oder nach dem Check-out)?',
+    description: 'Ihre Optionen zur Gepäckaufbewahrung am Flughafen oder in der Stadt: Hotel, Gepäckschalter, Schließfächer am Bahnhof und gebuchte Aufbewahrung, mit Kosten, Sicherheit und Regeln.',
+  },
 };

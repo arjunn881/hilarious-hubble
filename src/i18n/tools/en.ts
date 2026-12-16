@@ -182,6 +182,7 @@ export const en = {
   // ── Shared ──
   "tools.footerGenerator": "Packing list generator",
   "tools.footerSize": "Carry-on size checker",
+  "tools.footerAdvertise": "Advertise with us",
 };
 
 export type ToolKey = keyof typeof en;

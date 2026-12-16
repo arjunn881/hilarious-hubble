@@ -245,4 +245,40 @@ export const pt: GuideMetaMap = {
     title: 'Alternativas ao PackPoint: apps de mala que também verificam as regras da TSA (2026)',
     description: 'PackPoint comparado à lista gratuita do BringOnPlane e a outros apps: preço, plataformas, clima, regras de bagagem de mão e uso offline.',
   },
+  'power-bank-rules-indian-flights': {
+    title: 'Regras de power bank em voos na Índia (DGCA 2026): um power bank de 20.000 mAh é permitido na IndiGo?',
+    description: 'Pode levar um power bank de 20.000 mAh na IndiGo ou Air India? Regras DGCA 2026: limites em Wh, proibição de uso a bordo e os melhores modelos.',
+  },
+  'cabin-bag-size-indian-airlines': {
+    title: 'Bagagem de mão de 7 kg na IndiGo e Air India: medidas e as melhores malas de 55 x 35 x 25 cm',
+    description: 'A IndiGo permite bagagem de mão de 7 kg até 55 x 35 x 25 cm; a Air India, 7 kg em 55 x 40 x 20 cm. Como escolher uma mala leve, mais medidas para EUA, Reino Unido e Europa.',
+  },
+  'personal-item-bag-size-by-airline': {
+    title: 'Tamanho do item pessoal por companhia: Frontier 18x14x8, Ryanair 40x30x20 e mais (2026)',
+    description: 'Medidas do item pessoal na Frontier, American, United, Ryanair, easyJet, Wizz Air, British Airways, IndiGo e Air India, com mochilas e bolsas que cabem.',
+  },
+  'best-carry-on-luggage-by-airline-size': {
+    title: 'A melhor mala de mão por tamanho de companhia: EUA 22x14x9, Europa 55x40x20, Índia 55x35x25',
+    description: 'Medidas de bagagem de mão nas companhias dos EUA, Reino Unido, Europa, Oriente Médio, Ásia e Índia, qual tamanho serve em mais companhias e o que verificar antes de comprar.',
+  },
+  'avoid-excess-baggage-fees-luggage-scale': {
+    title: 'Como evitar taxas de excesso de bagagem: pese as malas em casa com uma balança digital',
+    description: 'Limites de peso das companhias dos EUA, Reino Unido, Europa e Índia, como pesar as malas em casa e as melhores balanças digitais de bagagem.',
+  },
+  'tsa-luggage-locks': {
+    title: 'Cadeados TSA para viagens internacionais: você precisa de um (EUA, Reino Unido, UE e Índia)?',
+    description: 'O que é um cadeado reconhecido pela TSA, por que importa na bagagem despachada nos EUA, se é preciso saindo da Índia, Reino Unido ou Europa e qual comprar.',
+  },
+  'india-to-usa-travel-checklist': {
+    title: 'Checklist Índia–EUA: o que levar quando os pais visitam os EUA (seguro, eSIM, adaptador, comida e remédios)',
+    description: 'Checklist prático para pais e familiares que viajam da Índia aos EUA: seguro saúde de visitante, eSIM, adaptador, comida e remédios na alfândega e bagagem de mão.',
+  },
+  'indian-food-on-flights': {
+    title: 'Levar comida indiana no avião: picles, ghee, doces e especiarias (e potes à prova de vazamento)',
+    description: 'Pode levar picles, ghee, doces e masala num voo saindo da Índia? Regras de cabine e porão, o que a alfândega dos EUA, Reino Unido, EAU, Canadá e Austrália permite e como embalar sem vazar.',
+  },
+  'airport-luggage-storage': {
+    title: 'Guarda-volumes perto de mim: o que fazer com as malas antes de um voo (ou após o check-out)',
+    description: 'Opções para guardar bagagem perto do aeroporto ou na cidade: hotel, guarda-volumes do aeroporto, armários de estação e guarda-volumes reservados, com preços, segurança e regras.',
+  },
 };

@@ -1,0 +1,98 @@
+---
+/**
+ * /advertise/ (English only; see ENGLISH_ONLY_PATTERNS in i18n/utils.ts).
+ * Media page for luggage and travel-gear brands buying the sponsored spot on
+ * /carry-on-size-checker/. Prices and contact come from src/data/sponsors.ts.
+ */
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Breadcrumbs from "../components/seo/Breadcrumbs.astro";
+import { Megaphone, Check, Mail } from "@lucide/astro";
+import { CARRY_ON_SPECS } from "../data/carryOnSizes";
+import { ADVERTISE_EMAIL, ADVERTISE_FROM_PRICE } from "../data/sponsors";
+
+const n = CARRY_ON_SPECS.length;
+const mailto = `mailto:${ADVERTISE_EMAIL}?subject=${encodeURIComponent("Sponsored spot on the BringOnPlane carry-on size checker")}`;
+const title = "Advertise on BringOnPlane: sponsored spots for luggage brands";
+const description = `Put your cabin bag in front of travellers checking carry-on sizes for ${n} airlines in 8 languages. Clearly labelled sponsored spots, sold directly.`;
+const breadcrumbItems = [{ label: "Home", href: "/" }, { label: "Advertise" }];
+
+const audience = [
+  "About 20,000 visits a month from Google search, 2.7 million search impressions a month (Google Search Console, last 6 months).",
+  `Visitors are about to fly: they check carry-on sizes for ${n} airlines and what they can pack.`,
+  "8 languages: English, Spanish, French, German, Italian, Portuguese, Japanese and Korean.",
+];
+const included = [
+  "One card right under the carry-on size checker, on all 8 language versions of the page.",
+  "Your logo, a headline, one line of text and a link to your landing page.",
+  `Optional fit badge: give us your bag's dimensions and we show how many of the ${n} airlines it fits, computed from our size data.`,
+  "UTM-tagged link, so the traffic shows up in your own analytics.",
+  "A monthly report with impressions and clicks.",
+  "At most 2 sponsors on the page at the same time.",
+];
+const rules = [
+  "Every spot is labelled \"Sponsored\" and the link is marked rel=\"sponsored nofollow\". We do not sell do-follow links, reviews or rankings.",
+  "Sponsors never change our airline size data, results or recommendations.",
+  "We accept luggage, bags, packing gear and travel products we would be happy to show our readers. We can decline any ad.",
+  "No pop-ups, no auto-playing media, no tracking scripts from the advertiser.",
+];
+---
+
+<Layout title={title} description={description} lang="en">
+  <Header slot="header" lang="en" />
+
+  <div class="max-w-[860px] w-full mx-auto px-4 md:px-6 py-10 flex-1">
+    <Breadcrumbs items={breadcrumbItems} lang="en" />
+
+    <header class="mb-8">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center flex-shrink-0">
+          <Megaphone class="w-4 h-4" />
+        </div>
+        <h1 class="text-3xl font-semibold tracking-[-1.2px] text-ink">Advertise on BringOnPlane</h1>
+      </div>
+      <p class="text-sm text-body leading-relaxed">
+        BringOnPlane is a free tool that tells travellers what they can take on a plane. Our
+        <a href="/carry-on-size-checker/" class="text-link hover:underline">carry-on size checker</a>
+        compares one bag against the cabin limits of {n} airlines. It is the moment someone decides whether their bag is the right one, so it is the
+        right place for a luggage brand.
+      </p>
+    </header>
+
+    <section class="mb-10" aria-labelledby="ad-audience">
+      <h2 id="ad-audience" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-3">Who you reach</h2>
+      <ul class="space-y-2 text-sm text-body">
+        {audience.map((a) => <li class="flex gap-2"><Check class="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />{a}</li>)}
+      </ul>
+    </section>
+
+    <section class="mb-10" aria-labelledby="ad-spot">
+      <h2 id="ad-spot" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-3">The sponsored spot</h2>
+      <ul class="space-y-2 text-sm text-body">
+        {included.map((a) => <li class="flex gap-2"><Check class="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />{a}</li>)}
+      </ul>
+      <p class="mt-4 text-sm text-body">
+        <strong class="text-ink">Price:</strong>
+        {ADVERTISE_FROM_PRICE ? ` from ${ADVERTISE_FROM_PRICE}, booked by the calendar month.` : " email us for current rates and open months."}
+      </p>
+    </section>
+
+    <section class="mb-10" aria-labelledby="ad-rules">
+      <h2 id="ad-rules" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-3">Our rules</h2>
+      <ul class="space-y-2 text-sm text-body list-disc pl-5">
+        {rules.map((r) => <li>{r}</li>)}
+      </ul>
+    </section>
+
+    <section class="bg-canvas border border-hairline rounded-md p-5" aria-labelledby="ad-contact">
+      <h2 id="ad-contact" class="text-lg font-semibold text-ink mb-2">Book a month</h2>
+      <p class="text-sm text-body mb-4">Tell us your brand, the product you want to show and the month you want. We reply within 2 working days.</p>
+      <a href={mailto} class="inline-flex items-center gap-2 bg-primary text-on-primary rounded-sm px-4 py-2 text-sm font-semibold hover:opacity-90 notranslate">
+        <Mail class="w-4 h-4" /> {ADVERTISE_EMAIL}
+      </a>
+    </section>
+  </div>
+
+  <Footer slot="footer" lang="en" />
+</Layout>

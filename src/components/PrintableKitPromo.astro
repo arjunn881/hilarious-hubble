@@ -1,0 +1,62 @@
+---
+/**
+ * PrintableKitPromo.astro
+ * A quiet card that sells the printable packing checklist PDF (Gumroad).
+ * Static link only: no script, no Gumroad overlay, nothing loads from Gumroad.
+ * Hidden until PACKING_KIT_URL is set in src/data/shop.ts. Never printed.
+ */
+import { PACKING_KIT_URL, PACKING_KIT_PRICE } from "../data/shop";
+
+interface Props {
+  lang?: string;
+  /** Where the card sits (data attribute only, handy for analytics click tracking) */
+  placement?: string;
+}
+
+const { lang = "en", placement = "site" } = Astro.props;
+
+const COPY: Record<string, { kicker: string; title: string; body: string; cta: string; note: string }> = {
+  en: { kicker: "Printable PDF", title: "The Carry-On Ready Packing Checklist", body: "12 ready-to-print pages: carry-on and checked bag lists, a 3-1-1 liquids planner, outfit planner, kids & baby lists and an airport security cheat sheet. US Letter + A4.", cta: "Get the PDF", note: "Instant download via Gumroad. Print it for every trip." },
+  de: { kicker: "PDF zum Ausdrucken", title: "Die Carry-On-Ready-Packliste", body: "12 druckfertige Seiten (auf Englisch): Handgepäck- und Koffer-Listen, Flüssigkeiten-Planer, Outfit-Planer, Listen für Kinder & Babys und ein Spickzettel zur Sicherheitskontrolle. A4 + US Letter.", cta: "PDF holen", note: "Sofort-Download über Gumroad. Für jede Reise neu ausdrucken." },
+  es: { kicker: "PDF imprimible", title: "La lista de equipaje Carry-On Ready", body: "12 páginas listas para imprimir (en inglés): listas de equipaje de mano y facturado, planificador de líquidos, planificador de outfits, listas para niños y bebés y una guía rápida del control de seguridad. A4 + US Letter.", cta: "Obtener el PDF", note: "Descarga inmediata con Gumroad. Imprímela en cada viaje." },
+  fr: { kicker: "PDF à imprimer", title: "La checklist de valise Carry-On Ready", body: "12 pages prêtes à imprimer (en anglais) : listes bagage cabine et soute, planificateur de liquides, planificateur de tenues, listes enfants et bébés et un aide-mémoire du contrôle de sécurité. A4 + US Letter.", cta: "Obtenir le PDF", note: "Téléchargement immédiat via Gumroad. À imprimer pour chaque voyage." },
+  it: { kicker: "PDF stampabile", title: "La checklist bagagli Carry-On Ready", body: "12 pagine pronte da stampare (in inglese): liste per bagaglio a mano e da stiva, planner per i liquidi, planner degli outfit, liste per bambini e neonati e un promemoria sui controlli di sicurezza. A4 + US Letter.", cta: "Scarica il PDF", note: "Download immediato tramite Gumroad. Stampala per ogni viaggio." },
+  ja: { kicker: "印刷用PDF", title: "Carry-On Ready 持ち物チェックリスト", body: "すぐに印刷できる12ページ（英語）：機内持ち込み・預け荷物リスト、液体物プランナー、コーデ計画表、子ども・赤ちゃん用リスト、保安検査の早見表。A4・USレター対応。", cta: "PDFを入手", note: "Gumroadからすぐにダウンロード。旅行のたびに印刷できます。" },
+  ko: { kicker: "인쇄용 PDF", title: "Carry-On Ready 짐 체크리스트", body: "바로 인쇄하는 12페이지(영문): 기내·위탁 수하물 리스트, 액체류 플래너, 코디 플래너, 아이·아기 리스트, 보안검색 요약표. A4 + US Letter.", cta: "PDF 받기", note: "Gumroad에서 바로 다운로드. 여행마다 인쇄해 쓰세요." },
+  pt: { kicker: "PDF para imprimir", title: "O checklist de mala Carry-On Ready", body: "12 páginas prontas para imprimir (em inglês): listas de bagagem de mão e despachada, planejador de líquidos, planejador de looks, listas para crianças e bebês e um resumo da inspeção de segurança. A4 + US Letter.", cta: "Baixar o PDF", note: "Download imediato pelo Gumroad. Imprima em cada viagem." },
+};
+const c = COPY[lang] || COPY.en;
+
+---
+
+{PACKING_KIT_URL && (
+  <aside
+    class="no-print print:hidden my-10 rounded-xl border border-hairline bg-canvas-soft p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4"
+    aria-label={c.title}
+    data-promo="printable-kit"
+    data-placement={placement}
+  >
+    <div class="hidden sm:flex flex-shrink-0 w-16 h-20 rounded-md border border-hairline bg-canvas shadow-xs flex-col gap-1.5 p-2" aria-hidden="true">
+      <span class="h-1.5 w-8 rounded-full bg-emerald-600/70"></span>
+      <span class="h-1 w-10 rounded-full bg-hairline"></span>
+      <span class="h-1 w-9 rounded-full bg-hairline"></span>
+      <span class="h-1 w-10 rounded-full bg-hairline"></span>
+      <span class="h-1 w-7 rounded-full bg-hairline"></span>
+      <span class="h-1 w-9 rounded-full bg-hairline"></span>
+    </div>
+    <div class="min-w-0 flex-1">
+      <p class="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">{c.kicker}</p>
+      <p class="text-sm font-semibold text-ink mb-1">{c.title}</p>
+      <p class="text-xs text-body leading-relaxed">{c.body}</p>
+      <p class="text-[11px] text-mute mt-1.5">{c.note}</p>
+    </div>
+    <a
+      href={PACKING_KIT_URL}
+      target="_blank"
+      rel="noopener nofollow"
+      class="inline-flex items-center justify-center gap-1.5 self-start sm:self-center whitespace-nowrap h-10 px-4 rounded-md bg-primary text-on-primary text-xs font-semibold hover:opacity-90 transition-opacity"
+    >
+      {c.cta} · {PACKING_KIT_PRICE}
+    </a>
+  </aside>
+)}

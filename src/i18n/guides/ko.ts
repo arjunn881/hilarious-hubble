@@ -237,4 +237,40 @@ export const ko: GuideMetaMap = {
     title: 'PackPoint 대안: TSA 규정까지 확인하는 짐 싸기 앱 (2026)',
     description: 'PackPoint와 BringOnPlane 무료 체크리스트 및 다른 앱 비교: 가격, 플랫폼, 날씨, 기내 반입 규정, 오프라인 사용.',
   },
+  'power-bank-rules-indian-flights': {
+    title: '인도 항공편 보조배터리 규정(DGCA 2026): IndiGo에 20,000mAh 보조배터리 반입 가능?',
+    description: 'IndiGo·에어인디아에 20,000mAh 보조배터리를 가져갈 수 있을까? DGCA 2026 규정: Wh 한도, 기내 사용 금지, 추천 제품.',
+  },
+  'cabin-bag-size-indian-airlines': {
+    title: 'IndiGo·에어인디아 7kg 기내 수하물: 크기 규정과 55x35x25cm 추천 캐리어',
+    description: 'IndiGo는 7kg, 55x35x25cm까지, 에어인디아는 7kg, 55x40x20cm까지 허용. 가벼운 캐리어 고르는 법과 미국·영국·유럽 기준.',
+  },
+  'personal-item-bag-size-by-airline': {
+    title: '항공사별 개인 소지품 크기: Frontier 18x14x8, 라이언에어 40x30x20 외 (2026)',
+    description: 'Frontier, 아메리칸, 유나이티드, 라이언에어, 이지젯, 위즈에어, 영국항공, IndiGo, 에어인디아의 개인 소지품 크기와 맞는 가방.',
+  },
+  'best-carry-on-luggage-by-airline-size': {
+    title: '항공사 크기별 최고의 기내용 캐리어: 미국 22x14x9, 유럽 55x40x20, 인도 55x35x25',
+    description: '미국·영국·유럽·중동·아시아·인도 항공사의 기내 수하물 크기, 가장 많은 항공사에 맞는 크기, 구매 전 확인할 점.',
+  },
+  'avoid-excess-baggage-fees-luggage-scale': {
+    title: '초과 수하물 요금 피하는 법: 디지털 수하물 저울로 집에서 무게 재기',
+    description: '미국·영국·유럽·인도 항공사의 무게 제한, 집에서 캐리어 무게 재는 법, 추천 디지털 수하물 저울.',
+  },
+  'tsa-luggage-locks': {
+    title: '해외여행용 TSA 자물쇠: 꼭 필요할까? (미국·영국·EU·인도)',
+    description: 'TSA 인증 자물쇠란 무엇인지, 미국 위탁 수하물에 왜 중요한지, 인도·영국·유럽 출발 시 필요한지, 어떤 제품을 살지.',
+  },
+  'india-to-usa-travel-checklist': {
+    title: '인도→미국 여행 체크리스트: 부모님 미국 방문 준비물 (보험, eSIM, 어댑터, 음식, 약)',
+    description: '인도에서 미국을 방문하는 부모님과 가족을 위한 체크리스트: 방문자 의료보험, 미국 eSIM, 여행용 어댑터, 미국 세관의 음식·약 규정, 기내 수하물.',
+  },
+  'indian-food-on-flights': {
+    title: '인도 음식 비행기 반입: 피클, 기, 과자, 향신료 (새지 않는 용기 포함)',
+    description: '인도 출발 항공편에 피클, 기, 과자, 마살라를 가져갈 수 있을까? 기내·위탁 수하물 규정, 미국·영국·UAE·캐나다·호주 세관 규정, 새지 않게 포장하는 법.',
+  },
+  'airport-luggage-storage': {
+    title: '근처 짐 보관소: 비행 전(체크아웃 후) 캐리어 맡기는 방법',
+    description: '공항이나 시내에서 짐을 맡기는 방법: 호텔, 공항 수하물 보관소, 역 사물함, 예약형 짐 보관 서비스. 요금, 안전, 규정.',
+  },
 };

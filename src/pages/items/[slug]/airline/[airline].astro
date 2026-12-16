@@ -35,6 +35,7 @@ import ChecklistAddon from "../../../../components/monetization/ChecklistAddon.a
 import DestinationEssentials from "../../../../components/DestinationEssentials.astro";
 import AffiliateRecommendationCard from "../../../../components/monetization/AffiliateRecommendationCard.astro";
 import AdSenseVerdictUnit from "../../../../components/monetization/AdSenseVerdictUnit.astro";
+import NewsletterSignup from "../../../../components/NewsletterSignup.astro";
 import DutyFreeReminderCard from "../../../../components/DutyFreeReminderCard.astro";
 import Breadcrumbs from "../../../../components/seo/Breadcrumbs.astro";
 import RelatedLinksWidget from "../../../../components/seo/RelatedLinksWidget.astro";
@@ -602,6 +603,9 @@ const articleSchema = {
 
     <!-- Contextual Airline Travel Services -->
     <ChecklistAddon context="AIRLINE" slug={`${item.slug}-${airline.slug}`} />
+
+    <!-- Free monthly rule-change email. Hidden until NEWSLETTER_FORM_ACTION is set in src/data/shop.ts -->
+    <NewsletterSignup lang="en" placement="item-airline" />
 
     <!-- Related Links Widget -->
     <RelatedLinksWidget groups={relatedWidgetGroups} />

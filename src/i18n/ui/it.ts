@@ -942,7 +942,7 @@ export const it = {
   // ── Static pages ──────────────────────────────────────────────────────────
   'about.title': 'Chi siamo — BringOnPlane, viaggiare in aereo senza stress',
   'about.description':
-    'BringOnPlane è un verificatore gratuito delle regole TSA sui bagagli e un generatore di liste valigia usato da viaggiatori di tutto il mondo. Senza pubblicità, senza registrazione.',
+    'BringOnPlane è un verificatore gratuito delle regole TSA sui bagagli e un generatore di liste valigia usato da viaggiatori di tutto il mondo. Gratis, senza registrazione.',
   'about.h1': 'Rendiamo la preparazione del bagaglio semplice e senza stress',
   'about.heroSub':
     'BringOnPlane è un motore gratuito di regole sui bagagli TSA e un assistente intelligente per la valigia, creato per i 900 milioni di viaggiatori che ogni anno affrontano la confusione dei controlli di sicurezza.',

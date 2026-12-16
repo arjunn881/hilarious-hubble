@@ -237,4 +237,40 @@ export const fr: GuideMetaMap = {
     title: 'Alternatives à PackPoint : listes de bagages qui vérifient aussi les règles TSA (2026)',
     description: 'PackPoint face à la liste gratuite de BringOnPlane et à d\'autres applis : prix, plateformes, météo, règles du bagage cabine, usage hors ligne.',
   },
+  'power-bank-rules-indian-flights': {
+    title: 'Règles des batteries externes sur les vols en Inde (DGCA 2026) : une batterie de 20 000 mAh est-elle autorisée sur IndiGo ?',
+    description: 'Peut-on emporter une batterie externe de 20 000 mAh sur IndiGo ou Air India ? Règles DGCA 2026 : limites en Wh, interdiction d’utilisation à bord et meilleurs modèles.',
+  },
+  'cabin-bag-size-indian-airlines': {
+    title: 'Bagage cabine de 7 kg sur IndiGo et Air India : dimensions et meilleures valises 55 x 35 x 25 cm',
+    description: 'IndiGo autorise un bagage cabine de 7 kg jusqu’à 55 x 35 x 25 cm, Air India 7 kg en 55 x 40 x 20 cm. Comment choisir une valise légère, et les tailles pour les États-Unis, le Royaume-Uni et l’Europe.',
+  },
+  'personal-item-bag-size-by-airline': {
+    title: 'Taille de l’article personnel par compagnie : Frontier 18x14x8, Ryanair 40x30x20 et plus (2026)',
+    description: 'Dimensions de l’article personnel chez Frontier, American, United, Ryanair, easyJet, Wizz Air, British Airways, IndiGo et Air India, avec les sacs qui passent.',
+  },
+  'best-carry-on-luggage-by-airline-size': {
+    title: 'Le meilleur bagage cabine selon la compagnie : États-Unis 22x14x9, Europe 55x40x20, Inde 55x35x25',
+    description: 'Dimensions des bagages cabine aux États-Unis, au Royaume-Uni, en Europe, au Moyen-Orient, en Asie et en Inde, la taille qui convient au plus de compagnies et quoi vérifier avant d’acheter.',
+  },
+  'avoid-excess-baggage-fees-luggage-scale': {
+    title: 'Éviter les frais d’excédent de bagages : pesez vos valises chez vous avec un pèse-bagage numérique',
+    description: 'Limites de poids des compagnies aux États-Unis, au Royaume-Uni, en Europe et en Inde, comment peser ses valises chez soi et les meilleurs pèse-bagages numériques.',
+  },
+  'tsa-luggage-locks': {
+    title: 'Cadenas TSA pour les voyages internationaux : en avez-vous besoin (États-Unis, Royaume-Uni, UE et Inde) ?',
+    description: 'Ce qu’est un cadenas reconnu par la TSA, pourquoi il compte pour les bagages en soute aux États-Unis, s’il est utile depuis l’Inde, le Royaume-Uni ou l’Europe, et lequel acheter.',
+  },
+  'india-to-usa-travel-checklist': {
+    title: 'Check-list Inde–États-Unis : ce qu’emporter quand vos parents visitent les États-Unis (assurance, eSIM, adaptateur, nourriture, médicaments)',
+    description: 'Check-list pratique pour les parents et la famille voyageant de l’Inde aux États-Unis : assurance santé visiteur, eSIM, adaptateur, nourriture et médicaments à la douane, bagage cabine.',
+  },
+  'indian-food-on-flights': {
+    title: 'Emporter de la nourriture indienne en avion : pickles, ghee, sucreries et épices (et contenants étanches)',
+    description: 'Peut-on emporter pickles, ghee, sucreries et masala en avion depuis l’Inde ? Règles cabine et soute, ce qu’autorisent les douanes des États-Unis, du Royaume-Uni, des EAU, du Canada et de l’Australie, et comment emballer sans fuite.',
+  },
+  'airport-luggage-storage': {
+    title: 'Consigne à bagages près de moi : que faire de vos valises avant un vol (ou après le check-out) ?',
+    description: 'Vos options pour laisser vos bagages près de l’aéroport ou en ville : hôtel, consigne d’aéroport, casiers de gare et consignes réservées en ligne, avec prix, sécurité et règles.',
+  },
 };

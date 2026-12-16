@@ -7,7 +7,7 @@
  *
  * ONE-LINK & GEO ARCHITECTURE:
  *   • Server-rendered HTML uses clean standard Amazon US Search URLs:
- *     `https://www.amazon.com/s?k=...&tag=bringonplane-20`
+ *     `https://www.amazon.com/s?k=...&tag=bringonplan01-20`
  *     (compatible with OneLink Global Earning across US, CA, UK, DE, FR, IT,
  *     ES, NL, PL, SE + linked OneLink stores — zero ASINs, zero amzn.to).
  *   • India visitors are routed seamlessly on client by AmazonGeoRouter.astro
@@ -18,6 +18,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import { AMAZON_DOMAIN_IN, AMAZON_TAG_IN } from "./AffiliateConfig";
 import {
   resolveAffiliateCard,
   buildAffiliateCategoryUrl,
@@ -54,6 +55,9 @@ const card = resolveAffiliateCard({
 });
 
 const href = buildAffiliateCategoryUrl(card.query);
+// Extra amazon.in link for India visitors (revealed client-side by Layout.astro).
+// The amazon.com + bringonplan01-20 link above is never replaced or hidden.
+const hrefIndia = `https://www.${AMAZON_DOMAIN_IN}/s?k=${encodeURIComponent(card.query)}&tag=${AMAZON_TAG_IN}`;
 ---
 
 <aside
@@ -65,7 +69,7 @@ const href = buildAffiliateCategoryUrl(card.query);
   <a
     href={href}
     target="_blank"
-    rel="nofollow sponsored noopener noreferrer"
+    rel="nofollow sponsored noopener"
     class="group flex items-start gap-4 p-4 sm:p-5 rounded-xl border border-[#FF9900]/30 bg-[#FF9900]/4 hover:bg-[#FF9900]/8 hover:border-[#FF9900]/55 hover:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9900] focus-visible:ring-offset-2 no-underline"
     aria-label={`${card.title} — Opens Amazon`}
     data-bop-affiliate-card="true"
@@ -142,6 +146,18 @@ const href = buildAffiliateCategoryUrl(card.query);
     </div>
   </a>
 
+  {/* India visitors: extra amazon.in link (shown only by the India geo script) */}
+  <p class="mt-1.5 text-xs pl-1" data-india-only="true" style="display:none">
+    <a
+      href={hrefIndia}
+      target="_blank"
+      rel="nofollow sponsored noopener"
+      class="font-semibold text-[#8a5600] hover:underline underline-offset-2"
+    >
+      In India? Shop this on Amazon.in
+    </a>
+  </p>
+
   {/* Mandatory FTC + Amazon Associates disclosure */}
   <p class="mt-1.5 text-[11px] text-gray-500 dark:text-neutral-500 leading-relaxed pl-1">
     As an Amazon Associate, we earn from qualifying purchases.
@@ -160,7 +176,7 @@ const href = buildAffiliateCategoryUrl(card.query);
 
       if (typeof window.gtag === "function") {
         var destination = "amazon.com";
-        var storeId = "bringonplane-20";
+        var storeId = "bringonplan01-20";
         try {
           var parsed = new URL(target.href);
           destination = parsed.hostname;

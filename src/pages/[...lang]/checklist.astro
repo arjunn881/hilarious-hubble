@@ -9,6 +9,8 @@ import ChecklistAddon from "../../components/monetization/ChecklistAddon.astro";
 import TravelServicesBar from "../../components/monetization/TravelServicesBar.astro";
 import AdSenseVerdictUnit from "../../components/monetization/AdSenseVerdictUnit.astro";
 import OfflineInstallPrompt from "../../components/OfflineInstallPrompt.astro";
+import PrintableKitPromo from "../../components/PrintableKitPromo.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import { AMAZON_TAG, AMAZON_DOMAIN } from "../../components/monetization/AffiliateConfig";
 import {
   Trash2, Plus, Minus, Printer, Share2, ClipboardList, AlertTriangle,
@@ -571,6 +573,12 @@ const checklistConfig = {
     <!-- Inline PWA Install Prompt (shows once >=3 checklist items or >=2 starred items) -->
     <OfflineInstallPrompt context="checklist" lang={lang} />
 
+    <!-- Paid printable checklist PDF (Gumroad). Hidden until PACKING_KIT_URL is set in src/data/shop.ts -->
+    <PrintableKitPromo lang={lang} placement="checklist" />
+
+    <!-- Free monthly rule-change email. Hidden until NEWSLETTER_FORM_ACTION is set in src/data/shop.ts -->
+    <NewsletterSignup lang={lang} placement="checklist" />
+
     <!-- Subtle Monetization: Missing Travel Essentials? (Amazon OneLink + India Geo-Routed) -->
     <section class="mb-10 bg-canvas border border-hairline rounded-xl p-5 shadow-xs no-print" aria-label="Missing travel essentials">
       <div class="flex items-center justify-between gap-2 mb-3">
@@ -587,7 +595,7 @@ const checklistConfig = {
           <a
             href={buildAmazonSearchUrl(gear.query)}
             target="_blank"
-            rel="nofollow sponsored noopener noreferrer"
+            rel="nofollow sponsored noopener"
             class="group flex flex-col justify-between p-3.5 rounded-lg border border-[#FF9900]/25 bg-[#FF9900]/4 hover:bg-[#FF9900]/8 hover:border-[#FF9900]/50 transition-all no-underline"
           >
             <div>

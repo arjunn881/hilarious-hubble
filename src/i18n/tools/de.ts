@@ -175,4 +175,5 @@ export const de: Partial<Record<ToolKey, string>> = {
   "sz.relatedChecklist": "Pack-Checkliste",
   "tools.footerGenerator": "Packlisten-Generator",
   "tools.footerSize": "Handgepäck-Größenrechner",
+  "tools.footerAdvertise": "Bei uns werben",
 };

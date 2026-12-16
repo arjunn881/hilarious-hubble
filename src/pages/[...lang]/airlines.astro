@@ -503,6 +503,19 @@ const airlineFaqs = getAirlineHubFaqs(lang, enAirlineFaqs);
       <AirlineSizeChecker variant="hub" lang={lang} />
     </div>
 
+    <!-- Bags that fit your airline (English only): links to the buying guides -->
+    {lang === "en" && (
+      <section class="mb-10 p-5 bg-canvas border border-hairline rounded-md shadow-xs" aria-labelledby="bags-by-airline-heading">
+        <h2 id="bags-by-airline-heading" class="text-base font-semibold tracking-[-0.4px] text-ink mb-3">Bags that fit your airline</h2>
+        <ul class="text-sm text-body leading-[1.7] list-disc pl-5 space-y-1">
+          <li><a href="/guide/cabin-bag-size-indian-airlines/" class="underline text-link-deep">7 kg cabin bag for IndiGo and Air India</a>: the 55 x 35 x 25 cm rule and light trolleys that fit.</li>
+          <li><a href="/guide/personal-item-bag-size-by-airline/" class="underline text-link-deep">Personal item sizes by airline</a>: Frontier 18 x 14 x 8 in, the Ryanair cabin bag 40 x 30 x 20 cm, easyJet, United and more.</li>
+          <li><a href="/guide/best-carry-on-luggage-by-airline-size/" class="underline text-link-deep">Best carry-on luggage by airline size</a>: US 22 x 14 x 9 in, Europe 55 x 40 x 20 cm, India and the Gulf.</li>
+          <li><a href="/guide/avoid-excess-baggage-fees-luggage-scale/" class="underline text-link-deep">Avoid excess baggage fees</a> by weighing your bags at home.</li>
+        </ul>
+      </section>
+    )}
+
     <!-- Quick Item Shortcut Links -->
     <div class="mb-10 p-5 bg-canvas border border-hairline rounded-md shadow-xs">
       <h2 class="text-xs font-mono uppercase tracking-wider font-semibold text-mute mb-3">

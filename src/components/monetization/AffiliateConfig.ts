@@ -63,6 +63,34 @@ export const TRAVELPAYOUTS_CONFIG = {
   directFallbackBase: "https://tpwdg.com/content",
 } as const;
 
+/**
+ * Travelpayouts short links for the insurance and extra eSIM programs.
+ * Join each program in the Travelpayouts dashboard, create a short link
+ * (Tools → Link generator) and paste it here. An empty string keeps that
+ * offer hidden everywhere, so nothing unearning or broken goes live.
+ */
+export const NEW_PARTNER_LINKS: Record<"ekta" | "airalo" | "visitorsCoverage" | "compensair" | "getTransfer" | "priorityPass", string> = {
+  /** EKTA travel insurance (worldwide) — e.g. "https://ekta.tpk.lu/xxxx" */
+  ekta: "",
+  /** Airalo eSIM — e.g. "https://airalo.tpk.lu/xxxx" */
+  airalo: "",
+  /** VisitorsCoverage travel insurance (travellers from 175+ countries) — e.g. "https://visitorscoverage.tpk.lu/xxxx" */
+  visitorsCoverage: "https://visitorscoverage.tpk.lu/RbwdiXvr",
+  /** Compensair flight delay claims (airline pages) */
+  compensair: "https://compensair.tpk.lu/Vn42pNC6",
+  /** GetTransfer airport rides (airline pages) */
+  getTransfer: "https://gettransfer.tpk.lu/RdWd7gre",
+  /** Priority Pass airport lounges (airline pages) — e.g. "https://prioritypass.tpk.lu/xxxx" */
+  priorityPass: "",
+};
+
+/** The insurance link used sitewide: EKTA if set, otherwise VisitorsCoverage. */
+export const INSURANCE_LINK = NEW_PARTNER_LINKS.ekta || NEW_PARTNER_LINKS.visitorsCoverage;
+export const INSURANCE_BRAND = NEW_PARTNER_LINKS.ekta ? "EKTA" : "VisitorsCoverage";
+const INSURANCE_PITCH = NEW_PARTNER_LINKS.ekta
+  ? "Medical, trip delay and lost baggage cover for trips worldwide, bought online in minutes."
+  : "Compare travel medical and trip insurance plans from leading insurers. Quote and buy in about 5 minutes.";
+
 export const AFFILIATE_MATRIX: AffiliateOffer[] = [
   {
     id: "kiwi_flights",
@@ -86,6 +114,19 @@ export const AFFILIATE_MATRIX: AffiliateOffer[] = [
     contexts: ["ITEM_ALLOWED", "GUIDE_DEST", "CHECKLIST"],
     priority: 2,
   },
+  ...(INSURANCE_LINK
+    ? [{
+        id: "partner_insurance",
+        name: `${INSURANCE_BRAND} Travel Insurance`,
+        category: "INSURANCE" as const,
+        baseUrl: INSURANCE_LINK,
+        ctaLabel: "Compare travel insurance →",
+        pitch: INSURANCE_PITCH,
+        regions: ["ASIA", "NA", "EU", "GLOBAL"] as RegionCode[],
+        contexts: ["GUIDE_DEST", "CHECKLIST"] as PageContext[],
+        priority: 2,
+      }]
+    : []),
   {
     id: "klook",
     name: "Klook",
@@ -157,7 +198,7 @@ export const AFFILIATE_MATRIX: AffiliateOffer[] = [
 // ─── § 1. Tracking IDs ───────────────────────────────────────────────────────
 
 /** Amazon Associates tag for USA & international visitors (amazon.com) */
-export const AMAZON_TAG_US = "bringonplane-20";
+export const AMAZON_TAG_US = "bringonplan01-20";
 export const AMAZON_DOMAIN_US = "amazon.com";
 
 /** Amazon Associates tag for Indian visitors (amazon.in) */
@@ -345,7 +386,7 @@ export const ESIM_PARTNERS = {
   },
   airalo: {
     name: "Airalo",
-    url: "https://www.airalo.com/",
+    url: NEW_PARTNER_LINKS.airalo || "https://www.airalo.com/",
     pitch: "eSIMs for 200+ countries — buy before you fly, activate on arrival.",
   },
   holafly: {
@@ -362,9 +403,11 @@ export const INSURANCE_PARTNERS = {
     pitch: "Comprehensive travel medical & trip protection — instant policy for international travellers.",
   },
   ekta: {
-    name: "Klook Travel Insurance",
-    url: "https://klook.tpk.lu/sp5LYIRr",
-    pitch: "Comprehensive travel medical & trip protection — instant policy for international travellers.",
+    name: INSURANCE_LINK ? `${INSURANCE_BRAND} Travel Insurance` : "Klook Travel Insurance",
+    url: INSURANCE_LINK || "https://klook.tpk.lu/sp5LYIRr",
+    pitch: INSURANCE_LINK
+      ? INSURANCE_PITCH
+      : "Comprehensive travel medical & trip protection — instant policy for international travellers.",
   },
   worldNomads: {
     name: "World Nomads",

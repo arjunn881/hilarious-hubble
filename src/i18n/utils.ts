@@ -14,7 +14,7 @@ const SITE = 'https://bringonplane.com';
  * combination pages, plus error pages and endpoints. Pages matching these
  * prefixes advertise no hreflang alternates, only a self-reference.
  */
-const ENGLISH_ONLY_PATTERNS = [/^\/items\/[^/]+\/(airline|country)\//, /^\/(404|500)\/?$/];
+const ENGLISH_ONLY_PATTERNS = [/^\/items\/[^/]+\/(airline|country)\//, /^\/(404|500)\/?$/, /^\/advertise\/?$/];
 
 /** Reads the locale out of the first path segment. Falls back to English. */
 export function getLangFromUrl(url: URL | string): Lang {

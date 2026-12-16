@@ -1,0 +1,64 @@
+---
+/**
+ * SupportButton.astro
+ * A small static "Buy me a coffee" donation link. No script, no widget, no pop-up.
+ * Hidden until DONATION_URL is set (Buy Me a Coffee, Ko-fi or a Razorpay page).
+ *   variant="inline": a short box at the end of item pages
+ *   variant="footer": one text link in the footer
+ *   variant="header": the main blue button in the site header (search moves to an icon)
+ */
+import { Coffee } from "@lucide/astro";
+import { DONATION_URL } from "../data/support";
+
+interface Props {
+  lang?: string;
+  variant?: "inline" | "footer" | "header";
+  /** Header on a transparent hero background (kept for the Header call) */
+  transparent?: boolean;
+}
+
+const { lang = "en", variant = "inline", transparent = false } = Astro.props;
+
+const COPY: Record<string, { lead: string; cta: string }> = {
+  en: { lead: "BringOnPlane is free and has no login. If it saved you a trip back to the check-in desk, you can help keep it running.", cta: "Buy me a coffee" },
+  de: { lead: "BringOnPlane ist kostenlos und ohne Anmeldung. Wenn es Ihnen am Flughafen geholfen hat, können Sie es unterstützen.", cta: "Spendier mir einen Kaffee" },
+  es: { lead: "BringOnPlane es gratis y sin registro. Si te ahorró un problema en el aeropuerto, puedes ayudar a mantenerlo.", cta: "Invítame a un café" },
+  fr: { lead: "BringOnPlane est gratuit et sans inscription. S'il vous a évité un souci à l'aéroport, vous pouvez le soutenir.", cta: "Offrez-moi un café" },
+  it: { lead: "BringOnPlane è gratuito e senza registrazione. Se ti ha evitato un problema in aeroporto, puoi aiutarlo a restare online.", cta: "Offrimi un caffè" },
+  ja: { lead: "BringOnPlane は無料・登録不要です。空港で役に立ったら、運営を応援していただけると嬉しいです。", cta: "コーヒーをおごる" },
+  ko: { lead: "BringOnPlane은 무료이며 가입이 필요 없습니다. 공항에서 도움이 되었다면 운영을 응원해 주세요.", cta: "커피 한 잔 사주기" },
+  pt: { lead: "O BringOnPlane é grátis e sem cadastro. Se ele te poupou um problema no aeroporto, você pode ajudar a mantê-lo.", cta: "Me pague um café" },
+};
+const c = COPY[lang] || COPY.en;
+---
+
+{DONATION_URL && variant === "footer" && (
+  <a href={DONATION_URL} target="_blank" rel="noopener nofollow" class="hover:text-slate-900 dark:hover:text-white transition-colors">☕ {c.cta}</a>
+)}
+
+{DONATION_URL && variant === "header" && (
+  <a
+    href={DONATION_URL}
+    target="_blank"
+    rel="noopener nofollow"
+    aria-label={c.cta}
+    class="inline-flex items-center justify-center gap-1.5 px-3 h-9 text-xs font-mono font-semibold text-white bg-blue-600 hover:bg-blue-500 active:bg-blue-700 rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 shadow-xs whitespace-nowrap flex-shrink-0"
+  >
+    <Coffee class="w-4 h-4" aria-hidden="true" />
+    <span class="hidden sm:inline xl:hidden 2xl:inline">{c.cta}</span>
+  </a>
+)}
+
+{DONATION_URL && variant === "inline" && (
+  <aside class="no-print mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md border border-hairline bg-canvas-soft px-4 py-3" aria-label={c.cta}>
+    <p class="text-xs text-body leading-relaxed">{c.lead}</p>
+    <a
+      href={DONATION_URL}
+      target="_blank"
+      rel="noopener nofollow"
+      class="inline-flex items-center gap-1.5 self-start sm:self-center whitespace-nowrap rounded-md border border-hairline bg-canvas px-3 py-1.5 text-xs font-semibold text-ink hover:border-link/40 transition-colors"
+    >
+      <span aria-hidden="true">☕</span> {c.cta}
+    </a>
+  </aside>
+)}

@@ -175,4 +175,5 @@ export const ja: Partial<Record<ToolKey, string>> = {
   "sz.relatedChecklist": "荷造りチェックリスト",
   "tools.footerGenerator": "持ち物リスト自動作成",
   "tools.footerSize": "機内持ち込みサイズチェッカー",
+  "tools.footerAdvertise": "広告掲載",
 };

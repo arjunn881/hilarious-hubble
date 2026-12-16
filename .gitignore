@@ -22,3 +22,5 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+# paid Gumroad product: never push to the public repo
+gumroad-packing-kit/

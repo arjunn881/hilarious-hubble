@@ -1,0 +1,99 @@
+---
+/**
+ * BuyingGuideBox.astro
+ * Buying-intent section for English item pages: the rule first, then product
+ * types with Amazon links. Data lives in src/data/buyingGuides.ts.
+ *
+ * AMAZON RULES (do not change):
+ *   • Every pick links to Amazon.com with the US store ID (bringonplan01-20).
+ *     These links are shown to every visitor and are never hidden or rewritten.
+ *   • India visitors additionally see an Amazon.in link (arjunanayak-21) under
+ *     each pick; Layout.astro reveals [data-india-only] elements for India.
+ *   • rel="nofollow sponsored noopener" only. Never add "noreferrer".
+ */
+import { BUYING_GUIDES } from "../../data/buyingGuides";
+import { AMAZON_TAG_US, AMAZON_DOMAIN_US, AMAZON_TAG_IN, AMAZON_DOMAIN_IN } from "./AffiliateConfig";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const guide = BUYING_GUIDES[slug];
+
+const usUrl = (q: string) => `https://www.${AMAZON_DOMAIN_US}/s?${new URLSearchParams({ k: q, tag: AMAZON_TAG_US }).toString()}`;
+const inUrl = (q: string) => `https://www.${AMAZON_DOMAIN_IN}/s?${new URLSearchParams({ k: q, tag: AMAZON_TAG_IN }).toString()}`;
+---
+
+{guide && (
+  <section
+    class="buying-guide-box bg-canvas border border-hairline rounded-md p-6 mb-10 no-print"
+    aria-labelledby="buying-guide-heading"
+    data-global-amazon="true"
+  >
+    <h2 id="buying-guide-heading" class="text-base font-semibold tracking-[-0.4px] text-ink mb-3">
+      {guide.heading}
+    </h2>
+    <p class="text-sm text-body leading-[1.7] mb-4">
+      <strong class="text-ink">The rule first:</strong> {guide.rule}
+    </p>
+
+    <ul class="space-y-3 mb-4">
+      {guide.picks.map((p) => (
+        <li class="border border-[#FF9900]/30 bg-[#FF9900]/4 rounded-lg p-3">
+          <a
+            href={usUrl(p.query)}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="text-sm font-semibold text-[#8a5600] hover:underline underline-offset-2"
+            data-bop-affiliate-card="true"
+            data-slug={slug}
+            data-category="buying-guide"
+            data-query={p.query}
+          >
+            {p.name} on Amazon
+          </a>
+          <p class="text-xs text-body leading-relaxed mt-1">{p.why}</p>
+          <p class="text-xs mt-1" data-india-only="true" style="display:none">
+            <a
+              href={inUrl(p.query)}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="font-semibold text-[#8a5600] hover:underline underline-offset-2"
+            >
+              In India? Shop this on Amazon.in
+            </a>
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    {guide.lookFor && guide.lookFor.length > 0 && (
+      <>
+        <h3 class="text-sm font-semibold text-ink mb-2">What to look for before you buy</h3>
+        <ul class="text-sm text-body leading-[1.7] list-disc pl-5 space-y-1 mb-4">
+          {guide.lookFor.map((l) => <li>{l}</li>)}
+        </ul>
+      </>
+    )}
+
+    {guide.worldwide && (
+      <p class="text-sm text-body leading-[1.7] mb-4">
+        <strong class="text-ink">Flying outside the US?</strong> {guide.worldwide}
+      </p>
+    )}
+
+    {guide.guides && guide.guides.length > 0 && (
+      <p class="text-sm text-body leading-[1.7] mb-3">
+        Related:
+        {guide.guides.map((g, i) => (
+          <>{i > 0 ? " · " : " "}<a href={g.href} class="underline text-link-deep">{g.label}</a></>
+        ))}
+      </p>
+    )}
+
+    <p class="text-[11px] text-gray-500 dark:text-neutral-500 leading-relaxed">
+      As an Amazon Associate, we earn from qualifying purchases. Links open Amazon search results, so prices and stock are always current.
+    </p>
+  </section>
+)}

@@ -3,6 +3,8 @@ import { Plane } from "@lucide/astro";
 import InstagramIcon from "./InstagramIcon.astro";
 import LanguagePicker from "./LanguagePicker.astro";
 import { CATEGORIES, POPULAR_AIRLINES, GUIDES } from "../lib/relatedEngine";
+import SupportButton from "./SupportButton.astro";
+import { DONATION_URL } from "../data/support";
 import { getLangFromUrl, isEnglishOnlyPath, useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
 import { localizeCategories } from "../i18n/categories";
 import { useToolStrings } from "../i18n/tools";
@@ -106,6 +108,7 @@ const topGuides = GUIDES.slice(0, 5);
         <ul class="flex flex-col gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
           <li><a href={translatePath("/about/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.aboutUs")}</a></li>
           <li><a href={translatePath("/contact/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.contactUs")}</a></li>
+          <li><a href="/advertise/" class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{tt("tools.footerAdvertise")}</a></li>
           <li><a href={translatePath("/airlines/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.airlineRules")}</a></li>
           <li><a href={translatePath("/countries/")} class="hover:text-blue-600 dark:hover:text-white transition-colors focus-visible:underline">{t("footer.countryCustoms")}</a></li>
           <li>
@@ -190,6 +193,12 @@ const topGuides = GUIDES.slice(0, 5);
         <a href={translatePath("/terms/")} class="hover:text-slate-900 dark:hover:text-white transition-colors">{t("footer.terms")}</a>
         <span>&bull;</span>
         <a href={translatePath("/disclaimer/")} class="hover:text-slate-900 dark:hover:text-white transition-colors">{t("footer.disclaimer")}</a>
+        {DONATION_URL && (
+          <>
+            <span>&bull;</span>
+            <SupportButton lang={lang} variant="footer" />
+          </>
+        )}
       </div>
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-1.5">

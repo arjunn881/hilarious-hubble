@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import { Shield, ArrowLeft, ChevronDown } from "@lucide/astro";
 import { langParams, resolveLang } from "../../i18n/config";
 import { formatDate, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
+import { NEWSLETTER_FORM_ACTION, NEWSLETTER_PROVIDER } from "../../data/shop";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -27,7 +28,9 @@ const sections = [
     
     <strong>Analytics:</strong> We use privacy-respecting, cookieless analytics to understand aggregate traffic patterns (e.g., most searched items, most visited pages). No personal identifiers are included in analytics events.
     
-    <strong>Contact Forms:</strong> If you submit a message through our contact page, we collect your name, email address, and message content solely for the purpose of responding to your inquiry.`
+    <strong>Contact Forms:</strong> If you submit a message through our contact page, we collect your name, email address, and message content solely for the purpose of responding to your inquiry.${NEWSLETTER_FORM_ACTION ? `
+    
+    <strong>Email Updates (optional):</strong> If you subscribe to our free monthly email about airline baggage rule changes, we collect only your email address and the site language you signed up from. The list is stored and sent by our email provider ${NEWSLETTER_PROVIDER}, and every email has an unsubscribe link. Some emails include affiliate offers. We never sell or share your address.` : ""}`
   },
   {
     id: "cookies",

@@ -942,7 +942,7 @@ export const de = {
   // ── Static pages ──────────────────────────────────────────────────────────
   'about.title': 'Über BringOnPlane — Fliegen ohne Stress',
   'about.description':
-    'BringOnPlane ist ein kostenloser TSA-Gepäckregeln-Checker und Packlisten-Generator für Reisende weltweit. Ohne Werbung, ohne Anmeldung.',
+    'BringOnPlane ist ein kostenloser TSA-Gepäckregeln-Checker und Packlisten-Generator für Reisende weltweit. Kostenlos, ohne Anmeldung.',
   'about.h1': 'Wir machen das Kofferpacken für Flüge einfach und stressfrei',
   'about.heroSub':
     'BringOnPlane ist eine kostenlose Datenbank für TSA-Gepäckregeln und ein smarter Packassistent — gebaut für die 900 Millionen Reisenden, die jedes Jahr an der Gepäckkontrolle ins Grübeln kommen.',
