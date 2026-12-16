@@ -224,10 +224,10 @@ export const pt = {
   'eeat.author': 'Autoria:',
   'eeat.reviewer': 'Revisão:',
   'eeat.updated': 'Atualizado:',
-  'eeat.authorName': 'Equipe editorial do BringOnPlane',
+  'eeat.authorName': 'BringOnPlane',
   'eeat.reviewerName': 'Especialista em operações de viagem',
   'eeat.body':
-    'Este conteúdo é revisado e verificado pelos nossos editores de viagem. Todos os veredictos, observações e orientações são conferidos com as publicações mais recentes da TSA, da FAA e da CBP.',
+    'Escrito e mantido atualizado pelo BringOnPlane. Cada status e nota é conferido nos sites oficiais da TSA (Transportation Security Administration), da FAA (Federal Aviation Administration) e do CBP (Customs and Border Protection), que linkamos para que você possa conferir qualquer regra por conta própria.',
   'eeat.disclaimerLabel': 'Aviso:',
   'eeat.medicalNote':
     'Este conteúdo inclui informações médicas relacionadas a viagens, mas não constitui orientação médica. Consulte sempre seu médico e a companhia aérea antes de viajar com equipamentos médicos essenciais ou medicamentos prescritos.',
@@ -759,7 +759,7 @@ export const pt = {
   'chk.moveTo': 'Mover para {list}',
   'chk.regulatoryReason': 'Motivo regulatório',
   'chk.checklistTip': 'Dica de bagagem',
-  'chk.editorialVerified': 'Verificado pela equipe editorial',
+  'chk.editorialVerified': 'Conferido nas fontes oficiais',
   'chk.suggestionDueTo': 'Sugerido por causa de {trigger}',
   'chk.showDetails': 'Mostrar detalhes',
   'chk.hideDetails': 'Ocultar detalhes',
@@ -991,7 +991,7 @@ export const pt = {
   'about.src5': 'Políticas de bagagem de mão e despachada de cada companhia aérea',
   'about.src6': 'Publicações oficiais das autoridades aduaneiras de cada país',
   'about.sourcesReview':
-    'Nossa equipe de conteúdo acompanha as normas publicadas e atualiza as regras de cada item sempre que a política oficial muda. Sempre indicamos a fonte primária para você conferir qualquer veredicto por conta própria.',
+    'O BringOnPlane acompanha as normas publicadas e atualiza as regras de cada item quando as políticas oficiais mudam. Sempre linkamos as fontes primárias para que você possa verificar qualquer orientação por conta própria.',
   'about.disclaimerLabel': 'Aviso:',
   'about.disclaimerBody':
     'Fazemos todo o esforço para manter a exatidão, mas o BringOnPlane é uma ferramenta de informação e não substitui as orientações oficiais da TSA. Confirme sempre com a sua companhia aérea e no site da TSA antes de viajar.',
@@ -1003,13 +1003,13 @@ export const pt = {
     'Todo veredicto é conferido com fontes governamentais primárias (TSA.gov, orientações da FAA sobre materiais perigosos e o título 49 do CFR) antes da publicação.',
   'about.e2Title': 'Ciclo de auditoria periódica',
   'about.e2Desc':
-    'Nossa equipe editorial audita as mais de 100 páginas de itens a cada trimestre e a cada ano para incorporar as atualizações das agências federais de segurança.',
+    'As páginas de itens são conferidas novamente com as fontes oficiais de forma periódica e o quanto antes quando uma agência de segurança anuncia uma mudança de regra.',
   'about.e3Title': 'Revisão e correção humanas',
   'about.e3Desc':
-    'Todos os guias de viagem e descrições de itens publicados são escritos e revisados por especialistas em documentação de conformidade aeronáutica — nada é raspagem automática.',
+    'Cada guia e cada página de item é conferido com as fontes oficiais acima antes de ser publicado.',
   'about.e4Title': 'Canal de correções',
   'about.e4Desc':
-    'Se viajantes nos avisam de mudanças de regra ou divergências na inspeção, nossa equipe confere e atualiza o banco de dados em 24 horas. Escreva para:',
+    'Se você notar uma mudança de regra ou uma diferença na inspeção, avise-nos. Verificamos e atualizamos a página o quanto antes. Escreva para:',
   'about.h2Cta': 'Tudo pronto para arrumar a mala melhor?',
   'about.ctaSub':
     'Pesquise mais de 100 itens ou gere em segundos uma lista de bagagem sob medida para a sua viagem.',

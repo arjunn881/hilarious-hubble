@@ -225,10 +225,10 @@ export const fr = {
   'eeat.author': 'Auteur :',
   'eeat.reviewer': 'Relecteur :',
   'eeat.updated': 'Mise à jour :',
-  'eeat.authorName': 'Équipe éditoriale BringOnPlane',
+  'eeat.authorName': 'BringOnPlane',
   'eeat.reviewerName': 'Spécialiste des opérations de voyage',
   'eeat.body':
-    'Ce document a été relu et vérifié par nos rédacteurs spécialisés. Tous les statuts, notes et consignes sont recoupés avec les publications en vigueur de la TSA (Transportation Security Administration), de la FAA (Federal Aviation Administration) et du CBP (Customs and Border Protection).',
+    'Rédigé et tenu à jour par BringOnPlane. Chaque statut et chaque note sont vérifiés sur les sites officiels de la TSA (Transportation Security Administration), de la FAA (Federal Aviation Administration) et du CBP (Customs and Border Protection), que nous citons en lien pour que vous puissiez vérifier chaque règle vous-même.',
   'eeat.disclaimerLabel': 'Avertissement :',
   'eeat.medicalNote':
     'Cet article contient des informations médicales liées au voyage et ne constitue pas un avis médical. Consultez toujours votre médecin et votre compagnie aérienne avant de voyager avec un dispositif médical essentiel ou des médicaments sur ordonnance.',
@@ -759,7 +759,7 @@ export const fr = {
   'chk.moveTo': 'Déplacer vers {list}',
   'chk.regulatoryReason': 'Motif réglementaire',
   'chk.checklistTip': 'Conseil de préparation',
-  'chk.editorialVerified': 'Vérifié par l’équipe éditoriale',
+  'chk.editorialVerified': 'Vérifié sur les sources officielles',
   'chk.suggestionDueTo': 'Suggéré à cause de {trigger}',
   'chk.showDetails': 'Afficher les détails',
   'chk.hideDetails': 'Masquer les détails',
@@ -991,7 +991,7 @@ export const fr = {
   'about.src5': 'Politiques de bagages à main et enregistrés de chaque compagnie',
   'about.src6': 'Publications officielles des autorités douanières nationales',
   'about.sourcesReview':
-    'Notre équipe éditoriale suit les règlements publiés et met à jour les règles de chaque objet dès qu’une politique officielle change. Nous renvoyons toujours à la source primaire afin que vous puissiez vérifier vous-même chaque verdict.',
+    'BringOnPlane suit les réglementations publiées et met à jour les règles de chaque objet dès que les politiques officielles changent. Nous renvoyons toujours aux sources primaires pour que vous puissiez vérifier chaque règle vous-même.',
   'about.disclaimerLabel': 'Avertissement :',
   'about.disclaimerBody':
     'Malgré tous nos efforts pour garantir l’exactitude, BringOnPlane est un outil d’information et ne remplace pas les consignes officielles de la TSA. Vérifiez toujours auprès de votre compagnie et sur le site de la TSA avant de partir.',
@@ -1003,13 +1003,13 @@ export const fr = {
     'Chaque verdict est recoupé avec des sources gouvernementales primaires (TSA.gov, consignes de la FAA sur les matières dangereuses et titre 49 du CFR) avant publication.',
   'about.e2Title': 'Cycle d’audit périodique',
   'about.e2Desc':
-    'Notre équipe éditoriale audite chaque trimestre et chaque année les plus de 100 fiches objets afin d’intégrer les mises à jour des agences fédérales de sûreté.',
+    'Les pages d’objets sont revérifiées régulièrement par rapport aux sources officielles, et dès que possible lorsqu’une autorité de sûreté annonce un changement de règle.',
   'about.e3Title': 'Relecture et correction humaines',
   'about.e3Desc':
-    'Tous les guides de voyage et descriptions d’objets publiés sont rédigés et relus par des documentalistes spécialisés en conformité aéronautique — jamais par extraction automatique.',
+    'Chaque guide et chaque page d’objet est vérifié à partir des sources officielles ci-dessus avant publication.',
   'about.e4Title': 'Boucle de signalement et de correction',
   'about.e4Desc':
-    'Si des voyageurs nous signalent une évolution des règles ou un écart constaté au contrôle, notre équipe vérifie et met à jour la base de données dans les 24 heures. Écrivez-nous à :',
+    'Si vous constatez un changement de règle ou une différence au contrôle, prévenez-nous. Nous vérifions et mettons la page à jour dès que possible. Écrivez à :',
   'about.h2Cta': 'Envie de faire vos bagages plus intelligemment ?',
   'about.ctaSub':
     'Recherchez parmi plus de 100 objets ou générez en quelques secondes une liste de bagages adaptée à votre voyage.',

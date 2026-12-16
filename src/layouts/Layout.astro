@@ -836,6 +836,53 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
         }
       })();
     </script>
+    <!-- Spam-policy safety: links that third-party scripts (e.g. Travelpayouts
+         Drive) add or rewrite after load get rel="sponsored nofollow", so paid
+         links are always marked, like the ones in our own HTML. -->
+    <script is:inline>
+      (function () {
+        if (window.__bopSponsoredGuard) return;
+        window.__bopSponsoredGuard = true;
+        var AFF = /(^|\.)(tpk\.lu|tp\.media|tp\.st|tpo\.gg|travelpayouts\.com|aviasales\.[a-z]+|jetradar\.com|kiwi\.com|klook\.com|trip\.com|booking\.com|agoda\.com|amazon\.[a-z.]+|amzn\.to|yesim\.app|airalo\.com|holafly\.com|visitorscoverage\.com|airhelp\.com|compensair\.com|gettransfer\.com|prioritypass\.com|radicalstorage\.com|kiwitaxi\.com|ektatraveling\.com|worldnomads\.com)$/i;
+        function mark(a) {
+          try {
+            if (!a.href || a.host === location.host) return;
+            var h = a.hostname || "";
+            var paid = AFF.test(h) || /[?&](marker|tag|subid|sub_id|aff_id|affiliate_id)=/i.test(a.search || "");
+            if (!paid) return;
+            var rel = (a.getAttribute("rel") || "").toLowerCase();
+            if (rel.indexOf("sponsored") === -1) {
+              a.setAttribute("rel", (rel + " sponsored nofollow").trim());
+            }
+          } catch (e) {}
+        }
+        function scan(root) {
+          if (!root || !root.querySelectorAll) return;
+          if (root.tagName === "A") mark(root);
+          var links = root.querySelectorAll("a[href]");
+          for (var i = 0; i < links.length; i++) mark(links[i]);
+        }
+        function start() {
+          scan(document.body);
+          if (!("MutationObserver" in window)) return;
+          new MutationObserver(function (list) {
+            for (var i = 0; i < list.length; i++) {
+              var m = list[i];
+              if (m.type === "attributes") mark(m.target);
+              else for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]);
+            }
+          }).observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["href"],
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+        else start();
+        document.addEventListener("astro:page-load", function () { scan(document.body); });
+      })();
+    </script>
     <StickyBottomAd />
     <!-- Deferred loader for Google AdSense and the Adsterra mobile sticky banner -->
     <script is:inline>
@@ -904,30 +951,50 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
             observer.observe(slot, { childList: true, subtree: true });
           }
 
-          window.atOptions = {
-            key: "f32928dccb7828141d330c2a45375a29",
-            format: "iframe",
-            height: 50,
-            width: 320,
-            params: {},
-          };
+          // Spam-policy safety: the Adsterra banner runs inside a sandboxed
+          // iframe. Without "allow-top-navigation" an ad creative cannot
+          // redirect the visitor's page (sneaky redirect), and it cannot open
+          // pop-ups unless the visitor clicks the ad.
+          var adFrame = document.createElement("iframe");
+          adFrame.title = "Advertisement";
+          adFrame.width = "320";
+          adFrame.height = "50";
+          adFrame.setAttribute("scrolling", "no");
+          adFrame.setAttribute("loading", "lazy");
+          adFrame.setAttribute(
+            "sandbox",
+            "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox",
+          );
+          adFrame.style.cssText =
+            "border:0;width:320px;max-width:100%;height:50px;display:block;margin:0 auto;overflow:hidden;";
+          adFrame.srcdoc =
+            '<!doctype html><html><head><meta charset="utf-8"><base target="_blank">' +
+            "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>" +
+            '<script>atOptions={"key":"f32928dccb7828141d330c2a45375a29","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
+            '<script data-cfasync="false" src="https://bauval.org/22/f32928dccb7828141d330c2a45375a29"' +
+            ' onerror="parent.postMessage(\'bop-adsterra-error\',\'*\')"><\/script>' +
+            "</body></html>";
 
-          var adScript = document.createElement("script");
-          adScript.type = "text/javascript";
-          adScript.setAttribute("data-cfasync", "false");
-          adScript.src =
-            "https://bauval.org/22/f32928dccb7828141d330c2a45375a29";
-          adScript.addEventListener("error", function () {
-            if (!isDevMode) {
+          function frameHasAd() {
+            try {
+              var d = adFrame.contentDocument;
+              return !!(d && d.querySelector("iframe, [id^='atContainer-']"));
+            } catch (e) {
+              return true;
+            }
+          }
+
+          window.addEventListener("message", function (ev) {
+            if (ev.source === adFrame.contentWindow && ev.data === "bop-adsterra-error" && !isDevMode) {
               bar.dataset.bopHiddenEmpty = "true";
               bar.style.display = "none";
               if (document.body) document.body.style.paddingBottom = "0px";
             }
           });
-          adScript.addEventListener("load", function () {
+          adFrame.addEventListener("load", function () {
             if (!isDevMode) {
               window.setTimeout(function () {
-                if (!syncAdSlotState()) {
+                if (!frameHasAd()) {
                   bar.dataset.bopHiddenEmpty = "true";
                   bar.style.display = "none";
                   if (document.body) document.body.style.paddingBottom = "0px";
@@ -935,7 +1002,7 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
               }, 8000);
             }
           });
-          slot.appendChild(adScript);
+          slot.appendChild(adFrame);
         }
 
         window.__bopInitAdsterraIfMobile = initAdsterraIfMobile;

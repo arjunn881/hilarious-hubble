@@ -224,10 +224,10 @@ export const de = {
   'eeat.author': 'Autor:',
   'eeat.reviewer': 'Prüfung:',
   'eeat.updated': 'Aktualisiert:',
-  'eeat.authorName': 'BringOnPlane Redaktion',
+  'eeat.authorName': 'BringOnPlane',
   'eeat.reviewerName': 'Fachkraft für Reiseabläufe',
   'eeat.body':
-    'Dieses Dokument wurde von unserer Reise-Redaktion geprüft und verifiziert. Alle Einstufungen, Hinweise und Vorgaben werden gegen die aktuellen Veröffentlichungen der TSA (Transportation Security Administration), FAA (Federal Aviation Administration) und CBP (Customs and Border Protection) abgeglichen.',
+    'Geschrieben und aktuell gehalten von BringOnPlane. Jede Einstufung und jeder Hinweis wird mit den offiziellen Websites der TSA (Transportation Security Administration), FAA (Federal Aviation Administration) und CBP (Customs and Border Protection) abgeglichen. Wir verlinken sie, damit du jede Regel selbst prüfen kannst.',
   'eeat.disclaimerLabel': 'Hinweis:',
   'eeat.medicalNote':
     'Dieser Beitrag enthält medizinische Reiseinformationen und ist keine medizinische Beratung. Sprechen Sie vor Reisen mit wichtigen Medizingeräten oder verschreibungspflichtigen Medikamenten immer mit Ihrer Ärztin oder Ihrem Arzt und mit der Airline.',
@@ -758,7 +758,7 @@ export const de = {
   'chk.moveTo': 'Verschieben nach {list}',
   'chk.regulatoryReason': 'Rechtlicher Grund',
   'chk.checklistTip': 'Packtipp',
-  'chk.editorialVerified': 'Von der Redaktion geprüft',
+  'chk.editorialVerified': 'Mit offiziellen Quellen abgeglichen',
   'chk.suggestionDueTo': 'Vorschlag wegen {trigger}',
   'chk.showDetails': 'Details anzeigen',
   'chk.hideDetails': 'Details ausblenden',
@@ -990,7 +990,7 @@ export const de = {
   'about.src5': 'Handgepäck- und Aufgabegepäckbestimmungen der einzelnen Airlines',
   'about.src6': 'Offizielle Veröffentlichungen nationaler Zollbehörden',
   'about.sourcesReview':
-    'Unser Redaktionsteam prüft veröffentlichte Vorschriften und aktualisiert die Regeln zu einem Gegenstand, sobald sich die offizielle Vorgabe ändert. Wir verlinken immer die Primärquelle, damit du jede Einschätzung selbst nachprüfen kannst.',
+    'BringOnPlane prüft veröffentlichte Vorschriften und aktualisiert die Regeln zu einem Gegenstand, sobald sich die offizielle Vorgabe ändert. Wir verlinken immer die Primärquelle, damit du jede Einschätzung selbst prüfen kannst.',
   'about.disclaimerLabel': 'Hinweis:',
   'about.disclaimerBody':
     'Wir tun alles für korrekte Angaben, doch BringOnPlane ist ein Informationswerkzeug und kein Ersatz für die offiziellen Vorgaben der TSA. Prüfe vor der Reise immer bei deiner Airline und auf der TSA-Website nach.',
@@ -1002,13 +1002,13 @@ export const de = {
     'Jede Einschätzung wird vor der Veröffentlichung mit staatlichen Primärquellen abgeglichen (TSA.gov, FAA-Vorgaben zu Gefahrgut und Titel 49 CFR).',
   'about.e2Title': 'Regelmäßiger Prüfzyklus',
   'about.e2Desc':
-    'Unser Redaktionsteam prüft alle über 100 Gegenstandsseiten quartalsweise und jährlich, um Änderungen der US-Sicherheitsbehörden aufzunehmen.',
+    'Die Gegenstandsseiten werden regelmäßig mit den offiziellen Quellen abgeglichen und so bald wie möglich aktualisiert, wenn eine Sicherheitsbehörde eine Regeländerung bekannt gibt.',
   'about.e3Title': 'Prüfung und Korrektur durch Menschen',
   'about.e3Desc':
-    'Alle veröffentlichten Reiseratgeber und Gegenstandsbeschreibungen werden von Fachleuten für Luftfahrt-Compliance geschrieben und geprüft — nichts davon ist automatisch abgegriffen.',
+    'Jeder Ratgeber und jede Gegenstandsseite wird vor der Veröffentlichung mit den oben genannten offiziellen Quellen abgeglichen.',
   'about.e4Title': 'Rückmeldungen und Korrekturen',
   'about.e4Desc':
-    'Wenn Reisende uns auf geänderte Regeln oder Abweichungen an der Kontrolle hinweisen, prüft unser Team das und aktualisiert die Datenbank innerhalb von 24 Stunden. Schreib an:',
+    'Wenn dir eine Regeländerung oder eine Abweichung an der Kontrolle auffällt, sag uns Bescheid. Wir prüfen das und aktualisieren die Seite so schnell wie möglich. Schreib an:',
   'about.h2Cta': 'Bereit, klüger zu packen?',
   'about.ctaSub':
     'Durchsuche über 100 Gegenstände oder erstelle in Sekunden eine Packliste für deine Reise.',

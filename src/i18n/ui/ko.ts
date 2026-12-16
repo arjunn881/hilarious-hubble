@@ -222,10 +222,10 @@ export const ko = {
   'eeat.author': '작성:',
   'eeat.reviewer': '검토:',
   'eeat.updated': '업데이트:',
-  'eeat.authorName': 'BringOnPlane 편집팀',
+  'eeat.authorName': 'BringOnPlane',
   'eeat.reviewerName': '여행 운영 전문가',
   'eeat.body':
-    '이 콘텐츠는 저희 여행 정보 편집자가 검토하고 검증했습니다. 모든 판정, 참고 사항, 지침은 TSA, FAA, CBP의 최신 자료와 대조했습니다.',
+    'BringOnPlane이 작성하고 최신 상태로 관리합니다. 모든 판정과 안내는 TSA(교통보안청), FAA(연방항공청), CBP(세관국경보호청)의 공식 웹사이트와 대조하며, 직접 확인할 수 있도록 링크를 제공합니다.',
   'eeat.disclaimerLabel': '고지:',
   'eeat.medicalNote':
     '이 콘텐츠에는 여행 관련 의료 정보가 포함되어 있으나 의료 조언은 아닙니다. 필수 의료 기기나 처방약을 가지고 여행할 때는 반드시 담당 의사와 항공사에 확인하세요.',
@@ -754,7 +754,7 @@ export const ko = {
   'chk.moveTo': '{list} 목록으로 이동',
   'chk.regulatoryReason': '규정 근거',
   'chk.checklistTip': '패킹 팁',
-  'chk.editorialVerified': '편집팀 검증 완료',
+  'chk.editorialVerified': '공식 출처와 대조 완료',
   'chk.suggestionDueTo': '{trigger} 때문에 추천',
   'chk.showDetails': '자세히 보기',
   'chk.hideDetails': '자세히 숨기기',
@@ -984,7 +984,7 @@ export const ko = {
   'about.src5': '항공사별 기내 및 위탁 수하물 규정',
   'about.src6': '각국 관세 당국의 공식 자료',
   'about.sourcesReview':
-    '콘텐츠 팀이 공개된 규정을 검토하고 공식 방침이 바뀔 때마다 각 물품의 규정을 업데이트합니다. 항상 1차 자료로 연결하므로 어떤 판정이든 직접 확인할 수 있습니다.',
+    'BringOnPlane은 공표된 규정을 확인하고 공식 정책이 바뀌면 물품 규칙을 업데이트합니다. 항상 1차 출처를 링크하므로 모든 판정을 직접 확인할 수 있습니다.',
   'about.disclaimerLabel': '면책 고지:',
   'about.disclaimerBody':
     '정확성을 지키려 최선을 다하지만 BringOnPlane은 정보 제공 도구이며 TSA의 공식 안내를 대신하지 않습니다. 여행 전에 반드시 항공사와 TSA 웹사이트에서 확인하세요.',
@@ -996,13 +996,13 @@ export const ko = {
     '모든 판정은 공개 전에 1차 정부 자료(TSA.gov, FAA 위험물 지침, 연방규정집 49편)와 대조합니다.',
   'about.e2Title': '정기 감사 주기',
   'about.e2Desc':
-    '편집팀이 100개가 넘는 물품 페이지를 분기별과 연간으로 감사하여 연방 보안 기관의 규정 변경을 반영합니다.',
+    '물품 페이지는 정기적으로 공식 출처와 다시 대조하며, 보안 기관이 규칙 변경을 발표하면 가능한 한 빨리 반영합니다.',
   'about.e3Title': '사람이 하는 검토와 수정',
   'about.e3Desc':
-    '공개된 모든 여행 가이드와 물품 설명은 항공 규정 자료 전문 인력이 작성하고 검토합니다. 자동 수집한 내용이 아닙니다.',
+    '모든 가이드와 물품 페이지는 게시 전에 위의 공식 출처와 대조해 검토합니다.',
   'about.e4Title': '제보와 수정 절차',
   'about.e4Desc':
-    '규정 변경이나 검색대 운영의 차이를 알려 주시면 편집팀이 확인해 24시간 안에 데이터베이스를 업데이트합니다. 연락처:',
+    '규칙 변경이나 검색대에서의 차이를 발견하면 알려 주세요. 확인 후 가능한 한 빨리 페이지를 업데이트합니다. 연락처:',
   'about.h2Cta': '더 똑똑하게 짐을 싸 볼까요?',
   'about.ctaSub':
     '100개가 넘는 물품을 검색하거나 여행에 맞춘 패킹 리스트를 몇 초 만에 만들 수 있습니다.',

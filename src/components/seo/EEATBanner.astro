@@ -30,7 +30,8 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
 const authorName = authorNameProp ?? t("eeat.authorName");
-const reviewerName = reviewerNameProp ?? t("eeat.reviewerName");
+// Only show a reviewer when a real, named reviewer is passed in.
+const reviewerName = reviewerNameProp ?? "";
 ---
 
 <div class="bg-canvas border border-hairline rounded-md p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 select-none no-print">
@@ -46,11 +47,15 @@ const reviewerName = reviewerNameProp ?? t("eeat.reviewerName");
         <User class="w-3.5 h-3.5 text-mute" />
         <span class="font-medium text-ink">{t("eeat.author")}</span> {authorName}
       </span>
-      <span class="hidden sm:inline text-hairline-strong">•</span>
-      <span class="inline-flex items-center gap-1.5">
-        <User class="w-3.5 h-3.5 text-mute" />
-        <span class="font-medium text-ink">{t("eeat.reviewer")}</span> {reviewerName}
-      </span>
+      {reviewerName && (
+        <>
+          <span class="hidden sm:inline text-hairline-strong">•</span>
+          <span class="inline-flex items-center gap-1.5">
+            <User class="w-3.5 h-3.5 text-mute" />
+            <span class="font-medium text-ink">{t("eeat.reviewer")}</span> {reviewerName}
+          </span>
+        </>
+      )}
       <span class="hidden sm:inline text-hairline-strong">•</span>
       <span class="inline-flex items-center gap-1.5">
         <Calendar class="w-3.5 h-3.5 text-mute" />

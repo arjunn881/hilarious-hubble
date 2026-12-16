@@ -21,6 +21,7 @@ import {
 } from "../../i18n/utils";
 import { getItemName } from "../../i18n/items";
 import { getCategoryName } from "../../i18n/categories";
+import { getLatestContentDate } from "../../lib/contentDates";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -260,11 +261,12 @@ const toolSteps = [
           description: seoDescription,
           url: pageUrl,
           inLanguage: localeMeta[lang].hreflang,
-          datePublished: `${currentYear}-01-01`,
-          dateModified: new Date().toISOString().split("T")[0],
+          // Fixed dates, not the build date: a date that moves on every build is fake freshness.
+          datePublished: "2026-01-01",
+          dateModified: getLatestContentDate() || "2026-01-01",
           author: {
             "@type": "Organization",
-            name: "BringOnPlane Editorial Team",
+            name: "BringOnPlane",
             url: aboutUrl,
           },
           publisher: {
@@ -381,7 +383,7 @@ const toolSteps = [
           TSA Regulation Changes — 2025 / 2026
         </h2>
         <span class="ml-auto text-[10px] font-mono text-amber-700 dark:text-amber-400 bg-amber-200/60 dark:bg-amber-800/40 px-2 py-0.5 rounded-full">
-          Updated Sep {currentYear}
+          Updated Sep 2026
         </span>
       </div>
 

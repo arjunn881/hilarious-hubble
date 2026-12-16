@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "node scripts/build-search-index.js && astro dev --port 3000",
-    "build": "node scripts/build-search-index.js && node scripts/build-content-dates.mjs && node scripts/validate.js && astro build",
+    "build": "node scripts/build-search-index.js && node scripts/build-content-dates.mjs && node scripts/validate.js && astro build && node scripts/spam-guard.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "validate": "node scripts/validate.js",
+    "spam-guard": "node scripts/spam-guard.mjs",
     "review-report": "node scripts/review-report.js",
     "build-search-index": "node scripts/build-search-index.js",
     "generate-related": "node scripts/generate-related.js",

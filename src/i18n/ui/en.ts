@@ -222,10 +222,10 @@ export const en = {
   'eeat.author': 'Author:',
   'eeat.reviewer': 'Reviewer:',
   'eeat.updated': 'Updated:',
-  'eeat.authorName': 'BringOnPlane Editorial Team',
+  'eeat.authorName': 'BringOnPlane',
   'eeat.reviewerName': 'Travel Operations Expert',
   'eeat.body':
-    'This document has been reviewed and verified by our travel reference editors. All statuses, notes and guidelines are checked against live security feeds from the TSA (Transportation Security Administration), FAA (Federal Aviation Administration) and CBP (Customs and Border Protection).',
+    'Written and kept up to date by BringOnPlane. Each status and note is checked against the official websites of the TSA (Transportation Security Administration), FAA (Federal Aviation Administration) and CBP (Customs and Border Protection), which we link so you can check any rule yourself.',
   'eeat.disclaimerLabel': 'Disclaimer:',
   'eeat.medicalNote':
     'This article contains medical travel information and is not intended as medical advice. Always consult your physician and airline before travelling with critical medical equipment or prescription medication.',
@@ -756,7 +756,7 @@ export const en = {
   'chk.moveTo': 'Move to {list}',
   'chk.regulatoryReason': 'Regulatory reason',
   'chk.checklistTip': 'Travel checklist tip',
-  'chk.editorialVerified': 'Editorial team verified',
+  'chk.editorialVerified': 'Checked against official sources',
   'chk.suggestionDueTo': 'Suggested because of {trigger}',
   'chk.showDetails': 'Show details',
   'chk.hideDetails': 'Hide details',
@@ -987,7 +987,7 @@ export const en = {
   'about.src5': 'Airline-specific carry-on and checked baggage policies',
   'about.src6': 'Country customs authority official publications',
   'about.sourcesReview':
-    'Our content team reviews published regulations and updates item rules whenever official policies change. We always link to primary source materials so you can verify any ruling yourself.',
+    'BringOnPlane reviews published regulations and updates item rules when official policies change. We always link to primary source materials so you can verify any ruling yourself.',
   'about.disclaimerLabel': 'Disclaimer:',
   'about.disclaimerBody':
     'While we make every effort to maintain accuracy, BringOnPlane is an informational tool and not a substitute for official TSA guidance. Always verify with your airline and the TSA website before travel.',
@@ -999,13 +999,13 @@ export const en = {
     'Every item ruling is cross-referenced with primary government sources (TSA.gov, FAA HazMat guidelines, and 49 CFR regulations) prior to publication.',
   'about.e2Title': 'Periodic Audit Cycle',
   'about.e2Desc':
-    'Our editorial team conducts annual and quarterly audits of all 100+ item pages to capture regulatory updates issued by federal security agencies.',
+    'Item pages are re-checked against the official sources on a regular cycle, and as soon as possible after a security agency announces a rule change.',
   'about.e3Title': 'Human Review & Correction',
   'about.e3Desc':
-    'All published travel guides and item descriptions are written and reviewed by aviation compliance reference specialists — not raw automated scrapes.',
+    'Every guide and item page is checked against the official sources above before it is published.',
   'about.e4Title': 'Feedback & Correction Loop',
   'about.e4Desc':
-    'If travelers notify us of rule updates or checkpoint policy discrepancies, our team verifies and updates the database within 24 hours. Write to:',
+    'If you spot a rule change or a difference at the checkpoint, tell us. We check it and update the page as soon as we can. Write to:',
   'about.h2Cta': 'Ready to Pack Smarter?',
   'about.ctaSub': 'Search 100+ items or generate a custom packing list for your trip in seconds.',
   'about.questions': 'Questions? Reach us at',

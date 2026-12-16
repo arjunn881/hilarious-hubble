@@ -225,10 +225,10 @@ export const es = {
   'eeat.author': 'Autor:',
   'eeat.reviewer': 'Revisor:',
   'eeat.updated': 'Actualizado:',
-  'eeat.authorName': 'Equipo editorial de BringOnPlane',
+  'eeat.authorName': 'BringOnPlane',
   'eeat.reviewerName': 'Especialista en operaciones de viaje',
   'eeat.body':
-    'Este documento ha sido revisado y verificado por nuestros editores de referencia de viajes. Todos los estados, notas y pautas se comprueban con las fuentes en vigor de la TSA (Administración de Seguridad en el Transporte), la FAA (Administración Federal de Aviación) y la CBP (Aduanas y Protección Fronteriza).',
+    'Escrito y actualizado por BringOnPlane. Cada estado y nota se contrasta con los sitios web oficiales de la TSA (Transportation Security Administration), la FAA (Federal Aviation Administration) y la CBP (Customs and Border Protection), que enlazamos para que puedas comprobar cualquier norma tú mismo.',
   'eeat.disclaimerLabel': 'Aviso legal:',
   'eeat.medicalNote':
     'Este artículo contiene información médica de viaje y no pretende ser consejo médico. Consulta siempre a tu médico y a tu aerolínea antes de viajar con equipos médicos críticos o medicación con receta.',
@@ -759,7 +759,7 @@ export const es = {
   'chk.moveTo': 'Mover a {list}',
   'chk.regulatoryReason': 'Motivo normativo',
   'chk.checklistTip': 'Consejo para la lista',
-  'chk.editorialVerified': 'Verificado por el equipo editorial',
+  'chk.editorialVerified': 'Contrastado con fuentes oficiales',
   'chk.suggestionDueTo': 'Sugerido por {trigger}',
   'chk.showDetails': 'Ver detalles',
   'chk.hideDetails': 'Ocultar detalles',
@@ -991,7 +991,7 @@ export const es = {
   'about.src5': 'Políticas de equipaje de mano y facturado de cada aerolínea',
   'about.src6': 'Publicaciones oficiales de las autoridades aduaneras de cada país',
   'about.sourcesReview':
-    'Nuestro equipo de contenido revisa la normativa publicada y actualiza las normas de cada objeto cuando cambia la política oficial. Siempre enlazamos a la fuente primaria para que puedas verificar cualquier veredicto por tu cuenta.',
+    'BringOnPlane revisa la normativa publicada y actualiza las reglas de cada objeto cuando cambian las políticas oficiales. Siempre enlazamos las fuentes primarias para que puedas verificar cualquier criterio tú mismo.',
   'about.disclaimerLabel': 'Aviso legal:',
   'about.disclaimerBody':
     'Aunque hacemos todo lo posible por mantener la exactitud, BringOnPlane es una herramienta informativa y no sustituye a las indicaciones oficiales de la TSA. Confirma siempre con tu aerolínea y con la web de la TSA antes de viajar.',
@@ -1003,13 +1003,13 @@ export const es = {
     'Cada veredicto se contrasta con fuentes gubernamentales primarias (TSA.gov, las directrices de mercancías peligrosas de la FAA y el título 49 del CFR) antes de publicarse.',
   'about.e2Title': 'Ciclo de auditoría periódica',
   'about.e2Desc':
-    'Nuestro equipo editorial audita cada trimestre y cada año las más de 100 páginas de objetos para recoger las actualizaciones normativas de las agencias federales de seguridad.',
+    'Las páginas de objetos se vuelven a contrastar con las fuentes oficiales de forma periódica y lo antes posible cuando una agencia de seguridad anuncia un cambio de norma.',
   'about.e3Title': 'Revisión y corrección humanas',
   'about.e3Desc':
-    'Todas las guías de viaje y descripciones de objetos publicadas están escritas y revisadas por especialistas en documentación de cumplimiento aeronáutico — no son extracciones automáticas.',
+    'Cada guía y cada página de objeto se contrasta con las fuentes oficiales indicadas antes de publicarse.',
   'about.e4Title': 'Circuito de sugerencias y correcciones',
   'about.e4Desc':
-    'Si los viajeros nos avisan de cambios normativos o de discrepancias en el control, nuestro equipo lo verifica y actualiza la base de datos en 24 horas. Escríbenos a:',
+    'Si ves un cambio de norma o una diferencia en el control, avísanos. Lo comprobamos y actualizamos la página lo antes posible. Escribe a:',
   'about.h2Cta': '¿Todo listo para hacer mejor la maleta?',
   'about.ctaSub':
     'Busca entre más de 100 objetos o genera una lista de equipaje personalizada para tu viaje en segundos.',

@@ -373,7 +373,7 @@ export const AIRLINE_LUGGAGE_MAP: Record<string, LuggageBrand> = {
 export const LUGGAGE_FALLBACK: LuggageBrand = {
   name: "top-rated carry-on luggage",
   amazonSearch: "best carry on luggage spinner airline approved lightweight",
-  pitch: "Find a carry-on guaranteed to meet your airline's size and weight requirements.",
+  pitch: "Find a carry-on sized for your airline's limits (check the listed dimensions before you buy).",
 };
 
 // ─── § 4. eSIM & Insurance partners (Module C) ───────────────────────────────

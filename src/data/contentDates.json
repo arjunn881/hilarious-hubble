@@ -1138,13 +1138,21 @@
   }
  },
  "articles": {
+  "airport-luggage-storage": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
+  },
   "apple-airtag-on-plane": {
    "published": "2026-08-30",
-   "modified": "2026-12-15"
+   "modified": "2026-12-16"
   },
   "atl-tsa-wait-times": {
    "published": "2026-08-17",
    "modified": "2026-11-26"
+  },
+  "avoid-excess-baggage-fees-luggage-scale": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
   },
   "bananas-on-plane": {
    "published": "2026-08-10",
@@ -1162,9 +1170,17 @@
    "published": "2026-12-13",
    "modified": "2026-12-13"
   },
+  "best-carry-on-luggage-by-airline-size": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
+  },
   "box-cutter-on-plane": {
    "published": "2026-08-10",
    "modified": "2026-12-15"
+  },
+  "cabin-bag-size-indian-airlines": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
   },
   "candles-on-plane": {
    "published": "2026-08-10",
@@ -1218,6 +1234,14 @@
    "published": "2026-08-10",
    "modified": "2026-12-15"
   },
+  "india-to-usa-travel-checklist": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
+  },
+  "indian-food-on-flights": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
+  },
   "jump-rope-on-plane": {
    "published": "2026-08-30",
    "modified": "2026-09-28"
@@ -1270,9 +1294,17 @@
    "published": "2026-08-10",
    "modified": "2026-09-28"
   },
+  "personal-item-bag-size-by-airline": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
+  },
   "power-bank-on-plane": {
    "published": "2026-08-10",
    "modified": "2026-09-28"
+  },
+  "power-bank-rules-indian-flights": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
   },
   "protein-bars-on-plane": {
    "published": "2026-08-10",
@@ -1304,7 +1336,7 @@
   },
   "smart-luggage-lithium-airline-rules": {
    "published": "2026-10-09",
-   "modified": "2026-12-06"
+   "modified": "2026-12-16"
   },
   "sunscreen-on-plane": {
    "published": "2026-08-17",
@@ -1336,7 +1368,11 @@
   },
   "tsa-liquids-rule-explained": {
    "published": "2026-08-22",
-   "modified": "2026-12-15"
+   "modified": "2026-12-16"
+  },
+  "tsa-luggage-locks": {
+   "published": "2026-12-16",
+   "modified": "2026-12-16"
   },
   "tsa-precheck-guide": {
    "published": "2026-08-17",
@@ -1378,10 +1414,10 @@
  "files": {
   "src/pages/404.astro": "2026-08-22",
   "src/pages/500.astro": "2026-11-12",
-  "src/pages/[...lang]/about.astro": "2026-11-26",
-  "src/pages/[...lang]/airlines.astro": "2026-12-13",
+  "src/pages/[...lang]/about.astro": "2026-12-16",
+  "src/pages/[...lang]/airlines.astro": "2026-12-16",
   "src/pages/[...lang]/carry-on-size-checker.astro": "2026-12-16",
-  "src/pages/[...lang]/category/[slug].astro": "2026-12-15",
+  "src/pages/[...lang]/category/[slug].astro": "2026-12-16",
   "src/pages/[...lang]/checklist.astro": "2026-12-16",
   "src/pages/[...lang]/compare.astro": "2026-12-03",
   "src/pages/[...lang]/contact.astro": "2026-11-26",
@@ -1390,7 +1426,7 @@
   "src/pages/[...lang]/faq.astro": "2026-12-06",
   "src/pages/[...lang]/flights.astro": "2026-12-16",
   "src/pages/[...lang]/flights/[slug].astro": "2026-12-16",
-  "src/pages/[...lang]/guide/[slug].astro": "2026-12-13",
+  "src/pages/[...lang]/guide/[slug].astro": "2026-12-16",
   "src/pages/[...lang]/guides.astro": "2026-12-11",
   "src/pages/[...lang]/index.astro": "2026-12-16",
   "src/pages/[...lang]/items/[slug].astro": "2026-12-16",
@@ -1400,10 +1436,11 @@
   "src/pages/[...lang]/packing-list/[slug].astro": "2026-12-16",
   "src/pages/[...lang]/privacy-policy.astro": "2026-12-16",
   "src/pages/[...lang]/terms.astro": "2026-12-06",
-  "src/pages/[...lang]/tsa-rules.astro": "2026-12-03",
+  "src/pages/[...lang]/tsa-rules.astro": "2026-12-16",
   "src/pages/advertise.astro": "2026-12-16",
   "src/pages/items/[slug]/airline/[airline].astro": "2026-12-16",
-  "src/pages/items/[slug]/country/[country].astro": "2026-12-11",
+  "src/pages/items/[slug]/country/[country].astro": "2026-12-16",
+  "src/data/buyingGuides.ts": "2026-12-16",
   "src/data/carryOnSizes.ts": "2026-12-13",
   "src/data/comboRules.ts": "2026-12-11",
   "src/data/countryEssentials.ts": "2026-12-04",
