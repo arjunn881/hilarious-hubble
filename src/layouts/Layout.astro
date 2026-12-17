@@ -3,7 +3,6 @@ import "../styles/global.css";
 import SearchModal from "../components/SearchModal.astro";
 import TSAUpdatesBanner from "../components/TSAUpdatesBanner.astro";
 import AmazonGeoRouter from "../components/monetization/AmazonGeoRouter.astro";
-import StickyBottomAd from "../components/StickyBottomAd.astro";
 import { ClientRouter } from "astro:transitions";
 import {
   getAlternateLinks,
@@ -883,8 +882,7 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
         document.addEventListener("astro:page-load", function () { scan(document.body); });
       })();
     </script>
-    <StickyBottomAd />
-    <!-- Deferred loader for Google AdSense and the Adsterra mobile sticky banner -->
+    <!-- Deferred loader for Google AdSense -->
     <script is:inline>
       (function () {
         if (typeof window === "undefined" || window.__bopAdLoaderInit) return;
@@ -907,105 +905,6 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
           (document.head || document.documentElement).appendChild(s);
           return s;
         }
-
-        function initAdsterraIfMobile() {
-          var bar = document.getElementById("bop-sticky-bottom-ad");
-          var slot = document.getElementById("adsterra-mobile-slot");
-          if (!bar || !slot) return;
-
-          var mq = window.matchMedia("(max-width: 768px)");
-          if (
-            !mq.matches ||
-            bar.dataset.bopUserDismissed === "true" ||
-            bar.dataset.bopHiddenEmpty === "true"
-          ) {
-            return;
-          }
-          if (slot.dataset.bopAdLoaded === "true") return;
-          slot.dataset.bopAdLoaded = "true";
-
-          var isDevMode = bar.getAttribute("data-bop-dev") === "true";
-
-          function syncAdSlotState() {
-            var adEl = slot.querySelector("iframe, [id^='atContainer-']");
-            if (!adEl) return false;
-            var devLabel = slot.querySelector("[data-bop-dev-label]");
-            if (devLabel) devLabel.style.display = "none";
-            if (
-              bar.dataset.bopHiddenEmpty === "true" &&
-              bar.dataset.bopUserDismissed !== "true"
-            ) {
-              delete bar.dataset.bopHiddenEmpty;
-              if (typeof window.__bopSyncStickyPadding === "function") {
-                window.__bopSyncStickyPadding();
-              }
-            }
-            return true;
-          }
-
-          if ("MutationObserver" in window && slot.dataset.bopObserver !== "true") {
-            slot.dataset.bopObserver = "true";
-            var observer = new MutationObserver(function () {
-              syncAdSlotState();
-            });
-            observer.observe(slot, { childList: true, subtree: true });
-          }
-
-          // Spam-policy safety: the Adsterra banner runs inside a sandboxed
-          // iframe. Without "allow-top-navigation" an ad creative cannot
-          // redirect the visitor's page (sneaky redirect), and it cannot open
-          // pop-ups unless the visitor clicks the ad.
-          var adFrame = document.createElement("iframe");
-          adFrame.title = "Advertisement";
-          adFrame.width = "320";
-          adFrame.height = "50";
-          adFrame.setAttribute("scrolling", "no");
-          adFrame.setAttribute("loading", "lazy");
-          adFrame.setAttribute(
-            "sandbox",
-            "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox",
-          );
-          adFrame.style.cssText =
-            "border:0;width:320px;max-width:100%;height:50px;display:block;margin:0 auto;overflow:hidden;";
-          adFrame.srcdoc =
-            '<!doctype html><html><head><meta charset="utf-8"><base target="_blank">' +
-            "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>" +
-            '<script>atOptions={"key":"f32928dccb7828141d330c2a45375a29","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
-            '<script data-cfasync="false" src="https://bauval.org/22/f32928dccb7828141d330c2a45375a29"' +
-            ' onerror="parent.postMessage(\'bop-adsterra-error\',\'*\')"><\/script>' +
-            "</body></html>";
-
-          function frameHasAd() {
-            try {
-              var d = adFrame.contentDocument;
-              return !!(d && d.querySelector("iframe, [id^='atContainer-']"));
-            } catch (e) {
-              return true;
-            }
-          }
-
-          window.addEventListener("message", function (ev) {
-            if (ev.source === adFrame.contentWindow && ev.data === "bop-adsterra-error" && !isDevMode) {
-              bar.dataset.bopHiddenEmpty = "true";
-              bar.style.display = "none";
-              if (document.body) document.body.style.paddingBottom = "0px";
-            }
-          });
-          adFrame.addEventListener("load", function () {
-            if (!isDevMode) {
-              window.setTimeout(function () {
-                if (!frameHasAd()) {
-                  bar.dataset.bopHiddenEmpty = "true";
-                  bar.style.display = "none";
-                  if (document.body) document.body.style.paddingBottom = "0px";
-                }
-              }, 8000);
-            }
-          });
-          slot.appendChild(adFrame);
-        }
-
-        window.__bopInitAdsterraIfMobile = initAdsterraIfMobile;
 
         function triggerThirdPartyAds() {
           if (window.__bopAdsInitialized) return;
@@ -1034,9 +933,6 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
                 });
             },
           );
-
-          // 2. Adsterra 320x50 mobile sticky banner (<= 768px only)
-          initAdsterraIfMobile();
         }
 
         TRIGGER_EVENTS.forEach(function (ev) {
