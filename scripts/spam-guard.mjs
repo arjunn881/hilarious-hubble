@@ -8,7 +8,9 @@
 //   - user-agent cloaking (showing crawlers something different)
 //   - sneaky redirects (scripts or meta refresh sending visitors off-site)
 //   - affiliate links without rel="sponsored"
-//   - the Adsterra banner losing its redirect-proof sandbox
+//   - Adsterra (removed 17 Dec 2026) or any other ad network coming back
+//   - core-update quality checks: keyword-list "Also known as" lines and
+//     contradictory allowance wording ("weight limit of 22 x 14 x 9 in")
 //   - bylines or schema authors that are not real people we know
 // Errors stop the build, and so the deploy. Warnings are printed only.
 // Run it on its own with `npm run spam-guard` after a build.
@@ -36,16 +38,17 @@ const ALLOWED_RESOURCE_HOSTS = new Set([
   'www.youtube-nocookie.com',
 ]);
 
-// Approved third-party ad host, loaded only inside the sandboxed sticky
-// banner iframe (see the Adsterra loader in src/layouts/Layout.astro).
-const APPROVED_AD_HOSTS = ['bauval.org'];
+// Approved third-party ad hosts other than AdSense, loaded only inside a
+// sandboxed iframe. Empty since the Adsterra sticky was removed on 17 Dec 2026
+// (user's decision: AdSense only). Do not add networks back here.
+const APPROVED_AD_HOSTS = [];
 
 // Ad, pop-under, push and redirect networks. Any mention fails the build.
 const BANNED_NETWORKS = [
   'monetag', '5gvci', 'abscloud.org', 'highperformanceformat', 'profitablecpmrate',
   'effectivegatecpm', 'propellerads', 'popads', 'popcash', 'onclickads', 'adcash',
   'hilltopads', 'exoclick', 'juicyads', 'clickadu', 'galaksion', 'richads',
-  'pushground', 'evadav', 'adsterra.com', 'admaven', 'ad-maven', 'popunder',
+  'pushground', 'evadav', 'adsterra.com', 'bauval.org', 'f32928dc', 'admaven', 'ad-maven', 'popunder',
   'pushnami', 'onesignal-push-ad', 'zeroredirect', 'clickaine',
 ];
 
@@ -152,7 +155,7 @@ for (const file of htmlFiles) {
       const h = hostOf(target);
       if (h && !isOwnHost(h)) errors.push(`${rel}: script redirects visitors to ${h} (sneaky redirect)`);
     }
-    if (APPROVED_AD_HOSTS.some((h) => body.includes(h))) {
+    if (APPROVED_AD_HOSTS.length && APPROVED_AD_HOSTS.some((h) => body.includes(h))) {
       // The approved ad host may only be loaded inside the sandboxed iframe.
       if (!/srcdoc/.test(body) || !/setAttribute\(\s*["']sandbox["']/.test(body)) {
         errors.push(`${rel}: ${APPROVED_AD_HOSTS.join('/')} is loaded outside the sandboxed ad iframe`);
@@ -200,6 +203,17 @@ for (const file of htmlFiles) {
       if (name === '@@rating') warn('Review/rating schema (must be real reviews)', rel);
       else if (!ALLOWED_AUTHORS.has(name)) errors.push(`${rel}: schema names a person who is not in ALLOWED_AUTHORS: "${name}"`);
     }
+  }
+
+  // Core-update quality: a visible "Also known as" line must list real names,
+  // not dozens of search phrases (keyword stuffing). Pages use getDisplayAliases.
+  for (const [, list] of html.matchAll(/Also known as:<\/span>([^<]*)</g)) {
+    const n = list.split(',').filter((x) => x.trim()).length;
+    if (n > 8) errors.push(`${rel}: "Also known as" lists ${n} phrases (use getDisplayAliases, max 6)`);
+  }
+  // Core-update quality: never call a bag size a weight limit.
+  if (/weight (?:limit|allowance) of \d+(?:\.\d+)? ?x ?\d/i.test(visibleText(html))) {
+    errors.push(`${rel}: text calls a bag size a weight limit ("weight limit of NN x NN ...")`);
   }
 
   // Hidden text: inline-styled hidden blocks that carry real text.

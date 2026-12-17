@@ -46,8 +46,9 @@ import {
   getRelatedCategories 
 } from "../../../../lib/relatedEngine";
 import { categorySlug } from "../../../../i18n/categories";
+import { getDisplayAliases } from "../../../../lib/itemAliases";
 import { getItemDates } from "../../../../lib/contentDates";
-import { COUNTRIES, COMBO_RULES_REVIEWED, classifyItem, getCountryContent } from "../../../../data/comboRules";
+import { COUNTRIES, COMBO_RULES_REVIEWED, classifyItem, getCountryContent, getEntryBan } from "../../../../data/comboRules";
 
 export async function getStaticPaths() {
   const items = getAllItems();
@@ -82,8 +83,14 @@ if (!item) {
 }
 
 const whatIsThisItem = getWhatIsThisItem(item);
+/** Real alternative names only; the search phrases stay in the JSON for site search. */
+const displayAliases = getDisplayAliases(item.aliases, item.name);
 /** Item × country facts that only apply to this pairing (see data/comboRules.ts). */
 const combo = getCountryContent(item, country.slug);
+/** Allowed on the plane but illegal to bring into this country: the page leads with that. */
+const entryBan = getEntryBan(item, country.slug);
+/** Country name for use inside a sentence ("into the United States"). Titles keep country.name. */
+const countryInText = /^United (States|Kingdom)$/.test(country.name) ? `the ${country.name}` : country.name;
 const countryProfile = COUNTRIES[country.slug];
 const itemFlags = classifyItem(item.slug, item.category);
 /** Content date: the later of the item's last change and the country rules review. */
@@ -141,14 +148,16 @@ const carryOnStatus = statusConfig[item.carryOn.status] || statusConfig.UNKNOWN;
 const checkedStatus = statusConfig[item.checkedBag.status] || statusConfig.UNKNOWN;
 
 const carryOnVerdict = item.carryOn.status === 'ALLOWED' ? 'YES' : item.carryOn.status === 'NOT_ALLOWED' ? 'NO' : 'RESTRICTED';
-const seoTitle = `Can You Bring ${item.name} to ${country.name}? [${carryOnVerdict} Carry-On] (${currentYear} Customs Rules)`;
+const seoTitle = `Can You Bring ${item.name} to ${country.name}? [${entryBan ? 'NO, Banned on Arrival' : `${carryOnVerdict} Carry-On`}] (${currentYear} Customs Rules)`;
 const seoDescriptionFull = `Can you bring ${item.name.toLowerCase()} to ${country.name}? Learn ${country.name} (${country.agency}) customs rules, declaration requirements, carry-on status & checked baggage limits.`;
 /** Keeps every keyword phrase but drops filler words when the full sentence runs past ~160 characters. */
 const seoDescription = seoDescriptionFull.length <= 160
   ? seoDescriptionFull
   : `Can you bring ${item.name.toLowerCase()} to ${country.name}? ${country.name} (${country.agency}) customs rules, declaration, carry-on & checked baggage limits.`;
 
-const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
+const featuredSnippetAnswer = entryBan
+  ? `No — ${entryBan} TSA lets ${item.name.toLowerCase()} through airport security, but that doesn't make it legal to bring into ${countryInText}.`
+  : item.carryOn.status === 'ALLOWED'
   ? `Yes — ${item.name} is allowed when traveling to ${country.name}. ${country.declarationLimit} ${item.carryOn.reason || ''}`
   : item.carryOn.status === 'NOT_ALLOWED'
   ? `No — ${item.name} is prohibited in carry-on luggage when flying to ${country.name}. ${item.carryOn.reason || ''}`
@@ -158,7 +167,7 @@ const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
 const faqs = [
   {
     q: `Can I bring ${item.name.toLowerCase()} to ${country.name}?`,
-    a: `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'Not on the plane.' : 'Yes, subject to local customs rules.'} Under TSA rules ${item.name.toLowerCase()} is ${item.carryOn.status === 'ALLOWED' ? 'allowed' : item.carryOn.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in carry-on bags and ${item.checkedBag.status === 'ALLOWED' ? 'allowed' : item.checkedBag.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in checked bags; on arrival, ${country.agency} applies ${country.name}'s customs rules.`
+    a: entryBan ? `No. ${entryBan}` : `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'Not on the plane.' : 'Yes, subject to local customs rules.'} Under TSA rules ${item.name.toLowerCase()} is ${item.carryOn.status === 'ALLOWED' ? 'allowed' : item.carryOn.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in carry-on bags and ${item.checkedBag.status === 'ALLOWED' ? 'allowed' : item.checkedBag.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in checked bags; on arrival, ${country.agency} applies ${country.name}'s customs rules.`
   },
   {
     q: `Do I need to declare ${item.name.toLowerCase()} at ${country.name} customs?`,
@@ -285,7 +294,18 @@ const articleSchema = {
       </div>
 
       <!-- Verdict Color Banner matching reference image -->
-      {item.carryOn.status === 'ALLOWED' && (
+      {entryBan && (
+        <div class="mb-6 flex items-center gap-4 px-5 py-4 rounded-lg bg-red-50 border border-red-200 select-none">
+          <span class="flex items-center justify-center w-9 h-9 rounded-full bg-red-100 border border-red-300 flex-shrink-0">
+            <XCircle class="w-5 h-5 text-red-600" />
+          </span>
+          <div>
+            <p class="text-sm font-bold text-red-800">NO — Not Allowed into {countryInText}</p>
+            <p class="text-xs text-red-700 leading-snug mt-0.5">{entryBan}</p>
+          </div>
+        </div>
+      )}
+      {!entryBan && item.carryOn.status === 'ALLOWED' && (
         <div class="mb-6 flex items-center gap-4 px-5 py-4 rounded-lg bg-emerald-50 border border-emerald-200 select-none">
           <span class="flex items-center justify-center w-9 h-9 rounded-full bg-emerald-100 border border-emerald-300 flex-shrink-0">
             <CheckCircle2 class="w-5 h-5 text-emerald-600" />
@@ -296,7 +316,7 @@ const articleSchema = {
           </div>
         </div>
       )}
-      {item.carryOn.status === 'NOT_ALLOWED' && (
+      {!entryBan && item.carryOn.status === 'NOT_ALLOWED' && (
         <div class="mb-6 flex items-center gap-4 px-5 py-4 rounded-lg bg-red-50 border border-red-200 select-none">
           <span class="flex items-center justify-center w-9 h-9 rounded-full bg-red-100 border border-red-300 flex-shrink-0">
             <XCircle class="w-5 h-5 text-red-600" />
@@ -307,7 +327,7 @@ const articleSchema = {
           </div>
         </div>
       )}
-      {item.carryOn.status === 'RESTRICTED' && (
+      {!entryBan && item.carryOn.status === 'RESTRICTED' && (
         <div class="mb-6 flex items-center gap-4 px-5 py-4 rounded-lg bg-amber-50 border border-amber-200 select-none">
           <span class="flex items-center justify-center w-9 h-9 rounded-full bg-amber-100 border border-amber-300 flex-shrink-0">
             <AlertCircle class="w-5 h-5 text-amber-600" />
@@ -332,9 +352,9 @@ const articleSchema = {
         </p>
       </div>
 
-      {item.aliases.length > 0 && (
+      {displayAliases.length > 0 && (
         <p class="text-sm text-body mt-2">
-          <span class="text-mute">Also known as:</span> {item.aliases.join(", ")}
+          <span class="text-mute">Also known as:</span> {displayAliases.join(", ")}
         </p>
       )}
 
@@ -463,7 +483,7 @@ const articleSchema = {
     {combo && (
       <section class="my-10" aria-labelledby="country-rules-heading">
         <h2 id="country-rules-heading" class="text-xl font-semibold text-ink mb-3 tracking-tight">
-          Bringing {item.name.toLowerCase()} into {country.name}: what customs checks
+          Bringing {item.name.toLowerCase()} into {countryInText}: what customs checks
         </h2>
         <p class="text-sm text-body leading-[1.7] text-pretty mb-5">{combo.intro}</p>
         <table class="w-full text-xs mb-6 border border-hairline rounded-md overflow-hidden">

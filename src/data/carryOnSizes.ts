@@ -49,7 +49,7 @@ export const CARRY_ON_SPECS: CarryOnSpec[] = [
   { slug: "united", name: "United Airlines", iata: "UA", region: "na", cabin: [55.9, 35.6, 22.9], cabinKg: null, personal: [43.2, 25.4, 22.9], cabinFare: "basic", flightsPage: true, checked: "2026-12-12" },
   { slug: "american", name: "American Airlines", iata: "AA", region: "na", cabin: [55.9, 35.6, 22.9], cabinKg: null, personal: [45.7, 35.6, 20.3], flightsPage: true, checked: "2026-12-12" },
   { slug: "southwest", name: "Southwest Airlines", iata: "WN", region: "na", cabin: [61, 40.6, 25.4], cabinKg: null, personal: [41.3, 34.3, 20.3], flightsPage: true, checked: "2026-12-12" },
-  { slug: "spirit", name: "Spirit Airlines", iata: "NK", region: "na", cabin: [55.9, 45.7, 25.4], cabinKg: null, personal: [45.7, 35.6, 20.3], cabinFare: "paid", flightsPage: true, checked: "2026-12-12" },
+  { slug: "spirit", name: "Spirit Airlines (stopped flying 2 May 2026)", iata: "NK", region: "na", cabin: [55.9, 45.7, 25.4], cabinKg: null, personal: [45.7, 35.6, 20.3], cabinFare: "paid", flightsPage: true, checked: "2026-12-12" },
   { slug: "frontier", name: "Frontier Airlines", iata: "F9", region: "na", cabin: [61, 40.6, 25.4], cabinKg: 15.9, personal: [45.7, 35.6, 20.3], cabinFare: "paid", flightsPage: true, checked: "2026-12-12" },
   { slug: "air-canada", name: "Air Canada", iata: "AC", region: "na", cabin: [55, 40, 23], cabinKg: null, personal: [43, 33, 16], flightsPage: true, checked: "2026-12-12" },
   { slug: "jetblue", name: "JetBlue", iata: "B6", region: "na", cabin: [55.9, 35.6, 22.9], cabinKg: null, personal: [43.2, 33, 20.3], source: "https://www.jetblue.com/help/carry-on-bags", checked: "2026-12-12" },

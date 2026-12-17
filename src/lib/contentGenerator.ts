@@ -235,16 +235,16 @@ export function getRegulatoryDetails(item: any): string {
     return `Under Federal Aviation Administration (FAA) HazMat safety regulations (49 CFR § 175.10(a)(18)) and IATA Dangerous Goods Regulations, lithium-ion batteries powering ${item.name.toLowerCase()} are capped at 100 Watt-hours (Wh) per battery for standard carry-on. Spare batteries between 100 Wh and 160 Wh require explicit airline approval. Uninstalled lithium batteries are strictly prohibited in checked cargo holds because cargo fires involving lithium chemistries cannot be easily extinguished in flight.`;
   }
   if (cat.includes('liquid') || cat.includes('beauty') || cat.includes('personal-care')) {
-    return `Title 49 of the Code of Federal Regulations (§ 1540.111) dictates the 3-1-1 liquids rule for passenger cabin baggage. Containers carrying ${item.name.toLowerCase()} must be 3.4 fluid ounces (100 milliliters) or smaller by capacity. Larger containers that are only partially full are still prohibited in cabin baggage unless they fall under medical or infant care exemptions. Containers larger than 3.4 oz must be packed in checked luggage.`;
+    return `TSA's 3-1-1 liquids rule (a TSA screening requirement, not a line of federal regulation text) covers liquids, gels and aerosols in cabin bags, all packed in one quart-size bag per passenger. Containers carrying ${item.name.toLowerCase()} must be 3.4 fluid ounces (100 milliliters) or smaller by capacity. Larger containers that are only partially full are still prohibited in cabin baggage unless they fall under medical or infant care exemptions. Containers larger than 3.4 oz must be packed in checked luggage.`;
   }
   if (cat.includes('medicine') || cat.includes('health')) {
-    return `The TSA operates under 49 CFR § 1544.219 guidelines permitting medically necessary liquids, gels, and aerosols in reasonable quantities exceeding standard 3.4 oz limits. While prescription labels matching your photo ID are not strictly legally required by federal law, carrying original labeled pharmacy packaging drastically reduces checkpoint screening friction.`;
+    return `TSA's published medical screening guidance permits medically necessary liquids, gels, and aerosols in reasonable quantities exceeding standard 3.4 oz limits. While prescription labels matching your photo ID are not strictly legally required by federal law, carrying original labeled pharmacy packaging drastically reduces checkpoint screening friction.`;
   }
-  return `Carriage of ${item.name.toLowerCase()} is governed by TSA security directives under 49 CFR § 1540.111 regarding passenger screening and baggage security. Security rules distinguish sharply between accessible passenger cabin space (where items that could serve as weapons or hazards are prohibited) and cargo hold baggage (where items are safely stowed during flight).`;
+  return `Carriage of ${item.name.toLowerCase()} is governed by TSA screening rules: 49 CFR § 1540.111 bans carrying weapons, explosives and incendiaries in the cabin, and TSA's prohibited items list covers everything else. Security rules distinguish sharply between accessible passenger cabin space (where items that could serve as weapons or hazards are prohibited) and cargo hold baggage (where items are safely stowed during flight).`;
 }
 
 export function getAirlineDifferences(item: any): string {
-  return `While TSA establishes baseline security screening at U.S. airports, individual airlines reserve the right to enforce more stringent baggage policies for ${item.name.toLowerCase()}. Legacy U.S. carriers like Delta, United, and American Airlines generally align directly with TSA standards. However, ultra-low-cost carriers (such as Spirit or Frontier) and international airlines (including Ryanair, Lufthansa, and Emirates) strictly enforce cabin bag dimensions and weight limits (typically 7 kg to 10 kg total carry-on allowance). If traveling internationally, foreign aviation authorities like EASA (European Union) or CAA (United Kingdom) may have additional custom rules regarding ${item.category.toLowerCase()} items.`;
+  return `While TSA establishes baseline security screening at U.S. airports, individual airlines reserve the right to enforce more stringent baggage policies for ${item.name.toLowerCase()}. Legacy U.S. carriers like Delta, United, and American Airlines generally align directly with TSA standards. However, ultra-low-cost carriers (such as Frontier) and international airlines (including Ryanair, Lufthansa, and Emirates) strictly enforce cabin bag dimensions and weight limits (typically 7 kg to 10 kg total carry-on allowance). If traveling internationally, foreign aviation authorities like EASA (European Union) or CAA (United Kingdom) may have additional custom rules regarding ${item.category.toLowerCase()} items.`;
 }
 
 export function getStepByStepPackingGuide(item: any): string[] {
@@ -346,7 +346,7 @@ export function getStepByStepPackingGuide(item: any): string[] {
     ],
     Electronics: [
       `Verify battery specifications for ${lname}. Spare lithium-ion batteries and external power banks must stay in carry-on luggage — they are prohibited in checked bags.`,
-      `Ensure the ${lname} power switch or heating element is fully off and safety-locked before placing it in your bag.`,
+      `Switch ${lname} fully off (and lock any power button or travel lock it has) before placing it in your bag.`,
       `Protect exposed terminals on spare batteries by covering contacts with tape or storing them in individual plastic pouches.`,
       `Be prepared to remove large electronics (larger than a mobile phone) from your bag to lay them flat in a TSA screening tray.`,
       `Store delicate screens and components inside a padded sleeve to protect them from impact during boarding and overhead-bin loading.`,

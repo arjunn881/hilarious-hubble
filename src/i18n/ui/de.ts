@@ -945,7 +945,7 @@ export const de = {
     'BringOnPlane ist ein kostenloser TSA-Gepäckregeln-Checker und Packlisten-Generator für Reisende weltweit. Kostenlos, ohne Anmeldung.',
   'about.h1': 'Wir machen das Kofferpacken für Flüge einfach und stressfrei',
   'about.heroSub':
-    'BringOnPlane ist eine kostenlose Datenbank für TSA-Gepäckregeln und ein smarter Packassistent — gebaut für die 900 Millionen Reisenden, die jedes Jahr an der Gepäckkontrolle ins Grübeln kommen.',
+    'BringOnPlane ist eine kostenlose Datenbank für TSA-Gepäckregeln und ein smarter Packassistent für Reisende, die vor der Sicherheitskontrolle wissen wollen, was sie einpacken dürfen.',
   'about.searchCta': 'TSA-Gegenstände suchen',
   'about.listCta': 'Packliste erstellen',
   'about.h2Mission': 'Unsere Mission',
@@ -953,7 +953,7 @@ export const de = {
     'Die Sicherheitskontrolle am Flughafen ist Stress. Jedes Jahr stehen Millionen Reisende an der TSA-Kontrolle und erfahren dort, dass ihre Handcreme, ihre Erdnussbutter oder ihre Lithium-Powerbank gegen eine Regel verstößt, von der sie nichts wussten. Sachen werden einbehalten. Flüge werden verpasst. Die Reise beginnt schlecht.',
   'about.mission2Lead': 'BringOnPlane gibt es, damit dieser Moment ausbleibt.',
   'about.mission2Body':
-    'Wir haben alle Vorschriften von TSA, FAA und CBP in einer durchsuchbaren, laufend aktualisierten Datenbank zusammengeführt. Ob du fragst',
+    'Wir haben die TSA-, FAA- und CBP-Regeln, nach denen Reisende am häufigsten fragen, in einer durchsuchbaren Datenbank gesammelt, die wir regelmäßig mit den offiziellen Quellen abgleichen. Ob du fragst',
   'about.mission2Sep': ', ',
   'about.mission2Q1': '„Darf ich Lebensmittel durch die TSA-Kontrolle nehmen?“',
   'about.mission2Q2': '„Darf ich eine E-Zigarette ins Flugzeug mitnehmen?“',
@@ -967,10 +967,10 @@ export const de = {
     'Suche einen beliebigen Gegenstand und erhalte in unter einer Sekunde die Entscheidung Handgepäck oder aufgegebenes Gepäck — ohne Anmeldung, ohne Ladebildschirme.',
   'about.f2Title': 'Mit der TSA abgeglichene Regeln',
   'about.f2Desc':
-    'Unsere Datenbank entsteht direkt aus TSA.gov, den Sicherheitsvorgaben der FAA und den Zollvorschriften der CBP — immer auf dem aktuellen Stand.',
+    'Unsere Datenbank entsteht direkt aus TSA.gov, den Sicherheitsvorgaben der FAA und den Zollvorschriften der CBP, und jede Artikelseite zeigt, wann sie zuletzt geprüft wurde.',
   'about.f3Title': 'Internationale Abdeckung',
   'about.f3Desc':
-    'Wir decken die Regeln einzelner Airlines (Delta, United, Emirates, Ryanair) und die Zollvorschriften von über 10 Ländern ab.',
+    'Wir decken die Regeln einzelner Airlines (Delta, United, Emirates, Ryanair und weitere) und die Zollvorschriften von 8 Zielländern ab.',
   'about.f4Title': '100 % kostenlos',
   'about.f4Desc':
     'Kein Login, kein Abo, keine Bezahlschranke. BringOnPlane ist vollständig kostenlos, weil sicheres Reisen für alle zugänglich sein sollte.',

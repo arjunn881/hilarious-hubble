@@ -946,7 +946,7 @@ export const pt = {
     'O BringOnPlane é um verificador gratuito de regras de bagagem da TSA e um criador de listas de viagem usado por viajantes de todo o mundo. Grátis, sem login.',
   'about.h1': 'Tornamos a preparação da bagagem simples e sem estresse',
   'about.heroSub':
-    'O BringOnPlane é um mecanismo gratuito de regras de bagagem da TSA e um assistente inteligente de bagagem, criado para os 900 milhões de viajantes que enfrentam a confusão do controle de segurança todos os anos.',
+    'O BringOnPlane é um mecanismo gratuito de regras de bagagem da TSA e um assistente inteligente de bagagem para quem quer saber o que pode levar antes de chegar ao controle de segurança.',
   'about.searchCta': 'Buscar itens da TSA',
   'about.listCta': 'Criar lista de bagagem',
   'about.h2Mission': 'Nossa missão',
@@ -954,7 +954,7 @@ export const pt = {
     'A inspeção no aeroporto é estressante. Todo ano, milhões de viajantes chegam ao controle da TSA e descobrem que o creme para as mãos, a pasta de amendoim ou a bateria portátil de lítio infringe uma regra que eles nem conheciam. Itens são apreendidos. Voos são perdidos. A viagem começa mal.',
   'about.mission2Lead': 'O BringOnPlane existe para acabar com esse momento.',
   'about.mission2Body':
-    'Reunimos todas as normas da TSA, da FAA e da CBP em um banco de dados pesquisável e sempre atualizado. Se você pergunta',
+    'Reunimos as normas da TSA, da FAA e da CBP sobre as quais os viajantes mais perguntam em um banco de dados pesquisável, que conferimos com as fontes oficiais. Se você pergunta',
   'about.mission2Sep': ', ',
   'about.mission2Q1': '“posso levar comida pela inspeção da TSA?”',
   'about.mission2Q2': '“posso levar um vape no avião?”',
@@ -968,10 +968,10 @@ export const pt = {
     'Pesquise qualquer item e receba o veredicto de bagagem de mão ou despachada em menos de um segundo — sem cadastro e sem telas de carregamento.',
   'about.f2Title': 'Regras conferidas com a TSA',
   'about.f2Desc':
-    'Nosso banco de dados vem direto do TSA.gov, das orientações de segurança da FAA e das normas aduaneiras da CBP — sempre em dia.',
+    'Nosso banco de dados vem direto do TSA.gov, das orientações de segurança da FAA e das normas aduaneiras da CBP, e cada página de item mostra a data da última verificação.',
   'about.f3Title': 'Cobertura internacional',
   'about.f3Desc':
-    'Cobrimos regras de cada companhia aérea (Delta, United, Emirates, Ryanair) e normas aduaneiras de mais de 10 países.',
+    'Cobrimos regras de cada companhia aérea (Delta, United, Emirates, Ryanair e outras) e normas aduaneiras de 8 países de destino.',
   'about.f4Title': '100% gratuito',
   'about.f4Desc':
     'Sem login, sem assinatura, sem paywall. O BringOnPlane é totalmente gratuito porque viajar com segurança precisa estar ao alcance de todos.',

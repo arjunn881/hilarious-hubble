@@ -80,6 +80,23 @@ function formatTpl(tpl: string, vars: Record<string, string>): string {
 
 const isAirline = props.kind === "airline";
 const airline = props.airline;
+/**
+ * Airlines that have stopped flying. Their pages stay up (people still search for
+ * them and for refunds), but they must say clearly that the airline no longer flies.
+ */
+const CEASED_AIRLINES: Record<string, Record<string, string>> = {
+  spirit: {
+    en: "Spirit Airlines stopped flying on 2 May 2026 and no longer sells tickets. The baggage rules below are kept for reference only; check the airline you are actually booking with.",
+    de: "Spirit Airlines hat den Flugbetrieb am 2. Mai 2026 eingestellt und verkauft keine Tickets mehr. Die Gepäckregeln unten dienen nur zur Information; prüfe die Regeln der Airline, bei der du wirklich buchst.",
+    es: "Spirit Airlines dejó de volar el 2 de mayo de 2026 y ya no vende billetes. Las normas de equipaje de abajo son solo de referencia; consulta las de la aerolínea con la que reserves.",
+    fr: "Spirit Airlines a cessé ses vols le 2 mai 2026 et ne vend plus de billets. Les règles bagages ci-dessous sont données à titre indicatif ; vérifiez celles de la compagnie avec laquelle vous réservez.",
+    it: "Spirit Airlines ha cessato i voli il 2 maggio 2026 e non vende più biglietti. Le regole bagaglio qui sotto sono solo indicative; controlla quelle della compagnia con cui prenoti davvero.",
+    pt: "A Spirit Airlines deixou de voar em 2 de maio de 2026 e já não vende passagens. As regras de bagagem abaixo são apenas para referência; confira as da companhia com que você vai reservar.",
+    ja: "スピリット航空は2026年5月2日に運航を停止し、航空券の販売を終了しました。以下の手荷物ルールは参考情報です。実際に予約する航空会社のルールをご確認ください。",
+    ko: "스피릿 항공은 2026년 5월 2일 운항을 중단했으며 더 이상 항공권을 판매하지 않습니다. 아래 수하물 규정은 참고용이며, 실제로 예약하는 항공사의 규정을 확인하세요.",
+  },
+};
+const ceasedNotice = airline ? (CEASED_AIRLINES[airline.slug]?.[lang] ?? CEASED_AIRLINES[airline.slug]?.en) : undefined;
 const destination = props.destination;
 
 const localizedCity = destination ? (destination.cityNames[lang] || destination.city) : "";
@@ -382,6 +399,11 @@ const relatedDestinations = FLIGHT_DESTINATIONS_PSEO.filter((d) => !destination 
       <p class="text-sm sm:text-base text-body max-w-3xl leading-relaxed">
         {pageIntro}
       </p>
+      {ceasedNotice && (
+        <p class="mt-4 p-4 rounded-md border border-error/30 bg-error-soft text-sm text-error-deep leading-relaxed" role="note">
+          <strong>{ceasedNotice}</strong>
+        </p>
+      )}
     </header>
 
     {/* ── Kiwi / Travelpayouts Flight Search Widget (Locale + Pre-filled Destination, CLS-Safe) ── */}

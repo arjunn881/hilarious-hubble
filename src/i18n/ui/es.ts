@@ -946,7 +946,7 @@ export const es = {
     'BringOnPlane es un verificador gratuito de normas de equipaje TSA y generador de listas de equipaje usado por viajeros de todo el mundo. Gratis, sin registro.',
   'about.h1': 'Hacemos que preparar la maleta para volar sea sencillo y sin estrés',
   'about.heroSub':
-    'BringOnPlane es un motor gratuito de normas de equipaje de la TSA y un asistente inteligente de equipaje, creado para los 900 millones de viajeros que cada año se enfrentan a la confusión del control de seguridad.',
+    'BringOnPlane es un motor gratuito de normas de equipaje de la TSA y un asistente inteligente de equipaje para viajeros que quieren saber qué pueden llevar antes de llegar al control de seguridad.',
   'about.searchCta': 'Buscar artículos de la TSA',
   'about.listCta': 'Crear lista de equipaje',
   'about.h2Mission': 'Nuestra misión',
@@ -954,7 +954,7 @@ export const es = {
     'El control del aeropuerto estresa. Cada año, millones de viajeros llegan al control de la TSA y descubren que su crema de manos, su mantequilla de cacahuete o su batería externa de litio incumple una norma que no conocían. Les confiscan objetos. Pierden vuelos. El viaje empieza mal.',
   'about.mission2Lead': 'BringOnPlane existe para eliminar ese momento.',
   'about.mission2Body':
-    'Hemos recopilado todas las normas de la TSA, la FAA y la CBP en una base de datos consultable y siempre actualizada. Tanto si preguntas',
+    'Hemos reunido las normas de la TSA, la FAA y la CBP por las que más preguntan los viajeros en una base de datos consultable que revisamos con las fuentes oficiales. Tanto si preguntas',
   'about.mission2Sep': ', ',
   'about.mission2Q1': '«¿puedo llevar comida por el control de la TSA?»',
   'about.mission2Q2': '«¿puedo llevar un vapeador en el avión?»',
@@ -968,10 +968,10 @@ export const es = {
     'Busca cualquier objeto y obtén el veredicto de equipaje de mano o facturado en menos de un segundo — sin registro y sin pantallas de carga.',
   'about.f2Title': 'Normas verificadas con la TSA',
   'about.f2Desc':
-    'Nuestra base de datos se construye directamente con TSA.gov, las directrices de seguridad de la FAA y las normas aduaneras de la CBP — siempre al día.',
+    'Nuestra base de datos se construye directamente con TSA.gov, las directrices de seguridad de la FAA y las normas aduaneras de la CBP, y cada página de objeto muestra la fecha de su última revisión.',
   'about.f3Title': 'Cobertura internacional',
   'about.f3Desc':
-    'Cubrimos las normas de cada aerolínea (Delta, United, Emirates, Ryanair) y las normas aduaneras de más de 10 países.',
+    'Cubrimos las normas de cada aerolínea (Delta, United, Emirates, Ryanair y más) y las normas aduaneras de 8 países de destino.',
   'about.f4Title': '100 % gratis',
   'about.f4Desc':
     'Sin cuenta, sin suscripción, sin muro de pago. BringOnPlane es totalmente gratuito porque viajar con seguridad debería estar al alcance de todos.',

@@ -244,10 +244,10 @@ function getCfrCitation(category: string) {
     return { code: "49 CFR § 175.10(a)(18)", title: t("cfr.electronics"), source: t("cfr.sourceFAA") };
   }
   if (cat === 'liquids' || cat === 'personal-care' || cat === 'beauty') {
-    return { code: "49 CFR § 1540.111", title: t("cfr.liquids"), source: t("cfr.sourceTSA") };
+    return { code: "TSA 3-1-1 liquids rule", title: t("cfr.liquids"), source: t("cfr.sourceTSA") };
   }
   if (cat === 'medicine' || cat === 'health') {
-    return { code: "49 CFR § 1544.219", title: t("cfr.medicine"), source: t("cfr.sourceTSA") };
+    return { code: "TSA medical screening guidance", title: t("cfr.medicine"), source: t("cfr.sourceTSA") };
   }
   if (cat === 'tools' || cat === 'camping') {
     return { code: "49 CFR § 1540.111(a)", title: t("cfr.tools"), source: t("cfr.sourceTSA") };

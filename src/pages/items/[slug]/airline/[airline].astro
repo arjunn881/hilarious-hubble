@@ -47,6 +47,7 @@ import {
   getRelatedCategories 
 } from "../../../../lib/relatedEngine";
 import { categorySlug } from "../../../../i18n/categories";
+import { getDisplayAliases } from "../../../../lib/itemAliases";
 import { getItemDates } from "../../../../lib/contentDates";
 import { AIRLINES, COMBO_RULES_REVIEWED, getAirlineContent, possessive } from "../../../../data/comboRules";
 
@@ -90,6 +91,8 @@ if (!item) {
 }
 
 const whatIsThisItem = getWhatIsThisItem(item);
+/** Real alternative names only; the search phrases stay in the JSON for site search. */
+const displayAliases = getDisplayAliases(item.aliases, item.name);
 /** Item × airline facts that only apply to this pairing (see data/comboRules.ts). */
 const combo = getAirlineContent(item, airline.primarySlug || airline.slug);
 /** Content date: the later of the item's last change and the airline rules review. */
@@ -147,12 +150,25 @@ const statusConfig = {
 const carryOnStatus = statusConfig[item.carryOn.status] || statusConfig.UNKNOWN;
 const checkedStatus = statusConfig[item.checkedBag.status] || statusConfig.UNKNOWN;
 
+/** US carriers depart mostly from US airports (TSA); the others are screened under EU, UK, UAE or Singapore rules. */
+const US_AIRLINES = new Set(["delta", "united", "american"]);
+const isUsAirline = US_AIRLINES.has(airline.primarySlug || airline.slug);
+const securityName = isUsAirline ? "TSA" : "airport security";
+const EU_AIRLINES = new Set(["lufthansa", "air-france", "ryanair"]);
+const liquidsRuleCode = isUsAirline
+  ? "TSA 3-1-1 liquids rule"
+  : EU_AIRLINES.has(airline.slug)
+  ? "Commission Implementing Regulation (EU) 2015/1998"
+  : airline.slug === "british-airways"
+  ? "UK Department for Transport aviation security rules"
+  : "ICAO 100 ml liquids guidance";
+
 function getCfrCitation(category: string) {
   const cat = category.toLowerCase().trim();
   if (cat === 'electronics') return { code: "49 CFR § 175.10(a)(18)", title: `FAA & ${airline.name} Regulation for Battery Devices`, source: "FAA & Airline Policy" };
-  if (cat === 'liquids' || cat === 'personal-care' || cat === 'beauty') return { code: "49 CFR § 1540.111", title: `TSA & ${airline.name} Liquids Rule`, source: "Aviation Security Authority" };
-  if (cat === 'medicine' || cat === 'health') return { code: "49 CFR § 1544.219", title: `Medical Item Guidelines on ${airline.name}`, source: "TSA Medical Regulations" };
-  return { code: "49 CFR § 1540.111", title: `${airline.name} Carriage & Security Policy`, source: "IATA & Aviation Standards" };
+  if (cat === 'liquids' || cat === 'personal-care' || cat === 'beauty') return { code: liquidsRuleCode, title: `${isUsAirline ? "TSA" : "Airport Security"} & ${airline.name} Liquids Rule`, source: "Aviation Security Authority" };
+  if (cat === 'medicine' || cat === 'health') return { code: isUsAirline ? "TSA medical screening guidance" : "ICAO / IATA medical carriage guidance", title: `Medical Item Guidelines on ${airline.name}`, source: isUsAirline ? "TSA" : "Aviation Standards" };
+  return { code: isUsAirline ? "TSA prohibited items list" : `${airline.name} conditions of carriage`, title: `${airline.name} Carriage & Security Policy`, source: "IATA & Aviation Standards" };
 }
 const cfr = getCfrCitation(item.category);
 
@@ -174,7 +190,7 @@ const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
 const faqs = [
   {
     q: `Can I bring ${item.name.toLowerCase()} on ${airline.name} flights?`,
-    a: `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'No.' : item.carryOn.status === 'ALLOWED' && item.checkedBag.status === 'ALLOWED' ? 'Yes.' : 'Yes, but it depends on the bag.'} Under TSA and ${airline.name} guidelines, ${item.name.toLowerCase()} is ${statusLabel(item.carryOn.status)} in carry-on bags and ${statusLabel(item.checkedBag.status)} in checked bags.`
+    a: `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'No.' : item.carryOn.status === 'ALLOWED' && item.checkedBag.status === 'ALLOWED' ? 'Yes.' : 'Yes, but it depends on the bag.'} Under ${securityName} and ${airline.name} rules, ${item.name.toLowerCase()} is ${statusLabel(item.carryOn.status)} in carry-on bags and ${statusLabel(item.checkedBag.status)} in checked bags.`
   },
   {
     q: `Can I pack ${item.name.toLowerCase()} in checked baggage on ${airline.name}?`,
@@ -187,17 +203,17 @@ const faqs = [
   {
     q: `Can I carry ${item.name.toLowerCase()} in my cabin bag on ${airline.name}?`,
     a: item.carryOn.status === 'ALLOWED' 
-      ? `Yes, you can carry it in your overhead or personal item cabin bag. Ensure your bag weight does not exceed ${airline.name}'s cabin allowance of ${airline.cabinLimit}.`
+      ? `Yes, you can carry it in your overhead or personal item cabin bag. Make sure the bag fits ${airline.name}'s cabin bag allowance: ${airline.cabinLimit}.`
       : item.carryOn.status === 'RESTRICTED' 
       ? `Cabin bag carriage on ${airline.name} is restricted: ${item.carryOn.reason}`
-      : `No, TSA and ${airline.name} prohibit carrying ${item.name.toLowerCase()} in cabin luggage.`
+      : `No, ${securityName} and ${airline.name} prohibit carrying ${item.name.toLowerCase()} in cabin luggage.`
   },
   {
     q: `What is the ${airline.name} weight and size limit for baggage containing ${item.name.toLowerCase()}?`,
-    a: `For overhead carry-on bags, ${airline.name} enforces a cabin weight limit of ${airline.cabinLimit}. For checked luggage, the standard allowance is ${airline.checkedLimit} per piece.`
+    a: `For carry-on bags, the ${airline.name} cabin bag allowance is ${airline.cabinLimit}. For checked luggage, the standard allowance is ${airline.checkedLimit} per piece.`
   },
   {
-    q: `Will TSA or airport security officers inspect my ${item.name.toLowerCase()} when flying ${airline.name}?`,
+    q: `Will ${isUsAirline ? "TSA or airport security officers" : "airport security officers"} inspect my ${item.name.toLowerCase()} when flying ${airline.name}?`,
     a: `Yes. Security officers screen all cabin and hold baggage via X-ray scans. If ${item.name.toLowerCase()} requires additional inspection, officers will inspect it manually.`
   },
   {
@@ -354,9 +370,9 @@ const articleSchema = {
         </p>
       </div>
 
-      {item.aliases.length > 0 && (
+      {displayAliases.length > 0 && (
         <p class="text-sm text-body mt-2">
-          <span class="text-mute">Also known as:</span> {item.aliases.join(", ")}
+          <span class="text-mute">Also known as:</span> {displayAliases.join(", ")}
         </p>
       )}
 

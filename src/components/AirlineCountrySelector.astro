@@ -1,6 +1,7 @@
 ---
 import { Plane, Globe, ShieldCheck, AlertCircle, Info } from "@lucide/astro";
 import { getLangFromUrl, useTranslations, type Lang } from "../i18n/utils";
+import { AIRLINES } from "../data/comboRules";
 
 type Status = 'ALLOWED' | 'NOT_ALLOWED' | 'RESTRICTED' | 'UNKNOWN';
 
@@ -49,7 +50,12 @@ const airlines = [
   { slug: "ryanair", name: "Ryanair", cabinLimit: "10 kg (22 lbs)", checkedLimit: "20 kg (44 lbs)", note: "Strictly measures cabin bag dimensions at gate (40 x 30 x 20 cm free)." },
   { slug: "emirates", name: "Emirates", cabinLimit: "7 kg (15 lbs)", checkedLimit: "30 kg (66 lbs)", note: "Economy class permits 1 piece of carry-on up to 7 kg." },
   { slug: "singapore-airlines", name: "Singapore Airlines", cabinLimit: "7 kg (15 lbs)", checkedLimit: "30 kg (66 lbs)", note: "Requires prior approval for non-standard battery devices over 100Wh." }
-];
+].map((a) => {
+  // Use the verified allowance labels from data/comboRules (same as the item×airline pages),
+  // so this widget never contradicts them (e.g. Delta has no published carry-on weight limit).
+  const p = AIRLINES[a.slug];
+  return p ? { ...a, cabinLimit: p.cabinLimitLabel, checkedLimit: p.checkedLimitLabel } : a;
+});
 
 const countries = [
   { slug: "usa", name: "United States", agency: "TSA", rule: "Follows standard TSA 3-1-1 liquids rule and FAA hazardous material packaging rules.", declaration: "Declare cash over $10k and agricultural imports." },
@@ -151,7 +157,7 @@ const checkedBadge = checkedStatus === 'ALLOWED'
               {statusLabel(carryOnStatus)}
             </span>
             <span class="block text-xs text-body mt-2">
-              {t("selector.cabinLimit")} <strong id="airline-cabin-limit">10 kg (22 lbs)</strong>
+              {t("selector.cabinLimit")} <strong id="airline-cabin-limit">{airlines[0].cabinLimit}</strong>
             </span>
           </div>
 

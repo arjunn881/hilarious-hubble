@@ -21,7 +21,7 @@ Here are the 7 official, legally binding TSA checkpoint exemptions that every tr
 
 ## 1. Medically Necessary Liquids Over 3.4 oz (100 ml)
 
-Under **Title 49 CFR § 1544.219**, medically necessary liquids, gels, and aerosols are **completely exempt** from both the 3.4-ounce volume limit and the quart-sized bag requirement.
+Under **TSA's medical screening rules** (published on tsa.gov under "Medications" and "Disabilities and medical conditions"), medically necessary liquids, gels, and aerosols are **completely exempt** from both the 3.4-ounce volume limit and the quart-sized bag requirement.
 
 ### What Qualifies:
 * Prescription liquid medications, syrups, and inhalers.

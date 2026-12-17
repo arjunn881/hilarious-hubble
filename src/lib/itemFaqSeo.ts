@@ -212,12 +212,12 @@ const CURATED_ITEM_FAQS: Record<string, SeoFaqItem[]> = {
     {
       question: 'Can full-size golf umbrellas go in overhead bins or checked bags?',
       answer:
-        'Full-size golf or walking umbrellas with long rigid shafts often exceed airline personal-item sizers and overhead bin lengths on regional jets. Even when TSA security clears them, carriers like Ryanair, Emirates, and Spirit may require stiff full-length umbrellas to travel inside checked luggage.',
+        'Full-size golf or walking umbrellas with long rigid shafts often exceed airline personal-item sizers and overhead bin lengths on regional jets. Even when TSA security clears them, carriers like Ryanair, Emirates, and Frontier may require stiff full-length umbrellas to travel inside checked luggage.',
     },
     {
       question: 'Are collapsible umbrellas allowed on Ryanair, Emirates, and Delta?',
       answer:
-        'Yes, compact folding umbrellas are accepted in carry-on bags on Ryanair, Emirates, Delta, American, Lufthansa, and nearly all global airlines. On strict budget carriers such as Ryanair or Spirit, your folded umbrella must fit completely inside your free under-seat personal bag unless gate-checked.',
+        'Yes, compact folding umbrellas are accepted in carry-on bags on Ryanair, Emirates, Delta, American, Lufthansa, and nearly all global airlines. On strict budget carriers such as Ryanair or Frontier, your folded umbrella must fit completely inside your free under-seat personal bag unless gate-checked.',
     },
   ],
   melatonin: [

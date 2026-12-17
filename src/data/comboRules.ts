@@ -22,13 +22,14 @@ type Flag =
   | "pepperSpray" | "drone" | "knife" | "grooming" | "candle"
   | "instrument" | "garment" | "fragile" | "footwear" | "umbrella"
   | "livePlant" | "natureSouvenir" | "outdoorGear" | "wooden"
-  | "firearm" | "fireworks" | "dryIce" | "remains";
+  | "firearm" | "fireworks" | "dryIce" | "remains" | "supplement";
 
 const SETS: Partial<Record<Flag, string[]>> = {
   powerBank: ["power-bank", "portable-charger", "battery-pack"],
   spareBattery: ["aa-batteries", "aaa-batteries", "camera-batteries", "camera-battery", "coin-cell-batteries", "lithium-batteries", "rechargeable-batteries"],
   heatingAppliance: ["curling-iron", "hair-straightener", "hair-dryer", "electric-kettle", "heating-pad"],
-  vape: ["e-cigarette", "vape"],
+  vape: ["e-cigarette", "vape", "vape-juice"],
+  supplement: ["vitamins", "creatine", "protein-powder"],
   tobacco: ["cigarettes", "cigars", "hookah", "nicotine-pouches", "tobacco"],
   batteryDevice: ["beard-trimmer", "electric-razor"],
   fire: ["lighter", "torch-lighter", "matches", "matchbox", "fire-starter", "camping-stove", "propane-canister", "candles", "lighter-fluid"],
@@ -801,12 +802,30 @@ export const COUNTRIES: Record<string, CountryProfile> = {
 };
 
 /** Country-specific guidance for one item. */
+/**
+ * Items that are allowed on the plane but illegal to bring into a country.
+ * The page must lead with this, not with the TSA "allowed" verdict.
+ * Sources: Singapore Customs prohibited goods list (e-cigarettes, chewing gum other than
+ * dental/medicinal), Singapore and Canada CBD rules in COUNTRIES above.
+ */
+export function getEntryBan(item: ItemLike, countrySlug: string): string | undefined {
+  const f = classifyItem(item.slug, item.category);
+  if (countrySlug === "singapore") {
+    if (f.has("vape")) return "Vapes, e-cigarettes and their liquids are banned in Singapore: you can't bring them in, and possessing or using one is an offence.";
+    if (f.has("cbd")) return "CBD and all cannabis products are illegal in Singapore, with severe penalties.";
+    if (item.slug === "gum") return "Singapore bans bringing in chewing gum, except dental and medicinal gum.";
+  }
+  if (countrySlug === "canada" && f.has("cbd")) return "You can't bring cannabis or CBD products across the Canadian border, even though cannabis is legal inside Canada.";
+  return undefined;
+}
+
 export function getCountryContent(item: ItemLike, countrySlug: string): ComboContent | undefined {
   const c = COUNTRIES[countrySlug];
   if (!c) return undefined;
   const f = classifyItem(item.slug, item.category);
   const name = lower(item.name);
-  const Name = c.name.replace(/^the /, "The ");
+  // Titles use the name mid-sentence ("Arriving in the United States"), so keep "the" lowercase.
+  const Name = c.name;
   const notes: Note[] = [];
 
   if (f.has("alcohol")) notes.push({ title: `Alcohol allowance in ${Name}`, body: c.alcohol });
@@ -815,6 +834,8 @@ export function getCountryContent(item: ItemLike, countrySlug: string): ComboCon
   if (f.has("cbd")) notes.push({ title: `CBD in ${Name}`, body: c.cbd });
   if (f.has("controlledMedicine")) notes.push({ title: `Prescription and controlled medicines in ${Name}`, body: `${c.controlledMedicine} ${c.medicine}` });
   else if (f.has("medicine") || f.has("medicalDevice")) notes.push({ title: `Medicines in ${Name}`, body: c.medicine });
+  if (f.has("supplement") && c.slug === "japan") notes.push({ title: `Vitamins and supplements in ${Name}`, body: "Japan's personal-import limits depend on how a product is classed. If yours is a medicine or quasi-drug, you can bring up to a two-month supply without an import certificate (Yunyu Kakunin-sho); prescription-only products are limited to a one-month supply. Keep them in the original labelled packaging." });
+  if (f.has("supplement") && c.slug === "singapore") notes.push({ title: `Vitamins and supplements in ${Name}`, body: "Singapore's Health Sciences Authority (HSA) personal-import rules cover medicines; for food and health products it points travellers to the Singapore Food Agency (SFA). Medicines that need no approval are limited to a three-month supply with a prescription or doctor's letter, and nicotine medicines bought abroad are not allowed in." });
   if (f.has("babyMilk")) notes.push({ title: `Baby milk and food in ${Name}`, body: c.babyMilk });
   if (f.has("meatDairy") && !f.has("babyMilk")) notes.push({ title: `Meat and dairy in ${Name}`, body: c.meatDairy });
   if (f.has("produce")) notes.push({ title: `Fresh produce in ${Name}`, body: c.produce });

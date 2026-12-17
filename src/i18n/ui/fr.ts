@@ -946,7 +946,7 @@ export const fr = {
     'BringOnPlane est un vérificateur gratuit des règles de bagages TSA et un générateur de listes de bagages utilisé par des voyageurs du monde entier. Gratuit, sans compte.',
   'about.h1': 'Nous rendons la préparation des bagages simple et sans stress',
   'about.heroSub':
-    'BringOnPlane est un moteur gratuit de règles de bagages TSA et un assistant de bagages intelligent, conçu pour les 900 millions de voyageurs qui affrontent chaque année la confusion des contrôles de sûreté.',
+    'BringOnPlane est un moteur gratuit de règles de bagages TSA et un assistant de bagages intelligent pour les voyageurs qui veulent savoir quoi emporter avant d’arriver au contrôle de sûreté.',
   'about.searchCta': 'Rechercher un article TSA',
   'about.listCta': 'Créer une liste de bagages',
   'about.h2Mission': 'Notre mission',
@@ -954,7 +954,7 @@ export const fr = {
     'Le contrôle de sûreté est une source de stress. Chaque année, des millions de voyageurs arrivent au poste de contrôle et découvrent que leur crème pour les mains, leur beurre de cacahuète ou leur batterie externe au lithium enfreint une règle qu’ils ignoraient. Des objets sont confisqués. Des vols sont manqués. Le voyage commence mal.',
   'about.mission2Lead': 'BringOnPlane existe pour supprimer ce moment.',
   'about.mission2Body':
-    'Nous avons rassemblé l’ensemble des règles de la TSA, de la FAA et du CBP dans une base de données interrogeable et tenue à jour en continu. Que vous demandiez',
+    'Nous avons rassemblé les règles de la TSA, de la FAA et du CBP sur lesquelles les voyageurs s’interrogent le plus dans une base de données interrogeable, que nous revérifions auprès des sources officielles. Que vous demandiez',
   'about.mission2Sep': ', ',
   'about.mission2Q1': '« puis-je emporter de la nourriture au contrôle TSA ? »',
   'about.mission2Q2': '« puis-je emporter une cigarette électronique en avion ? »',
@@ -968,10 +968,10 @@ export const fr = {
     'Recherchez n’importe quel objet et obtenez le verdict bagage à main ou bagage enregistré en moins d’une seconde — sans inscription et sans écran de chargement.',
   'about.f2Title': 'Règles vérifiées auprès de la TSA',
   'about.f2Desc':
-    'Notre base de données est construite directement à partir de TSA.gov, des consignes de sécurité de la FAA et des règles douanières du CBP — toujours à jour.',
+    'Notre base de données est construite directement à partir de TSA.gov, des consignes de sécurité de la FAA et des règles douanières du CBP, et chaque fiche objet indique la date de sa dernière vérification.',
   'about.f3Title': 'Couverture internationale',
   'about.f3Desc':
-    'Nous couvrons les règles propres à chaque compagnie (Delta, United, Emirates, Ryanair) et les règles douanières de plus de 10 pays.',
+    'Nous couvrons les règles propres à chaque compagnie (Delta, United, Emirates, Ryanair et d’autres) et les règles douanières de 8 pays de destination.',
   'about.f4Title': '100 % gratuit',
   'about.f4Desc':
     'Pas de compte, pas d’abonnement, pas de péage. BringOnPlane est entièrement gratuit parce que voyager en sécurité doit rester accessible à tous.',

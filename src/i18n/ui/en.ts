@@ -942,7 +942,7 @@ export const en = {
     'BringOnPlane is a free TSA baggage rules checker and packing list generator used by travellers worldwide. Free, no login, no hassle.',
   'about.h1': 'We Make Packing for Flights Simple and Stress-Free',
   'about.heroSub':
-    'BringOnPlane is a free TSA baggage rules engine and smart packing assistant built for the 900 million travelers who face baggage checkpoint confusion every year.',
+    'BringOnPlane is a free TSA baggage rules engine and smart packing assistant for travelers who want to know what they can pack before they reach the checkpoint.',
   'about.searchCta': 'Search TSA items',
   'about.listCta': 'Create packing list',
   'about.h2Mission': 'Our Mission',
@@ -950,7 +950,7 @@ export const en = {
     'Airport security is stressful. Every year, millions of travelers reach the TSA checkpoint only to discover that their hand cream, peanut butter, or lithium power bank violates a rule they didn’t know about. Items get confiscated. Flights get missed. Trips start badly.',
   'about.mission2Lead': 'BringOnPlane exists to eliminate that moment.',
   'about.mission2Body':
-    'We’ve catalogued every TSA, FAA, and CBP regulation into a searchable, always-updated database. Whether you’re asking',
+    'We’ve turned the TSA, FAA and CBP rules travelers ask about most into a searchable database that we re-check against the official sources. Whether you’re asking',
   'about.mission2Sep': ', ',
   'about.mission2Q1': '“can I bring food through TSA?”',
   'about.mission2Q2': '“can I bring a vape on a plane?”',
@@ -964,10 +964,10 @@ export const en = {
     'Search any item and get a carry-on vs. checked bag ruling in under a second — no sign-up, no loading screens.',
   'about.f2Title': 'TSA Verified Rules',
   'about.f2Desc':
-    'Our database is built directly from TSA.gov, FAA safety guidelines, and CBP customs regulations — always current.',
+    'Our database is built directly from TSA.gov, FAA safety guidelines and CBP customs regulations, and every item page shows the date it was last checked.',
   'about.f3Title': 'International Coverage',
   'about.f3Desc':
-    'We cover airline-specific rules (Delta, United, Emirates, Ryanair) and country customs rules for 10+ destinations.',
+    'We cover airline-specific rules (Delta, United, Emirates, Ryanair and more) and customs rules for 8 destination countries.',
   'about.f4Title': '100% Free',
   'about.f4Desc':
     'No login, no subscription, no paywall. BringOnPlane is completely free because safe travel should be accessible to everyone.',
