@@ -7,6 +7,12 @@ category: "Tobacco & Smoking"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. TSA allows cigarettes in both carry-on and checked bags. Smoking and vaping on board are banned, e-cigarettes and vapes must go in carry-on (never checked), and countries limit how many cigarettes you can bring in duty-free."
+  checked: "2026-12-18"
+  sources:
+    - name: "TSA: Cigarettes"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/cigarettes"
 ---
 
 Flying as a smoker involves a few different questions at once. What can you pack, what can you do on the plane, and what will customs let through when you land? This guide covers all three: TSA rules at the checkpoint, airline cabin policies, and international [tobacco](/items/cigarettes/) allowances at your destination.

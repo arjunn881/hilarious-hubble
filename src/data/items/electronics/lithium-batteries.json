@@ -81,8 +81,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring lithium batteries on a plane?"
   },
   "faa": {
@@ -92,8 +92,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries",
-      "verified": "2026-06-30",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],

@@ -7,6 +7,16 @@ category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. A laptop charger or power brick has no battery, so it can go in carry-on or checked bags. Don't confuse it with a power bank: TSA's 'phone chargers' entry means battery packs, and those must stay in carry-on."
+  checked: "2026-12-18"
+  sources:
+    - name: "TSA: Laptops"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/laptops"
+    - name: "TSA: Phone chargers (power banks)"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/phone-chargers"
+    - name: "FAA: lithium batteries"
+      url: "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
 ---
 
 Your [laptop charger](/items/laptop-charger/) can go in checked luggage. That's it — that's the answer most people need. But because "[lithium battery](/items/camera-battery/)" appears on so many travel warnings and there's genuine confusion about what counts as one, a lot of travelers unnecessarily cram their charger into an already-packed carry-on.

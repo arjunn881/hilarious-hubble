@@ -124,8 +124,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/spices",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/spices-dry",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring spices on a plane?"
   },
   "faa": {
@@ -135,8 +135,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/spices",
-      "verified": "2026-06-30",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/spices-dry",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],
@@ -161,7 +161,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-18",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",
@@ -191,5 +191,19 @@
     }
   ],
   "seoTitle": "Spices & Seasonings on a Plane? Powder Rules + Customs ({year})",
-  "seoDescription": "Dry spices and seasonings are allowed in carry-on and checked bags, though powders over 12 oz (350 ml) undergo extra X-ray screening under {year} TSA rules."
+  "seoDescription": "Dry spices and seasonings are allowed in carry-on and checked bags, though powders over 12 oz (350 ml) undergo extra X-ray screening under {year} TSA rules.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows dry spices in carry-on and checked bags. Officers may ask you to take food and powders out of your bag for a separate X-ray, and wet spice pastes over 3.4 oz (100 ml) must go in checked bags.",
+    "checked": "2026-12-18",
+    "sources": [
+      {
+        "name": "TSA: Spices (dry)",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/spices-dry"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

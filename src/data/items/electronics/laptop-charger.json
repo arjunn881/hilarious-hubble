@@ -112,8 +112,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/laptop-charger",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/laptops",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring laptop charger on a plane?"
   },
   "faa": {
@@ -123,8 +123,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/laptop-charger",
-      "verified": "2026-06-30",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/laptops",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],

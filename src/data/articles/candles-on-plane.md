@@ -7,6 +7,14 @@ category: "Household Items"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes for solid wax candles, in carry-on or checked bags. Gel candles are not allowed in carry-on at all and must go in checked bags."
+  checked: "2026-12-18"
+  sources:
+    - name: "TSA: Solid candles"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-candles"
+    - name: "TSA: Gel-type candles"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/gel-type-candles"
 ---
 
 [Candles](/items/candles/) are one of those items where the type genuinely matters. A solid wax candle is no problem at security — TSA treats it like any other solid item. A gel candle, on the other hand, falls under liquid rules and needs to fit in your 3-1-1 bag if you're carrying it on. Here's the full breakdown.

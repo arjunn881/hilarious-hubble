@@ -16,6 +16,14 @@ affiliateLinks:
     search: "honey packets individual travel single serve sachets"
     why: "Pre-portioned sachets are well within the 3.4 oz limit each. No fuss, no measuring, no spills in checked luggage."
     badge: "Travel Pick"
+answerCheck:
+  answer: "Only up to 3.4 oz (100 ml) in carry-on. TSA treats liquid honey like other liquids: containers of 3.4 oz or less in carry-on, any amount in checked bags. Some countries restrict honey imports, so check customs rules for international trips."
+  checked: "2026-12-18"
+  sources:
+    - name: "TSA: Honey"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/honey"
+    - name: "TSA liquids rule"
+      url: "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
 ---
 
 

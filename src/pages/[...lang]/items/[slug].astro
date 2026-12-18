@@ -21,6 +21,7 @@ import {
 import { getEnSeoItemFaqs } from "../../../lib/itemFaqSeo";
 
 import EEATBanner from "../../../components/seo/EEATBanner.astro";
+import AnswerCheck from "../../../components/seo/AnswerCheck.astro";
 import Breadcrumbs from "../../../components/seo/Breadcrumbs.astro";
 import RelatedLinksWidget from "../../../components/seo/RelatedLinksWidget.astro";
 import AirlineCountrySelector from "../../../components/AirlineCountrySelector.astro";
@@ -533,6 +534,7 @@ const i18n = {
       <!-- Feature 8: Featured Snippet Quick Answer box (speakable-answer targets this for voice/AI) -->
       <div class="mt-5 mb-2 p-4 rounded-md bg-canvas-soft border-l-4 border-link">
         <p class="text-xs font-mono text-link uppercase tracking-wider mb-1.5 font-semibold">{t("item.quickAnswer")}</p>
+        {lang === "en" && <AnswerCheck check={source.answerCheck} />}
         <p class="speakable-answer text-sm text-body leading-[1.7] text-pretty">
           {featuredSnippetAnswer}
         </p>

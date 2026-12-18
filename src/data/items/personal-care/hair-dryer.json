@@ -36,8 +36,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-dryers",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring hair dryer on a plane?"
   },
   "faa": {
@@ -47,8 +47,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
-      "verified": "2026-06-30",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-dryers",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],
@@ -74,7 +74,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-18",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",
@@ -93,5 +93,15 @@
     }
   ],
   "restrictionType": "Electrical Appliance",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes. TSA allows hair dryers in both carry-on and checked bags, with no size limit. Check your destination's plug and voltage before you pack one.",
+    "checked": "2026-12-18",
+    "sources": [
+      {
+        "name": "TSA: Hair dryers",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-dryers"
+      }
+    ]
+  }
 }

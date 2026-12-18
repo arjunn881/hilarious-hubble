@@ -46,8 +46,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
-    "lastVerified": "2026-07-01",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-clippers",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring hair clippers on a plane?"
   },
   "faa": {
@@ -57,8 +57,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
-      "verified": "2026-07-01",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-clippers",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],
@@ -83,7 +83,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-18",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",
@@ -99,5 +99,19 @@
   "restrictionType": "Electronic",
   "customNote": "",
   "seoTitle": "Hair Clippers & Trimmers on a Plane: TSA Rules (2026)",
-  "seoDescription": "Yes, corded and cordless hair clippers and beard trimmers are allowed in carry-on and checked bags. Lithium-ion models go in carry-on (2026 FAA rules)."
+  "seoDescription": "Yes, corded and cordless hair clippers and beard trimmers are allowed in carry-on and checked bags. Lithium-ion models go in carry-on (2026 FAA rules).",
+  "answerCheck": {
+    "answer": "Yes. TSA allows hair clippers and beard trimmers in both carry-on and checked bags. A cordless clipper with a lithium battery can go in checked bags only if it is switched off and can't turn on, so carry-on is the safer choice.",
+    "checked": "2026-12-18",
+    "sources": [
+      {
+        "name": "TSA: Hair clippers",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-clippers"
+      },
+      {
+        "name": "FAA: devices with batteries",
+        "url": "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
+      }
+    ]
+  }
 }

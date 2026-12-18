@@ -7,6 +7,14 @@ category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes, with limits. AA and AAA alkaline batteries can go in carry-on or checked bags. Spare lithium batteries and power banks must be in carry-on only: up to 100 Wh each for lithium-ion (101 to 160 Wh needs airline approval, two max) and 2 g of lithium for lithium-metal."
+  checked: "2026-12-18"
+  sources:
+    - name: "TSA: Lithium batteries"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device"
+    - name: "FAA: lithium batteries"
+      url: "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
 ---
 
 Batteries are genuinely one of the more confusing things to pack for a flight — not because they're dangerous by default, but because the rules split completely based on battery chemistry. AA [alkaline batteries](/items/aa-batteries/) and lithium-ion cells are treated as totally different items, and getting it wrong can mean a confiscated [power bank](/items/battery-pack/) or a delayed bag. This guide covers every type: AA, AAA, lithium-ion, lithium metal, rechargeable, and button cells.

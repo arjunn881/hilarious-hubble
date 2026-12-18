@@ -65,8 +65,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/mug",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/empty-beverage-container",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring mug on a plane?"
   },
   "faa": {
@@ -76,8 +76,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/mug",
-      "verified": "2026-06-30",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/empty-beverage-container",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],
@@ -102,7 +102,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-18",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",
@@ -118,5 +118,19 @@
   "restrictionType": "Dishware / Fragile",
   "customNote": "",
   "seoTitle": "Can You Bring a Mug on a Plane? Yes, Carry-On ({year} TSA Rules)",
-  "seoDescription": "Ceramic, coffee and travel mugs are allowed in carry-on and checked bags, but must be empty at TSA security. How to pack a ceramic mug for the hold."
+  "seoDescription": "Ceramic, coffee and travel mugs are allowed in carry-on and checked bags, but must be empty at TSA security. How to pack a ceramic mug for the hold.",
+  "answerCheck": {
+    "answer": "Yes. An empty mug, cup or travel tumbler is allowed in carry-on and checked bags; TSA lists empty beverage containers as allowed in both. Empty it before security, since any drink inside counts toward the 3.4 oz (100 ml) liquids limit.",
+    "checked": "2026-12-18",
+    "sources": [
+      {
+        "name": "TSA: Empty beverage container",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/empty-beverage-container"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

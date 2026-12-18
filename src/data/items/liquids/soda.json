@@ -39,7 +39,7 @@
   },
   "tsa": {
     "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soda",
-    "lastVerified": "2026-06-30",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring soda on a plane?"
   },
   "faa": {
@@ -71,7 +71,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-18",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",
@@ -87,5 +87,19 @@
   "restrictionType": "Liquid",
   "customNote": "",
   "seoTitle": "Can You Bring Soda on a Plane? Carry-On Limits ({year} TSA Rules)",
-  "seoDescription": "Soda cans over 3.4 oz can't pass TSA security, but you can buy soda airside or pack sealed cans in checked bags. How to pack cans so they don't burst."
+  "seoDescription": "Soda cans over 3.4 oz can't pass TSA security, but you can buy soda airside or pack sealed cans in checked bags. How to pack cans so they don't burst.",
+  "answerCheck": {
+    "answer": "Only up to 3.4 oz (100 ml) in carry-on. TSA lists soda as allowed in carry-on only in containers of 3.4 oz or less, and allowed in checked bags in any size. A standard 12 oz can has to be checked or bought after security.",
+    "checked": "2026-12-18",
+    "sources": [
+      {
+        "name": "TSA: Soda",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soda"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

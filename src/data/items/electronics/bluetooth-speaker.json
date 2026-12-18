@@ -33,19 +33,19 @@
   "description": "Guidelines for traveling with bluetooth speaker in your luggage.",
   "carryOn": {
     "status": "ALLOWED",
-    "reason": "Bluetooth speakers are allowed in carry-on bags. If they contain a built-in lithium-ion battery, they must travel in the cabin.",
+    "reason": "Bluetooth speakers are allowed in carry-on bags. If they contain a built-in lithium-ion battery, the cabin is the safest place for them.",
     "conditions": [],
     "exceptions": []
   },
   "checkedBag": {
-    "status": "NOT_ALLOWED",
-    "reason": "Speakers with rechargeable lithium-ion batteries are prohibited in checked baggage holds to prevent fire risks.",
+    "status": "RESTRICTED",
+    "reason": "Allowed if switched fully off. TSA lists speakers as allowed in checked bags; under FAA rules a speaker with a built-in lithium battery can be checked only if completely powered off and protected from switching on. Carry-on is recommended.",
     "conditions": [],
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bluetooth-speaker",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/speakers",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring bluetooth speaker on a plane?"
   },
   "faa": {
@@ -55,33 +55,33 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bluetooth-speaker",
-      "verified": "2026-06-30",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/speakers",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],
   "airlines": [],
   "international": {},
   "travelTips": [
-    "Bluetooth speakers are allowed in carry-on bags. If they contain a built-in lithium-ion battery, they must travel in the cabin."
+    "Bluetooth speakers are allowed in carry-on bags. If they contain a built-in lithium-ion battery, the cabin is the safest place for them."
   ],
   "relatedItems": [],
   "faq": [
     {
       "question": "Is bluetooth speaker allowed in carry-on bags?",
-      "answer": "Bluetooth Speaker is allowed in carry-on luggage. Bluetooth speakers are allowed in carry-on bags. If they contain a built-in lithium-ion battery, they must travel in the cabin."
+      "answer": "Bluetooth Speaker is allowed in carry-on luggage. Bluetooth speakers are allowed in carry-on bags. If they contain a built-in lithium-ion battery, the cabin is the safest place for them."
     },
     {
       "question": "Can you pack bluetooth speaker in checked baggage?",
-      "answer": "No, Bluetooth Speaker is not allowed in checked bags. Speakers with rechargeable lithium-ion batteries are prohibited in checked baggage holds to prevent fire risks."
+      "answer": "Only with care. TSA allows speakers in checked bags, but FAA rules say a device with a built-in lithium battery can be checked only if it is completely powered off and protected from turning on. Carry-on is the safer choice."
     },
     {
       "question": "Can a Bluetooth speaker be checked in luggage?",
-      "answer": "Because most portable Bluetooth speakers contain rechargeable lithium-ion batteries, airlines and FAA/TSA strongly require them to be carried in your CARRY-ON baggage. If checked, the speaker must be completely powered off."
+      "answer": "Because most portable Bluetooth speakers contain rechargeable lithium-ion batteries, FAA rules allow them in checked bags only when completely powered off and protected from switching on, so carry-on is strongly recommended."
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-18",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",
@@ -96,6 +96,20 @@
   ],
   "restrictionType": "Electronic",
   "customNote": "",
-  "seoTitle": "Can You Bring a Bluetooth Speaker on a Plane? Carry-On Only ({year})",
-  "seoDescription": "Bluetooth speakers are allowed in carry-on, but not in checked bags if they have a built-in lithium battery. The {year} TSA rules and how to pack one."
+  "seoTitle": "Can You Bring a Bluetooth Speaker on a Plane? TSA & FAA Rules ({year})",
+  "seoDescription": "Yes. Bluetooth speakers are allowed in carry-on and checked bags, but a built-in lithium battery means it must be fully off if checked. {year} TSA rules.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows speakers in carry-on and checked bags. Under FAA rules, a speaker with a built-in lithium battery can be checked only if it is fully powered off and protected from switching on, so carry-on is the safer choice. Spare batteries and power banks must stay in carry-on.",
+    "checked": "2026-12-18",
+    "sources": [
+      {
+        "name": "TSA: Speakers",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/speakers"
+      },
+      {
+        "name": "FAA: devices with batteries",
+        "url": "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
+      }
+    ]
+  }
 }

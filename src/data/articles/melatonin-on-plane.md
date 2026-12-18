@@ -20,6 +20,14 @@ affiliateLinks:
     search: "contoured sleep mask ear plugs travel set blackout eye mask"
     why: "Pair melatonin with a proper sleep mask for maximum effectiveness on overnight flights. Blocks all cabin light."
     badge: "Travel Pick"
+answerCheck:
+  answer: "Yes in the US. TSA allows pills and supplements, including melatonin tablets and gummies, in carry-on and checked bags with no quantity limit. Rules differ abroad: in the UK, for example, melatonin is prescription-only, so carry it in its original packaging."
+  checked: "2026-12-18"
+  sources:
+    - name: "TSA: Medications (pills)"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-pills"
+    - name: "TSA: Supplements"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/supplements"
 ---
 
 [Melatonin](/items/melatonin/) is probably the most underrated packing item for long-haul travel. A tiny [tablet](/items/ipad/) that costs almost nothing, takes up zero space, and genuinely helps your body adjust to a new timezone. But because rules around melatonin vary so dramatically by country, travelers often aren't sure if they'll have a problem at customs.

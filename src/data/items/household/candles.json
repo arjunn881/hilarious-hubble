@@ -32,7 +32,7 @@
   "description": "Guidelines for traveling with candles in your luggage.",
   "carryOn": {
     "status": "ALLOWED",
-    "reason": "Solid wax candles are fully allowed in carry-on. Gel candles are subject to 3-1-1 rules.",
+    "reason": "Solid wax candles are allowed in carry-on. Gel-type candles are not allowed in carry-on (TSA), but can go in checked bags.",
     "conditions": [],
     "exceptions": []
   },
@@ -43,8 +43,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/candles",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-candles",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring candles on a plane?"
   },
   "faa": {
@@ -54,8 +54,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/candles",
-      "verified": "2026-06-30",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-candles",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],
@@ -76,7 +76,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-18",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",

@@ -7,6 +7,14 @@ category: "Food & Snacks"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. TSA allows solid candy, gummies and chocolate in carry-on and checked bags. Only liquid or gel sweets (syrups, spreads, sauces) over 3.4 oz (100 ml) have to go in checked bags, and officers may ask you to take food out of your bag for the X-ray."
+  checked: "2026-12-18"
+  sources:
+    - name: "TSA: Candy"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/candy"
+    - name: "TSA liquids rule"
+      url: "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
 ---
 
 [Candy](/items/candy/) travels great on planes. Most of it is solid, dry, and completely unrestricted — you can throw a bag of [gummy bears](/items/candy/) in your carry-on with zero issues. A few specific types (gel candies, chocolate spreads, liquid-filled chocolates) technically fall under TSA's liquid rules, but in practice this almost never comes up. Here's what you actually need to know.

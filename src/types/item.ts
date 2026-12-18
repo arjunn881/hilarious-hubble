@@ -52,6 +52,13 @@ export interface TSAItem {
   seoTitle?: string;
   seoDescription?: string;
 
+  /**
+   * Optional hand-checked direct answer (English only), shown at the top of
+   * the quick-answer box with its official sources and the date it was last
+   * checked against them. Only set after the facts were re-verified.
+   */
+  answerCheck?: AnswerCheck;
+
   carryOn: BaggageRule;
   checkedBag: BaggageRule;
 
@@ -103,4 +110,11 @@ export interface TSAItem {
     why: string;
     badge?: string | null;
   }[];
+}
+
+/** A direct yes/no answer re-verified against official sources on `checked` (YYYY-MM-DD). */
+export interface AnswerCheck {
+  answer: string;
+  checked: string;
+  sources: { name: string; url: string }[];
 }

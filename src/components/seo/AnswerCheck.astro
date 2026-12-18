@@ -1,0 +1,31 @@
+---
+/**
+ * Hand-checked direct answer for high-traffic pages (English only).
+ * Renders the short yes/no answer, the official sources it was checked
+ * against, and a visible "Last checked" date. Purely additive: pages without
+ * `answerCheck` data render nothing.
+ */
+import type { AnswerCheck } from "../../types/item";
+
+interface Props {
+  check?: AnswerCheck;
+}
+
+const { check } = Astro.props;
+const checkedLabel = check
+  ? new Date(`${check.checked}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+  : "";
+---
+{check && (
+  <div class="answer-check" data-answer-check>
+    <p class="text-base text-ink leading-[1.6] font-medium text-pretty mb-2">{check.answer}</p>
+    <p class="text-xs text-mute leading-[1.6] mb-2">
+      <span class="font-semibold text-body">Official {check.sources.length > 1 ? "sources" : "source"}:</span>{" "}
+      {check.sources.map((s, i) => (
+        <>{i > 0 ? " · " : ""}<a href={s.url} target="_blank" rel="noopener" class="underline text-link-deep">{s.name}</a></>
+      ))}
+      <span aria-hidden="true"> · </span>
+      <span class="font-semibold text-body">Last checked:</span> <time datetime={check.checked}>{checkedLabel}</time>
+    </p>
+  </div>
+)}

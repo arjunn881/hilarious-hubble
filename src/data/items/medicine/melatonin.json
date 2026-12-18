@@ -211,8 +211,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/pills",
-    "lastVerified": "2026-07-01",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-pills",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring melatonin on a plane?"
   },
   "faa": {
@@ -222,8 +222,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/pills",
-      "verified": "2026-07-01",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-pills",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],

@@ -47,8 +47,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/gaming-console",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/full-sized-video-game-consoles",
+    "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring gaming console on a plane?"
   },
   "faa": {
@@ -58,8 +58,8 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/gaming-console",
-      "verified": "2026-06-30",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/full-sized-video-game-consoles",
+      "verified": "2026-12-18",
       "priority": 1
     }
   ],
@@ -99,7 +99,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-18",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",
@@ -135,5 +135,19 @@
     }
   ],
   "seoTitle": "PS5 & Xbox on a Plane: Carry-On vs. Checked Rules (2026)",
-  "seoDescription": "Yes, PS5 and Xbox consoles are allowed in carry-on and checked bags, but TSA advises carry-on only. Remove consoles from bags at X-ray checkpoints."
+  "seoDescription": "Yes, PS5 and Xbox consoles are allowed in carry-on and checked bags, but TSA advises carry-on only. Remove consoles from bags at X-ray checkpoints.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows full-size game consoles like the PS5 and Xbox in carry-on and checked bags; put the console in its own bin at the X-ray. Handhelds with a built-in battery (Switch, Steam Deck) are best in carry-on, and can only be checked if fully powered off.",
+    "checked": "2026-12-18",
+    "sources": [
+      {
+        "name": "TSA: Full-sized video game consoles",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/full-sized-video-game-consoles"
+      },
+      {
+        "name": "FAA: devices with batteries",
+        "url": "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
+      }
+    ]
+  }
 }
