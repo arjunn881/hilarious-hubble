@@ -36,7 +36,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-formula-baby-food-breast-milk-and-juice",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lotion",
     "lastVerified": "2026-07-01",
     "pageTitle": "Can I bring baby lotion on a plane?"
   },
@@ -47,7 +47,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-formula-baby-food-breast-milk-and-juice",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lotion",
       "verified": "2026-07-01",
       "priority": 1
     }
@@ -83,7 +83,7 @@
     {
       "effectiveDate": "2026-07-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-formula-baby-food-breast-milk-and-juice"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lotion"
     }
   ],
   "restrictionType": "Liquid",

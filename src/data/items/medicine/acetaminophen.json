@@ -32,7 +32,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/acetaminophen",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-pills",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring acetaminophen on a plane?"
   },
@@ -43,7 +43,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/acetaminophen",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-pills",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -75,7 +75,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/acetaminophen"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-pills"
     }
   ],
   "restrictionType": "Medical",

@@ -72,7 +72,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/shaving-cream",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/shaving-cream-aerosol",
     "lastVerified": "2026-07-01",
     "pageTitle": "Can I bring shaving cream on a plane?"
   },
@@ -83,7 +83,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/shaving-cream",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/shaving-cream-aerosol",
       "verified": "2026-07-01",
       "priority": 1
     }
@@ -129,7 +129,7 @@
     {
       "effectiveDate": "2026-07-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/shaving-cream"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/shaving-cream-aerosol"
     }
   ],
   "restrictionType": "Liquid/Solid",

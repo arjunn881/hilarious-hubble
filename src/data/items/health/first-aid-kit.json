@@ -46,7 +46,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/first-aid-kits",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
     "lastVerified": "2026-08-01",
     "pageTitle": "Can I bring a first aid kit on a plane?"
   },
@@ -57,7 +57,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/first-aid-kits",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
       "verified": "2026-08-01",
       "priority": 1
     }
@@ -110,7 +110,7 @@
     {
       "effectiveDate": "2026-08-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/first-aid-kits"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
     }
   ],
   "restrictionType": "Medical / Sharp / Liquid Rules",

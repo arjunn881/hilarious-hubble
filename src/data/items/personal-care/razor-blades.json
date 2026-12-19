@@ -35,7 +35,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/razors",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/razor-type-blades",
     "lastVerified": "2026-07-01",
     "pageTitle": "Can I bring razor blades on a plane?"
   },
@@ -46,7 +46,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/razors",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/razor-type-blades",
       "verified": "2026-07-01",
       "priority": 1
     }
@@ -84,7 +84,7 @@
     {
       "effectiveDate": "2026-07-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/razors"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/razor-type-blades"
     }
   ],
   "restrictionType": "Liquid/Solid",

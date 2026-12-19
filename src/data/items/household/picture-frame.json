@@ -31,7 +31,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/picture-frame",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/glass-picture-frame",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring picture frame on a plane?"
   },
@@ -42,7 +42,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/picture-frame",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/glass-picture-frame",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -79,7 +79,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/picture-frame"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/glass-picture-frame"
     }
   ],
   "restrictionType": "Home Decor / Fragile",

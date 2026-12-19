@@ -69,7 +69,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/food-and-beverages",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soda",
     "lastVerified": "2026-12-18",
     "pageTitle": "Can I bring energy drinks on a plane?"
   },
@@ -80,7 +80,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/food-and-beverages",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soda",
       "verified": "2026-07-01",
       "priority": 1
     }
@@ -117,7 +117,7 @@
     {
       "effectiveDate": "2026-07-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/food-and-beverages"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soda"
     }
   ],
   "restrictionType": "Solid Food",

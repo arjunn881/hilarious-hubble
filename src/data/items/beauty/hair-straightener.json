@@ -45,7 +45,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-straightener",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-straightener-flat-iron-cord",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring hair straightener on a plane?"
   },
@@ -56,7 +56,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-straightener",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-straightener-flat-iron-cord",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -92,7 +92,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-straightener"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-straightener-flat-iron-cord"
     }
   ],
   "restrictionType": "Liquid",

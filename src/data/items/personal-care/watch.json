@@ -52,7 +52,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/watch",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring watch on a plane?"
   },
@@ -63,7 +63,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/watch",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -95,7 +95,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/watch"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
     }
   ],
   "restrictionType": "Liquid/Solid",

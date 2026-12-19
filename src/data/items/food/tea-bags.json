@@ -41,7 +41,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tea-bags",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tea-dry-tea-bags-or-loose-tea-leaves",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring tea bags on a plane?"
   },
@@ -52,7 +52,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tea-bags",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tea-dry-tea-bags-or-loose-tea-leaves",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -84,7 +84,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tea-bags"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tea-dry-tea-bags-or-loose-tea-leaves"
     }
   ],
   "restrictionType": "Solid Food",

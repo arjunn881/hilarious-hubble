@@ -56,7 +56,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tent-stakes",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tent-spikes",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring tent stakes on a plane?"
   },
@@ -67,7 +67,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tent-stakes",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tent-spikes",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -107,7 +107,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tent-stakes"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tent-spikes"
     }
   ],
   "restrictionType": "Sharp Object",

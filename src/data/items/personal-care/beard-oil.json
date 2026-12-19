@@ -38,7 +38,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/toiletries",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
     "lastVerified": "2026-07-01",
     "pageTitle": "Can I bring beard oil on a plane?"
   },
@@ -49,7 +49,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/toiletries",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
       "verified": "2026-07-01",
       "priority": 1
     }
@@ -85,7 +85,7 @@
     {
       "effectiveDate": "2026-07-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/toiletries"
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
     }
   ],
   "restrictionType": "Liquid/Solid",

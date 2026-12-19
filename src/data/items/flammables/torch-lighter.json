@@ -31,7 +31,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/torch-lighters",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters-torch",
     "lastVerified": "2026-07-01",
     "pageTitle": "Can I bring a torch lighter on a plane?"
   },
@@ -42,7 +42,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/torch-lighters",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters-torch",
       "verified": "2026-07-01",
       "priority": 1
     }
@@ -78,7 +78,7 @@
     {
       "effectiveDate": "2026-07-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/torch-lighters"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters-torch"
     }
   ],
   "restrictionType": "Lighters / Matches",

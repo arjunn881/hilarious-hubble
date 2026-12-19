@@ -60,7 +60,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/ipad",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tablets",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring ipad on a plane?"
   },
@@ -71,7 +71,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/ipad",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tablets",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -103,7 +103,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/ipad"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tablets"
     }
   ],
   "restrictionType": "Electronic",

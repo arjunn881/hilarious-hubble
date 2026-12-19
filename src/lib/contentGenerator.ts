@@ -404,7 +404,7 @@ export function getStepByStepPackingGuide(item: any): string[] {
       `Sharp camping tools (knives, tent stakes, axes) must travel exclusively in checked luggage — they are prohibited in carry-on bags.`,
       `Gas canisters, fuel cells, and liquid fuel are generally prohibited in both carry-on and checked luggage; switch to lightweight solid or electric alternatives for air travel.`,
       `Pack ${lname} in a dedicated hard-shell case or heavy-duty stuff sack and anchor it in the centre of your checked bag to resist impact.`,
-      `Trekking poles and hiking poles must be checked — measure overall packed length and confirm your airline's oversized-bag policy.`,
+      `Sharp-tipped trekking and hiking poles must be checked (TSA allows only blunt-tipped poles in carry-on) — measure overall packed length and confirm your airline's oversized-bag policy.`,
       `Camping stoves must be completely empty of fuel and free of residue before packing in checked luggage; TSA officers may inspect them.`,
     ],
     Sports: [

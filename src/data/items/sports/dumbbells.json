@@ -47,7 +47,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dumbbells",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring dumbbells on a plane?"
   },
@@ -58,7 +58,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dumbbells",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -94,7 +94,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dumbbells"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
     }
   ],
   "restrictionType": "Blunt Object",

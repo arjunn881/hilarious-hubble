@@ -105,7 +105,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bananas",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring bananas on a plane?"
   },
@@ -116,7 +116,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bananas",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -152,7 +152,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bananas"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables"
     }
   ],
   "restrictionType": "Solid Food",

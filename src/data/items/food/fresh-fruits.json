@@ -49,7 +49,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fruit",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring fresh fruits on a plane?"
   },
@@ -60,7 +60,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fruit",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -97,7 +97,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Verified baggage allowance statuses and aligned conditions with TSA What Can I Bring updates.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fruit"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/fresh-fruits-and-vegetables"
     },
     {
       "effectiveDate": "2025-06-30",

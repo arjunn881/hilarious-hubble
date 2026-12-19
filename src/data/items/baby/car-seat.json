@@ -28,7 +28,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/car-seat",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/child-car-seat",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring car seat on a plane?"
   },
@@ -39,7 +39,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/car-seat",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/child-car-seat",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -71,7 +71,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/car-seat"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/child-car-seat"
     }
   ],
   "restrictionType": "Solid/Liquid",

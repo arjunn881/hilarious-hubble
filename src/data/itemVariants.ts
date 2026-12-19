@@ -158,11 +158,11 @@ export const ITEM_VARIANTS: Record<string, ItemVariant> = {
     compare: [{ slug: "jewelry", label: "Jewelry", note: "fine jewellery and customs declarations" }],
   },
   "hiking-poles": {
-    angle: "This page covers single hiking poles and walking sticks. TSA bans hiking poles in the cabin, but a cane or walking stick used as a mobility aid is allowed.",
+    angle: "This page covers single hiking poles and walking sticks. TSA allows blunt-tipped hiking poles in the cabin but not sharp-tipped ones, and a cane or walking stick used as a mobility aid is allowed.",
     compare: [{ slug: "trekking-poles", label: "Trekking poles", note: "packing a pair of collapsible poles for a multi-day trek" }],
   },
   "trekking-poles": {
-    angle: "This page is about packing a pair of collapsible trekking poles for a hiking trip. They must go in checked bags, with the tips covered.",
+    angle: "This page is about packing a pair of collapsible trekking poles for a hiking trip. Sharp-tipped poles must go in checked bags; blunt-tipped poles can be carried on if your airline allows it.",
     compare: [{ slug: "hiking-poles", label: "Hiking poles", note: "single poles and walking sticks used as mobility aids" }],
   },
   stroller: {

@@ -30,7 +30,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/formula",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-formula",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring formula on a plane?"
   },
@@ -41,7 +41,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/formula",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-formula",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -73,7 +73,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/formula"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/baby-formula"
     }
   ],
   "restrictionType": "Solid/Liquid",

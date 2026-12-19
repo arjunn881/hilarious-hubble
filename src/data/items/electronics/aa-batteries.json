@@ -50,7 +50,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/aa-batteries",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-batteries-aa-aaa-c-and-d",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring aa batteries on a plane?"
   },
@@ -61,7 +61,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/aa-batteries",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-batteries-aa-aaa-c-and-d",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -97,7 +97,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/aa-batteries"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-batteries-aa-aaa-c-and-d"
     }
   ],
   "restrictionType": "Electronic",

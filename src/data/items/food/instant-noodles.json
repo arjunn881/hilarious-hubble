@@ -92,7 +92,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/food-and-beverages",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods",
     "lastVerified": "2026-07-01",
     "pageTitle": "Can I bring instant noodles on a plane?"
   },
@@ -103,7 +103,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/food-and-beverages",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods",
       "verified": "2026-07-01",
       "priority": 1
     }
@@ -159,7 +159,7 @@
     {
       "effectiveDate": "2026-07-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/food-and-beverages"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods"
     }
   ],
   "restrictionType": "Solid Food",

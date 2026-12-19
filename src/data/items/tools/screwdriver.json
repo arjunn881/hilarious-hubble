@@ -35,7 +35,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/screwdrivers",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/screwdrivers-shorter-7-inches",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring screwdriver (under 7 inches) on a plane?"
   },
@@ -46,7 +46,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/screwdrivers",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/screwdrivers-shorter-7-inches",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -83,7 +83,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Verified baggage allowance statuses and aligned conditions with TSA What Can I Bring updates.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/screwdrivers"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/screwdrivers-shorter-7-inches"
     },
     {
       "effectiveDate": "2025-06-30",

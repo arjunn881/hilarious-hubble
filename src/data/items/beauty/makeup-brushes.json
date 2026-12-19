@@ -27,7 +27,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/makeup-brushes",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring makeup brushes on a plane?"
   },
@@ -38,7 +38,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/makeup-brushes",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -72,7 +72,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/makeup-brushes"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/all"
     }
   ],
   "restrictionType": "Liquid",

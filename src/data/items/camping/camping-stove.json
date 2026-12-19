@@ -28,7 +28,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camping-stove",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camp-stoves",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring camping stove on a plane?"
   },
@@ -39,7 +39,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camping-stove",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camp-stoves",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -71,7 +71,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camping-stove"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camp-stoves"
     }
   ],
   "restrictionType": "Sharp Object",

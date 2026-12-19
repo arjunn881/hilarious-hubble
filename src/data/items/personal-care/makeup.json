@@ -36,7 +36,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/makeup",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-makeup",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring makeup on a plane?"
   },
@@ -47,7 +47,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/makeup",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-makeup",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -79,7 +79,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/makeup"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-makeup"
     }
   ],
   "restrictionType": "Liquid/Solid",

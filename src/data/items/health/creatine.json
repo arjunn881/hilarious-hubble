@@ -74,7 +74,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/powder",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/protein-or-energy-powders",
     "lastVerified": "2026-08-01",
     "pageTitle": "Can I bring creatine on a plane?"
   },
@@ -85,7 +85,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/powder",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/protein-or-energy-powders",
       "verified": "2026-08-01",
       "priority": 1
     }
@@ -140,7 +140,7 @@
     {
       "effectiveDate": "2026-08-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/powder"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/protein-or-energy-powders"
     }
   ],
   "restrictionType": "Powder Rule (12 oz limit)",

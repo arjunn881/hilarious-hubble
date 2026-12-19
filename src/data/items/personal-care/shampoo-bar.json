@@ -62,7 +62,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bar-soap",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soap-bar",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring bar soap and solid toiletries on a plane?"
   },
@@ -73,7 +73,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bar-soap",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soap-bar",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -118,7 +118,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial solid toiletry allowance entry and baggage guidelines indexing.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bar-soap"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soap-bar"
     }
   ],
   "restrictionType": "Liquid/Solid",

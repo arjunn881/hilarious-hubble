@@ -59,7 +59,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-shampoo",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-shampoo-aerosol",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring dry shampoo on a plane?"
   },
@@ -70,7 +70,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-shampoo",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-shampoo-aerosol",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -102,7 +102,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-shampoo"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-shampoo-aerosol"
     }
   ],
   "restrictionType": "Liquid/Solid",

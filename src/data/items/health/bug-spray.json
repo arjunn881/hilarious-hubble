@@ -69,7 +69,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/insect-repellent",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-repellent",
     "lastVerified": "2026-08-01",
     "pageTitle": "Can I bring bug spray on a plane?"
   },
@@ -80,7 +80,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/insect-repellent",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-repellent",
       "verified": "2026-08-01",
       "priority": 1
     }
@@ -134,7 +134,7 @@
     {
       "effectiveDate": "2026-08-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/insect-repellent"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-repellent"
     }
   ],
   "restrictionType": "Liquid/Aerosol",

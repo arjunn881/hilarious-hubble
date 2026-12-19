@@ -139,7 +139,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/airtag",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring airtag on a plane?"
   },
@@ -150,7 +150,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/airtag",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -201,7 +201,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/airtag"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device"
     }
   ],
   "restrictionType": "Electronic",

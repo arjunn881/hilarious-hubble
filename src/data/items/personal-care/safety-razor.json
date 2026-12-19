@@ -33,7 +33,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/safety-razor",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/safety-razor-blades-allowed-without-blade",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring safety razor (with blade) on a plane?"
   },
@@ -44,7 +44,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/safety-razor",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/safety-razor-blades-allowed-without-blade",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -81,7 +81,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Verified baggage allowance statuses and aligned conditions with TSA What Can I Bring updates.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/safety-razor"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/safety-razor-blades-allowed-without-blade"
     },
     {
       "effectiveDate": "2025-06-30",

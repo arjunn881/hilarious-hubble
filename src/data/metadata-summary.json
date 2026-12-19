@@ -1279,8 +1279,8 @@
       "musikbox ins handgepäck oder koffer"
     ],
     "carryOn": "ALLOWED",
-    "checked": "NOT_ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "checked": "RESTRICTED",
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "camera-batteries",
@@ -1823,7 +1823,7 @@
     ],
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "hair-clippers",
@@ -1860,7 +1860,7 @@
     ],
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "handheld-fan",
@@ -4130,7 +4130,7 @@
     ],
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "fresh-fruits",
@@ -4938,7 +4938,7 @@
     ],
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "tea-bags",
@@ -5362,7 +5362,7 @@
     ],
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "christmas-gifts",
@@ -5489,7 +5489,7 @@
     ],
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "picture-frame",
@@ -6497,7 +6497,7 @@
     ],
     "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "sunscreen",
@@ -7913,7 +7913,7 @@
     ],
     "carryOn": "ALLOWED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-18"
   },
   {
     "id": "hair-gel",
@@ -9016,9 +9016,9 @@
       "sport",
       "heavy"
     ],
-    "carryOn": "ALLOWED",
+    "carryOn": "NOT_ALLOWED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-19"
   },
   {
     "id": "dumbbells",
@@ -9145,9 +9145,9 @@
       "등산스틱 기내반입",
       "si possono portare i bastoni da trekking in aereo"
     ],
-    "carryOn": "NOT_ALLOWED",
+    "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-19"
   },
   {
     "id": "hockey-stick",
@@ -9390,9 +9390,9 @@
       "등산스틱 기내반입",
       "si possono portare i bastoni da trekking in aereo"
     ],
-    "carryOn": "NOT_ALLOWED",
+    "carryOn": "RESTRICTED",
     "checked": "ALLOWED",
-    "lastReviewed": "2026-11-14"
+    "lastReviewed": "2026-12-19"
   },
   {
     "id": "yoga-mat",

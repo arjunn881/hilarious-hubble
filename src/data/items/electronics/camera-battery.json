@@ -35,7 +35,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camera-battery",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring camera battery on a plane?"
   },
@@ -46,7 +46,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camera-battery",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -78,7 +78,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/camera-battery"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-100-watt-hours-or-less-device"
     }
   ],
   "restrictionType": "Electronic",

@@ -32,7 +32,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/juice",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/juices",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring juice on a plane?"
   },
@@ -43,7 +43,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/juice",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/juices",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -75,7 +75,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/juice"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/juices"
     }
   ],
   "restrictionType": "Liquid",

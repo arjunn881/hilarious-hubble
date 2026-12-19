@@ -98,7 +98,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/earbuds",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/headphones",
     "lastVerified": "2026-08-01",
     "pageTitle": "Can I bring AirPods on a plane?"
   },
@@ -109,7 +109,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/earbuds",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/headphones",
       "verified": "2026-08-01",
       "priority": 1
     },
@@ -182,7 +182,7 @@
     {
       "effectiveDate": "2026-08-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/earbuds"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/headphones"
     }
   ],
   "restrictionType": "Electronic",

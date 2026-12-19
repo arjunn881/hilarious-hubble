@@ -221,7 +221,7 @@ export async function getStaticPaths() {
         { name: "Camp Stove Fuel Canisters (Propane/Isobutane)", cat: "Camping", status: "NOT_ALLOWED", placement: "BANNED ENTIRELY", note: "STRICTLY PROHIBITED on passenger aircraft in BOTH carry-on and checked hold." },
         { name: "Safety Matches (1 Book / Box)", cat: "Camping", status: "RESTRICTED", placement: "Carried on Body ONLY", note: "Strike-anywhere matches banned. 1 safety book allowed on person." },
         { name: "Headlamp & Spare Batteries", cat: "Electronics", status: "ALLOWED", placement: "Carry-on Bag", note: "Keep loose lithium batteries in protective battery cases." },
-        { name: "Trekking / Hiking Poles", cat: "Sports", status: "NOT_ALLOWED", placement: "Checked Bag ONLY", note: "TSA classifies hiking poles as blunt spears; must be checked." },
+        { name: "Trekking / Hiking Poles", cat: "Sports", status: "RESTRICTED", placement: "Carry-on if blunt-tipped, else Checked", note: "TSA allows blunt-tipped poles in carry-on; sharp-tipped poles must be checked." },
         { name: "Bear Spray / Defense Pepper Aerosol", cat: "Tools", status: "NOT_ALLOWED", placement: "Checked Bag ONLY", note: "Banned in carry-on. 1 bottle (max 4 oz / 118ml with safety latch) allowed in checked." },
         { name: "First Aid Wilderness Kit", cat: "Medicine", status: "ALLOWED", placement: "Carry-on or Checked", note: "Ensure scissors have blades under 4 inches." },
         { name: "Aerosol Insect Repellent (<3.4 oz)", cat: "Liquids", status: "RESTRICTED", placement: "3-1-1 Quart Bag", note: "Containers under 3.4 oz allowed in cabin bag." }
@@ -230,11 +230,11 @@ export async function getStaticPaths() {
         "Packing metal tent stakes or spikes inside carry-on cabin luggage (confiscated immediately at security).",
         "Attempting to fly with propane, isobutane, or white gas fuel canisters (banned completely from all flights).",
         "Carrying pocket knives, multi-tools, or Swiss army knives inside carry-on backpacks.",
-        "Packing trekking/hiking poles in carry-on bags (TSA requires them to be checked).",
+        "Packing sharp-tipped trekking/hiking poles in carry-on bags (TSA allows only blunt-tipped poles in the cabin).",
         "Carrying strike-anywhere matches or torch lighters (banned from aircraft)."
       ],
       steps: [
-        { title: "Separate Sharp Outdoor Tools", desc: "Place all tent stakes, hiking poles, pocket knives, multi-tools, and hatchets into checked luggage." },
+        { title: "Separate Sharp Outdoor Tools", desc: "Place all tent stakes, sharp-tipped hiking poles, pocket knives, multi-tools, and hatchets into checked luggage." },
         { title: "Purge & Clean Camping Stoves", desc: "Clean camp stoves thoroughly with soapy water to eliminate all flammable fuel vapors and residues." },
         { title: "Dispose of All Gas Canisters", desc: "Do not attempt to fly with fuel canisters; purchase propane/isobutane at your arrival destination." },
         { title: "Audit Lighting & Batteries", desc: "Remove lithium-ion batteries from headlamps and pack them inside protective plastic battery cases in carry-on." },
@@ -245,7 +245,7 @@ export async function getStaticPaths() {
         { q: "Can I bring tent stakes in carry-on luggage?", a: "No. Metal or plastic tent stakes, pegs, and spikes are classified as sharp objects and are strictly prohibited in carry-on bags. They MUST be packed in checked hold baggage." },
         { q: "Are camping gas fuel canisters allowed on planes?", a: "No. Fuel canisters containing propane, butane, isobutane, or white gas are STRICTLY BANNED from all passenger aircraft in both carry-on and checked baggage." },
         { q: "Can I bring a camp stove on a plane?", a: "Yes, but ONLY if the stove is completely empty and thoroughly cleaned of all fuel residues and vapors. If any fuel smell remains, screeners will confiscate it." },
-        { q: "Are trekking poles allowed in carry-on bags?", a: "No. TSA rules require hiking poles, trekking poles, and ski poles to be packed in checked hold luggage." },
+        { q: "Are trekking poles allowed in carry-on bags?", a: "Only if the tips are blunt. TSA allows blunt-tipped hiking and trekking poles in carry-on bags; sharp-tipped poles and all ski poles must be packed in checked luggage." },
         { q: "Can I bring a pocket knife in my checked bag?", a: "Yes. Pocket knives, hunting knives, multi-tools, and axes are allowed in checked luggage. Ensure blades are securely wrapped to prevent injury to baggage handlers." },
         { q: "How many matches can I take on a flight?", a: "You are allowed 1 single book of safety matches or 1 common lighter carried on your person. Strike-anywhere matches and torch lighters are strictly prohibited." },
         { q: "Is bear spray allowed on airplanes?", a: "Bear spray is banned in carry-on bags. A single 4 oz (118ml) container of bear spray with a 14% OC capsaicin concentration and safety latch is allowed in checked luggage on select airlines." },

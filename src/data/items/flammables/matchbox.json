@@ -120,7 +120,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches-safety-matches",
     "lastVerified": "2026-07-01",
     "pageTitle": "Can I bring a matchbox on a plane?"
   },
@@ -131,7 +131,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches-safety-matches",
       "verified": "2026-07-01",
       "priority": 1
     }
@@ -168,7 +168,7 @@
     {
       "effectiveDate": "2026-07-01",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches-safety-matches"
     }
   ],
   "restrictionType": "Lighters / Matches",

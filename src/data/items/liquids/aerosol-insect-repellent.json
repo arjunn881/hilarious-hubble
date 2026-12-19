@@ -46,7 +46,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-spray",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-repellent",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring aerosol insect repellent on a plane?"
   },
@@ -57,7 +57,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-spray",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-repellent",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -94,7 +94,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Verified baggage allowance statuses and aligned conditions with TSA What Can I Bring updates.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-spray"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bug-repellent"
     },
     {
       "effectiveDate": "2025-06-30",

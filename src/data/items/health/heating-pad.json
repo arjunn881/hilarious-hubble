@@ -55,7 +55,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/heating-pad",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/heating-pads-electric",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring electric heating pad on a plane?"
   },
@@ -66,7 +66,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/heating-pad",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/heating-pads-electric",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -103,7 +103,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Verified baggage allowance statuses and aligned conditions with TSA What Can I Bring updates.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/heating-pad"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/heating-pads-electric"
     },
     {
       "effectiveDate": "2025-06-30",

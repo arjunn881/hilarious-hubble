@@ -55,7 +55,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighter",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters-disposable-and-zippo",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring lighter on a plane?"
   },
@@ -66,7 +66,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighter",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters-disposable-and-zippo",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -106,7 +106,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighter"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters-disposable-and-zippo"
     }
   ],
   "restrictionType": "Lighters / Matches",

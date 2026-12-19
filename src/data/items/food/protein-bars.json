@@ -53,7 +53,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/protein-bars",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/snack-bar",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring protein bars on a plane?"
   },
@@ -64,7 +64,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/protein-bars",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/snack-bar",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -96,7 +96,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/protein-bars"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/snack-bar"
     }
   ],
   "restrictionType": "Solid Food",

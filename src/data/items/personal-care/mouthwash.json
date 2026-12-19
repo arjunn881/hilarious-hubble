@@ -51,7 +51,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/mouthwash",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring mouthwash on a plane?"
   },
@@ -62,7 +62,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/mouthwash",
+      "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -94,7 +94,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/mouthwash"
+      "source": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
     }
   ],
   "restrictionType": "Liquid/Solid",

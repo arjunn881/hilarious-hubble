@@ -71,7 +71,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/portable-charger",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-banks",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring portable charger on a plane?"
   },
@@ -82,7 +82,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/portable-charger",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-banks",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -114,7 +114,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/portable-charger"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-banks"
     }
   ],
   "restrictionType": "Electronic",

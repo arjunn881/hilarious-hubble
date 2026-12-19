@@ -19,16 +19,17 @@
   ],
   "description": "Guidelines for traveling with hiking poles / trekking poles in your luggage.",
   "carryOn": {
-    "status": "NOT_ALLOWED",
-    "reason": "Hiking and trekking poles are prohibited in carry-on luggage due to sharp tips and potential use as weapons. They must be checked.",
+    "status": "RESTRICTED",
+    "reason": "TSA allows blunt-tipped hiking and trekking poles in carry-on bags. Sharp-tipped poles are not allowed in the cabin and must go in checked bags. Officers make the final call, and some airlines don't allow poles in the cabin.",
     "conditions": [
-      "Disassemble collapsible poles to fit inside standard checked suitcases."
+      "Fit rubber tip protectors so the tips are blunt.",
+      "Check that your airline allows poles as cabin items, and that collapsed poles fit its carry-on size."
     ],
     "exceptions": []
   },
   "checkedBag": {
     "status": "ALLOWED",
-    "reason": "Hiking and trekking poles are prohibited in carry-on luggage due to sharp tips and potential use as weapons. They must be checked.",
+    "reason": "Hiking and trekking poles, blunt or sharp-tipped, are allowed in checked baggage. Collapse them and cover the tips.",
     "conditions": [
       "Disassemble collapsible poles to fit inside standard checked suitcases."
     ],
@@ -36,7 +37,7 @@
   },
   "tsa": {
     "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hiking-poles",
-    "lastVerified": "2026-06-30",
+    "lastVerified": "2026-12-19",
     "pageTitle": "Can I bring hiking poles / trekking poles on a plane?"
   },
   "faa": {
@@ -54,6 +55,7 @@
   "airlines": [],
   "international": {},
   "travelTips": [
+    "Blunt-tipped poles are allowed in carry-on under TSA rules; sharp-tipped poles must be checked. Rubber tip caps help, but the officer decides.",
     "Disassemble collapsible poles to fit inside standard checked suitcases."
   ],
   "relatedItems": [
@@ -65,7 +67,7 @@
   "faq": [
     {
       "question": "Is hiking poles / trekking poles allowed in carry-on bags?",
-      "answer": "Hiking Poles / Trekking Poles is not allowed in carry-on luggage. Hiking and trekking poles are prohibited in carry-on luggage due to sharp tips and potential use as weapons. They must be checked."
+      "answer": "Only if the tips are blunt. TSA allows blunt-tipped hiking and trekking poles in carry-on bags, but sharp-tipped poles must be checked. The officer makes the final call, and some airlines don't allow poles in the cabin."
     },
     {
       "question": "Can you pack hiking poles / trekking poles in checked baggage?",
@@ -73,7 +75,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-19",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",

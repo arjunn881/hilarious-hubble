@@ -31,7 +31,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/beer",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/alcoholic-beverages",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring beer on a plane?"
   },
@@ -42,7 +42,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/beer",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/alcoholic-beverages",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -74,7 +74,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/beer"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/alcoholic-beverages"
     }
   ],
   "restrictionType": "Liquid",

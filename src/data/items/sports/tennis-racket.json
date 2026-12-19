@@ -37,7 +37,7 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tennis-racket",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tennis-rackets",
     "lastVerified": "2026-06-30",
     "pageTitle": "Can I bring tennis racket on a plane?"
   },
@@ -48,7 +48,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tennis-racket",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tennis-rackets",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -80,7 +80,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tennis-racket"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tennis-rackets"
     }
   ],
   "restrictionType": "Blunt Object",

@@ -15,8 +15,8 @@
   ],
   "description": "Guidelines for traveling with bowling ball in your luggage.",
   "carryOn": {
-    "status": "ALLOWED",
-    "reason": "Bowling balls are allowed in carry-on baggage, subject to airline size and weight limits.",
+    "status": "NOT_ALLOWED",
+    "reason": "TSA does not allow bowling balls in carry-on bags: sports equipment that could be used as a bludgeon must travel in checked baggage.",
     "conditions": [],
     "exceptions": []
   },
@@ -27,8 +27,8 @@
     "exceptions": []
   },
   "tsa": {
-    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bowling-ball",
-    "lastVerified": "2026-06-30",
+    "officialUrl": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bowling-balls",
+    "lastVerified": "2026-12-19",
     "pageTitle": "Can I bring bowling ball on a plane?"
   },
   "faa": {
@@ -38,7 +38,7 @@
   "sources": [
     {
       "name": "TSA",
-      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bowling-ball",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bowling-balls",
       "verified": "2026-06-30",
       "priority": 1
     }
@@ -46,13 +46,14 @@
   "airlines": [],
   "international": {},
   "travelTips": [
-    "Bowling balls are allowed in carry-on baggage, subject to airline size and weight limits."
+    "Bowling balls are not allowed in carry-on bags under TSA rules; pack them in checked baggage.",
+    "A bowling ball can weigh up to 16 lb (7.3 kg), so check your airline's checked-bag weight limit to avoid overweight fees."
   ],
   "relatedItems": [],
   "faq": [
     {
       "question": "Is bowling ball allowed in carry-on bags?",
-      "answer": "Bowling Ball is allowed in carry-on luggage. Bowling balls are allowed in carry-on baggage, subject to airline size and weight limits."
+      "answer": "No. TSA does not allow bowling balls in carry-on bags because sports equipment that can be used as a bludgeon must go in checked baggage."
     },
     {
       "question": "Can you pack bowling ball in checked baggage?",
@@ -60,7 +61,7 @@
     }
   ],
   "metadata": {
-    "lastReviewed": "2026-11-14",
+    "lastReviewed": "2026-12-19",
     "nextReviewDue": "2027-11-14",
     "reviewIntervalMonths": 12,
     "editor": "BringOnPlane Editorial Team",
@@ -70,7 +71,7 @@
     {
       "effectiveDate": "2026-06-30",
       "change": "Initial item database entry.",
-      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bowling-ball"
+      "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/bowling-balls"
     }
   ],
   "restrictionType": "Blunt Object",
