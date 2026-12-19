@@ -1,0 +1,265 @@
+---
+/**
+ * Trip check: one answer for "item + airline + destination" questions
+ * (e.g. "power bank on Lufthansa to Japan"). Rendered on the item pages of
+ * all 8 locales with native strings from i18n/tripCheck.ts.
+ *
+ * - Default airline is the carrier most readers of that language fly, so the
+ *   server-rendered answer already fits the reader.
+ * - The visitor's airline, destination and bag are kept in localStorage
+ *   (`bop.trip.v1`) and pre-filled on every other item page.
+ * - Numbers come from data/carryOnSizes.ts and the entry bans from
+ *   data/comboRules.ts, the same sources the English combo pages use.
+ */
+import { Route } from "@lucide/astro";
+import type { Lang } from "../i18n/utils";
+import { useTranslatedPath } from "../i18n/utils";
+import { TRIP_CHECK, TRIP_DEFAULT_AIRLINE, CASH_LIMIT, type DestHint, type BanKey } from "../i18n/tripCheck";
+import { CARRY_ON_SPECS, type CarryOnSpec } from "../data/carryOnSizes";
+import { AIRLINES, COUNTRIES, classifyItem } from "../data/comboRules";
+import { LIQUID_SLUGS } from "../lib/checklistStore";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  itemName: string;
+  category: string;
+  carryOn: string;
+  checked: string;
+}
+
+const { lang, slug, itemName, category, carryOn, checked } = Astro.props;
+const d = TRIP_CHECK[lang];
+const translatePath = useTranslatedPath(lang);
+
+// ── Item facts ──
+const flags = classifyItem(slug, category);
+const liquid = LIQUID_SLUGS.has(slug) || flags.has("liquid");
+const cabinOnly = checked === "NOT_ALLOWED" && carryOn !== "NOT_ALLOWED";
+
+function hintFor(): DestHint {
+  if (flags.has("cash")) return "cash";
+  if (flags.has("tobacco") || flags.has("vape")) return "tobacco";
+  if (flags.has("alcohol")) return "alcohol";
+  if (flags.has("meatDairy") || flags.has("produce") || flags.has("livePlant") || flags.has("plantProduct")) return "agri";
+  if (flags.has("food")) return "food";
+  if (flags.has("controlledMedicine") || flags.has("cbd")) return "ctrlMed";
+  if (flags.has("medicine") || flags.has("supplement")) return "med";
+  if (flags.has("firearm")) return "firearm";
+  if (flags.has("pets")) return "pets";
+  if (flags.has("valuables")) return "valuables";
+  return "none";
+}
+const hint = hintFor();
+
+/** Same cases as getEntryBan() in data/comboRules.ts. */
+const bans: Record<string, BanKey> = {};
+if (flags.has("vape")) bans.singapore = "vapeSG";
+if (flags.has("cbd")) { bans.singapore = "cbdSG"; bans.canada = "cbdCA"; }
+if (slug === "gum") bans.singapore = "gumSG";
+
+// ── Airlines: every carrier in the size checker that still flies ──
+const specs = CARRY_ON_SPECS.filter((s) => s.slug !== "spirit").sort((a, b) => a.name.localeCompare(b.name));
+const defaultAirline = specs.some((s) => s.slug === TRIP_DEFAULT_AIRLINE[lang]) ? TRIP_DEFAULT_AIRLINE[lang] : specs[0].slug;
+const countrySlugs = Object.keys(COUNTRIES).sort((a, b) => d.countries[a].localeCompare(d.countries[b], lang));
+
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+const fmtDims = (c: [number, number, number]) => `${c.map((n) => (Number.isInteger(n) ? n : n.toFixed(1))).join(" × ")} cm`;
+
+function airlineLink(s: CarryOnSpec): { href: string; text: string } {
+  if (AIRLINES[s.slug]) return { href: `/items/${slug}/airline/${s.slug}/`, text: fill(d.linkAirlineCombo, { airline: s.name, item: itemName }) };
+  if (s.flightsPage) return { href: translatePath(`/flights/${s.slug}-baggage-and-tickets/`), text: fill(d.linkAirlinePage, { airline: s.name }) };
+  return { href: s.source ?? "#", text: fill(d.linkAirlineSource, { airline: s.name }) };
+}
+
+/** Everything the client needs to rebuild the answer, kept small. */
+const airlineData: Record<string, { n: string; c: [number, number, number]; kg: number | null; cb?: 1; f?: string; l: string; t: string; x?: 1 }> = {};
+for (const s of specs) {
+  const link = airlineLink(s);
+  airlineData[s.slug] = {
+    n: s.name, c: s.cabin, kg: s.cabinKg, ...(s.combinedKg ? { cb: 1 as const } : {}),
+    ...(s.cabinFare ? { f: s.cabinFare } : {}), l: link.href, t: link.text,
+    ...(link.href.startsWith("http") ? { x: 1 as const } : {}),
+  };
+}
+
+function itemLine(bag: "cabin" | "checked"): string {
+  const table = bag === "cabin" ? d.cabin : d.checked;
+  const status = (bag === "cabin" ? carryOn : checked) as keyof typeof table;
+  const parts = [fill(table[status] ?? table.UNKNOWN, { item: itemName })];
+  if (bag === "cabin" && liquid && carryOn !== "NOT_ALLOWED") parts.push(d.liquid);
+  if (bag === "cabin" && cabinOnly) parts.push(d.cabinOnly);
+  return parts.join(" ");
+}
+function airlineLine(a: string, bag: "cabin" | "checked"): string {
+  const x = airlineData[a];
+  if (bag === "checked") return d.checkedFare;
+  const kg = x.kg ? fill(x.cb ? d.kgCombined : d.kg, { kg: String(x.kg) }) : d.noKg;
+  const parts = [fill(d.bagSize, { airline: x.n, dims: fmtDims(x.c), kg })];
+  if (x.f === "paid") parts.push(d.farePaid);
+  if (x.f === "basic") parts.push(d.fareBasic);
+  return parts.join(" ");
+}
+
+const ssrItem = itemLine("cabin");
+const ssrAirline = airlineLine(defaultAirline, "cabin");
+const ssrLink = airlineData[defaultAirline];
+
+const runtime = {
+  item: { cabin: itemLine("cabin"), checked: itemLine("checked") },
+  hint,
+  bans,
+  airlines: airlineData,
+  d: {
+    bagSize: d.bagSize, kg: d.kg, kgCombined: d.kgCombined, noKg: d.noKg, farePaid: d.farePaid, fareBasic: d.fareBasic,
+    checkedFare: d.checkedFare, pickDest: d.pickDest, hint: d.hint, ban: d.ban, linkCountry: fill(d.linkCountry, { item: itemName }),
+    rowArrival: d.rowArrival, countries: d.countries,
+  },
+  cash: CASH_LIMIT,
+  slug,
+  defaultAirline,
+};
+---
+
+<section class="my-10 border border-hairline rounded-lg bg-canvas overflow-hidden" aria-labelledby="trip-check-title" data-trip-check>
+  <div class="px-6 py-5 bg-canvas-soft border-b border-hairline">
+    <div class="flex items-center gap-2 mb-1">
+      <Route class="w-4 h-4 text-link" />
+      <span class="text-xs font-mono font-semibold uppercase tracking-wider text-mute">{d.eyebrow}</span>
+    </div>
+    <h2 id="trip-check-title" class="text-lg font-semibold text-ink tracking-tight">{d.heading}</h2>
+    <p class="text-xs text-body mt-1 max-w-[640px]">{d.intro}</p>
+  </div>
+
+  <div class="p-6 space-y-5">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <label class="block">
+        <span class="block text-[11px] font-mono font-semibold uppercase tracking-wider text-mute mb-1">{d.airline}</span>
+        <select data-tc="airline" class="w-full px-3 py-2 text-sm bg-canvas border border-hairline-strong rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-link">
+          {specs.map((s) => <option value={s.slug} selected={s.slug === defaultAirline}>{s.name}</option>)}
+        </select>
+      </label>
+      <label class="block">
+        <span class="block text-[11px] font-mono font-semibold uppercase tracking-wider text-mute mb-1">{d.destination}</span>
+        <select data-tc="country" class="w-full px-3 py-2 text-sm bg-canvas border border-hairline-strong rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-link">
+          <option value="" selected>{d.destNone}</option>
+          {countrySlugs.map((c) => <option value={c}>{d.countries[c]}</option>)}
+        </select>
+      </label>
+      <label class="block">
+        <span class="block text-[11px] font-mono font-semibold uppercase tracking-wider text-mute mb-1">{d.bag}</span>
+        <select data-tc="bag" class="w-full px-3 py-2 text-sm bg-canvas border border-hairline-strong rounded-md text-ink focus:outline-none focus:ring-2 focus:ring-link">
+          <option value="cabin" selected>{d.bagCabin}</option>
+          <option value="checked">{d.bagChecked}</option>
+        </select>
+      </label>
+    </div>
+
+    <dl class="divide-y divide-hairline border border-hairline rounded-md" aria-live="polite">
+      <div class="p-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-4">
+        <dt class="text-[11px] font-mono font-semibold uppercase tracking-wider text-mute">{d.rowItem}</dt>
+        <dd class="text-sm text-ink leading-relaxed" data-tc-out="item">{ssrItem}</dd>
+      </div>
+      <div class="p-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-4">
+        <dt class="text-[11px] font-mono font-semibold uppercase tracking-wider text-mute">{d.rowAirline}</dt>
+        <dd class="text-sm text-ink leading-relaxed">
+          <span data-tc-out="airline">{ssrAirline}</span>
+          <a data-tc-out="airlineLink" href={ssrLink.l} class="block mt-1 text-xs text-link underline" {...(ssrLink.x ? { rel: "noopener", target: "_blank" } : {})}>{ssrLink.t}</a>
+        </dd>
+      </div>
+      <div class="p-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-4">
+        <dt class="text-[11px] font-mono font-semibold uppercase tracking-wider text-mute" data-tc-out="arrivalLabel">{d.rowArrival}</dt>
+        <dd class="text-sm text-ink leading-relaxed">
+          <span data-tc-out="arrival">{d.pickDest}</span>
+          <a data-tc-out="countryLink" href="#" class="hidden mt-1 text-xs text-link underline"></a>
+        </dd>
+      </div>
+    </dl>
+    <p class="text-[11px] text-mute">{d.saved}</p>
+  </div>
+
+  <script type="application/json" data-tc-runtime is:inline set:html={JSON.stringify(runtime).replace(/</g, "\\u003c")} />
+</section>
+
+<script>
+  type Airline = { n: string; c: [number, number, number]; kg: number | null; cb?: 1; f?: string; l: string; t: string; x?: 1 };
+  type Runtime = {
+    item: { cabin: string; checked: string };
+    hint: string;
+    bans: Record<string, string>;
+    airlines: Record<string, Airline>;
+    d: Record<string, any>;
+    cash: Record<string, string>;
+    slug: string;
+    defaultAirline: string;
+  };
+  const KEY = "bop.trip.v1";
+  const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+  const fmtDims = (c: number[]) => `${c.map((n) => (Number.isInteger(n) ? n : n.toFixed(1))).join(" × ")} cm`;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-trip-check]")) {
+    const raw = root.querySelector<HTMLScriptElement>("[data-tc-runtime]")?.textContent;
+    if (!raw) continue;
+    const r: Runtime = JSON.parse(raw);
+    const sel = (k: string) => root.querySelector<HTMLSelectElement>(`[data-tc="${k}"]`)!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-tc-out="${k}"]`)!;
+    const airlineSel = sel("airline"), countrySel = sel("country"), bagSel = sel("bag");
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+      if (saved.airline && r.airlines[saved.airline]) airlineSel.value = saved.airline;
+      if (saved.country && [...countrySel.options].some((o) => o.value === saved.country)) countrySel.value = saved.country;
+      if (saved.bag === "checked" || saved.bag === "cabin") bagSel.value = saved.bag;
+    } catch {}
+    // Links from site search ("power bank lufthansa japan") pass the trip in the URL.
+    const params = new URLSearchParams(location.search);
+    const pa = params.get("airline"), pt = params.get("to");
+    if (pa && r.airlines[pa]) airlineSel.value = pa;
+    if (pt && [...countrySel.options].some((o) => o.value === pt)) countrySel.value = pt;
+
+    const render = () => {
+      const a = r.airlines[airlineSel.value] ?? r.airlines[r.defaultAirline];
+      const bag = bagSel.value === "checked" ? "checked" : "cabin";
+      const c = countrySel.value;
+      out("item").textContent = r.item[bag];
+
+      if (bag === "checked") {
+        out("airline").textContent = r.d.checkedFare;
+      } else {
+        const kg = a.kg ? fill(a.cb ? r.d.kgCombined : r.d.kg, { kg: String(a.kg) }) : r.d.noKg;
+        const parts = [fill(r.d.bagSize, { airline: a.n, dims: fmtDims(a.c), kg })];
+        if (a.f === "paid") parts.push(r.d.farePaid);
+        if (a.f === "basic") parts.push(r.d.fareBasic);
+        out("airline").textContent = parts.join(" ");
+      }
+      const al = out("airlineLink") as HTMLAnchorElement;
+      al.href = a.l;
+      al.textContent = a.t;
+      if (a.x) { al.target = "_blank"; al.rel = "noopener"; } else { al.removeAttribute("target"); al.removeAttribute("rel"); }
+
+      const cl = out("countryLink") as HTMLAnchorElement;
+      if (!c) {
+        out("arrivalLabel").textContent = r.d.rowArrival;
+        out("arrival").textContent = r.d.pickDest;
+        cl.classList.add("hidden");
+      } else {
+        out("arrivalLabel").textContent = `${r.d.rowArrival}: ${r.d.countries[c]}`;
+        const ban = r.bans[c];
+        const text = ban ? r.d.ban[ban] : fill(r.d.hint[r.hint] ?? r.d.hint.none, { amt: r.cash[c] ?? "" });
+        out("arrival").textContent = text;
+        out("arrival").classList.toggle("text-error-deep", Boolean(ban));
+        out("arrival").classList.toggle("font-semibold", Boolean(ban));
+        cl.href = `/items/${r.slug}/country/${c}/`;
+        cl.textContent = r.d.linkCountry;
+        cl.classList.remove("hidden");
+        cl.classList.add("block");
+      }
+    };
+
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify({ airline: airlineSel.value, country: countrySel.value, bag: bagSel.value })); } catch {}
+    };
+    for (const s of [airlineSel, countrySel, bagSel]) s.addEventListener("change", () => { save(); render(); });
+    render();
+  }
+</script>

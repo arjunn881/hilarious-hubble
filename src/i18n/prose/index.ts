@@ -35,6 +35,13 @@ import { de } from './de';
 import { pt } from './pt';
 import { ko } from './ko';
 import { it } from './it';
+import { koNative } from './native/ko';
+import { deNative } from './native/de';
+import { esNative } from './native/es';
+import { frNative } from './native/fr';
+import { itNative } from './native/it';
+import { ptNative } from './native/pt';
+import { nativeConditions } from '../conditionsNative';
 
 /**
  * Translated prose for one item. Every field is optional; an absent field falls
@@ -80,7 +87,17 @@ export interface ItemProse {
 export type ProseOverlay = Readonly<Record<string, ItemProse>>;
 
 /** No `en` entry — English prose is the source text on the item itself. */
-export const itemProse: Partial<Record<Lang, ProseOverlay>> = { es, ja, fr, de, pt, ko, it };
+/**
+ * Merges natively written prose (./native/<lang>.ts) over a locale overlay,
+ * field by field, so existing seoTitle / seoDescription / description stay as they are.
+ */
+function withNative(base: ProseOverlay, native: ProseOverlay): ProseOverlay {
+  const out: Record<string, ItemProse> = { ...base };
+  for (const [slug, p] of Object.entries(native)) out[slug] = { ...(base[slug] ?? {}), ...p };
+  return out;
+}
+
+export const itemProse: Partial<Record<Lang, ProseOverlay>> = { es: withNative(es, esNative), ja, fr: withNative(fr, frNative), de: withNative(de, deNative), pt: withNative(pt, ptNative), ko: withNative(ko, koNative), it: withNative(it, itNative) };
 
 /** Translated prose for `slug`, or `undefined` when there is none yet. */
 export function getItemProse(slug: string, lang: Lang): ItemProse | undefined {
@@ -95,20 +112,27 @@ export function getItemProse(slug: string, lang: Lang): ItemProse | undefined {
  */
 export function localizeItemProse(item: TSAItem, lang: Lang): TSAItem {
   const p = getItemProse(item.slug, lang);
-  if (!p) return item;
+  if (!p) {
+    if (lang === 'en') return item;
+    return {
+      ...item,
+      carryOn: { ...item.carryOn, conditions: nativeConditions(item.carryOn.conditions, lang)! },
+      checkedBag: { ...item.checkedBag, conditions: nativeConditions(item.checkedBag.conditions, lang)! },
+    };
+  }
   return {
     ...item,
     description: p.description ?? item.description,
     carryOn: {
       ...item.carryOn,
       reason: p.carryOnReason ?? item.carryOn.reason,
-      conditions: p.carryOnConditions ?? item.carryOn.conditions,
+      conditions: p.carryOnConditions ?? nativeConditions(item.carryOn.conditions, lang)!,
       exceptions: p.carryOnExceptions ?? item.carryOn.exceptions,
     },
     checkedBag: {
       ...item.checkedBag,
       reason: p.checkedReason ?? item.checkedBag.reason,
-      conditions: p.checkedConditions ?? item.checkedBag.conditions,
+      conditions: p.checkedConditions ?? nativeConditions(item.checkedBag.conditions, lang)!,
       exceptions: p.checkedExceptions ?? item.checkedBag.exceptions,
     },
     travelTips: p.travelTips ?? item.travelTips,

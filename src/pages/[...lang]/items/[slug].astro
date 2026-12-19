@@ -25,6 +25,7 @@ import AnswerCheck from "../../../components/seo/AnswerCheck.astro";
 import Breadcrumbs from "../../../components/seo/Breadcrumbs.astro";
 import RelatedLinksWidget from "../../../components/seo/RelatedLinksWidget.astro";
 import AirlineCountrySelector from "../../../components/AirlineCountrySelector.astro";
+import TripCheck from "../../../components/TripCheck.astro";
 import AffiliateRecommendationCard from "../../../components/monetization/AffiliateRecommendationCard.astro";
 import BuyingGuideBox from "../../../components/monetization/BuyingGuideBox.astro";
 import ChecklistAddon from "../../../components/monetization/ChecklistAddon.astro";
@@ -45,6 +46,7 @@ import { getDisplayAliases } from "../../../lib/itemAliases";
 import { isCtrTestItem, buildCtrTestTitle, buildCtrTestDescription } from "../../../lib/ctrTitleTest";
 import type { NonEnLang } from "../../../i18n/config";
 import SupportButton from "../../../components/SupportButton.astro";
+import { nativeRuleChange } from "../../../i18n/conditionsNative";
 import NewsletterSignup from "../../../components/NewsletterSignup.astro";
 import {
   getLocalizedWhatIsThis,
@@ -937,6 +939,15 @@ const i18n = {
       </section>
     </div>
 
+    <TripCheck
+      lang={lang}
+      slug={item.slug}
+      itemName={itemName}
+      category={item.category}
+      carryOn={item.carryOn.status}
+      checked={item.checkedBag.status}
+    />
+
     <!-- Deep SEO Semantic Sections -->
     <div class="grid grid-cols-1 gap-8 mb-10">
       <section>
@@ -1068,7 +1079,7 @@ const i18n = {
                 {step.effectiveDate}
               </span>
               <p class="text-sm text-ink mb-2 leading-[1.5]">
-                {step.change}
+                {nativeRuleChange(step.change, lang)}
               </p>
               {step.source && (
                 <a

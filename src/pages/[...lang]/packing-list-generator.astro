@@ -31,6 +31,7 @@ import {
   type PackEntry,
   type TripInput,
 } from "../../lib/packingGenerator";
+import { TOOLS_LOCAL } from "../../i18n/toolsLocal";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -114,10 +115,22 @@ const breadcrumbItems = [
   { label: g("gen.crumb") },
 ];
 
-const faqs = [1, 2, 3, 4, 5].map((n) => ({
-  q: g(`gen.faq${n}q` as ToolKey),
-  a: g(`gen.faq${n}a` as ToolKey),
-}));
+const L = TOOLS_LOCAL[lang];
+// Existing five FAQs first, then the native extras for this language (additive).
+const faqs = [
+  ...[1, 2, 3, 4, 5].map((n) => ({
+    q: g(`gen.faq${n}q` as ToolKey),
+    a: g(`gen.faq${n}a` as ToolKey),
+  })),
+  ...L.gen.faqs,
+];
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: g("gen.howTitle"),
+  inLanguage: localeMeta[lang].hreflang,
+  step: [1, 2, 3].map((i) => ({ "@type": "HowToStep", position: i, text: g(`gen.how${i}` as ToolKey) })),
+};
 
 const appSchema = {
   "@context": "https://schema.org",
@@ -149,6 +162,7 @@ const runtime = {
   <Header slot="header" lang={lang} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(appSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(howToSchema)} />
   <script type="application/json" id="gen-runtime" is:inline set:html={JSON.stringify(runtime).replace(/</g, "\\u003c")} />
 
   <div class="max-w-[1100px] w-full mx-auto px-4 md:px-6 py-10 flex-1">
@@ -162,6 +176,7 @@ const runtime = {
         <h1 class="text-3xl font-semibold tracking-[-1.2px] text-ink">{g("gen.h1")}</h1>
       </div>
       <p class="text-sm text-body max-w-[720px] leading-relaxed print:hidden">{g("gen.intro")}</p>
+      <p class="mt-4 text-sm text-ink max-w-[760px] leading-relaxed border-l-4 border-link pl-3 print:hidden" data-quick-answer><strong>{L.quickLabel}:</strong> {L.gen.quick}</p>
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-8 items-start">

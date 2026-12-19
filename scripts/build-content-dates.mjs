@@ -127,6 +127,9 @@ for (const f of listFiles('src/data/items', '.json')) {
   if (d) result.items[slug] = d;
 }
 for (const f of listFiles('src/data/articles', '.md')) {
+  // Native-language bodies live in src/data/articles/<lang>/; they must not
+  // overwrite the English guide's dates, which key on the bare slug.
+  if (path.dirname(f) !== 'src/data/articles') continue;
   const slug = path.basename(f, '.md');
   const d = datesFor(f, normalizeArticle);
   if (d) result.articles[slug] = d;

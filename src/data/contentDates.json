@@ -6,7 +6,7 @@
   },
   "baby-milk": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "baby-toy": {
    "published": "2026-07-29",
@@ -26,7 +26,7 @@
   },
   "car-seat": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "collapsible-stroller": {
    "published": "2026-07-29",
@@ -34,7 +34,7 @@
   },
   "diapers": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "dog": {
    "published": "2026-12-13",
@@ -42,15 +42,15 @@
   },
   "fish": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "formula": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "pet-carrier": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "service-dog": {
    "published": "2026-12-13",
@@ -58,31 +58,31 @@
   },
   "stroller": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "beard-trimmer": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "curling-iron": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "electric-razor": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "hair-straightener": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "lipstick": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "makeup-brushes": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "mascara": {
    "published": "2026-09-02",
@@ -94,15 +94,15 @@
   },
   "camping-stove": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "fire-starter": {
    "published": "2026-08-01",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "propane-canister": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "sleeping-bag": {
    "published": "2026-08-01",
@@ -110,11 +110,11 @@
   },
   "tent-pegs": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "tent-stakes": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "tent": {
    "published": "2026-12-13",
@@ -146,35 +146,35 @@
   },
   "aa-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-12-06"
+   "modified": "2026-12-19"
   },
   "aaa-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "airpods": {
    "published": "2026-09-02",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "airtag": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "battery-pack": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "bluetooth-speaker": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "camera-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "camera-battery": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "camera-film": {
    "published": "2026-12-13",
@@ -182,11 +182,11 @@
   },
   "camera": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "coin-cell-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "drone": {
    "published": "2026-07-29",
@@ -198,7 +198,7 @@
   },
   "e-cigarette": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "e-reader": {
    "published": "2026-08-01",
@@ -226,11 +226,11 @@
   },
   "gaming-console": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "hair-clippers": {
    "published": "2026-08-01",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "handheld-fan": {
    "published": "2026-12-13",
@@ -246,15 +246,15 @@
   },
   "ipad": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "kindle": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "laptop-charger": {
    "published": "2026-07-29",
-   "modified": "2026-12-06"
+   "modified": "2026-12-19"
   },
   "laptop": {
    "published": "2026-07-29",
@@ -262,7 +262,7 @@
   },
   "lithium-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "massage-gun": {
    "published": "2026-12-13",
@@ -270,11 +270,11 @@
   },
   "phone-charger": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "portable-charger": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "power-bank": {
    "published": "2026-07-29",
@@ -282,7 +282,7 @@
   },
   "rechargeable-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "selfie-stick": {
    "published": "2026-12-13",
@@ -298,7 +298,7 @@
   },
   "tablet": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "tripod": {
    "published": "2026-12-13",
@@ -306,7 +306,7 @@
   },
   "vape": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "wifi-router": {
    "published": "2026-12-13",
@@ -334,7 +334,7 @@
   },
   "hookah": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "lighter-fluid": {
    "published": "2026-12-13",
@@ -342,15 +342,15 @@
   },
   "lighter": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "matchbox": {
    "published": "2026-08-01",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "matches": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "tobacco": {
    "published": "2026-12-13",
@@ -358,7 +358,7 @@
   },
   "torch-lighter": {
    "published": "2026-08-01",
-   "modified": "2026-10-09"
+   "modified": "2026-12-19"
   },
   "vape-juice": {
    "published": "2026-12-13",
@@ -366,7 +366,7 @@
   },
   "apples": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "baby-food": {
    "published": "2026-07-29",
@@ -374,11 +374,11 @@
   },
   "bananas": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "beef-jerky": {
    "published": "2026-09-02",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "bread": {
    "published": "2026-12-13",
@@ -398,7 +398,7 @@
   },
   "cat-food": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "cheese": {
    "published": "2026-12-13",
@@ -406,19 +406,19 @@
   },
   "chips": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "chocolate-bar": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "chocolate": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "coffee-beans": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "cookies": {
    "published": "2026-07-29",
@@ -426,7 +426,7 @@
   },
   "dog-food": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "eggs": {
    "published": "2026-12-13",
@@ -434,15 +434,15 @@
   },
   "energy-drink": {
    "published": "2026-08-01",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "fresh-fruits": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "fruit": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "ground-coffee": {
    "published": "2026-12-13",
@@ -458,7 +458,7 @@
   },
   "hot-sauce": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "ice-cream": {
    "published": "2026-12-13",
@@ -466,7 +466,7 @@
   },
   "instant-noodles": {
    "published": "2026-08-01",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "jam": {
    "published": "2026-12-13",
@@ -482,7 +482,7 @@
   },
   "nuts": {
    "published": "2026-08-01",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "peanut-butter": {
    "published": "2026-07-29",
@@ -494,15 +494,15 @@
   },
   "protein-bar": {
    "published": "2026-09-02",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "protein-bars": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "protein-powder": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "raw-meat": {
    "published": "2026-12-13",
@@ -510,15 +510,15 @@
   },
   "sandwich": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "spices": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "tea-bags": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "vegetables": {
    "published": "2026-12-13",
@@ -526,11 +526,11 @@
   },
   "bug-spray": {
    "published": "2026-09-02",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "creatine": {
    "published": "2026-09-02",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "crutches": {
    "published": "2026-12-13",
@@ -538,7 +538,7 @@
   },
   "first-aid-kit": {
    "published": "2026-09-02",
-   "modified": "2026-09-02"
+   "modified": "2026-12-19"
   },
   "hearing-aids": {
    "published": "2026-12-13",
@@ -546,7 +546,7 @@
   },
   "heating-pad": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "ice-pack": {
    "published": "2026-09-02",
@@ -566,11 +566,11 @@
   },
   "candles": {
    "published": "2026-07-29",
-   "modified": "2026-12-06"
+   "modified": "2026-12-19"
   },
   "christmas-gifts": {
    "published": "2026-07-29",
-   "modified": "2026-10-09"
+   "modified": "2026-12-19"
   },
   "cremated-remains": {
    "published": "2026-12-13",
@@ -582,11 +582,11 @@
   },
   "mug": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "picture-frame": {
    "published": "2026-07-29",
-   "modified": "2026-10-09"
+   "modified": "2026-12-19"
   },
   "pillow": {
    "published": "2026-12-13",
@@ -634,19 +634,19 @@
   },
   "aerosol-insect-repellent": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "baby-lotion": {
    "published": "2026-08-01",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "beer": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "cooking-oil": {
    "published": "2026-08-01",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "duty-free-alcohol": {
    "published": "2026-12-13",
@@ -654,7 +654,7 @@
   },
   "glass-bottle": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "hand-sanitizer": {
    "published": "2026-07-29",
@@ -666,11 +666,11 @@
   },
   "juice": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "olive-oil": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "shampoo": {
    "published": "2026-07-29",
@@ -678,11 +678,11 @@
   },
   "snow-globe": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "soda": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "sunscreen": {
    "published": "2026-07-29",
@@ -698,7 +698,7 @@
   },
   "whiskey": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "wine-bottle": {
    "published": "2026-07-29",
@@ -706,7 +706,7 @@
   },
   "wine": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "zamzam-water": {
    "published": "2026-12-13",
@@ -714,11 +714,11 @@
   },
   "acetaminophen": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "cbd-oil": {
    "published": "2026-09-02",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "contact-lens-solution": {
    "published": "2026-07-29",
@@ -750,11 +750,11 @@
   },
   "ibuprofen": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "inhaler": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "insulin-pump": {
    "published": "2026-12-13",
@@ -778,7 +778,7 @@
   },
   "melatonin": {
    "published": "2026-08-01",
-   "modified": "2026-12-06"
+   "modified": "2026-12-19"
   },
   "nasal-spray": {
    "published": "2026-12-13",
@@ -790,7 +790,7 @@
   },
   "pet-medication": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "pill-organizer": {
    "published": "2026-12-13",
@@ -802,19 +802,19 @@
   },
   "prescription-medicine": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "prescription-pills": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "syringes": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "thermometer": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "vitamins": {
    "published": "2026-07-29",
@@ -830,11 +830,11 @@
   },
   "beard-oil": {
    "published": "2026-08-01",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "belt": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "bobby-pins": {
    "published": "2026-12-13",
@@ -842,7 +842,7 @@
   },
   "boots": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "cologne": {
    "published": "2026-07-29",
@@ -854,7 +854,7 @@
   },
   "deodorant": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "disposable-razor": {
    "published": "2026-07-29",
@@ -862,15 +862,15 @@
   },
   "dry-shampoo": {
    "published": "2026-07-29",
-   "modified": "2026-12-06"
+   "modified": "2026-12-19"
   },
   "face-wash": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "hair-dryer": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "hair-gel": {
    "published": "2026-07-29",
@@ -882,7 +882,7 @@
   },
   "high-heels": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "jewelry": {
    "published": "2026-07-29",
@@ -890,7 +890,7 @@
   },
   "leash": {
    "published": "2026-07-29",
-   "modified": "2026-10-09"
+   "modified": "2026-12-19"
   },
   "lip-balm": {
    "published": "2026-12-13",
@@ -902,11 +902,11 @@
   },
   "makeup": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "mouthwash": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "nail-file": {
    "published": "2026-12-13",
@@ -922,7 +922,7 @@
   },
   "nicotine-pouches": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "perfume": {
    "published": "2026-07-29",
@@ -930,31 +930,31 @@
   },
   "razor-blades": {
    "published": "2026-08-01",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "safety-razor": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "shampoo-bar": {
    "published": "2026-08-17",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "shaving-cream": {
    "published": "2026-08-01",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "shoes": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "sneakers": {
    "published": "2026-09-02",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "suit": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "tampons": {
    "published": "2026-12-13",
@@ -974,11 +974,11 @@
   },
   "umbrella": {
    "published": "2026-08-01",
-   "modified": "2026-12-06"
+   "modified": "2026-12-19"
   },
   "watch": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "wedding-dress": {
    "published": "2026-07-29",
@@ -994,7 +994,7 @@
   },
   "bicycle-helmet": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "bicycle": {
    "published": "2026-07-29",
@@ -1002,15 +1002,15 @@
   },
   "bowling-ball": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "dumbbells": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "fishing-rod": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "golf-balls": {
    "published": "2026-12-13",
@@ -1022,7 +1022,7 @@
   },
   "hiking-poles": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "hockey-stick": {
    "published": "2026-12-13",
@@ -1054,11 +1054,11 @@
   },
   "tennis-racket": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "trekking-poles": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "yoga-mat": {
    "published": "2026-08-01",
@@ -1070,7 +1070,7 @@
   },
   "corkscrew": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-19"
   },
   "firearms": {
    "published": "2026-12-13",
@@ -1110,7 +1110,7 @@
   },
   "razor": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "scissors": {
    "published": "2026-07-29",
@@ -1118,7 +1118,7 @@
   },
   "screwdriver": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-19"
   },
   "sewing-kit": {
    "published": "2026-12-13",
@@ -1126,7 +1126,7 @@
   },
   "straight-razor": {
    "published": "2026-07-29",
-   "modified": "2026-08-30"
+   "modified": "2026-12-19"
   },
   "swiss-army-knife": {
    "published": "2026-07-29",
@@ -1160,7 +1160,7 @@
   },
   "batteries-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "beard-trimmer-on-plane": {
    "published": "2026-08-10",
@@ -1184,11 +1184,11 @@
   },
   "candles-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "candy-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "carry-on-and-personal-item": {
    "published": "2026-08-17",
@@ -1196,7 +1196,7 @@
   },
   "cigarettes-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "dog-food-on-plane": {
    "published": "2026-08-10",
@@ -1228,7 +1228,7 @@
   },
   "honey-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "hot-sauce-on-plane": {
    "published": "2026-08-10",
@@ -1248,7 +1248,7 @@
   },
   "laptop-charger-on-plane": {
    "published": "2026-08-30",
-   "modified": "2026-12-15"
+   "modified": "2026-12-18"
   },
   "laptop-on-plane": {
    "published": "2026-08-10",
@@ -1268,7 +1268,7 @@
   },
   "melatonin-on-plane": {
    "published": "2026-08-30",
-   "modified": "2026-12-15"
+   "modified": "2026-12-19"
   },
   "mia-tsa-wait-times": {
    "published": "2026-08-17",
@@ -1320,7 +1320,7 @@
   },
   "secret-tsa-exemptions-travelers-dont-know": {
    "published": "2026-10-09",
-   "modified": "2026-12-06"
+   "modified": "2026-12-17"
   },
   "shampoo-bars-on-plane": {
    "published": "2026-08-17",
@@ -1416,24 +1416,24 @@
   "src/pages/500.astro": "2026-11-12",
   "src/pages/[...lang]/about.astro": "2026-12-17",
   "src/pages/[...lang]/airlines.astro": "2026-12-16",
-  "src/pages/[...lang]/carry-on-size-checker.astro": "2026-12-16",
+  "src/pages/[...lang]/carry-on-size-checker.astro": "2026-12-19",
   "src/pages/[...lang]/category/[slug].astro": "2026-12-17",
   "src/pages/[...lang]/checklist.astro": "2026-12-16",
   "src/pages/[...lang]/compare.astro": "2026-12-03",
   "src/pages/[...lang]/contact.astro": "2026-11-26",
   "src/pages/[...lang]/countries.astro": "2026-12-06",
   "src/pages/[...lang]/disclaimer.astro": "2026-12-06",
-  "src/pages/[...lang]/faq.astro": "2026-12-06",
+  "src/pages/[...lang]/faq.astro": "2026-12-19",
   "src/pages/[...lang]/flights.astro": "2026-12-16",
-  "src/pages/[...lang]/flights/[slug].astro": "2026-12-16",
-  "src/pages/[...lang]/guide/[slug].astro": "2026-12-17",
+  "src/pages/[...lang]/flights/[slug].astro": "2026-12-17",
+  "src/pages/[...lang]/guide/[slug].astro": "2026-12-18",
   "src/pages/[...lang]/guides.astro": "2026-12-11",
   "src/pages/[...lang]/index.astro": "2026-12-16",
-  "src/pages/[...lang]/items/[slug].astro": "2026-12-17",
+  "src/pages/[...lang]/items/[slug].astro": "2026-12-19",
   "src/pages/[...lang]/items/index.astro": "2026-12-06",
   "src/pages/[...lang]/items/page/[page].astro": "2026-12-15",
-  "src/pages/[...lang]/packing-list-generator.astro": "2026-12-16",
-  "src/pages/[...lang]/packing-list/[slug].astro": "2026-12-16",
+  "src/pages/[...lang]/packing-list-generator.astro": "2026-12-19",
+  "src/pages/[...lang]/packing-list/[slug].astro": "2026-12-19",
   "src/pages/[...lang]/privacy-policy.astro": "2026-12-16",
   "src/pages/[...lang]/terms.astro": "2026-12-06",
   "src/pages/[...lang]/tsa-rules.astro": "2026-12-17",
@@ -1441,12 +1441,12 @@
   "src/pages/items/[slug]/airline/[airline].astro": "2026-12-17",
   "src/pages/items/[slug]/country/[country].astro": "2026-12-17",
   "src/data/buyingGuides.ts": "2026-12-16",
-  "src/data/carryOnSizes.ts": "2026-12-13",
-  "src/data/comboRules.ts": "2026-12-16",
+  "src/data/carryOnSizes.ts": "2026-12-17",
+  "src/data/comboRules.ts": "2026-12-19",
   "src/data/countryEssentials.ts": "2026-12-04",
   "src/data/flightProgrammatic.ts": "2026-12-13",
   "src/data/guideItems.ts": "2026-12-11",
-  "src/data/itemVariants.ts": "2026-12-11",
+  "src/data/itemVariants.ts": "2026-12-19",
   "src/data/popularAirports.ts": "2026-11-19",
   "src/data/shop.ts": "2026-12-16",
   "src/data/sponsors.ts": "2026-12-16",

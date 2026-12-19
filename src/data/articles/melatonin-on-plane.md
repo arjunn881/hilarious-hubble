@@ -44,7 +44,8 @@ Here's the bottom line: **[melatonin tablets](/items/melatonin/) and [gummies](/
 - **Liquid Melatonin Drops:** ⚠️ Allowed in carry-on if ≤ 3.4 oz (100 ml) or declared as medically necessary liquid
 - **UK Rules (MHRA / CAA):** ✅ Up to 3-month personal supply allowed
 - **France Rules:** ✅ OTC up to 1.9mg allowed; 3-month personal supply permitted
-- **Singapore Rules (HSA):** ✅ Allowed as health supplement (up to 3 months)
+- **Singapore Rules (HSA):** ⚠️ Prescription-only medicine; up to a 3-month supply with a copy of your prescription or doctor's letter
+- **Japan Rules (MHLW):** ⚠️ Treated as a medicine, even as gummies; keep it to a personal supply (1 month is the safe limit)
 
 ---
 
@@ -107,8 +108,9 @@ International travelers must understand how foreign customs treat melatonin upon
 - **The Rule:** France allows non-prescription sales of melatonin food [supplements](/items/vitamins/) containing up to 1.9mg per daily dose. Higher therapeutic doses (over 2mg) are treated as pharmaceutical products. Incoming travelers can bring standard personal supplies (up to 3 months).
 
 ### Singapore (Health Sciences Authority - HSA)
-- **Status:** **Legal as a Health Supplement.**
-- **The Rule:** The Singapore HSA classifies melatonin as a health supplement. Travelers arriving at Changi Airport may bring up to a **3-month personal supply** without requiring an import license or advance HSA notification.
+- **Status:** **Prescription-only medicine, personal supply allowed with paperwork.**
+- **The Rule:** Singapore's drug register lists melatonin (Circadin 2 mg) as a **Prescription Only Medicine**. Under the Health Sciences Authority (HSA) rules for personal medication, you may bring up to a **3-month supply** when no approval is needed. Carry a copy of a valid prescription or doctor's letter from your country of residence, and keep the medicine in its original labelled packaging. Medicines containing controlled substances need HSA approval at least 2 weeks before you arrive, so check the HSA requirements page before you fly.
+- **Tip:** You can't carry personal medication for someone else, except immediate family members it was prescribed for.
 
 ### Australia (TGA & Australian Border Force)
 - **Status:** **Legal for personal travel.**
@@ -123,8 +125,9 @@ International travelers must understand how foreign customs treat melatonin upon
 - **The Rule:** Like the UK, Germany classifies melatonin above 0.5mg as a prescription-only medicine. However, incoming travelers may bring personal supplies for their own use (up to 3 months) from their home country.
 
 ### Japan (Ministry of Health, Labour and Welfare)
-- **Status:** **Not approved for sale, but personal imports tolerated.**
-- **The Rule:** Melatonin is not approved as a pharmaceutical or food additive in Japan, but Japan Customs generally permits travelers to bring up to a 1-month personal supply of supplements for personal use under the personal import system.
+- **Status:** **Treated as a medicine, personal supply allowed.**
+- **The Rule:** Japan's Ministry of Health, Labour and Welfare lists melatonin as an ingredient used only in pharmaceuticals (MHLW notice of 31 March 2020, Annex 1), so melatonin gummies and supplements count as medicines in Japan, not food. Under Japan's personal import rules you can bring medicines for your own use without an import certificate (Yunyu Kakunin-sho) up to a **2-month supply**, or a **1-month supply** for prescription medicines. Staying within one month's supply is the safe choice.
+- **Tip:** Keep it in the original bottle, and don't bring extra to give away: medicines imported for personal use can't be given or sold to others in Japan.
 
 ---
 
@@ -157,10 +160,10 @@ Liquid melatonin drops, sublingual sprays, and tinctures require more careful ha
 Yes! TSA allows you to pack melatonin pills, tablets, and gummies in a clear Ziploc bag, travel pill organizer, or weekly dispenser. The TSA does not require vitamins or over-the-counter supplements to be in original manufacturer packaging for domestic flights. For international flights, keeping the original container or label is recommended to ensure quick customs clearance.
 
 ### Can you buy melatonin in Singapore airport (Changi)?
-No. You cannot buy melatonin over the counter at Singapore Changi Airport transit pharmacies (such as Guardian or Watsons) because melatonin is classified as a prescription-only pharmaceutical in Singapore. However, you are 100% legally permitted to bring your own personal supply of melatonin (up to 3 months) with you when flying into Singapore.
+No. You cannot buy melatonin over the counter at Singapore Changi Airport transit pharmacies (such as Guardian or Watsons) because melatonin is classified as a prescription-only pharmaceutical in Singapore. However, you can bring your own personal supply of melatonin (up to 3 months) when flying into Singapore, with a copy of your prescription or doctor's letter.
 
 ### Can you take melatonin into Singapore?
-Yes. Arriving international travelers can bring up to a 3-month personal supply of melatonin into Singapore without needing an import license from the Health Sciences Authority (HSA).
+Yes. Melatonin is a prescription-only medicine in Singapore, so arriving travelers can bring up to a 3-month personal supply in its original packaging with a copy of a valid prescription or doctor's letter, under Health Sciences Authority (HSA) rules.
 
 ### Can you bring melatonin into the UK?
 Yes. Under UK MHRA regulations, melatonin is prescription-only for domestic retail sales, but incoming international passengers can legally bring up to a 3-month personal supply of melatonin into the United Kingdom without a UK doctor's prescription.

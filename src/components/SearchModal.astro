@@ -2,6 +2,8 @@
 import { Search, X, CornerDownLeft } from "@lucide/astro";
 import { defaultLang, useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
 import { getItemName } from "../i18n/items";
+import { CARRY_ON_SPECS } from "../data/carryOnSizes";
+import { TRIP_CHECK } from "../i18n/tripCheck";
 
 interface Props {
   lang?: Lang;
@@ -25,8 +27,66 @@ const popularSlugs = [
   { slug: "multi-tool", name: "Multi-tool" },
 ];
 
+/**
+ * Multi-part queries ("power bank lufthansa japan", "モバイルバッテリー JAL 日本"):
+ * airline and country names are recognised in any of the 8 languages, removed
+ * from the query, and the item results then open the item page with the Trip
+ * check pre-filled (?airline=…&to=…).
+ */
+const EXTRA_AIRLINE_NAMES: Record<string, string[]> = {
+  "jal": ["jal", "japan airlines", "日本航空", "日航"],
+  "ana": ["all nippon", "全日空", "全日本空輸"],
+  "korean-air": ["korean air", "대한항공", "大韓航空"],
+  "british-airways": ["british airways"],
+  "singapore-airlines": ["singapore airlines", "シンガポール航空", "싱가포르항공"],
+  "air-india": ["air india", "エア・インディア"],
+  "turkish-airlines": ["turkish airlines", "türk hava yolları", "thy"],
+  "emirates": ["emirates", "エミレーツ", "에미레이트"],
+  "qatar-airways": ["qatar airways", "カタール航空", "카타르항공"],
+  "lufthansa": ["lufthansa", "ルフトハンザ", "루프트한자"],
+  "air-france": ["air france", "エールフランス", "에어프랑스"],
+  "ita-airways": ["ita airways", "ita"],
+  "latam": ["latam"],
+  "delta": ["delta", "デルタ航空", "델타항공"],
+  "united": ["united airlines", "ユナイテッド航空", "유나이티드항공"],
+  "american": ["american airlines", "アメリカン航空", "아메리칸항공"],
+};
+const EXTRA_COUNTRY_NAMES: Record<string, string[]> = {
+  usa: ["usa", "u.s.", "america", "united states", "eeuu", "ee.uu.", "eua", "stati uniti", "vereinigte staaten", "米国", "アメリカ", "미국"],
+  uk: ["uk", "england", "britain", "london", "inglaterra", "inghilterra", "angleterre", "england", "英国", "イギリス", "영국"],
+  japan: ["japan", "japon", "japón", "japão", "giappone", "日本", "일본"],
+  germany: ["germany", "deutschland", "alemania", "alemanha", "allemagne", "germania", "ドイツ", "독일"],
+  france: ["france", "frankreich", "francia", "frança", "フランス", "프랑스"],
+  canada: ["canada", "kanada", "canadá", "カナダ", "캐나다"],
+  australia: ["australia", "australien", "australie", "austrália", "オーストラリア", "호주"],
+  singapore: ["singapore", "singapur", "singapour", "singapura", "シンガポール", "싱가포르"],
+};
+const tripAirlines = CARRY_ON_SPECS.filter((s) => s.slug !== "spirit").map((s) => {
+  // Bare "united" / "american" are left out: they clash with "United States" / "American cheese".
+  const slugName = ["united", "american"].includes(s.slug) ? [] : [s.slug.replace(/-/g, " ")];
+  const names = new Set<string>([s.name.toLowerCase(), ...slugName, ...(EXTRA_AIRLINE_NAMES[s.slug] ?? [])]);
+  return [s.slug, s.name, [...names].sort((a, b) => b.length - a.length)] as const;
+});
+const tripCountries = Object.keys(EXTRA_COUNTRY_NAMES).map((c) => {
+  const names = new Set<string>(EXTRA_COUNTRY_NAMES[c]);
+  for (const d of Object.values(TRIP_CHECK)) names.add(d.countries[c].toLowerCase());
+  return [c, TRIP_CHECK[lang].countries[c], [...names].sort((a, b) => b.length - a.length)] as const;
+});
+/** Words people add around an item in a question; stripped only when the full query finds nothing. */
+const TRIP_STOPWORDS = [
+  "can", "i", "you", "bring", "take", "pack", "a", "an", "the", "on", "in", "to", "into", "with", "my", "plane", "flight", "flights", "flying", "fly", "carry-on", "carry", "checked", "bag", "luggage", "hand", "allowed", "is", "are",
+  "darf", "man", "ich", "mit", "ins", "im", "nach", "handgepäck", "koffer", "flugzeug", "fliegen", "erlaubt", "aufgabegepäck",
+  "puedo", "llevar", "en", "el", "la", "al", "avión", "avion", "equipaje", "de", "mano", "vuelo", "se", "puede", "maleta",
+  "peut-on", "puis-je", "emporter", "dans", "le", "les", "avion", "bagage", "cabine", "soute", "vol", "pour", "en",
+  "posso", "portare", "nel", "aereo", "bagaglio", "volo", "si", "può", "stiva",
+  "pode", "levar", "na", "no", "avião", "bagagem", "voo", "mão", "despachada",
+  "機内", "持ち込み", "持ち込める", "預け", "飛行機", "国際線", "国内線", "は", "で", "の", "に", "を",
+  "기내", "반입", "비행기", "위탁", "수하물", "가능", "되나요", "국제선",
+];
+
 const searchConfig = {
   lang,
+  trip: { airlines: tripAirlines, countries: tripCountries, stop: TRIP_STOPWORDS },
   indexUrl: lang === defaultLang ? "/search-index.json" : `/search-index-${lang}.json`,
   itemBase: translatePath("/items"),
   popular: popularSlugs.map((item) => ({
@@ -128,6 +188,7 @@ const searchConfig = {
   }
 
   interface SearchConfig {
+    trip?: { airlines: [string, string, string[]][]; countries: [string, string, string[]][]; stop: string[] };
     lang: string;
     indexUrl: string;
     itemBase: string;
@@ -171,7 +232,40 @@ const searchConfig = {
 
   function itemUrl(slug: string): string {
     const base = config.itemBase.endsWith('/') ? config.itemBase.slice(0, -1) : config.itemBase;
-    return `${base}/${slug}/`;
+    return `${base}/${slug}/${tripSuffix}`;
+  }
+
+  /** Set while the current query names an airline and/or a country. */
+  let tripSuffix = "";
+  let tripLabel = "";
+
+  function escapeRe(s: string) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  /** Remove `name` from `q` as a whole word (or as a substring for CJK text). */
+  function cut(q: string, name: string): string | null {
+    const cjk = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(name);
+    const re = cjk ? new RegExp(escapeRe(name)) : new RegExp(`(^|[\\s,.;:!?/()-])${escapeRe(name)}(?=$|[\\s,.;:!?/()-])`, "i");
+    if (!re.test(q)) return null;
+    return q.replace(re, " ").replace(/\s+/g, " ").trim();
+  }
+  function parseTrip(query: string): { rest: string; airline?: [string, string]; country?: [string, string] } {
+    let rest = query.toLowerCase().trim();
+    const trip = config.trip;
+    if (!trip) return { rest };
+    let airline: [string, string] | undefined;
+    let country: [string, string] | undefined;
+    outerA: for (const [slug, name, names] of trip.airlines) {
+      for (const n of names) {
+        const r = cut(rest, n);
+        if (r !== null && r.length > 0) { rest = r; airline = [slug, name]; break outerA; }
+      }
+    }
+    outerC: for (const [slug, name, names] of trip.countries) {
+      for (const n of names) {
+        const r = cut(rest, n);
+        if (r !== null && r.length > 0) { rest = r; country = [slug, name]; break outerC; }
+      }
+    }
+    return { rest, airline, country };
   }
 
   /** Localised label for a raw `carryOn` / `checked` status value. */
@@ -318,6 +412,40 @@ const searchConfig = {
 
   // Spotlight Ranking Function
   function getQueryResults(query: string): SearchItem[] {
+    tripSuffix = "";
+    tripLabel = "";
+    const direct = rankResults(query);
+    if (direct.length) return direct;
+
+    const { rest, airline, country } = parseTrip(query);
+    let results = rankResults(rest);
+    if (!results.length && config.trip) {
+      // Drop question words ("can I bring … on a plane") and try again, then word by word.
+      const stop = new Set(config.trip.stop);
+      const words = rest.split(/[\s,.;:!?]+/).filter((w) => w && !stop.has(w));
+      let core = words.join(" ");
+      for (const w of config.trip.stop) if (/[^\x00-\x7f]/.test(w) && w.length > 1) core = core.split(w).join(" ");
+      core = core.replace(/\s+/g, " ").trim();
+      results = core ? rankResults(core) : [];
+      if (!results.length) {
+        const seen = new Set<string>();
+        for (const w of core.split(" ").filter((x) => x.length >= 3 || /[^\x00-\x7f]/.test(x))) {
+          for (const it of rankResults(w)) if (!seen.has(it.slug)) { seen.add(it.slug); results.push(it); }
+        }
+        results = results.slice(0, 20);
+      }
+    }
+    if (results.length && (airline || country)) {
+      const p = new URLSearchParams();
+      if (airline) p.set("airline", airline[0]);
+      if (country) p.set("to", country[0]);
+      tripSuffix = `?${p.toString()}#trip-check-title`;
+      tripLabel = [airline?.[1], country?.[1]].filter(Boolean).join(" → ");
+    }
+    return results;
+  }
+
+  function rankResults(query: string): SearchItem[] {
     const q = query.toLowerCase().trim();
     if (!q) return [];
 
@@ -466,7 +594,7 @@ const searchConfig = {
 
     resultsContainer.innerHTML = `
       <div class="px-3 py-1.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-        ${config.strings.itemsFound || "Items found"} (${currentResults.length})
+        ${config.strings.itemsFound || "Items found"} (${currentResults.length})${tripLabel ? ` · <span class="text-blue-600 dark:text-blue-400 normal-case">${tripLabel.replace(/</g, "&lt;")}</span>` : ""}
       </div>
       <div class="flex flex-col gap-1">
         ${currentResults.map((item, idx) => {

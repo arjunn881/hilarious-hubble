@@ -20,6 +20,8 @@ import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type L
 import { useToolStrings, toolStringsFor, type ToolKey } from "../../i18n/tools";
 import { CARRY_ON_SPECS, REGION_ORDER, type CarryOnSpec } from "../../data/carryOnSizes";
 import { checkFit, type BagInput, type FitResult } from "../../lib/carryOnFit";
+import { TOOLS_LOCAL } from "../../i18n/toolsLocal";
+import { TRIP_DEFAULT_AIRLINE } from "../../i18n/tripCheck";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -80,7 +82,18 @@ const breadcrumbItems = [
   { label: t("crumb.home"), href: translatePath("/") },
   { label: g("sz.crumb") },
 ];
-const faqs = [1, 2, 3, 4, 5].map((i) => ({ q: g(`sz.faq${i}q` as ToolKey), a: g(`sz.faq${i}a` as ToolKey) }));
+const L = TOOLS_LOCAL[lang];
+// Existing five FAQs first, then the native extras for this language (additive).
+const faqs = [...[1, 2, 3, 4, 5].map((i) => ({ q: g(`sz.faq${i}q` as ToolKey), a: g(`sz.faq${i}a` as ToolKey) })), ...L.sz.faqs];
+const localSpecs = L.sz.localAirlines.map((slug) => CARRY_ON_SPECS.find((s) => s.slug === slug)).filter((s): s is CarryOnSpec => Boolean(s));
+const compareDefault = specs.some((s) => s.slug === TRIP_DEFAULT_AIRLINE[lang]) ? TRIP_DEFAULT_AIRLINE[lang] : "american";
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: g("sz.howTitle"),
+  inLanguage: localeMeta[lang].hreflang,
+  step: [1, 2, 3].map((i) => ({ "@type": "HowToStep", position: i, text: g(`sz.how${i}` as ToolKey) })),
+};
 
 const appSchema = {
   "@context": "https://schema.org",
@@ -111,6 +124,7 @@ const runtime = {
   <Header slot="header" lang={lang} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(appSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(howToSchema)} />
   <script type="application/json" id="sz-runtime" is:inline set:html={JSON.stringify(runtime).replace(/</g, "\\u003c")} />
 
   <div class="max-w-[1100px] w-full mx-auto px-4 md:px-6 py-10 flex-1">
@@ -124,6 +138,7 @@ const runtime = {
         <h1 class="text-3xl font-semibold tracking-[-1.2px] text-ink">{g("sz.h1", { n })}</h1>
       </div>
       <p class="text-sm text-body max-w-[720px] leading-relaxed">{g("sz.intro")}</p>
+      <p class="mt-4 text-sm text-ink max-w-[760px] leading-relaxed border-l-4 border-link pl-3" data-quick-answer><strong>{L.quickLabel}:</strong> {L.sz.quick}</p>
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 items-stretch">
@@ -179,7 +194,7 @@ const runtime = {
           <label class="flex items-center gap-2 text-xs text-mute">
             {g("sz.compareWith")}
             <select id="sz-compare" class="h-9 px-2 bg-canvas border border-hairline rounded-sm text-sm text-ink">
-              {specs.map((s) => <option value={s.slug} selected={s.slug === "american"}>{s.name}</option>)}
+              {specs.map((s) => <option value={s.slug} selected={s.slug === compareDefault}>{s.name}</option>)}
             </select>
           </label>
         </div>
@@ -199,6 +214,25 @@ const runtime = {
 
     <!-- ── Sponsored luggage spots (src/data/sponsors.ts; hidden when empty, kept away from AdSense) ── -->
     <SponsoredSlot lang={lang} placement="carry-on-size-checker" />
+
+    <!-- ── Airlines readers of this language fly most (native list, i18n/toolsLocal.ts) ── -->
+    <section class="mt-10" aria-labelledby="sz-local">
+      <h2 id="sz-local" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-3">{L.sz.localTitle}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {localSpecs.map((s) => (
+          <a href={rulesHref(s)} data-local-airline={s.slug} class="block border border-hairline rounded-md p-4 hover:border-link" {...(s.flightsPage ? {} : { rel: "nofollow noopener", target: "_blank" })}>
+            <span class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-ink notranslate">{s.name}</span>
+              <span class="hidden text-[10px] font-mono font-semibold uppercase tracking-wider text-link" data-your-airline>{L.yourAirline}</span>
+            </span>
+            <span class="block mt-2 text-xs text-body">{g("sz.col.cabin")}: <strong class="text-ink">{fmtDims(s.cabin)}</strong></span>
+            <span class="block text-xs text-body">{g("sz.col.weight")}: <strong class="text-ink">{fmtKg(s)}</strong></span>
+            <span class="block text-xs text-body">{g("sz.col.personal")}: <strong class="text-ink">{fmtDims(s.personal)}</strong></span>
+            {notesFor(s).length > 0 && <span class="block mt-1 text-[11px] text-mute">{notesFor(s).join(" · ")}</span>}
+          </a>
+        ))}
+      </div>
+    </section>
 
     <!-- ── Results / size chart ── -->
     <section class="mt-10" aria-labelledby="sz-chart">
@@ -298,6 +332,16 @@ const runtime = {
   const form = document.getElementById("sz-form") as HTMLFormElement | null;
   const summary = document.getElementById("sz-summary");
   const compare = document.getElementById("sz-compare") as HTMLSelectElement | null;
+  // Personalisation: the airline saved by the Trip check on item pages (bop.trip.v1).
+  try {
+    const savedAirline = JSON.parse(localStorage.getItem("bop.trip.v1") || "{}").airline as string | undefined;
+    if (savedAirline && compare && [...compare.options].some((o) => o.value === savedAirline)) compare.value = savedAirline;
+    if (savedAirline) {
+      const card = document.querySelector<HTMLElement>(`[data-local-airline="${CSS.escape(savedAirline)}"]`);
+      card?.classList.add("border-link");
+      card?.querySelector("[data-your-airline]")?.classList.remove("hidden");
+    }
+  } catch {}
   const stage = document.getElementById("sz-stage");
   const scene = document.getElementById("sz-scene");
   const rotate = document.getElementById("sz-rotate") as HTMLInputElement | null;

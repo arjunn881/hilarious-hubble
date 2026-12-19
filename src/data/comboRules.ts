@@ -421,6 +421,113 @@ const INSTRUMENT_RULES: Record<string, string> = {
   "singapore-airlines": "Singapore Airlines counts a small instrument such as a violin as cabin baggage within your normal allowance if the case is at most 115 cm in total (length + width + height) and 7 kg. Full-size guitars go in the hold unless you buy an extra seat for them.",
 };
 
+/**
+ * Airline rules for medicines and medical equipment, from each airline's own
+ * medical / accessibility pages and, for US airlines, the US DOT rules in
+ * 14 CFR 382.121 and 382.133 (checked 19 Dec 2026). United's own pages could
+ * not be read, so United rests on the DOT rules that bind every US airline.
+ */
+const MED_US_DOT = "Under US Department of Transportation rules (14 CFR 382.121), US airlines must not count assistive devices toward your carry-on limit. That covers canes, crutches, walkers, folding wheelchairs, prescription medicines and the devices needed to give them, such as syringes and auto-injectors, as long as they fit in the overhead bin, under the seat or another approved space.";
+
+interface MedicalRules {
+  /** Medicines in general (tablets, liquids, inhalers). */
+  medication: string;
+  /** Syringes, insulin, insulin pumps, EpiPens and other injectables. */
+  injectable: string;
+  /** CPAP / BiPAP machines and portable oxygen concentrators. */
+  breathing: string;
+  /** Crutches, canes and wheelchairs. */
+  mobility: string;
+}
+
+const MEDICAL_RULES: Record<string, MedicalRules> = {
+  delta: {
+    medication: "Delta asks you to carry medication in your carry-on, not your checked bag, and lets you carry medications in a separate bag. Delta says assistive devices are not counted as any part of your carry-on allowance, but they must fit in an FAA-approved storage space.",
+    injectable: "Delta allows syringes in your carry-on as long as you also carry the medication they are for, with its prescription label. If you used needles on board, tell the flight attendants so they can give you a sharps container. Insulated coolers for medicine go under the seat in front of you.",
+    breathing: "To use a CPAP or BiPAP on a Delta flight you need your own battery with 150% of the flight time, whether or not you plan to use it the whole way; you don't need it if you won't use the machine in flight. Some models need the manufacturer's \"RTCA DO-160 Section 21 Cat H\" label. A portable oxygen concentrator needs approval at least 48 hours before domestic and 72 hours before international flights, must fit under the seat in front, and can't be used in exit-row or bulkhead seats. Delta's seat power is not meant for medical devices, and POC batteries can't be charged in flight.",
+    mobility: "Delta doesn't count assistive devices such as crutches, canes and folding wheelchairs toward your carry-on allowance. They must fit an FAA-approved storage space, and wheelchairs have priority for onboard stowage.",
+  },
+  united: {
+    medication: MED_US_DOT,
+    injectable: `${MED_US_DOT} Keep insulin and other injectables in your carry-on so they don't freeze in the hold.`,
+    breathing: "US DOT rules (14 CFR 382.133) let you bring a CPAP or portable oxygen concentrator that carries a manufacturer's label saying it meets FAA requirements (or is one of the FAA-listed concentrator models). The airline may ask you to give notice up to 48 hours before departure, bring fully charged batteries for at least 150% of the flight time and check in up to one hour early; a concentrator also needs a doctor's statement at the airport.",
+    mobility: MED_US_DOT,
+  },
+  american: {
+    medication: "American says mobility and medical devices don't count toward carry-on limits; if space is short, or the device isn't needed during the flight, it may have to be checked. Keep prescription medicine in your carry-on in its original packaging.",
+    injectable: `${MED_US_DOT} Keep insulin and other injectables in your carry-on so they don't freeze in the hold.`,
+    breathing: "American lets you store a CPAP in the cabin without it counting toward your carry-on limits. A portable oxygen concentrator must carry a manufacturer's label saying it meets FAA acceptance criteria, is checked at the gate, and needs batteries for at least 150% of the flight plus connection time, including unexpected delays. It must fit under the seat in front of you for taxi, take-off and landing, and can't be used in exit-row or bulkhead seats. American says not to depend on a power outlet.",
+    mobility: "American doesn't count mobility and medical devices toward your carry-on limits. Canes, walkers and other collapsible assistive devices can be stowed in the cabin; if space is limited or the device doesn't fit, it may need to be checked.",
+  },
+  lufthansa: {
+    medication: "Lufthansa recommends carrying a medical certificate for your medicines and keeping them in your carry-on.",
+    injectable: "Lufthansa lets you take syringes on board if you need them, and recommends a medical certificate. Pack insulin in your carry-on so it doesn't freeze in the hold: Lufthansa says it is stored at +2 to +8 °C and can travel for up to 24 hours unchilled.",
+    breathing: "Lufthansa lets you bring a CPAP on board in addition to your standard carry-on without registering it, or instead of your personal item. To use it in flight, register it in advance with Lufthansa's Medical Operation Centre; it may only run on battery power, with the humidifier off. A portable oxygen concentrator must be an approved model, and the Medical Operation Centre has to confirm it before you fly.",
+    mobility: "Lufthansa lets you take your own foldable wheelchair with you. Under EU Regulation 1107/2006, airlines must carry up to two pieces of mobility equipment, such as a wheelchair and crutches, for each passenger with reduced mobility, in addition to medical equipment and at no extra charge, given 48 hours' notice and space on board.",
+  },
+  "air-france": {
+    medication: "Keep medicines in your Air France cabin bag in their original packaging, with the prescription.",
+    injectable: "Carry insulin, syringes and auto-injectors in your Air France cabin bag with a prescription or doctor's letter, so the medicine doesn't freeze in the hold and you can show security what it is for.",
+    breathing: "Air France's list of regulated items says personal medical devices that run only on external power, including some sleep apnoea machines and oxygen concentrators, can go in the cabin or the hold but can't be used on board. If you need to use a battery-powered CPAP or concentrator in flight, contact Air France's medical service before you book.",
+    mobility: "Under EU Regulation 1107/2006, airlines must carry up to two pieces of mobility equipment, such as a wheelchair and crutches, for each passenger with reduced mobility, in addition to medical equipment and at no extra charge, given 48 hours' notice and space on board. Tell Air France about your mobility aids when you book.",
+  },
+  "british-airways": {
+    medication: "British Airways says a bag holding only medical supplies can travel in addition to your free baggage allowance if you carry a letter from a medical professional. Keep insulin and other medicines in your hand baggage in their original packaging with a prescription or doctor's letter.",
+    injectable: "British Airways lets you take EpiPens and hypodermic needles in your hand baggage with a doctor's note or prescription, or in checked baggage. Carry insulin in hand baggage in its original packaging, and hand used sharps to the crew for their sharps box.",
+    breathing: "British Airways lets you carry a CPAP in the cabin as an extra piece of hand baggage free of charge, and you don't need medical clearance to use it on board. In-seat power, where fitted, gives up to 75 watts and needs a DC adapter, so BA recommends bringing a dry-cell battery. A portable oxygen concentrator must be FAA-approved and counts as part of your hand baggage; using one in flight needs medical clearance (the form is due at least 7 days before short-haul flights) and batteries for 150% of your whole travel time.",
+    mobility: "Under UK rules, you can bring up to two mobility items, such as a wheelchair and crutches, free of charge. British Airways also carries medical equipment with no limit on weight or number of items, though some need its permission to go on board.",
+  },
+  ryanair: {
+    medication: "Ryanair lets you carry tablets, capsules, liquid medicines, inhalers, EpiPens and diabetic supplies in your cabin bag without a baggage waiver letter. Other medical supplies carried in addition to your normal bags need a medical equipment baggage waiver letter, and only items on the letter travel free.",
+    injectable: "Ryanair allows syringes in the cabin if you need them for medical reasons and carry a doctor's letter. EpiPens and diabetic supplies can go in your cabin bag without a waiver letter.",
+    breathing: "A CPAP or BiPAP can go in your Ryanair cabin without notice if it fits in your cabin bag; to carry it in addition to your bag allowance, you need a waiver letter from Ryanair's Assisted Travel team. A portable oxygen concentrator needs Ryanair's prior approval and a Medical Equipment Approval & Baggage Waiver, shown at bag drop or the gate, plus enough charged batteries for the whole flight, as they can't be charged on board.",
+    mobility: "Under EU Regulation 1107/2006, airlines must carry up to two pieces of mobility equipment, such as a wheelchair and crutches, for each passenger with reduced mobility, in addition to medical equipment and at no extra charge, given 48 hours' notice and space on board. Tell Ryanair's Assisted Travel team when you book.",
+  },
+  emirates: {
+    medication: "Emirates asks you to carry medication in your cabin baggage. Personal medication can't go in the galley chillers, so bring temperature-sensitive medicine in a medically approved insulated pouch; crew can give you ice.",
+    injectable: "Carry insulin, syringes and EpiPens in your Emirates cabin bag with a prescription or doctor's letter. Personal medication can't go in the galley chillers, so use a medically approved insulated pouch; crew can give you ice.",
+    breathing: "Emirates says a CPAP doesn't count toward your baggage limit if it is within the size and weight limits, and you can use it at any time except taxi, take-off and landing (not in an exit-row seat). Bring enough fully charged batteries for the journey. A portable oxygen concentrator must be an approved model; bring a signed doctor's statement to check-in and batteries for the whole trip. Spare lithium batteries over 100 Wh need Emirates' approval.",
+    mobility: "Emirates lists a fully collapsible wheelchair, braces and crutches among extra baggage that passengers with disabilities can check free of charge.",
+  },
+  "singapore-airlines": {
+    medication: "Singapore Airlines asks you to keep medication in your hand luggage, not your checked bag, with a letter or prescription from your doctor describing your condition and medicines.",
+    injectable: "Singapore Airlines requires a prescription or a note from a registered physician to carry syringes or hypodermic needles on board. Keep insulin in your hand luggage, and don't leave used syringes in the seat pocket.",
+    breathing: "Singapore Airlines says all CPAP models can be used on board, if the machine fits under the seat in front of you. An FAA-approved portable oxygen concentrator can be used too. For either, bring a gel or dry battery for at least 150% of the flight time (15 hours for a 10-hour flight), contact the airline at least 48 hours before you fly with a medical certificate, and check in 2 to 3 hours early. Bulkhead and exit-row seats aren't available, and your own oxygen bottle isn't allowed.",
+    mobility: "Singapore Airlines lets you carry one extra item free of charge on top of your cabin allowance, which can be a walking stick, a pair of crutches or other prosthetic devices you depend on.",
+  },
+};
+
+const MEDICATION_SLUGS = ["ibuprofen", "acetaminophen", "melatonin", "prescription-pills", "prescription-medicine", "liquid-medicine", "cough-syrup", "nasal-spray", "eye-drops", "pill-organizer", "inhaler"];
+const INJECTABLE_SLUGS = ["insulin", "insulin-syringes", "syringes", "epipen", "ozempic", "insulin-pump"];
+const BREATHING_SLUGS = ["cpap-machine", "portable-oxygen-concentrator"];
+const MOBILITY_SLUGS = ["crutches", "wheelchair"];
+
+/** Airline-specific medical notes for one item, or none. */
+function airlineMedicalNotes(slug: string, a: AirlineProfile): Note[] {
+  const r = MEDICAL_RULES[a.slug];
+  if (!r) return [];
+  if (BREATHING_SLUGS.includes(slug)) return [{ title: `CPAP and oxygen concentrators on ${a.name}`, body: r.breathing }];
+  if (INJECTABLE_SLUGS.includes(slug)) return [{ title: `Insulin, syringes and injectables on ${a.name}`, body: r.injectable }];
+  if (MOBILITY_SLUGS.includes(slug)) return [{ title: `Mobility aids on ${a.name}`, body: r.mobility }];
+  if (MEDICATION_SLUGS.includes(slug)) return [{ title: `Carrying medicine on ${a.name}`, body: r.medication }];
+  return [];
+}
+
+/**
+ * Airlines that accept Apple's Find My "Share Item Location" links for delayed
+ * bags: Apple newsroom (Nov 2024) and the January 2026 list of 36 airlines.
+ * Ryanair and Emirates were not on that list (checked 19 Dec 2026).
+ */
+const SHARE_ITEM_LOCATION = new Set(["delta", "united", "american", "lufthansa", "air-france", "british-airways", "singapore-airlines"]);
+const TRACKER_SLUGS = ["airtag"];
+
+function trackerNote(a: AirlineProfile): Note {
+  const how = "In the Find My app (iOS 18.2 or later), create a Share Item Location link and give it to the baggage desk; the airline's baggage team sees a live map, and the link stops when you get the bag back or after seven days.";
+  return SHARE_ITEM_LOCATION.has(a.slug)
+    ? { title: `Using an AirTag to find a delayed ${a.name} bag`, body: `${a.name} is one of the airlines that accept Apple's Share Item Location links for delayed bags. ${how}` }
+    : { title: `Using an AirTag to find a delayed ${a.name} bag`, body: `${a.name} was not on the January 2026 list of airlines that accept Apple's Share Item Location links, so if a bag goes missing, give the baggage desk the location Find My shows you, with a screenshot and its time, when you file the report.` };
+}
+
 /** Airline-specific guidance for one item. */
 export { possessive };
 
@@ -496,6 +603,8 @@ export function getAirlineContent(item: ItemLike, airlineSlug: string): ComboCon
     notes.push({ title: "Food and customs", body: `Solid food is fine at security on ${a.name} departures; soft foods like dips, jams and spreads count as liquids. What matters more is where you land. ${a.arrivalCustoms}` });
   }
 
+  notes.push(...airlineMedicalNotes(item.slug, a));
+  if (TRACKER_SLUGS.includes(item.slug)) notes.push(trackerNote(a));
   if (f.has("medicine") || f.has("medicalDevice")) {
     notes.push({ title: `Medicines and medical devices on ${a.name}`, body: `Keep medicines in your ${a.name} cabin bag in original packaging with a copy of the prescription. Medically needed liquids over 100 ml are allowed after you declare them at screening. ${a.arrivalCustoms}` });
   }
