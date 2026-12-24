@@ -7,7 +7,7 @@
  *
  * ONE-LINK & GEO ARCHITECTURE:
  *   • Server-rendered HTML uses clean standard Amazon US Search URLs:
- *     `https://www.amazon.com/s?k=...&tag=bringonplan01-20`
+ *     `https://www.amazon.com/s?k=...&tag=bringonplane-20`
  *     (compatible with OneLink Global Earning across US, CA, UK, DE, FR, IT,
  *     ES, NL, PL, SE + linked OneLink stores — zero ASINs, zero amzn.to).
  *   • India visitors are routed seamlessly on client by AmazonGeoRouter.astro
@@ -56,7 +56,7 @@ const card = resolveAffiliateCard({
 
 const href = buildAffiliateCategoryUrl(card.query);
 // Extra amazon.in link for India visitors (revealed client-side by Layout.astro).
-// The amazon.com + bringonplan01-20 link above is never replaced or hidden.
+// The amazon.com + bringonplane-20 link above is never replaced or hidden.
 const hrefIndia = `https://www.${AMAZON_DOMAIN_IN}/s?k=${encodeURIComponent(card.query)}&tag=${AMAZON_TAG_IN}`;
 ---
 
@@ -176,7 +176,7 @@ const hrefIndia = `https://www.${AMAZON_DOMAIN_IN}/s?k=${encodeURIComponent(card
 
       if (typeof window.gtag === "function") {
         var destination = "amazon.com";
-        var storeId = "bringonplan01-20";
+        var storeId = "bringonplane-20";
         try {
           var parsed = new URL(target.href);
           destination = parsed.hostname;

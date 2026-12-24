@@ -1,0 +1,30 @@
+---
+/** Links between the five tools, in the page's own language. `current` is left out. */
+import { useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
+import { useToolStrings } from "../i18n/tools";
+
+interface Props {
+  lang: Lang;
+  current: "/checklist/" | "/compare/" | "/carry-on-size-checker/" | "/packing-list-generator/";
+}
+const { lang, current } = Astro.props;
+const t = useTranslations(lang);
+const g = useToolStrings(lang);
+const translatePath = useTranslatedPath(lang);
+const tools = [
+  { href: "/", label: t("nav.toolItemChecker") },
+  { href: "/packing-list-generator/", label: t("nav.toolPackingGenerator") },
+  { href: "/carry-on-size-checker/", label: t("nav.toolSizeChecker") },
+  { href: "/checklist/", label: t("nav.toolChecklist") },
+  { href: "/compare/", label: t("nav.toolCompare") },
+].filter((x) => x.href !== current);
+---
+
+<nav class="mt-12 no-print print:hidden" aria-labelledby="tool-links">
+  <h2 id="tool-links" class="text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-3">{g("sz.related")}</h2>
+  <ul class="flex flex-wrap gap-2 text-sm">
+    {tools.map((x) => (
+      <li><a href={translatePath(x.href)} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{x.label}</a></li>
+    ))}
+  </ul>
+</nav>

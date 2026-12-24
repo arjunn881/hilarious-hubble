@@ -7,8 +7,10 @@
  *
  * Facts were checked against airline, customs and aviation-authority guidance
  * in December 2026. Rules change: update `COMBO_RULES_REVIEWED` when you
- * re-verify, and the sitemap lastmod for these pages follows this file's git date.
+ * re-verify, and scripts/build-combo-dates.mjs dates each page by when its own rules last changed.
  */
+
+import { getPairFacts } from "./comboFacts";
 
 export const COMBO_RULES_REVIEWED = "2026-12-11";
 
@@ -116,6 +118,8 @@ export interface AirlineProfile {
   personalItem: string;
   checked: string;
   powerBanks: string;
+  /** Date `powerBanks` was last checked, when later than COMBO_RULES_REVIEWED. */
+  powerBanksReviewed?: string;
   pets: string;
   sportsGear: string;
   strollers: string;
@@ -137,7 +141,8 @@ export const AIRLINES: Record<string, AirlineProfile> = {
     cabinWeight: "Delta publishes no carry-on weight limit on most routes; the bag just has to fit the sizer and the bin.",
     personalItem: "a purse, laptop bag or small backpack that fits under the seat in front of you",
     checked: "50 lb (23 kg) per bag in Main Cabin; heavier bags pay overweight fees",
-    powerBanks: "Power banks must travel in the cabin, never in checked bags. Keep them where you can reach them, and follow crew instructions if you are asked to stop using one.",
+    powerBanks: "Power banks must travel in the cabin, never in checked bags. Delta allows up to two per person, each 100 Wh or less with no exceptions. Keep them under the seat in front of you or in the seatback pocket, not in the overhead bin. Don't recharge them on board, and don't charge devices from them during taxi, take-off or landing.",
+    powerBanksReviewed: "2026-12-24",
     pets: "Small cats and dogs can fly in the cabin in an approved carrier for a fee on most Delta flights.",
     sportsGear: "Golf bags, skis and similar sports gear count as a standard checked bag; oversize and overweight fees can apply.",
     strollers: "Strollers and car seats can be checked at the gate or ticket counter free of charge.",
@@ -155,7 +160,8 @@ export const AIRLINES: Record<string, AirlineProfile> = {
     cabinWeight: "United publishes no carry-on weight limit on most routes.",
     personalItem: "up to 17 x 10 x 9 in (43 x 25 x 22 cm), stowed under the seat",
     checked: "50 lb (23 kg) per bag in economy",
-    powerBanks: "Power banks go in your carry-on only. Lithium batteries over 100 Wh need United's approval, and anything over 160 Wh is not allowed.",
+    powerBanks: "Power banks go in your carry-on only. Keep them within reach, not in the overhead bin. United has allowed up to two larger batteries of 100 to 160 Wh with its approval, and nothing over 160 Wh. From January 1, 2027, IATA airline rules no longer allow power banks over 100 Wh, so bring a smaller one. On international trips, plan on no more than two power banks and no recharging them on board.",
+    powerBanksReviewed: "2026-12-24",
     pets: "Small cats and dogs can travel in the cabin in a carrier for a fee on most United flights.",
     sportsGear: "Most sports equipment is accepted as a standard checked bag; oversize and overweight fees can apply.",
     strollers: "Strollers and car seats can be checked free at the ticket counter or gate.",
@@ -173,7 +179,8 @@ export const AIRLINES: Record<string, AirlineProfile> = {
     cabinWeight: "American publishes no carry-on weight limit on most routes.",
     personalItem: "up to 18 x 14 x 8 in (45 x 35 x 20 cm), stowed under the seat",
     checked: "50 lb (23 kg) per bag in economy",
-    powerBanks: "Power banks travel in your carry-on only. Lithium batteries over 100 Wh need airline approval, and anything over 160 Wh is not allowed.",
+    powerBanks: "Power banks travel in your carry-on only. American allows two per passenger, each 100 Wh or less. Keep them within reach and visible while in use, never in the overhead bin, and don't recharge them from the seat power outlet.",
+    powerBanksReviewed: "2026-12-24",
     pets: "Small cats and dogs can travel in the cabin in a carrier for a fee on most American flights.",
     sportsGear: "Most sports equipment counts as a standard checked bag; oversize and overweight fees can apply.",
     strollers: "Strollers and car seats can be checked free at the counter or gate.",
@@ -209,7 +216,8 @@ export const AIRLINES: Record<string, AirlineProfile> = {
     cabinWeight: "12 kg (26 lb) in total for the cabin bag and accessory in Economy.",
     personalItem: "an accessory such as a handbag or laptop bag, up to 40 x 30 x 15 cm",
     checked: "23 kg (50 lb) per bag in Economy, depending on fare",
-    powerBanks: "Air France does not allow using power banks to charge devices during the flight. Carry them in the cabin, never in checked bags.",
+    powerBanks: "Air France does not allow using or recharging power banks during the flight. Carry them in the cabin, never in checked bags, and keep them with you and within reach, not in the overhead bin. Plan on no more than two per person; 100 to 160 Wh needs Air France's approval before the trip until December 31, 2026; from January 1, 2027, IATA airline rules no longer allow power banks over 100 Wh.",
+    powerBanksReviewed: "2026-12-24",
     pets: "Cats and dogs up to 8 kg including the carrier can travel in the cabin for a fee on most routes.",
     sportsGear: "Sports equipment can count toward your checked allowance or be charged as extra baggage, depending on the item and fare.",
     strollers: "A stroller can be checked free of charge, usually at the aircraft door.",
@@ -227,7 +235,8 @@ export const AIRLINES: Record<string, AirlineProfile> = {
     cabinWeight: "Each cabin item can weigh up to 23 kg (51 lb), but you must be able to lift it into the locker yourself.",
     personalItem: "up to 40 x 30 x 15 cm",
     checked: "23 kg (51 lb) per bag in Economy, depending on fare",
-    powerBanks: "Power banks must be in your hand baggage, not your checked bag. Lithium batteries over 100 Wh need approval, and anything over 160 Wh is not allowed.",
+    powerBanks: "Power banks must be in your hand baggage, not your checked bag. British Airways allows up to two per person, each 100 Wh or less with the capacity printed on it. Keep them in the seat pocket or in a bag under the seat in front, not in the overhead locker, and don't recharge them from the seat power.",
+    powerBanksReviewed: "2026-12-24",
     pets: "Pets can't travel in the cabin; only recognised assistance dogs fly with you.",
     sportsGear: "Most sports equipment counts as one item of your checked allowance if it is within weight and size limits.",
     strollers: "A pushchair can be taken to the aircraft door and checked free of charge.",
@@ -245,7 +254,8 @@ export const AIRLINES: Record<string, AirlineProfile> = {
     cabinWeight: "10 kg (22 lb) for the paid wheelie bag; the free under-seat bag has a size limit only.",
     personalItem: "the free small bag, up to 40 x 30 x 20 cm, under the seat",
     checked: "10 kg or 20 kg (22 or 44 lb) depending on the bag you buy",
-    powerBanks: "Power banks must go in your cabin bag. Ryanair aircraft have no seat power, and you must not charge a power bank on board.",
+    powerBanks: "Power banks must go in the cabin, on your person or in your under-seat bag, never in the overhead locker. Ryanair allows up to two, each 100 Wh or less. You must not recharge a power bank on board, or charge devices from one during taxi, take-off or landing.",
+    powerBanksReviewed: "2026-12-24",
     pets: "Pets can't fly with Ryanair; only assistance dogs on certain routes.",
     sportsGear: "Sports equipment is booked and paid as a sports item, up to 20 kg (44 lb).",
     strollers: "Two baby items, such as a stroller and a car seat, can be checked free for each infant.",
@@ -263,7 +273,8 @@ export const AIRLINES: Record<string, AirlineProfile> = {
     cabinWeight: "7 kg (15 lb) for the Economy cabin bag.",
     personalItem: "a small item such as a handbag or laptop bag",
     checked: "set by fare, usually a weight allowance between 20 kg and 35 kg in Economy",
-    powerBanks: "Since October 1, 2025 Emirates does not allow using power banks on board at all. You may carry one power bank under 100 Wh in your cabin bag, not in the overhead bin.",
+    powerBanks: "Since October 1, 2025 Emirates does not allow using power banks on board at all. You may carry one power bank of up to 100 Wh in the cabin, in the seat pocket or under the seat in front, not in the overhead bin.",
+    powerBanksReviewed: "2026-12-24",
     pets: "Pets can't travel in the cabin; only falcons on some routes and assistance dogs.",
     sportsGear: "Sports equipment is accepted within your checked allowance if it meets size and weight limits.",
     strollers: "A fully collapsible stroller can usually be used to the aircraft door and is checked free.",
@@ -281,7 +292,8 @@ export const AIRLINES: Record<string, AirlineProfile> = {
     cabinWeight: "7 kg (15 lb) in Economy.",
     personalItem: "a small item such as a handbag or laptop bag",
     checked: "set by fare, usually a weight allowance of 25 kg to 35 kg in Economy",
-    powerBanks: "Since April 1, 2025 Singapore Airlines does not allow charging power banks from the seat USB port or using them to charge devices during the flight. Carry them in the cabin.",
+    powerBanks: "Since April 1, 2025 Singapore Airlines does not allow charging power banks from the seat USB port or using them to charge devices during the flight. You may carry up to two in the cabin, in the seat pocket or under the seat in front, not in the overhead compartment. Over 100 Wh needs approval first until December 31, 2026; from January 1, 2027, IATA airline rules no longer allow it.",
+    powerBanksReviewed: "2026-12-24",
     pets: "Pets can't travel in the cabin; only assistance dogs.",
     sportsGear: "Sports equipment such as golf bags is generally accepted within your checked allowance.",
     strollers: "A collapsible stroller can usually be checked free at the gate.",
@@ -559,7 +571,7 @@ export function getAirlineContent(item: ItemLike, airlineSlug: string): ComboCon
   }
 
   if (f.has("candle")) {
-    notes.push({ title: `Candles on ${a.name}`, body: `Solid wax candles can go in your ${a.name} cabin bag or checked bag. Gel candles count as liquids at security, so in the cabin they must be 100 ml (3.4 oz) or less and fit in your liquids bag; larger gel candles go in checked baggage. Never light a candle on board.` });
+    notes.push({ title: `Candles on ${a.name}`, body: `Solid wax candles can go in your ${a.name} cabin bag or checked bag. TSA does not allow gel candles in carry-on in any size, so on flights from the US they go in checked baggage. Never light a candle on board.` });
   } else if (f.has("fire")) {
     notes.push({ title: `Lighters and matches on ${a.name}`, body: `International rules allow one small cigarette lighter or one book of safety matches, carried on your person, not in a bag. Torch (jet) lighters, strike-anywhere matches and fuel canisters are not allowed on ${a.name} in any bag.` });
   }
@@ -628,6 +640,7 @@ export function getAirlineContent(item: ItemLike, airlineSlug: string): ComboCon
     notes.push({ title: `Drones on ${a.name}`, body: `Carry the drone and all its spare batteries in the cabin; spare batteries can't go in checked bags. Check the drone rules of the country you're flying to before you use it there.` });
   }
 
+  notes.push(...getPairFacts("airline", item.slug, a.slug));
   notes.push({ title: `Before your ${a.name} flight`, body: (AIRLINE_TIPS[a.slug] ?? []).join(" ") });
   notes.push({ title: `${a.name} bag allowance`, body: `On ${a.name} you can bring ${a.cabinBag}. ${a.cabinWeight} Checked bags: ${a.checked}.` });
 
@@ -951,7 +964,7 @@ export function getCountryContent(item: ItemLike, countrySlug: string): ComboCon
   if (f.has("food")) notes.push({ title: `Declaring food in ${Name}`, body: c.food });
   if (f.has("cash")) notes.push({ title: `Cash limits in ${Name}`, body: c.cash });
   if (f.has("knife") || f.has("sharp")) notes.push({ title: `Knife laws in ${Name}`, body: c.knives });
-  if (f.has("candle")) notes.push({ title: `Candles at ${Name} airports`, body: `Solid wax candles are fine in either bag at ${Name} airports. Gel candles count as liquids. ${c.liquids} Larger gel candles belong in checked baggage.` });
+  if (f.has("candle")) notes.push({ title: `Candles at ${Name} airports`, body: `Solid wax candles are fine in either bag at ${Name} airports. ${c.slug === "usa" ? "TSA does not allow gel candles in carry-on in any size, so pack them in checked baggage." : `Gel candles count as liquids. ${c.liquids} Larger gel candles belong in checked baggage.`}` });
   else if (f.has("fire")) notes.push({ title: `Lighters and matches when flying from ${Name}`, body: c.slug === "usa"
     ? "TSA allows disposable and Zippo lighters in carry-on bags, and one book of safety matches. Torch lighters, strike-anywhere matches and lighter fluid are banned in both bags. In checked bags, lighters must be empty of fuel unless they are in a DOT-approved case."
     : `Airports in ${c.name} follow the international aviation rule: one small cigarette lighter or one book of safety matches, carried on your person, not in a bag. Torch (jet) lighters, strike-anywhere matches and lighter fluid aren't allowed in any bag. Lighters for personal use aren't a restricted import, so customs won't stop them.` });
@@ -981,6 +994,7 @@ export function getCountryContent(item: ItemLike, countrySlug: string): ComboCon
   if (notes.length === 0) {
     notes.push({ title: `Customs in ${Name}`, body: `${item.name} for personal use ${verb(item.name) === "are" ? "aren't" : "isn't"} a restricted import in ${c.name}. Declare anything you bought abroad above your duty-free allowance to ${c.customsAgency}. ${c.goodsAllowance}` });
   }
+  notes.push(...getPairFacts("country", item.slug, c.slug));
   notes.push({ title: `Arriving in ${Name}`, body: (ARRIVAL_TIPS[c.slug] ?? []).join(" ") });
   notes.push({ title: `Who checks your bags in ${Name}`, body: `Departure screening follows ${c.screeningAuthority}; on arrival, customs is handled by ${c.customsAgency}. ${c.liquids}` });
 

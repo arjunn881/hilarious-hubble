@@ -131,7 +131,7 @@
     "Pack bulky footwear at the bottom of your suitcase near the wheels to distribute luggage weight evenly.",
     "Stuff shoes with rolled socks or chargers to save space and protect shoes from being crushed in transit.",
     "Use dedicated shoe dust bags or plastic pouches to keep dirt on soles from contacting clean clothes.",
-    "At standard TSA airport checkpoints, travelers must remove shoes and place them in screening bins (passengers with TSA PreCheck may keep shoes on)."
+    "TSA no longer asks most travelers to remove shoes at U.S. checkpoints (the rule ended in July 2025), but an officer can still ask you to for extra screening."
   ],
   "relatedItems": [
     "sneakers",
@@ -146,7 +146,7 @@
     },
     {
       "question": "Do I have to take off my shoes at airport security?",
-      "answer": "In standard TSA screening lanes at U.S. airports, all passengers ages 12 to 74 must remove their shoes and send them through the X-ray scanner. Travelers enrolled in TSA PreCheck are permitted to keep their shoes on."
+      "answer": "Usually not. TSA ended its shoe removal rule at U.S. airports in July 2025, so most travelers keep their shoes on in standard lanes as well as TSA PreCheck. An officer can still ask you to take them off for extra screening. Airports in other countries set their own rules."
     },
     {
       "question": "Can you pack shoes in checked baggage?",

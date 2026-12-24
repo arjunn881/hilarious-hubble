@@ -69,12 +69,24 @@
   "relatedItems": [],
   "faq": [
     {
-      "question": "Is chips allowed in carry-on bags?",
-      "answer": "Chips is allowed in carry-on luggage. Chips, crackers, pretzels, and other dry snacks are fully allowed through security with no size restrictions."
+      "question": "Can I bring a bag of chips through airport security?",
+      "answer": "Yes. Chips are a solid food, so there is no size limit for sealed or open bags. An officer may ask you to take food out of a full bag so the X-ray image is clear."
+    },
+    {
+      "question": "Why do chip bags puff up on a plane?",
+      "answer": "Cabin air pressure is lower than on the ground, so the air sealed inside the bag expands. The bag can swell or occasionally pop. Leave space around it, and put it where it will not be crushed."
+    },
+    {
+      "question": "Can I bring chips and salsa in my carry-on?",
+      "answer": "Chips, yes. Salsa and dips count as liquids or gels, so each container must be 3.4 oz (100 ml) or less in carry-on."
+    },
+    {
+      "question": "Are chips allowed in carry-on bags?",
+      "answer": "Chips are allowed in carry-on luggage. Chips, crackers, pretzels, and other dry snacks are fully allowed through security with no size restrictions."
     },
     {
       "question": "Can you pack chips in checked baggage?",
-      "answer": "Yes, Chips is allowed in checked bags. Chips are allowed in checked baggage."
+      "answer": "Yes, Chips are allowed in checked bags. Chips are allowed in checked baggage."
     }
   ],
   "metadata": {
@@ -92,5 +104,7 @@
     }
   ],
   "restrictionType": "Solid Food",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Chips on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
+  "seoDescription": "Yes, a bag of chips is allowed in carry-on and checked bags in any size. Dips and salsa follow the 3.4 oz liquids rule. Why chip bags puff up in flight."
 }

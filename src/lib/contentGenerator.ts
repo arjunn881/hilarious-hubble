@@ -177,7 +177,7 @@ export function getExceptions(item: any): string {
     return `The strict prohibition of ${item.name.toLowerCase()} in carry-on bags rarely has exceptions for general passengers. However, some specialized items might be permitted for credentialed individuals (like law enforcement or certified medical personnel) who have pre-arranged clearance. For the average traveler, do not expect any leniency at the passenger screening checkpoint—it must go in checked baggage or stay home.`;
   }
   if (item.carryOn.status === 'RESTRICTED') {
-    return `Because ${item.name.toLowerCase()} is categorized as restricted, exceptions are typically narrow. For example, if it is a medical necessity, you must declare it to the officer and present it for secondary inspection. If the restriction is based on size (such as the 3-1-1 liquids rule), exceptions are strictly limited to prescription medications, baby formula, or breast milk, which require separate screening.`;
+    return `Because ${item.name.toLowerCase()} is categorized as restricted, exceptions are typically narrow. For example, if it is a medical necessity, you must declare it to the officer and present it for secondary inspection. If the restriction is based on size (such as the 3-1-1 liquids rule), exceptions are strictly limited to medically necessary liquids, baby formula, or breast milk, which require separate screening.`;
   }
   return `Always consult with your airline or the TSA directly if you believe you qualify for a special exception for carrying ${item.name.toLowerCase()}.`;
 }
@@ -232,7 +232,7 @@ export function getScreeningProcedure(item: any): string {
 export function getRegulatoryDetails(item: any): string {
   const cat = item.category.toLowerCase();
   if (cat.includes('electronic') || cat.includes('battery')) {
-    return `Under Federal Aviation Administration (FAA) HazMat safety regulations (49 CFR § 175.10(a)(18)) and IATA Dangerous Goods Regulations, lithium-ion batteries powering ${item.name.toLowerCase()} are capped at 100 Watt-hours (Wh) per battery for standard carry-on. Spare batteries between 100 Wh and 160 Wh require explicit airline approval. Uninstalled lithium batteries are strictly prohibited in checked cargo holds because cargo fires involving lithium chemistries cannot be easily extinguished in flight.`;
+    return `Under Federal Aviation Administration (FAA) HazMat safety regulations (49 CFR § 175.10(a)(18)) and IATA Dangerous Goods Regulations, lithium-ion batteries powering ${item.name.toLowerCase()} are capped at 100 Watt-hours (Wh) per battery for standard carry-on. Spare batteries between 100 Wh and 160 Wh require explicit airline approval.${['power-bank', 'portable-charger', 'battery-pack'].includes(item.slug ?? '') ? ' From January 1, 2027, IATA airline rules no longer allow power banks over 100 Wh, even with approval.' : ''} Uninstalled lithium batteries are strictly prohibited in checked cargo holds because cargo fires involving lithium chemistries cannot be easily extinguished in flight.`;
   }
   if (cat.includes('liquid') || cat.includes('beauty') || cat.includes('personal-care')) {
     return `TSA's 3-1-1 liquids rule (a TSA screening requirement, not a line of federal regulation text) covers liquids, gels and aerosols in cabin bags, all packed in one quart-size bag per passenger. Containers carrying ${item.name.toLowerCase()} must be 3.4 fluid ounces (100 milliliters) or smaller by capacity. Larger containers that are only partially full are still prohibited in cabin baggage unless they fall under medical or infant care exemptions. Containers larger than 3.4 oz must be packed in checked luggage.`;
@@ -275,7 +275,7 @@ export function getStepByStepPackingGuide(item: any): string[] {
       `Stuff the inside of ${lname} with clean socks, rolled belts, or small accessories to maximize packing density and preserve shoe shape.`,
       `Place ${lname} inside a dedicated shoe bag, travel dust pouch, or plastic bag to prevent street dirt on the soles from transferring to clean clothes.`,
       `Wear your heaviest or bulkiest pair of shoes during transit to reduce suitcase weight and preserve valuable cabin bag volume.`,
-      `At TSA airport security checkpoints, standard screening passengers must remove shoes and place them directly in a bin or on the belt (TSA PreCheck travelers may leave shoes on).`,
+      `At TSA airport security checkpoints, most passengers can keep their shoes on (the removal rule ended in July 2025), but an officer can still ask you to take them off for extra screening.`,
     ];
   }
 
@@ -370,7 +370,7 @@ export function getStepByStepPackingGuide(item: any): string[] {
       `If carrying solid wax candles, pack them accessibly; dense wax blocks can appear opaque on X-rays and may prompt a brief hand search.`,
       `Do not pre-wrap holiday gifts or boxed items; TSA officers must be able to open packages if an item triggers a screening alarm.`,
       `Pack delicate ceramic mugs, glassware, or picture frames in your cabin bag rather than risking cargo hold handling shock.`,
-      `Verify whether your household item contains liquid or gel elements (like snow globes or gel candles), which fall under the 3-1-1 liquids rule.`,
+      `Verify whether your household item contains liquid or gel elements (like snow globes, which fall under the 3-1-1 liquids rule, or gel candles, which must be checked).`,
     ],
     "Personal Care": [
       `Any liquid, gel, cream, or aerosol personal care product must comply with the 3-1-1 rule: containers of 3.4 oz (100 ml) or less inside one clear quart bag.`,
@@ -529,7 +529,7 @@ export function getExpandedItemFAQs(item: any): Array<{ question: string; answer
   } else if (slug === 'shoes' || name.includes('shoe') || name.includes('sneaker')) {
     faqs.push({
       question: `Can I pack shoes in my carry-on bag? Do I have to remove them at security?`,
-      answer: `Yes, you can pack as many shoes in your carry-on as will fit within airline size allowances. At TSA checkpoints in standard screening lanes, passengers must remove the shoes they are wearing and place them in bins, unless they have TSA PreCheck or are under 12 or 75+ years old.`
+      answer: `Yes, you can pack as many shoes in your carry-on as will fit within airline size allowances. TSA ended its shoe removal rule in July 2025, so most passengers keep the shoes they are wearing on, in standard lanes and TSA PreCheck. An officer can still ask you to remove them for extra screening.`
     });
   } else if (slug === 'watch' || slug === 'smartwatch' || name.includes('watch')) {
     faqs.push({
@@ -677,7 +677,7 @@ const CATEGORY_PROFILES: Record<string, CategoryProfile> = {
   household: {
     introduction: (count) => `Traveling with home goods, gifts, candles, and delicate keepsakes requires careful planning to prevent damage and checkpoint delays. This guide provides official carry-on and checked baggage directives for over ${count} items in the Household category.\n\nFrom solid wax candles and holiday presents to glassware, framed photos, and ceramics, understanding security screening and packing methods ensures your belongings arrive intact.\n\nExplore the rules on solid versus gel items, gift wrapping procedures, and fragile item transport below.`,
     overview: `The Household category covers non-perishable home items, decorative pieces, gifts, and kitchenware. Security screeners focus on material density, fragile glass components, and whether any contents resemble restricted liquids or gels.`,
-    tsaRules: `Solid household goods—such as ceramic mugs, picture frames, and solid wax candles—are permitted in both carry-on and checked baggage. However, gel candles and liquid-filled snow globes must adhere to the 3-1-1 liquids rule (3.4 oz or less in carry-on).`,
+    tsaRules: `Solid household goods—such as ceramic mugs, picture frames, and solid wax candles—are permitted in both carry-on and checked baggage. However, gel candles are not allowed in carry-on, and liquid-filled snow globes must adhere to the 3-1-1 liquids rule (3.4 oz or less in carry-on).`,
     exceptions: `Non-liquid household goods carry no volume or dimensional restrictions from the TSA, subject only to your specific airline's carry-on size and checked bag weight allowances.`,
     international: `When traveling internationally, declare high-value decorative pieces, antiques, or cultural artifacts at customs checkpoints to prevent import duty disputes or quarantine delays.`,
     commonMistakes: `Pre-wrapping holiday gifts is the number-one mistake: if an item alarms the X-ray scanner, TSA officers will unwrap and inspect it. Another common error is assuming gel candles are solid wax; gel is classified as a liquid.`,
@@ -685,7 +685,7 @@ const CATEGORY_PROFILES: Record<string, CategoryProfile> = {
     faqs: [
       {
         question: `Can I bring candles on a plane?`,
-        answer: `Solid wax candles are fully permitted in both carry-on and checked bags. Gel candles, however, are treated as liquids and must comply with the 3.4 oz limit in carry-on luggage.`
+        answer: `Solid wax candles are fully permitted in both carry-on and checked bags. Gel candles, however, are not allowed in carry-on luggage and must go in checked bags.`
       },
       {
         question: `Can I bring wrapped presents through airport security?`,
@@ -710,7 +710,7 @@ const CATEGORY_PROFILES: Record<string, CategoryProfile> = {
     introduction: (count) => `Modern air travel revolves around electronics, but strict FAA and TSA battery limits dictate where and how gadgets can fly. This comprehensive guide covers baggage rules for over ${count} items in the Electronics category.\n\nFrom laptops, tablets, and cameras to power banks and lithium-ion batteries, knowing the exact carriage requirements keeps your equipment safe and prevents checkpoint delays.\n\nReview lithium-ion watt-hour (Wh) thresholds, screening tray procedures, and checked bag prohibitions below.`,
     overview: `The Electronics category encompasses consumer computing, imaging gear, audio devices, and power banks. Aviation regulators strictly scrutinize electronic items due to lithium-ion battery fire hazards and screen visibility during X-ray inspection.`,
     tsaRules: `Laptops, tablets, cameras, and portable electronics are permitted in carry-on and checked baggage. However, spare lithium-ion batteries and external power banks must travel in carry-on baggage only—they are strictly prohibited in checked hold luggage under FAA safety mandates.`,
-    exceptions: `Lithium-ion batteries rated up to 100 watt-hours (Wh) are permitted without airline approval in carry-on bags. Batteries between 101Wh and 160Wh require airline permission, while batteries exceeding 160Wh are strictly forbidden on passenger aircraft.`,
+    exceptions: `Lithium-ion batteries rated up to 100 watt-hours (Wh) are permitted without airline approval in carry-on bags. Batteries between 101Wh and 160Wh require airline permission, while batteries exceeding 160Wh are strictly forbidden on passenger aircraft. From January 1, 2027, IATA airline rules no longer allow power banks over 100Wh.`,
     international: `Many overseas airports (notably throughout China, Europe, and Asia) require every portable charger and power bank to display clear, factory-printed capacity markings in mAh or Wh. Unmarked chargers are confiscated at international checkpoints.`,
     commonMistakes: `Checking a smart bag without removing the internal lithium battery power bank is a frequent violation that leads to offloaded bags. Another common error is packing delicate laptops into checked luggage where they face impact and theft risks.`,
     recommendations: `Keep all high-value electronics and external power banks in your carry-on luggage. At standard security checkpoints, be ready to place laptops and tablets in dedicated screening bins unless using modern CT computed tomography lanes or TSA PreCheck.`,
@@ -721,7 +721,7 @@ const CATEGORY_PROFILES: Record<string, CategoryProfile> = {
       },
       {
         question: `What is the maximum battery capacity allowed on flights?`,
-        answer: `Passengers can bring lithium batteries up to 100 watt-hours (Wh) in carry-on bags without prior airline approval. Batteries between 101Wh and 160Wh require airline consent.`
+        answer: `Passengers can bring lithium batteries up to 100 watt-hours (Wh) in carry-on bags without prior airline approval. Batteries between 101Wh and 160Wh require airline consent, and from January 1, 2027 IATA airline rules no longer allow power banks over 100Wh.`
       },
       {
         question: `Do I need to take my laptop out at airport security?`,

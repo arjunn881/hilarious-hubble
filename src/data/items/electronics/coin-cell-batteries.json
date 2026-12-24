@@ -28,7 +28,7 @@
   },
   "checkedBag": {
     "status": "ALLOWED",
-    "reason": "Coin cell / button cell batteries are allowed in checked baggage.",
+    "reason": "Coin cell batteries are allowed in checked baggage only when installed in a device. Loose lithium coin cells, such as CR2032, must go in carry-on.",
     "conditions": [],
     "exceptions": []
   },
@@ -57,12 +57,12 @@
   "relatedItems": [],
   "faq": [
     {
-      "question": "Is coin cell batteries allowed in carry-on bags?",
-      "answer": "Coin Cell Batteries is allowed in carry-on luggage. Coin cell / button cell batteries (like watch batteries or CR2032) are allowed in carry-on baggage."
+      "question": "Are coin cell batteries allowed in carry-on bags?",
+      "answer": "Coin cell batteries are allowed in carry-on luggage. Coin cell / button cell batteries (like watch batteries or CR2032) are allowed in carry-on baggage."
     },
     {
       "question": "Can you pack coin cell batteries in checked baggage?",
-      "answer": "Yes, Coin Cell Batteries is allowed in checked bags. Coin cell / button cell batteries are allowed in checked baggage."
+      "answer": "Only inside a device, such as a watch or key fob. The FAA requires spare lithium batteries, which include CR2032 coin cells, to go in carry-on. Alkaline button cells can go in either bag."
     },
     {
       "question": "Can you check a bag with button batteries?",

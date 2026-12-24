@@ -17,6 +17,8 @@ export function createLastmodResolver(root) {
   /** @type {Array<{slug:string, category:string}>} */
   const summary = read('src/data/metadata-summary.json');
   const files = dates.files || {};
+  /** Per-page dates for item×airline / item×country rules (scripts/build-combo-dates.mjs). @type {Record<string,[string,string]>} */
+  const comboDates = read('src/data/comboDates.json');
 
   const max = (...vals) => vals.filter(Boolean).sort().pop();
   const itemDate = (slug) => dates.items[slug]?.modified;
@@ -41,7 +43,7 @@ export function createLastmodResolver(root) {
     if (section === 'items' && slug === 'page') return max(allItems, files['src/pages/[...lang]/items/page/[page].astro']);
     if (section === 'items' && slug && !sub) return itemDate(slug);
     if (section === 'items' && slug && (sub === 'airline' || sub === 'country')) {
-      return max(itemDate(slug), files['src/data/comboRules.ts']);
+      return max(itemDate(slug), comboDates[`/${parts.join('/')}`]?.[1]);
     }
     if (section === 'guide' && slug) return dates.articles[slug]?.modified;
     if (section === 'category' && slug) return byCategory.get(slug);

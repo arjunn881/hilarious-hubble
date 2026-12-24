@@ -27,8 +27,8 @@ The rules differ significantly depending on whether a battery is **loose (spare)
 
 FAA rules specify limits based on the battery capacity measured in **Watt-hours (Wh)**:
 
-- **Under 100 Wh**: Allowed without quantity limits (this covers most laptops, phones, camera batteries, and standard power banks).
-- **100 to 160 Wh**: Requires **airline approval** before boarding. Limited to two spare batteries per passenger.
+- **Under 100 Wh**: Allowed without airline approval (this covers most laptops, phones, camera batteries, and standard power banks). Power banks are limited to two per person on international flights, and some airlines allow only one.
+- **100 to 160 Wh**: Requires **airline approval** before boarding. Limited to two spare batteries per passenger. From January 1, 2027, IATA airline rules no longer allow power banks of this size.
 - **Over 160 Wh**: Strictly prohibited on passenger flights. This applies to large electric vehicle batteries, hoverboards, and large solar generator packs.
 
 ---

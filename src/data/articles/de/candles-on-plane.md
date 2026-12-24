@@ -7,7 +7,7 @@ isMedical: false
 isLegal: false
 ---
 
-**Kurz gesagt: Kerzen aus festem Wachs dürfen ins Handgepäck und in den Koffer. Gelkerzen zählen als Gel und fallen im Handgepäck unter die 100-ml-Regel.**
+**Kurz gesagt: Kerzen aus festem Wachs dürfen ins Handgepäck und in den Koffer. Gelkerzen zählen als Gel und fallen im Handgepäck unter die 100-ml-Regel. Auf Flügen ab den USA sind sie im Handgepäck gar nicht erlaubt.**
 
 ---
 
@@ -17,7 +17,7 @@ isLegal: false
 |---|---|---|
 | Wachs-, Stumpen-, Teelichter | erlaubt | erlaubt |
 | Duftkerze im Glas | erlaubt | erlaubt, gut gepolstert |
-| Gelkerze | bis 100 ml | erlaubt |
+| Gelkerze | bis 100 ml, ab den USA **verboten** | erlaubt |
 | Kerzen mit Wunderkerze / Feuerwerk | verboten | verboten |
 
 Der Flughafen Düsseldorf verbietet Feuerwerkskörper jeder Art, auch Wunderkerzen und Tischfeuerwerk, im Hand- und Aufgabegepäck.

@@ -39,7 +39,7 @@ itemList:
 |---|---|
 | Dove | solo in cabina, mai in stiva |
 | Fino a 100 Wh | ammesso senza autorizzazione |
-| 100-160 Wh | con l'ok della compagnia |
+| 100-160 Wh | con l'ok della compagnia; dal 1º gennaio 2027 non più ammesso secondo la IATA |
 | Oltre 160 Wh | vietato |
 | A bordo | vietato usarlo o ricaricarlo |
 | Dove riporlo | non in cappelliera; tasca del sedile o sotto il sedile |
@@ -53,7 +53,7 @@ itemList:
 | Quanti | 2 al massimo | chiedete alla compagnia |
 | Cappelliera | no | no |
 | In stiva | no | no |
-| 100-160 Wh | con l'ok | con l'ok |
+| 100-160 Wh (solo fino al 31-12-2026) | con l'ok | con l'ok |
 
 Le regole sono quindi quasi identiche: chi vola Milano-Delhi e poi IndiGo non deve cambiare abitudini.
 
@@ -68,7 +68,7 @@ Molti power bank riportano solo i mAh. La formula è: **mAh × volt ÷ 1.000 = W
 | 10.000 mAh | 37 Wh | sì |
 | 20.000 mAh | 74 Wh | sì |
 | 26.800 mAh | 99 Wh | sì, appena sotto il limite |
-| 30.000 mAh | 111 Wh | solo con l'ok della compagnia |
+| 30.000 mAh | 111 Wh | no dal 1º gennaio 2027 secondo la IATA (prima, solo con l'ok della compagnia) |
 | oltre circa 43.300 mAh | oltre 160 Wh | no |
 
 ---

@@ -225,12 +225,16 @@
   "relatedItems": [],
   "faq": [
     {
-      "question": "Is matches allowed in carry-on bags?",
-      "answer": "Matches is allowed in carry-on luggage. One book of safety matches is allowed in carry-on or in your pocket. Strike-anywhere matches are prohibited entirely."
+      "question": "Can you fly with matches in your carry-on?",
+      "answer": "Yes, with one book of safety matches. If the airline checks your carry-on at the gate, take the matches out first and keep them with you in the cabin."
+    },
+    {
+      "question": "Are matches allowed in carry-on bags?",
+      "answer": "Matches are allowed in carry-on luggage. One book of safety matches is allowed in carry-on or in your pocket. Strike-anywhere matches are prohibited entirely."
     },
     {
       "question": "Can you pack matches in checked baggage?",
-      "answer": "No, Matches is not allowed in checked bags. Matches are prohibited in checked baggage holds."
+      "answer": "No, Matches are not allowed in checked bags. Matches are prohibited in checked baggage holds."
     }
   ],
   "metadata": {
@@ -249,6 +253,20 @@
   ],
   "restrictionType": "Lighters / Matches",
   "customNote": "",
-  "seoTitle": "Matches on a Plane: 1 Safety Book in Carry-On ONLY (2026)",
-  "seoDescription": "Allowed in carry-on ONLY (1 book of safety matches). Strike-anywhere matches and matches in checked baggage are strictly prohibited by TSA & FAA in 2026."
+  "seoTitle": "Can You Take Matches on a Plane? 1 Safety Book in Carry-On ONLY ({year})",
+  "seoDescription": "Allowed in carry-on ONLY (1 book of safety matches). Strike-anywhere matches and matches in checked baggage are strictly prohibited by TSA & FAA in 2026.",
+  "answerCheck": {
+    "answer": "Yes, one book of safety matches, in your carry-on or on you. All matches are banned in checked bags, and strike-anywhere matches are banned in both.",
+    "checked": "2026-12-24",
+    "sources": [
+      {
+        "name": "TSA: Safety matches",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches-safety-matches"
+      },
+      {
+        "name": "FAA: Matches",
+        "url": "https://www.faa.gov/hazmat/packsafe/matches"
+      }
+    ]
+  }
 }

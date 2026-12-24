@@ -14,7 +14,8 @@ category: "Electronics"
 - [ ] Alle losen Akkus und Powerbanks im **Handgepäck**
 - [ ] Höchstens **zwei Powerbanks** (Lufthansa Group, Japan, Südkorea)
 - [ ] Wattstunden auf dem Akku prüfen (oder ausrechnen)
-- [ ] Akkus über 100 Wh vorher bei der Airline anmelden
+- [ ] Ersatzakkus über 100 Wh vorher bei der Airline anmelden
+- [ ] Keine Powerbank über 100 Wh mitnehmen (ab 1. Januar 2027 laut IATA verboten)
 - [ ] Pole abkleben oder einzeln verpacken
 - [ ] Geräte im Koffer **ganz ausschalten**, nicht nur Standby
 
@@ -29,7 +30,7 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 | 10.000 mAh | 37 Wh | erlaubt |
 | 20.000 mAh | 74 Wh | erlaubt |
 | 26.800 mAh | 99 Wh | gerade noch erlaubt |
-| 30.000 mAh | 111 Wh | nur mit Genehmigung der Airline |
+| 30.000 mAh | 111 Wh | ab 1. Januar 2027 nach IATA-Regeln verboten (bis dahin nur mit Genehmigung der Airline) |
 | ab etwa 43.300 mAh | über 160 Wh | verboten |
 
 ---
@@ -51,7 +52,7 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 | Regel | Lufthansa Group (ab 15.01.2026) |
 |---|---|
 | Anzahl | höchstens **2** Powerbanks pro Person |
-| Kapazität | bis 100 Wh frei, 100 bis 160 Wh nur mit Genehmigung der Airline |
+| Kapazität | bis 100 Wh frei; 100 bis 160 Wh nur noch bis 31. Dezember 2026 mit Genehmigung der Airline, danach laut IATA nicht mehr erlaubt |
 | Ort | nur Handgepäck, nie im Koffer |
 | An Bord | weder benutzen noch laden, auch nicht am Sitzanschluss |
 | Aufbewahrung | Sitztasche, am Körper oder unter dem Sitz, **nicht** im Gepäckfach oben |

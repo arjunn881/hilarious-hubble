@@ -29,7 +29,7 @@ const AIRLINES_HUB_FAQS: Record<NonEnLang, SimpleFaq[]> = {
     },
     {
       q: '¿Cuáles son las normas para baterías externas (power bank) en Air France, Delta y United?',
-      a: 'Las baterías portátiles de litio deben viajar siempre en el equipaje de mano y están prohibidas en bodega. El límite estándar es de hasta 100 Wh por unidad (máximo 160 Wh con aprobación previa).',
+      a: 'Las baterías portátiles de litio deben viajar siempre en el equipaje de mano y están prohibidas en bodega. El límite estándar es de hasta 100 Wh por unidad (hasta 160 Wh con aprobación previa, solo hasta el 31 de diciembre de 2026; después, la IATA ya no lo admite).',
     },
     {
       q: '¿Emirates entrega auriculares gratuitos a bordo?',
@@ -63,7 +63,7 @@ const AIRLINES_HUB_FAQS: Record<NonEnLang, SimpleFaq[]> = {
     },
     {
       q: 'エールフランス、デルタ航空、ユナイテッド航空のモバイルバッテリー規定は？',
-      a: 'モバイルバッテリー等のリチウムイオン電池は預け荷物（受託手荷物）禁止で、必ず機内持ち込みにする必要があります。標準上限は100Wh以下（100〜160Whは航空会社承認が必要）です。',
+      a: 'モバイルバッテリー等のリチウムイオン電池は預け荷物（受託手荷物）禁止で、必ず機内持ち込みにする必要があります。標準上限は100Wh以下（100〜160Whは航空会社承認が必要。モバイルバッテリーは2027年1月1日からIATAの規則で100Wh以下のみ）です。',
     },
     {
       q: 'エミレーツ航空では機内用イヤホンが無料配布されますか？',
@@ -646,7 +646,7 @@ const CHECKLIST_HOWTO: Record<NonEnLang, SimpleHowTo> = {
     description: '몇 초 만에 항공 안전 규정에 맞는 여행 준비물 체크리스트를 만들고 공유·인쇄하세요.',
     steps: [
       { name: '원클릭 템플릿 선택', text: '주말 여행, 해외여행, 해변 휴가, 출장 등 맞춤 프리셋을 불러옵니다.' },
-      { name: '물품 검색 및 추가', text: '210개 이상의 TSA 검증 품목을 검색해 내 목록에 담습니다.' },
+      { name: '물품 검색 및 추가', text: 'TSA 규정과 대조한 210개 이상의 품목을 검색해 내 목록에 담습니다.' },
       { name: '기내·위탁 배지 확인', text: '기내 전용, 100ml 액체 제한, 위탁 필수 여부를 한눈에 점검합니다.' },
       { name: '진행률 체크 및 PDF 인쇄', text: '브라우저 자동 저장 기능으로 준비 상태를 추적하고 인쇄용 PDF로 저장합니다.' },
     ],

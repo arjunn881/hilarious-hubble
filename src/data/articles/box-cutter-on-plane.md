@@ -1,12 +1,20 @@
 ---
 title: "Can You Bring a Box Cutter on a Plane? TSA Rules Explained"
 description: "Can you bring a box cutter on a plane? Learn TSA rules for box cutters and utility knives in carry-on vs. checked baggage, and what happens at security."
-seoTitle: "Can You Bring a Box Cutter on a Plane? TSA Rules Explained"
-seoDescription: "No: box cutters and utility knives are banned in carry-on but allowed in checked baggage if sheathed. What happens if TSA finds one at security."
+seoTitle: "Can You Bring a Box Cutter or Utility Knife on a Plane? TSA Rules Explained"
+seoDescription: "Not in carry-on, even without a blade. Box cutters and utility knives are allowed in checked baggage if sheathed. What happens if TSA finds one."
 category: "Tools & Sharp Objects"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Only in checked bags. TSA bans box cutters and utility knives from carry-on with or without the blade. In a checked bag, sheathe or wrap the blade."
+  checked: "2026-12-24"
+  sources:
+    - name: "TSA: Box cutters"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/box-cutters"
+    - name: "TSA: Utility knives"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/all-list"
 ---
 
 [Box cutters](/items/utility-knife/) are a hard no in carry-on bags — full stop. There's no exception, no workaround based on [blade](/items/knife/) length, and no TSA officer discretion. If you're a contractor or warehouse worker who uses one every day, the rule is simple: it goes in your checked bag, or it doesn't fly with you at all.
@@ -103,6 +111,9 @@ A: Yes. Box cutters are allowed in checked baggage when properly sheathed or wra
 
 **Q: Can I bring a utility knife on a plane?**
 A: Same rules as a box cutter — prohibited in carry-on, allowed in checked baggage when securely wrapped.
+
+**Q: Can you bring a utility knife on a plane without a blade?**
+A: Not in carry-on. TSA says box cutters and utility knives must go in checked bags "with or without blades", so an empty handle is not allowed through security either.
 
 **Q: What happens if TSA finds a box cutter in my carry-on?**
 A: The item will be confiscated. You may be able to go back to check your bag (if the airport allows it), but the box cutter itself will not be returned to you.

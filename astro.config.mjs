@@ -1,4 +1,6 @@
 // @ts-check
+import { NOINDEX_TEST_PATHS } from "./src/data/noindexTest.mjs";
+import { SEARCH_HIDDEN_PATHS } from "./src/data/searchHidden.mjs";
 import { defineConfig } from 'astro/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -167,6 +169,14 @@ export default defineConfig({
         }
         if (matchRedirect(pathname, REDIRECTS_RULES)) {
           return false;
+        }
+        // Recovery noindex test pages stay listed so Google re-crawls them and sees the tag.
+        if (NOINDEX_TEST_PATHS.has(pathname)) {
+          return true;
+        }
+        // Owner-approved hidden pages stay listed for the same reason.
+        if (SEARCH_HIDDEN_PATHS.has(pathname)) {
+          return true;
         }
         if (isBuiltPageNoindex(pathname, DIST_DIR)) {
           return false;

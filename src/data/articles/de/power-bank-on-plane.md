@@ -16,7 +16,7 @@ isLegal: false
 | Regel | Lufthansa Group (ab 15.01.2026) |
 |---|---|
 | Anzahl | höchstens **2** Powerbanks pro Person |
-| Kapazität | bis 100 Wh frei, 100 bis 160 Wh nur mit Genehmigung der Airline |
+| Kapazität | bis 100 Wh frei; 100 bis 160 Wh nur noch bis 31. Dezember 2026 mit Genehmigung der Airline, danach laut IATA nicht mehr erlaubt |
 | Ort | nur Handgepäck, nie im Koffer |
 | An Bord | weder benutzen noch laden, auch nicht am Sitzanschluss |
 | Aufbewahrung | Sitztasche, am Körper oder unter dem Sitz, **nicht** im Gepäckfach oben |
@@ -34,7 +34,7 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 | 10.000 mAh | 37 Wh | erlaubt |
 | 20.000 mAh | 74 Wh | erlaubt |
 | 26.800 mAh | 99 Wh | gerade noch erlaubt |
-| 30.000 mAh | 111 Wh | nur mit Genehmigung der Airline |
+| 30.000 mAh | 111 Wh | ab 1. Januar 2027 nach IATA-Regeln verboten (bis dahin nur mit Genehmigung der Airline) |
 | ab etwa 43.300 mAh | über 160 Wh | verboten |
 
 ---
@@ -43,9 +43,9 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 
 | | Was gilt |
 |---|---|
-| Ohne eigene Airline-Regel | international üblich: nur Handgepäck, bis 100 Wh frei, 100 bis 160 Wh mit Genehmigung |
+| Ohne eigene Airline-Regel | international üblich: nur Handgepäck, bis 100 Wh frei, 100 bis 160 Wh bis Ende 2026 mit Genehmigung. Ab 1. Januar 2027 lassen die IATA-Regeln keine Powerbanks über 100 Wh mehr zu |
 | Japan | seit April 2026 höchstens 2 Powerbanks, an Bord nicht laden, nicht ins Gepäckfach |
-| Südkorea | seit 20. April 2026 höchstens 2, bis 160 Wh, kein Laden und keine Nutzung an Bord |
+| Südkorea | seit 20. April 2026 höchstens 2, bis 160 Wh (ab 1. Januar 2027 laut IATA nur noch bis 100 Wh), kein Laden und keine Nutzung an Bord |
 | USA (TSA) | nur Handgepäck |
 
 ---
@@ -60,4 +60,4 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 
 ---
 
-*Stand: 19. Dezember 2026. Grundlage: Lufthansa Group, Powerbank-Regeln ab 15. Januar 2026; ADAC (24.11.2026); Eurowings; Japan MLIT (24.04.2026); Südkorea Korea.kr (08.05.2026). Regeln ändern sich; prüfen Sie vor dem Abflug die Seiten Ihrer Airline und Ihres Abflughafens.*
+*Stand: 19. Dezember 2026. Grundlage: [IATA, Änderungen 2027](https://www.iata.org/contentassets/9dece0d6bb3c41d2bd95456b18215908/dgr-68-en-significant-changes.pdf); Lufthansa Group, Powerbank-Regeln ab 15. Januar 2026; ADAC (24.11.2026); Eurowings; Japan MLIT (24.04.2026); Südkorea Korea.kr (08.05.2026). Regeln ändern sich; prüfen Sie vor dem Abflug die Seiten Ihrer Airline und Ihres Abflughafens.*

@@ -7,7 +7,7 @@ isMedical: false
 isLegal: false
 ---
 
-**In breve: le candele di cera solida si possono portare in cabina e in stiva. Le candele in gel contano come gel: in cabina 100 ml (o fino a 2 litri dagli aeroporti con i nuovi scanner). I fiammiferi per accenderle: una sola scatoletta, addosso.**
+**In breve: le candele di cera solida si possono portare in cabina e in stiva. Le candele in gel contano come gel: in cabina 100 ml (o fino a 2 litri dagli aeroporti con i nuovi scanner). Sui voli in partenza dagli Stati Uniti non sono ammesse in cabina. I fiammiferi per accenderle: una sola scatoletta, addosso.**
 
 ---
 
@@ -17,7 +17,7 @@ isLegal: false
 |---|---|---|
 | Candela di cera (paraffina, soia, cera d'api) | sì | sì |
 | Candela profumata in vasetto di vetro | sì | sì, ben imballata |
-| Candela in gel | come liquido | sì |
+| Candela in gel | come liquido; dagli Stati Uniti **no** | sì |
 | Lumini e tealight | sì | sì |
 | Candele con accendino incluso | candela sì; accendino addosso | candela sì; accendino no |
 

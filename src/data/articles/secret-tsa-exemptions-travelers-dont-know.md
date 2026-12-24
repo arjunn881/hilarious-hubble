@@ -11,7 +11,7 @@ imageAlt: "Airport checkpoint inspection tray with medically necessary travel su
 
 # 7 Secret TSA Checkpoint Exemptions Most Passengers Don't Know About
 
-Nearly every flyer knows the basic drill: take off your shoes, remove your laptop, and pack all liquids into 3.4-ounce (100 ml) bottles inside a single quart-sized clear zip-top bag.
+Nearly every flyer knows the basic drill: take off your jacket, remove your laptop, and pack all liquids into 3.4-ounce (100 ml) bottles inside a single quart-sized clear zip-top bag.
 
 What most travelers do *not* know is that federal aviation regulations contain multiple formal legal exemptions to the 3-1-1 liquids rule and standard screening requirements. Because these exceptions are not heavily advertised on airport signage, passengers frequently throw away expensive contact lens solution, baby formula, prescription liquids, and perishable medications unnecessarily.
 
@@ -59,7 +59,7 @@ Normally, liquid or gel freezer packs must be 100% frozen solid to pass through 
 
 ## 4. Seniors (75+) and Children (Under 12) Shoe & Jacket Exemptions
 
-If you do not have TSA PreCheck, you are normally required to remove your shoes, light jackets, and belts. But federal policy grants automated PreCheck-style privileges to specific age demographics:
+If you do not have TSA PreCheck, you are normally required to remove light jackets and belts. Shoes are different: TSA ended its shoe removal rule for everyone at U.S. airports in July 2025, although an officer can still ask for extra screening. Federal policy grants automated PreCheck-style privileges to specific age demographics:
 
 * **Passengers 75 Years and Older:** Are permitted to leave their shoes and light jackets on during screening. If the walk-through detector alarms, a shoe swab or visual inspection is performed rather than requiring shoe removal.
 * **Children 12 Years and Younger:** Do not have to remove shoes or light jackets and are permitted to walk through standard metal detectors with their parents.
@@ -103,6 +103,6 @@ Travelers with insulin pumps, continuous glucose monitors (CGMs), pacemakers, bo
 | **Contact Solution** | Max 3.4 oz | Full size 12 oz bottles permitted | Declare as medical liquid |
 | **Baby Formula / Milk** | 3-1-1 restriction | Unlimited reasonable travel volume | Remove from bag for separate bottle scan |
 | **Medication Ice Packs** | Must be 100% frozen solid | Allowed even if melted | Must accompany medical items or milk |
-| **Seniors (75+) & Kids (12-)** | Shoes off at scanner | Shoes and light jackets stay ON | Automatic based on age |
+| **Seniors (75+) & Kids (12-)** | Light jackets off at scanner (shoes stay on since July 2025) | Shoes and light jackets stay ON | Automatic based on age |
 | **Duty-Free Sealed STEB** | Prohibited over 3.4 oz | Permitted on US connections | Keep sealed in tamper-evident bag |
 | **Diabetic Tech / CGMs** | Must undergo standard scan | Alternative hand inspection allowed | Request hand-check before scanner entry |

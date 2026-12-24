@@ -17,6 +17,7 @@ category: "Electronics"
 | Jusqu'à 100 Wh | sans accord | sans accord |
 | 100 à 160 Wh | avec accord, 2 maximum | avec accord |
 | Batteries externes par personne | selon la compagnie | Air France : 2 maximum |
+| Batteries externes de plus de 100 Wh | non à partir du 1er janvier 2027 sur les compagnies qui suivent l'IATA | non à partir du 1er janvier 2027 (IATA) |
 | Usage des batteries externes à bord | selon la compagnie | Air France et groupe Lufthansa : interdit |
 
 ---
@@ -45,7 +46,7 @@ Beaucoup de batteries n'indiquent que les mAh. La formule : **mAh × volts ÷ 1 
 | 10 000 mAh | 37 Wh | oui |
 | 20 000 mAh | 74 Wh | oui |
 | 26 800 mAh | 99 Wh | oui, juste sous la limite |
-| 30 000 mAh | 111 Wh | seulement avec l'accord de la compagnie |
+| 30 000 mAh | 111 Wh | non à partir du 1er janvier 2027, selon l'IATA (avant : seulement avec l'accord de la compagnie) |
 | plus d'environ 43 300 mAh | plus de 160 Wh | non |
 
 ---

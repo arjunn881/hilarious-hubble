@@ -22,7 +22,7 @@ export const ptNative: ProseOverlay = {
     "travelTips": [
       "Dá para jogar Switch no voo, mas não recarregar com power bank nem ligar nas portas USB do avião.",
       "PS5 ou Xbox comprado nos Estados Unidos pode ir despachado na caixa original, bem protegido; os controles com bateria, melhor na cabine. Lembre que entra na cota de US$ 1.000.",
-      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
+      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia e, a partir de 1º de janeiro de 2027, a IATA não aceita mais essa faixa. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
     ],
     "faq": [
       {
@@ -50,7 +50,7 @@ export const ptNative: ProseOverlay = {
     "travelTips": [
       "A bordo não se pode tocar música em voz alta.",
       "Se a caixa também carrega o celular, a inspeção pode tratá-la como power bank.",
-      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
+      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia e, a partir de 1º de janeiro de 2027, a IATA não aceita mais essa faixa. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
     ],
     "faq": [
       {
@@ -78,7 +78,7 @@ export const ptNative: ProseOverlay = {
     "travelTips": [
       "Baixe os livros antes: o Wi-Fi de bordo costuma ser pago.",
       "Na inspeção, normalmente fica na mochila, a menos que peçam.",
-      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
+      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia e, a partir de 1º de janeiro de 2027, a IATA não aceita mais essa faixa. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
     ],
     "faq": [
       {
@@ -102,7 +102,7 @@ export const ptNative: ProseOverlay = {
     "travelTips": [
       "Pode ser usado o voo todo, inclusive na decolagem, em modo avião.",
       "Uma capa rígida evita tela quebrada numa mochila cheia.",
-      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
+      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia e, a partir de 1º de janeiro de 2027, a IATA não aceita mais essa faixa. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
     ],
     "faq": [
       {
@@ -126,7 +126,7 @@ export const ptNative: ProseOverlay = {
     "travelTips": [
       "São feitos para ir na mala despachada: se ela se perder, você vê onde está.",
       "Com «Compartilhar Localização do Item» você manda à companhia um link com a posição da mala extraviada.",
-      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
+      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia e, a partir de 1º de janeiro de 2027, a IATA não aceita mais essa faixa. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
     ],
     "faq": [
       {
@@ -150,7 +150,7 @@ export const ptNative: ProseOverlay = {
     "travelTips": [
       "Tire na inspeção se pedirem: o detector de metais pode apitar.",
       "Relógio comprado no exterior entra na cota de US$ 1.000 ao voltar ao Brasil; guarde a nota.",
-      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
+      "Desde 2026, as companhias no Brasil seguem a orientação da ANAC: no máximo 2 power banks por passageiro, de até 100 Wh cada (cerca de 27.000 mAh); entre 100 e 160 Wh só com autorização da companhia e, a partir de 1º de janeiro de 2027, a IATA não aceita mais essa faixa. Eles ficam na mochila ou bolsa embaixo do assento ou no bolsão do assento, nunca no compartimento superior, e não podem ser ligados às portas USB do avião. No despacho, nunca."
     ],
     "faq": [
       {
@@ -582,6 +582,21 @@ export const ptNative: ProseOverlay = {
         "question": "Posso colocar isqueiro na mala despachada?",
         "answer": "Não. Um só, no bolso, pode ir na cabine."
       }
+    ]
+  },
+  "cough-syrup": {
+    "carryOnReason": "Frascos de até 100 ml vão no saquinho transparente de líquidos. Um frasco maior também pode ir na bagagem de mão se você precisar dele durante a viagem: os Estados Unidos aceitam líquidos de uso médico em quantidade razoável, desde que declarados, e o Canadá aceita xarope para tosse acima de 100 ml sem documento. Na União Europeia, incluindo Portugal, os medicamentos ficam fora do limite de 100 ml. A palavra final é sempre do agente de segurança.",
+    "carryOnConditions": [
+      "Se o frasco passar de 100 ml, avise na inspeção e apresente-o separado",
+      "O Reino Unido pede comprovante de prescrição acima de 100 ml, e Singapura, uma carta do médico",
+      "Em voos internacionais saindo do Brasil, confirme antes com a companhia ou o aeroporto se pedem receita"
+    ],
+    "checkedReason": "Na mala despachada, o xarope para tosse pode ir até em frasco grande. É o mais prático se você não for usá-lo durante o voo.",
+    "checkedConditions": [
+      "Feche bem a tampa e coloque o frasco num saco vedado, caso vaze"
+    ],
+    "travelTips": [
+      "Leve o xarope no frasco original, com o rótulo: na inspeção dá para ver na hora o que é."
     ]
   }
 };

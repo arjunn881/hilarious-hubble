@@ -43,7 +43,7 @@ Muitos power banks mostram só os mAh. A fórmula é: **mAh × volts ÷ 1.000 = 
 | 10.000 mAh | 37 Wh | sim |
 | 20.000 mAh | 74 Wh | sim |
 | 26.800 mAh | 99 Wh | sim, logo abaixo do limite |
-| 30.000 mAh | 111 Wh | só com autorização da companhia |
+| 30.000 mAh | 111 Wh | não a partir de 1º de janeiro de 2027, segundo a IATA (antes, só com autorização da companhia) |
 | acima de cerca de 43.300 mAh | acima de 160 Wh | não |
 
 ---

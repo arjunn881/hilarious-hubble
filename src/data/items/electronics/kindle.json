@@ -82,6 +82,10 @@
   "relatedItems": [],
   "faq": [
     {
+      "question": "Can you put a Kindle in checked luggage?",
+      "answer": "Yes. Turn it off completely instead of leaving it asleep, and pad the screen with clothing or a case. The FAA recommends carry-on for any device with a lithium battery."
+    },
+    {
       "question": "Is kindle allowed in carry-on bags?",
       "answer": "Kindle is allowed in carry-on luggage. Kindles and e-readers are allowed in carry-on bags. They must be removed for X-ray screening at security."
     },
@@ -125,5 +129,7 @@
       "why": "Slim protective cover with magnetic sleep/wake. Keeps your Kindle screen safe in a crowded bag.",
       "badge": null
     }
-  ]
+  ],
+  "seoTitle": "Can You Bring a Kindle on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
+  "seoDescription": "Yes. A Kindle can go in carry-on or checked luggage. In a checked bag it must be fully powered off and protected, because it has a lithium battery."
 }

@@ -7,7 +7,7 @@ isMedical: false
 isLegal: false
 ---
 
-**Resumo: velas de cera sólida podem ir na cabine e no despacho. Velas em gel contam como gel: 100 ml na cabine em voos internacionais. Fósforos para acender: só uma caixinha, no bolso.**
+**Resumo: velas de cera sólida podem ir na cabine e no despacho. Velas em gel contam como gel: 100 ml na cabine em voos internacionais. Em voos que saem dos Estados Unidos, elas não podem ir na cabine. Fósforos para acender: só uma caixinha, no bolso.**
 
 ---
 
@@ -17,7 +17,7 @@ isLegal: false
 |---|---|---|
 | Vela de cera (parafina, soja, cera de abelha) | sim | sim |
 | Vela aromática em pote de vidro | sim | sim, bem embalada |
-| Vela em gel | 100 ml em voo internacional | sim |
+| Vela em gel | 100 ml em voo internacional; saindo dos EUA, **não** | sim |
 | Rechaud | sim | sim |
 | Vela com isqueiro junto | vela sim; isqueiro no bolso | vela sim; isqueiro não |
 

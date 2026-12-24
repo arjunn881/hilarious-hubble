@@ -22,7 +22,7 @@ export const frNative: ProseOverlay = {
     "travelTips": [
       "Vous pouvez jouer à la Switch pendant le vol, mais pas la recharger avec une batterie externe sur Air France.",
       "Une PlayStation ou une Xbox peut voyager en soute dans sa boîte d'origine ou bien calée ; les manettes à batterie, plutôt en cabine.",
-      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
+      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable, et plus du tout à partir du 1er janvier 2027 selon l'IATA), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
     ],
     "faq": [
       {
@@ -50,7 +50,7 @@ export const frNative: ProseOverlay = {
     "travelTips": [
       "À bord, pas question de diffuser de la musique à voix haute.",
       "Si l'enceinte sert aussi à recharger le téléphone, certains contrôles peuvent la traiter comme une batterie externe.",
-      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
+      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable, et plus du tout à partir du 1er janvier 2027 selon l'IATA), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
     ],
     "faq": [
       {
@@ -78,7 +78,7 @@ export const frNative: ProseOverlay = {
     "travelTips": [
       "Retirez-la au contrôle si on vous le demande : le portique peut sonner.",
       "Le chargeur de la montre peut aller en soute, il n'a pas de batterie.",
-      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
+      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable, et plus du tout à partir du 1er janvier 2027 selon l'IATA), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
     ],
     "faq": [
       {
@@ -102,7 +102,7 @@ export const frNative: ProseOverlay = {
     "travelTips": [
       "Ils sont faits pour aller dans la valise en soute : vous voyez où elle se trouve si elle est perdue.",
       "Avec « Partager la position d'un objet », vous pouvez envoyer à la compagnie un lien vers la position de la valise égarée.",
-      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
+      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable, et plus du tout à partir du 1er janvier 2027 selon l'IATA), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
     ],
     "faq": [
       {
@@ -126,7 +126,7 @@ export const frNative: ProseOverlay = {
     "travelTips": [
       "Elles sont autorisées pendant tout le vol, décollage compris, en mode avion.",
       "Une housse rigide évite l'écran fissuré dans un sac plein.",
-      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
+      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable, et plus du tout à partir du 1er janvier 2027 selon l'IATA), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
     ],
     "faq": [
       {
@@ -150,7 +150,7 @@ export const frNative: ProseOverlay = {
     "travelTips": [
       "Téléchargez vos livres avant de partir : le Wi-Fi à bord est souvent payant.",
       "Au contrôle, il reste en général dans le sac, sauf demande.",
-      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
+      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable, et plus du tout à partir du 1er janvier 2027 selon l'IATA), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
     ],
     "faq": [
       {
@@ -174,7 +174,7 @@ export const frNative: ProseOverlay = {
     "travelTips": [
       "Gardez-les en cabine : ils se perdent facilement en soute.",
       "Un adaptateur jack permet d'utiliser l'écran de divertissement avec des écouteurs Bluetooth si l'avion n'a pas de Bluetooth.",
-      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
+      "Depuis 2026, les règles se sont durcies pour les batteries externes : Air France en autorise 2 au maximum par passager, jusqu'à 100 Wh sans formalité (100 à 160 Wh avec accord préalable, et plus du tout à partir du 1er janvier 2027 selon l'IATA), interdit de les utiliser ou de les recharger à bord et de les ranger dans les coffres à bagages ; elles doivent rester à portée de main. En soute, jamais."
     ],
     "faq": [
       {
@@ -619,7 +619,7 @@ export const frNative: ProseOverlay = {
   },
   "candles": {
     "whatIsThis": "Les bougies en cire solide sont autorisées ; les bougies en gel comptent comme gel.",
-    "carryOnReason": "Les bougies en cire passent en cabine. Les bougies en gel, seulement en 100 ml maximum.",
+    "carryOnReason": "Les bougies en cire passent en cabine. Les bougies en gel, seulement en 100 ml maximum, et pas du tout au départ des États-Unis.",
     "checkedReason": "En soute aussi.",
     "travelTips": [
       "Les bougies parfumées en pot de verre se calent dans des vêtements.",
@@ -710,6 +710,20 @@ export const frNative: ProseOverlay = {
         "question": "Les talons aiguilles sont-ils autorisés en cabine ?",
         "answer": "Oui."
       }
+    ]
+  },
+  "cough-syrup": {
+    "carryOnReason": "Les flacons de 100 ml maximum vont dans le sachet de liquides d'un litre. Un flacon plus grand peut aussi passer en cabine si vous en avez besoin pendant le voyage : dans l'Union européenne, les médicaments échappent à la limite de 100 ml, même sans ordonnance. Au Canada, l'ACSTA accepte le sirop contre la toux de plus de 100 ml sans document, à condition de le déclarer, et les États-Unis l'acceptent aussi en quantité raisonnable. L'agent de sûreté a toujours le dernier mot.",
+    "carryOnConditions": [
+      "Au-delà de 100 ml, signalez le flacon à l'agent et présentez-le à part",
+      "Le Royaume-Uni demande une preuve de prescription au-delà de 100 ml, et Singapour une lettre du médecin"
+    ],
+    "checkedReason": "En soute, le sirop contre la toux est autorisé, même en grand flacon. C'est le plus simple si vous n'en avez pas besoin pendant le vol.",
+    "checkedConditions": [
+      "Fermez bien le bouchon et glissez le flacon dans un sachet étanche en cas de fuite"
+    ],
+    "travelTips": [
+      "Gardez le sirop dans son flacon d'origine, avec l'étiquette : l'agent voit tout de suite de quoi il s'agit."
     ]
   }
 };

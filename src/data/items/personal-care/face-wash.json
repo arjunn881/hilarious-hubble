@@ -68,6 +68,14 @@
   "relatedItems": [],
   "faq": [
     {
+      "question": "Is face wash considered a liquid when flying?",
+      "answer": "Yes. Liquid, gel, foam and cream cleansers all count toward the TSA 3-1-1 liquids rule. A solid cleansing bar does not."
+    },
+    {
+      "question": "What size face wash can you take on a plane?",
+      "answer": "Up to 3.4 oz (100 ml) per container in carry-on, inside one quart-size clear bag with your other liquids. Checked bags can hold full-size bottles."
+    },
+    {
       "question": "Is face wash allowed in carry-on bags?",
       "answer": "Face Wash is restricted in carry-on luggage. Face wash cleansers (liquid, foam, or gel) must comply with the 3-1-1 liquids rule (3.4 oz or less in carry-on)."
     },
@@ -91,5 +99,7 @@
     }
   ],
   "restrictionType": "Liquid/Solid",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Face Wash on a Plane? 3.4 oz Carry-On Limit ({year} TSA Rules)",
+  "seoDescription": "Yes. Face wash counts as a liquid, so carry-on bottles must be 3.4 oz (100 ml) or less. That includes gel, foam and cream cleansers; bigger bottles go in checked bags."
 }

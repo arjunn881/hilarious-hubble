@@ -3,7 +3,7 @@
  * "travel X case", "X that fits in the overhead bin").
  *
  * Each entry answers the rule first, then lists product types. Every product
- * links to an Amazon.com search with the US store ID (bringonplan01-20), shown
+ * links to an Amazon.com search with the US store ID (bringonplane-20), shown
  * to every visitor and never hidden or rewritten. India visitors also see an
  * extra Amazon.in link (arjunanayak-21) next to each pick; that extra link is
  * revealed by the India script in Layout.astro.
@@ -45,7 +45,7 @@ const G_LIQUIDS = { href: "/guide/tsa-liquids-rule-explained/", label: "The 3-1-
 export const BUYING_GUIDES: Record<string, BuyingGuide> = {
   "power-bank": {
     heading: "Best power bank for flights: what to buy (US, UK, EU and India)",
-    rule: "Power banks go in your carry-on only, never in checked bags. Up to 100 Wh (about 27,000 mAh at 3.7 V) is allowed without asking the airline; 100 to 160 Wh needs airline approval; over 160 Wh can't fly. In India, DGCA also bans using or charging a power bank during the flight, so charge your phone before you board.",
+    rule: "Power banks go in your carry-on only, never in checked bags. Up to 100 Wh (about 27,000 mAh at 3.7 V) is allowed without asking the airline; 100 to 160 Wh needs airline approval until December 31, 2026, and IATA airline rules no longer allow it from January 1, 2027; over 160 Wh can't fly. In India, DGCA also bans using or charging a power bank during the flight, so charge your phone before you board.",
     picks: [
       { name: "20,000 mAh power bank (about 74 Wh)", query: "20000mah power bank usb c pd", why: "The most capacity most people need, well under the 100 Wh limit on every airline." },
       { name: "10,000 mAh slim power bank (37 Wh)", query: "10000mah slim power bank usb c", why: "Pocket-sized for a day of travel and fine on every airline, including Indian carriers." },
@@ -56,7 +56,7 @@ export const BUYING_GUIDES: Record<string, BuyingGuide> = {
       "A known brand with safety certification (UL, CE or BIS in India).",
       "USB-C Power Delivery, so one cable charges phone, tablet and laptop.",
     ],
-    worldwide: "The 100 Wh and 160 Wh limits come from ICAO and IATA, so they're the same in the US (FAA), UK (CAA), EU (EASA) and India (DGCA). Some airlines in Asia and the Middle East now also ban using power banks on board, like India does.",
+    worldwide: "The 100 Wh and 160 Wh limits come from ICAO and IATA, so they're the same in the US (FAA), UK (CAA), EU (EASA) and India (DGCA). From January 1, 2027, IATA airline rules no longer allow power banks over 100 Wh. Some airlines in Asia and the Middle East now also ban using power banks on board, like India does.",
     guides: [G_POWER_INDIA, { href: "/guide/power-bank-on-plane/", label: "Power banks on planes: the full rules" }],
   },
   "portable-charger": {

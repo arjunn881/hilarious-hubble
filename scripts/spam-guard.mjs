@@ -23,9 +23,9 @@ const SITE_HOST = 'bringonplane.com';
 
 // Real people who may appear as authors or reviewers. Add a name here only
 // for a real person who actually writes or checks the content.
-// The site credits "BringOnPlane" (an Organization), so no person is listed
-// for now (user's choice, 16 Dec 2026).
-const ALLOWED_AUTHORS = new Set([]);
+// Content is credited to "BringOnPlane" (an Organization). The founder is
+// named on the About page only (user's choice, 20 Dec 2026).
+const ALLOWED_AUTHORS = new Set(['Arjuna Nayak']);
 
 // Hosts allowed in <script src> and <iframe src> in our HTML.
 const ALLOWED_RESOURCE_HOSTS = new Set([

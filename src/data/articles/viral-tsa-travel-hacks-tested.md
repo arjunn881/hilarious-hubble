@@ -42,7 +42,7 @@ However, if you hit highway traffic, stand in a 45-minute security line, or trav
 
 ## Hack #2: The "Pillowcase Luggage" Hack
 
-**The Claim:** Stuff three days of sweaters, socks, and jeans into a standard zippered bed pillowcase, and carry it onto budget airlines (Ryanair, Frontier, Spirit, EasyJet) as a "comfort item" that doesn't count toward baggage fees.
+**The Claim:** Stuff three days of sweaters, socks, and jeans into a standard zippered bed pillowcase, and carry it onto budget airlines (Ryanair, Frontier, EasyJet, and Spirit before it closed) as a "comfort item" that doesn't count toward baggage fees.
 
 ### Does It Work?
 **❌ NO (Airlines are actively cracking down in 2026).**
@@ -65,7 +65,7 @@ While this hack went viral with travelers saving hundreds of dollars in 2022 and
 
 Under European Civil Aviation Conference (ECAC) and UK Department for Transport rules, airport concession and duty-free bags are explicitly exempt from standard one-bag cabin baggage limits at boarding gates.
 
-In the United States, however, federal regulations state that airlines determine cabin baggage allowances. While legacy carriers (Delta, American, United) routinely look past a duty-free bag, ultra-low-cost carriers (Frontier, Spirit, Allegiant) strictly enforce a maximum of 2 items total (1 carry-on + 1 personal item), and will charge you if you carry a third bag, regardless of where the shopping bag came from.
+In the United States, however, federal regulations state that airlines determine cabin baggage allowances. While legacy carriers (Delta, American, United) routinely look past a duty-free bag, ultra-low-cost carriers (Frontier, Allegiant, and Spirit until it closed in May 2026) strictly enforce a maximum of 2 items total (1 carry-on + 1 personal item), and will charge you if you carry a third bag, regardless of where the shopping bag came from.
 
 * **Verdict:** ✅ **WORKS on international/EU flights; ⚠️ CHECK your airline's specific gate baggage terms on US ultra-budget carriers.**
 

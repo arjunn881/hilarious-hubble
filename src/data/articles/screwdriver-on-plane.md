@@ -7,6 +7,12 @@ category: "Tools & Sharp Objects"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes, if it is 7 inches or shorter from end to end, handle included. Longer screwdrivers and all power tools must go in checked bags, where any length is allowed."
+  checked: "2026-12-24"
+  sources:
+    - name: "TSA: Screwdrivers"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/all-list"
 ---
 
 [Screwdrivers](/items/screwdriver/) have one clear TSA rule: 7 inches or shorter from tip to handle, and they're allowed in your carry-on. Longer than 7 inches, they have to go in checked luggage. Simple once you know it.
@@ -117,6 +123,12 @@ A: Yes — if it's 7 inches or shorter in total length, it's allowed in carry-on
 
 **Q: Can you take a screwdriver on a plane in carry-on?**
 A: Only if the total length (handle + shaft) is 7 inches or less.
+
+**Q: How does TSA measure a screwdriver?**
+A: End to end, when it is assembled. That includes the handle and any bit that is fitted, so check the longest version of an interchangeable set.
+
+**Q: Can you bring a small screwdriver set on a plane?**
+A: Yes, if every tool in it is 7 inches or shorter and there is no loose blade in the kit. An electric screwdriver is a power tool, so it goes in checked baggage.
 
 **Q: Can you bring a screwdriver in checked luggage?**
 A: Yes. All screwdrivers are allowed in checked baggage with no length restrictions.

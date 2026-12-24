@@ -56,6 +56,14 @@
   "relatedItems": [],
   "faq": [
     {
+      "question": "Can you bring Tylenol on a plane?",
+      "answer": "Yes. Tylenol is a brand of acetaminophen, called paracetamol in many countries. Tablets and caplets are allowed in both carry-on and checked bags."
+    },
+    {
+      "question": "Can I bring liquid Tylenol in my carry-on?",
+      "answer": "Yes. Bottles of 3.4 oz (100 ml) or less can go with your other liquids. A larger bottle you need for the trip can be screened as liquid medicine if you tell the officer about it before screening starts."
+    },
+    {
       "question": "Is acetaminophen allowed in carry-on bags?",
       "answer": "Acetaminophen is allowed in carry-on luggage. Acetaminophen (Tylenol) tablets are allowed in carry-on luggage without size limits."
     },
@@ -79,5 +87,7 @@
     }
   ],
   "restrictionType": "Medical",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Acetaminophen (Tylenol) on a Plane? Yes, Carry-On ({year} TSA Rules)",
+  "seoDescription": "Yes. Tylenol and other acetaminophen (paracetamol) tablets are allowed in carry-on and checked bags. Liquid Tylenol over 3.4 oz must be declared at security."
 }

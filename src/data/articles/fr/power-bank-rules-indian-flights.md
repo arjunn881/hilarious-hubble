@@ -39,7 +39,7 @@ itemList:
 |---|---|
 | Où | en cabine uniquement, jamais en soute |
 | Jusqu'à 100 Wh | autorisée sans accord |
-| 100 à 160 Wh | avec accord de la compagnie |
+| 100 à 160 Wh | avec accord de la compagnie ; plus accepté à partir du 1er janvier 2027, selon l'IATA |
 | Plus de 160 Wh | interdite |
 | À bord | interdit de l'utiliser ou de la recharger |
 | Rangement | pas dans le coffre à bagages ; poche du siège ou sous le siège |
@@ -53,7 +53,7 @@ itemList:
 | Nombre | 2 maximum | vérifiez auprès de la compagnie |
 | Usage à bord | interdit | interdit |
 | Coffre à bagages | non | non |
-| 100 à 160 Wh | avec accord | avec accord |
+| 100 à 160 Wh (jusqu'au 31-12-2026 seulement) | avec accord | avec accord |
 
 Pour un Paris-Delhi avec Air France suivi d'un vol IndiGo, les règles sont donc presque identiques.
 
@@ -68,7 +68,7 @@ Beaucoup de batteries n'indiquent que les mAh. La formule : **mAh × volts ÷ 1 
 | 10 000 mAh | 37 Wh | oui |
 | 20 000 mAh | 74 Wh | oui |
 | 26 800 mAh | 99 Wh | oui, juste sous la limite |
-| 30 000 mAh | 111 Wh | seulement avec l'accord de la compagnie |
+| 30 000 mAh | 111 Wh | non à partir du 1er janvier 2027, selon l'IATA (avant : seulement avec l'accord de la compagnie) |
 | plus d'environ 43 300 mAh | plus de 160 Wh | non |
 
 ---

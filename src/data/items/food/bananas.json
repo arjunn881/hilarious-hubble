@@ -129,12 +129,16 @@
   "relatedItems": [],
   "faq": [
     {
-      "question": "Is bananas allowed in carry-on bags?",
-      "answer": "Bananas is allowed in carry-on luggage. Bananas are solid foods allowed through security checkpoints. Declare all fresh produce at international customs."
+      "question": "Can you take a banana on an international flight?",
+      "answer": "You can take it through security and eat it on board. Finish it before you land: almost all fresh fruit is prohibited from entering the United States, and many other countries restrict it too."
+    },
+    {
+      "question": "Are bananas allowed in carry-on bags?",
+      "answer": "Bananas are allowed in carry-on luggage. Bananas are solid foods allowed through security checkpoints. Declare all fresh produce at international customs."
     },
     {
       "question": "Can you pack bananas in checked baggage?",
-      "answer": "Yes, Bananas is allowed in checked bags. Bananas are allowed in checked baggage, subject to agricultural controls."
+      "answer": "Yes, Bananas are allowed in checked bags. Bananas are allowed in checked baggage, subject to agricultural controls."
     },
     {
       "question": "Can I bring a banana through TSA airport security?",
@@ -157,6 +161,20 @@
   ],
   "restrictionType": "Solid Food",
   "customNote": "",
-  "seoTitle": "Can You Bring Bananas on a Plane? {year} TSA & Customs Rules",
-  "seoDescription": "Yes, bananas pass TSA security in carry-on and checked bags. On international flights, fresh fruit usually has to be eaten or declared at customs."
+  "seoTitle": "Can You Bring Bananas Through TSA and on a Plane? {year} TSA & Customs Rules",
+  "seoDescription": "Yes, bananas pass TSA security in carry-on and checked bags. On international flights, fresh fruit usually has to be eaten or declared at customs.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows bananas in carry-on and checked bags within the continental US. Most fresh fruit can't fly from Hawaii, Puerto Rico or the US Virgin Islands to the mainland, or enter the US from abroad.",
+    "checked": "2026-12-24",
+    "sources": [
+      {
+        "name": "TSA: Complete list",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all-list"
+      },
+      {
+        "name": "USDA: Fruits and vegetables",
+        "url": "https://www.aphis.usda.gov/traveling-with-ag-products/fruits-vegetables"
+      }
+    ]
+  }
 }

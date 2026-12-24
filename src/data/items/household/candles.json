@@ -62,17 +62,17 @@
   "airlines": [],
   "international": {},
   "travelTips": [
-    "Solid wax candles are fully allowed in carry-on. Gel candles are subject to 3-1-1 rules."
+    "Solid wax candles are fully allowed in carry-on. Gel candles are not allowed in carry-on and must go in checked bags."
   ],
   "relatedItems": [],
   "faq": [
     {
-      "question": "Is candles allowed in carry-on bags?",
-      "answer": "Candles is allowed in carry-on luggage. Solid wax candles are fully allowed in carry-on. Gel candles are subject to 3-1-1 rules."
+      "question": "Are candles allowed in carry-on bags?",
+      "answer": "Candles are allowed in carry-on luggage. Solid wax candles are fully allowed in carry-on. Gel candles are not allowed in carry-on and must go in checked bags."
     },
     {
       "question": "Can you pack candles in checked baggage?",
-      "answer": "Yes, Candles is allowed in checked bags. Wax and gel candles are allowed in checked baggage."
+      "answer": "Yes, candles are allowed in checked bags. Wax and gel candles are allowed in checked baggage."
     }
   ],
   "metadata": {
@@ -92,5 +92,5 @@
   "restrictionType": "Wax / Solid",
   "customNote": "",
   "seoTitle": "Candles on a Plane: Solid vs. Gel TSA Rules (2026)",
-  "seoDescription": "Solid wax candles are allowed in carry-on and checked bags. Gel candles over 3.4 oz (100 ml) must go in checked luggage under 2026 TSA liquid rules."
+  "seoDescription": "Solid wax candles are allowed in carry-on and checked bags. Gel candles are not allowed in carry-on in any size and must go in checked luggage (2026 TSA)."
 }

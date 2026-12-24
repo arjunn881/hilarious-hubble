@@ -78,7 +78,7 @@ export const flightsSeoI18n: Record<Lang, FlightsSeoCopy> = {
     keyFactsSub: "Short, sourced answers to the rules travelers ask about most before booking.",
     facts: {
       liquids: "Liquids in carry-on bags must be in containers of 3.4 oz (100 ml) or less, all fitting in one quart-size (about 1 liter) bag per passenger (TSA 3-1-1 rule).",
-      lithium: "Spare lithium batteries and power banks are allowed only in carry-on bags. Up to 100 Wh needs no approval; 100–160 Wh needs airline approval (max two spares); over 160 Wh is forbidden.",
+      lithium: "Spare lithium batteries and power banks are allowed only in carry-on bags. Up to 100 Wh needs no approval; 100–160 Wh needs airline approval (max two spares); over 160 Wh is forbidden. From January 1, 2027, IATA airline rules no longer allow power banks over 100 Wh.",
       icaoPowerBank: "Since 27 March 2026, ICAO rules limit each passenger to two power banks on international flights, and power banks may not be recharged during the flight.",
       carryOnSize: "The standard carry-on size at the big three US airlines is 22×14×9 in (56×35×23 cm), including wheels and handles.",
       eu261: "Under EU Regulation 261/2004, a delay of 3+ hours at arrival, a cancellation or denied boarding can earn €250 (up to 1,500 km), €400 (1,500–3,500 km) or €600 (over 3,500 km), unless the cause was extraordinary. A reform agreed in 2026 changes parts of these rules from 2027.",
@@ -130,7 +130,7 @@ export const flightsSeoI18n: Record<Lang, FlightsSeoCopy> = {
     keyFactsSub: "Respuestas breves y con fuente a las normas que más se consultan antes de reservar.",
     facts: {
       liquids: "Los líquidos en el equipaje de mano deben ir en envases de 100 ml como máximo, todos dentro de una bolsa transparente de aproximadamente 1 litro por pasajero (regla 3-1-1 de la TSA).",
-      lithium: "Las baterías de litio de repuesto y las power banks solo se permiten en cabina. Hasta 100 Wh no requieren aprobación; de 100 a 160 Wh requieren aprobación de la aerolínea (máximo dos); más de 160 Wh están prohibidas.",
+      lithium: "Las baterías de litio de repuesto y las power banks solo se permiten en cabina. Hasta 100 Wh no requieren aprobación; de 100 a 160 Wh requieren aprobación de la aerolínea (máximo dos); más de 160 Wh están prohibidas. Desde el 1 de enero de 2027, las normas de la IATA ya no admiten power banks de más de 100 Wh.",
       icaoPowerBank: "Desde el 27 de marzo de 2026, la OACI limita a dos las power banks por pasajero en vuelos internacionales, y no se pueden recargar durante el vuelo.",
       carryOnSize: "El tamaño estándar de equipaje de mano en las tres grandes aerolíneas de EE. UU. es de 56×35×23 cm (22×14×9 in), ruedas y asas incluidas.",
       eu261: "Según el Reglamento (CE) 261/2004, un retraso de 3 horas o más a la llegada, una cancelación o una denegación de embarque pueden dar derecho a 250 € (hasta 1.500 km), 400 € (1.500–3.500 km) o 600 € (más de 3.500 km), salvo circunstancias extraordinarias. Una reforma acordada en 2026 cambia parte de estas normas a partir de 2027.",
@@ -182,7 +182,7 @@ export const flightsSeoI18n: Record<Lang, FlightsSeoCopy> = {
     keyFactsSub: "予約前によく確認されるルールを、出典付きで簡潔にまとめました。",
     facts: {
       liquids: "機内持ち込みの液体は1容器100 ml以下で、すべてを容量約1リットルの透明袋1つに入れる必要があります（TSAの3-1-1ルール）。",
-      lithium: "予備のリチウム電池とモバイルバッテリーは機内持ち込みのみ可能です。100 Wh以下は承認不要、100〜160 Whは航空会社の承認が必要（2個まで）、160 Wh超は持ち込み禁止です。",
+      lithium: "予備のリチウム電池とモバイルバッテリーは機内持ち込みのみ可能です。100 Wh以下は承認不要、100〜160 Whは航空会社の承認が必要（2個まで）、160 Wh超は持ち込み禁止です。2027年1月1日からは、IATAの規則で100 Whを超えるモバイルバッテリーは持ち込めません。",
       icaoPowerBank: "2026年3月27日以降、ICAOの規則により国際線ではモバイルバッテリーは1人2個までとなり、機内でのモバイルバッテリーの充電は禁止されています。",
       carryOnSize: "米国大手3社の機内持ち込み手荷物の標準サイズは、車輪と持ち手を含めて56×35×23 cm（22×14×9インチ）です。",
       eu261: "EU規則261/2004では、到着が3時間以上遅れた場合や欠航・搭乗拒否の場合、1,500 kmまで250ユーロ、1,500〜3,500 kmで400ユーロ、3,500 km超で600ユーロの補償を受けられます（異常事態を除く）。2026年に合意された改正により、2027年から一部のルールが変わります。",
@@ -234,7 +234,7 @@ export const flightsSeoI18n: Record<Lang, FlightsSeoCopy> = {
     keyFactsSub: "Des réponses courtes et sourcées aux règles les plus consultées avant de réserver.",
     facts: {
       liquids: "Les liquides en bagage cabine doivent être dans des contenants de 100 ml maximum, tous placés dans un sac transparent d'environ 1 litre par passager (règle 3-1-1 de la TSA).",
-      lithium: "Les batteries lithium de rechange et les batteries externes sont autorisées uniquement en cabine. Jusqu'à 100 Wh, aucune autorisation ; de 100 à 160 Wh, accord de la compagnie (deux maximum) ; au-delà de 160 Wh, interdit.",
+      lithium: "Les batteries lithium de rechange et les batteries externes sont autorisées uniquement en cabine. Jusqu'à 100 Wh, aucune autorisation ; de 100 à 160 Wh, accord de la compagnie (deux maximum) ; au-delà de 160 Wh, interdit. À partir du 1er janvier 2027, les règles de l'IATA n'acceptent plus les batteries externes de plus de 100 Wh.",
       icaoPowerBank: "Depuis le 27 mars 2026, l'OACI limite à deux les batteries externes par passager sur les vols internationaux, et il est interdit de les recharger pendant le vol.",
       carryOnSize: "La taille standard du bagage cabine chez les trois grandes compagnies américaines est de 56×35×23 cm (22×14×9 in), roues et poignées comprises.",
       eu261: "Selon le règlement (CE) 261/2004, un retard de 3 heures ou plus à l'arrivée, une annulation ou un refus d'embarquement peut donner droit à 250 € (jusqu'à 1 500 km), 400 € (1 500 à 3 500 km) ou 600 € (plus de 3 500 km), sauf circonstances extraordinaires. Une réforme adoptée en 2026 modifie une partie de ces règles à partir de 2027.",
@@ -286,7 +286,7 @@ export const flightsSeoI18n: Record<Lang, FlightsSeoCopy> = {
     keyFactsSub: "Kurze Antworten mit Quellenangabe zu den Regeln, die vor der Buchung am häufigsten gesucht werden.",
     facts: {
       liquids: "Flüssigkeiten im Handgepäck müssen in Behältern mit höchstens 100 ml sein, alle in einem durchsichtigen Beutel mit etwa 1 Liter Fassungsvermögen pro Person (TSA-3-1-1-Regel).",
-      lithium: "Lose Lithiumbatterien und Powerbanks sind nur im Handgepäck erlaubt. Bis 100 Wh ohne Genehmigung, 100–160 Wh mit Genehmigung der Airline (höchstens zwei), über 160 Wh verboten.",
+      lithium: "Lose Lithiumbatterien und Powerbanks sind nur im Handgepäck erlaubt. Bis 100 Wh ohne Genehmigung, 100–160 Wh mit Genehmigung der Airline (höchstens zwei), über 160 Wh verboten. Ab dem 1. Januar 2027 lassen die IATA-Regeln keine Powerbanks über 100 Wh mehr zu.",
       icaoPowerBank: "Seit dem 27. März 2026 begrenzt die ICAO auf internationalen Flügen Powerbanks auf zwei pro Person; das Aufladen von Powerbanks während des Flugs ist verboten.",
       carryOnSize: "Die Standardgröße für Handgepäck bei den drei großen US-Airlines beträgt 56×35×23 cm (22×14×9 Zoll), inklusive Rollen und Griffen.",
       eu261: "Nach der EU-Verordnung 261/2004 gibt es bei mindestens 3 Stunden Ankunftsverspätung, Annullierung oder Nichtbeförderung 250 € (bis 1.500 km), 400 € (1.500–3.500 km) oder 600 € (über 3.500 km), außer bei außergewöhnlichen Umständen. Eine 2026 beschlossene Reform ändert Teile dieser Regeln ab 2027.",
@@ -338,7 +338,7 @@ export const flightsSeoI18n: Record<Lang, FlightsSeoCopy> = {
     keyFactsSub: "Respostas curtas e com fonte para as regras mais consultadas antes de reservar.",
     facts: {
       liquids: "Líquidos na bagagem de mão devem estar em frascos de até 100 ml, todos dentro de um saco transparente de cerca de 1 litro por passageiro (regra 3-1-1 da TSA).",
-      lithium: "Baterias de lítio avulsas e power banks só são permitidas na bagagem de mão. Até 100 Wh não precisam de aprovação; de 100 a 160 Wh exigem aprovação da companhia (máximo duas); acima de 160 Wh são proibidas.",
+      lithium: "Baterias de lítio avulsas e power banks só são permitidas na bagagem de mão. Até 100 Wh não precisam de aprovação; de 100 a 160 Wh exigem aprovação da companhia (máximo duas); acima de 160 Wh são proibidas. A partir de 1º de janeiro de 2027, as regras da IATA não aceitam mais power banks acima de 100 Wh.",
       icaoPowerBank: "Desde 27 de março de 2026, a OACI limita a duas as power banks por passageiro em voos internacionais, e é proibido recarregá-las durante o voo.",
       carryOnSize: "O tamanho padrão da bagagem de mão nas três maiores companhias dos EUA é 56×35×23 cm (22×14×9 pol.), incluindo rodas e alças.",
       eu261: "Pelo Regulamento (CE) 261/2004, um atraso de 3 horas ou mais na chegada, um cancelamento ou recusa de embarque pode dar direito a €250 (até 1.500 km), €400 (1.500–3.500 km) ou €600 (mais de 3.500 km), salvo circunstâncias extraordinárias. Uma reforma aprovada em 2026 muda parte dessas regras a partir de 2027.",
@@ -390,7 +390,7 @@ export const flightsSeoI18n: Record<Lang, FlightsSeoCopy> = {
     keyFactsSub: "예약 전에 가장 많이 찾는 규정을 출처와 함께 간단히 정리했습니다.",
     facts: {
       liquids: "기내 수하물의 액체는 용기당 100 ml 이하여야 하며, 모두 1인당 약 1리터 크기의 투명 지퍼백 하나에 넣어야 합니다(TSA 3-1-1 규정).",
-      lithium: "여분의 리튬 배터리와 보조배터리는 기내 반입만 허용됩니다. 100 Wh 이하는 승인 불필요, 100~160 Wh는 항공사 승인 필요(최대 2개), 160 Wh 초과는 반입 금지입니다.",
+      lithium: "여분의 리튬 배터리와 보조배터리는 기내 반입만 허용됩니다. 100 Wh 이하는 승인 불필요, 100~160 Wh는 항공사 승인 필요(최대 2개), 160 Wh 초과는 반입 금지입니다. 2027년 1월 1일부터는 IATA 규정에 따라 100 Wh를 넘는 보조배터리를 가져갈 수 없습니다.",
       icaoPowerBank: "2026년 3월 27일부터 ICAO 규정에 따라 국제선에서 보조배터리는 1인당 2개로 제한되며, 비행 중 보조배터리 충전은 금지됩니다.",
       carryOnSize: "미국 3대 항공사의 표준 기내 수하물 크기는 바퀴와 손잡이를 포함해 56×35×23 cm(22×14×9인치)입니다.",
       eu261: "EU 규정 261/2004에 따라 도착 기준 3시간 이상 지연, 결항 또는 탑승 거부 시 1,500 km 이하 250유로, 1,500~3,500 km 400유로, 3,500 km 초과 600유로를 받을 수 있습니다(불가항력 사유 제외). 2026년에 합의된 개정안으로 2027년부터 일부 규정이 바뀝니다.",
@@ -442,7 +442,7 @@ export const flightsSeoI18n: Record<Lang, FlightsSeoCopy> = {
     keyFactsSub: "Risposte brevi e con fonte alle regole più cercate prima di prenotare.",
     facts: {
       liquids: "I liquidi nel bagaglio a mano devono essere in contenitori da massimo 100 ml, tutti in una busta trasparente da circa 1 litro per passeggero (regola 3-1-1 della TSA).",
-      lithium: "Le batterie al litio di ricambio e i power bank sono ammessi solo nel bagaglio a mano. Fino a 100 Wh senza autorizzazione; da 100 a 160 Wh con autorizzazione della compagnia (massimo due); oltre 160 Wh vietati.",
+      lithium: "Le batterie al litio di ricambio e i power bank sono ammessi solo nel bagaglio a mano. Fino a 100 Wh senza autorizzazione; da 100 a 160 Wh con autorizzazione della compagnia (massimo due); oltre 160 Wh vietati. Dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh.",
       icaoPowerBank: "Dal 27 marzo 2026 l'ICAO limita a due i power bank per passeggero sui voli internazionali, ed è vietato ricaricarli durante il volo.",
       carryOnSize: "La misura standard del bagaglio a mano presso le tre grandi compagnie statunitensi è 56×35×23 cm (22×14×9 in), ruote e maniglie incluse.",
       eu261: "Secondo il Regolamento (CE) 261/2004, un ritardo di 3 ore o più all'arrivo, una cancellazione o un negato imbarco possono dare diritto a 250 € (fino a 1.500 km), 400 € (1.500–3.500 km) o 600 € (oltre 3.500 km), salvo circostanze eccezionali. Una riforma approvata nel 2026 cambia parte di queste regole dal 2027.",

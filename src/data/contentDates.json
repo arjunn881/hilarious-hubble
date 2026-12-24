@@ -186,7 +186,7 @@
   },
   "coin-cell-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "drone": {
    "published": "2026-07-29",
@@ -202,7 +202,7 @@
   },
   "e-reader": {
    "published": "2026-08-01",
-   "modified": "2026-10-29"
+   "modified": "2026-12-24"
   },
   "earbuds": {
    "published": "2026-08-01",
@@ -226,11 +226,11 @@
   },
   "gaming-console": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "hair-clippers": {
    "published": "2026-08-01",
-   "modified": "2026-12-18"
+   "modified": "2026-12-24"
   },
   "handheld-fan": {
    "published": "2026-12-13",
@@ -246,11 +246,11 @@
   },
   "ipad": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "kindle": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "laptop-charger": {
    "published": "2026-07-29",
@@ -278,11 +278,11 @@
   },
   "power-bank": {
    "published": "2026-07-29",
-   "modified": "2026-12-15"
+   "modified": "2026-12-24"
   },
   "rechargeable-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "selfie-stick": {
    "published": "2026-12-13",
@@ -346,11 +346,11 @@
   },
   "matchbox": {
    "published": "2026-08-01",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "matches": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "tobacco": {
    "published": "2026-12-13",
@@ -366,7 +366,7 @@
   },
   "apples": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "baby-food": {
    "published": "2026-07-29",
@@ -374,7 +374,7 @@
   },
   "bananas": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "beef-jerky": {
    "published": "2026-09-02",
@@ -406,7 +406,7 @@
   },
   "chips": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "chocolate-bar": {
    "published": "2026-07-29",
@@ -482,7 +482,7 @@
   },
   "nuts": {
    "published": "2026-08-01",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "peanut-butter": {
    "published": "2026-07-29",
@@ -518,7 +518,7 @@
   },
   "tea-bags": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "vegetables": {
    "published": "2026-12-13",
@@ -546,7 +546,7 @@
   },
   "heating-pad": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "ice-pack": {
    "published": "2026-09-02",
@@ -566,7 +566,7 @@
   },
   "candles": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "christmas-gifts": {
    "published": "2026-07-29",
@@ -586,7 +586,7 @@
   },
   "picture-frame": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "pillow": {
    "published": "2026-12-13",
@@ -630,7 +630,7 @@
   },
   "smartwatch": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-24"
   },
   "aerosol-insect-repellent": {
    "published": "2026-07-29",
@@ -682,7 +682,7 @@
   },
   "soda": {
    "published": "2026-07-29",
-   "modified": "2026-12-18"
+   "modified": "2026-12-24"
   },
   "sunscreen": {
    "published": "2026-07-29",
@@ -714,7 +714,7 @@
   },
   "acetaminophen": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "cbd-oil": {
    "published": "2026-09-02",
@@ -730,7 +730,7 @@
   },
   "cough-syrup": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-23"
   },
   "cpap-machine": {
    "published": "2026-12-13",
@@ -750,7 +750,7 @@
   },
   "ibuprofen": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "inhaler": {
    "published": "2026-07-29",
@@ -866,15 +866,15 @@
   },
   "face-wash": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "hair-dryer": {
    "published": "2026-07-29",
-   "modified": "2026-12-18"
+   "modified": "2026-12-24"
   },
   "hair-gel": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-24"
   },
   "hair-spray": {
    "published": "2026-07-29",
@@ -898,7 +898,7 @@
   },
   "lotion": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-24"
   },
   "makeup": {
    "published": "2026-07-29",
@@ -946,11 +946,11 @@
   },
   "shoes": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "sneakers": {
    "published": "2026-09-02",
-   "modified": "2026-12-19"
+   "modified": "2026-12-24"
   },
   "suit": {
    "published": "2026-07-29",
@@ -1160,7 +1160,7 @@
   },
   "batteries-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-18"
+   "modified": "2026-12-24"
   },
   "beard-trimmer-on-plane": {
    "published": "2026-08-10",
@@ -1176,7 +1176,7 @@
   },
   "box-cutter-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-24"
   },
   "cabin-bag-size-indian-airlines": {
    "published": "2026-12-16",
@@ -1184,7 +1184,7 @@
   },
   "candles-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-18"
+   "modified": "2026-12-24"
   },
   "candy-on-plane": {
    "published": "2026-08-10",
@@ -1196,7 +1196,7 @@
   },
   "cigarettes-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-18"
+   "modified": "2026-12-24"
   },
   "dog-food-on-plane": {
    "published": "2026-08-10",
@@ -1252,7 +1252,7 @@
   },
   "laptop-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-09-28"
+   "modified": "2026-12-24"
   },
   "lighter-on-plane": {
    "published": "2026-08-10",
@@ -1260,11 +1260,11 @@
   },
   "lithium-battery-rules": {
    "published": "2026-08-22",
-   "modified": "2026-12-03"
+   "modified": "2026-12-24"
   },
   "matches-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-24"
   },
   "melatonin-on-plane": {
    "published": "2026-08-30",
@@ -1300,11 +1300,11 @@
   },
   "power-bank-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-09-28"
+   "modified": "2026-12-24"
   },
   "power-bank-rules-indian-flights": {
    "published": "2026-12-16",
-   "modified": "2026-12-16"
+   "modified": "2026-12-24"
   },
   "protein-bars-on-plane": {
    "published": "2026-08-10",
@@ -1316,11 +1316,11 @@
   },
   "screwdriver-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-24"
   },
   "secret-tsa-exemptions-travelers-dont-know": {
    "published": "2026-10-09",
-   "modified": "2026-12-17"
+   "modified": "2026-12-24"
   },
   "shampoo-bars-on-plane": {
    "published": "2026-08-17",
@@ -1332,7 +1332,7 @@
   },
   "shoes-in-carry-on": {
    "published": "2026-08-10",
-   "modified": "2026-09-28"
+   "modified": "2026-12-24"
   },
   "smart-luggage-lithium-airline-rules": {
    "published": "2026-10-09",
@@ -1356,7 +1356,7 @@
   },
   "traveling-with-lithium-batteries": {
    "published": "2026-07-29",
-   "modified": "2026-09-28"
+   "modified": "2026-12-24"
   },
   "tsa-311-liquids-rule": {
    "published": "2026-07-29",
@@ -1404,7 +1404,7 @@
   },
   "what-is-tsa-precheck": {
    "published": "2026-08-17",
-   "modified": "2026-12-06"
+   "modified": "2026-12-24"
   },
   "why-peanut-butter-is-liquid-tsa": {
    "published": "2026-10-09",
@@ -1414,21 +1414,21 @@
  "files": {
   "src/pages/404.astro": "2026-08-22",
   "src/pages/500.astro": "2026-11-12",
-  "src/pages/[...lang]/about.astro": "2026-12-17",
-  "src/pages/[...lang]/airlines.astro": "2026-12-16",
-  "src/pages/[...lang]/carry-on-size-checker.astro": "2026-12-19",
+  "src/pages/[...lang]/about.astro": "2026-12-23",
+  "src/pages/[...lang]/airlines.astro": "2026-12-24",
+  "src/pages/[...lang]/carry-on-size-checker.astro": "2026-12-24",
   "src/pages/[...lang]/category/[slug].astro": "2026-12-17",
-  "src/pages/[...lang]/checklist.astro": "2026-12-16",
-  "src/pages/[...lang]/compare.astro": "2026-12-03",
+  "src/pages/[...lang]/checklist.astro": "2026-12-24",
+  "src/pages/[...lang]/compare.astro": "2026-12-24",
   "src/pages/[...lang]/contact.astro": "2026-11-26",
   "src/pages/[...lang]/countries.astro": "2026-12-06",
   "src/pages/[...lang]/disclaimer.astro": "2026-12-06",
-  "src/pages/[...lang]/faq.astro": "2026-12-19",
+  "src/pages/[...lang]/faq.astro": "2026-12-24",
   "src/pages/[...lang]/flights.astro": "2026-12-16",
   "src/pages/[...lang]/flights/[slug].astro": "2026-12-17",
   "src/pages/[...lang]/guide/[slug].astro": "2026-12-18",
   "src/pages/[...lang]/guides.astro": "2026-12-11",
-  "src/pages/[...lang]/index.astro": "2026-12-16",
+  "src/pages/[...lang]/index.astro": "2026-12-23",
   "src/pages/[...lang]/items/[slug].astro": "2026-12-19",
   "src/pages/[...lang]/items/index.astro": "2026-12-06",
   "src/pages/[...lang]/items/page/[page].astro": "2026-12-15",
@@ -1436,15 +1436,17 @@
   "src/pages/[...lang]/packing-list/[slug].astro": "2026-12-19",
   "src/pages/[...lang]/privacy-policy.astro": "2026-12-16",
   "src/pages/[...lang]/terms.astro": "2026-12-06",
-  "src/pages/[...lang]/tsa-rules.astro": "2026-12-17",
+  "src/pages/[...lang]/tsa-rules.astro": "2026-12-24",
   "src/pages/advertise.astro": "2026-12-16",
-  "src/pages/items/[slug]/airline/[airline].astro": "2026-12-17",
-  "src/pages/items/[slug]/country/[country].astro": "2026-12-17",
-  "src/data/buyingGuides.ts": "2026-12-16",
+  "src/pages/items/[slug]/airline/[airline].astro": "2026-12-23",
+  "src/pages/items/[slug]/country/[country].astro": "2026-12-24",
+  "src/data/aboutVoices.ts": "2026-12-23",
+  "src/data/buyingGuides.ts": "2026-12-24",
   "src/data/carryOnSizes.ts": "2026-12-17",
-  "src/data/comboRules.ts": "2026-12-19",
+  "src/data/comboFacts.ts": "2026-12-23",
+  "src/data/comboRules.ts": "2026-12-24",
   "src/data/countryEssentials.ts": "2026-12-04",
-  "src/data/flightProgrammatic.ts": "2026-12-13",
+  "src/data/flightProgrammatic.ts": "2026-12-24",
   "src/data/guideItems.ts": "2026-12-11",
   "src/data/itemVariants.ts": "2026-12-19",
   "src/data/popularAirports.ts": "2026-11-19",

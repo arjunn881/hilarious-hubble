@@ -69,4 +69,68 @@ export const it: ProseOverlay = {
       },
     ],
   },
+  'coin-cell-batteries': {
+    seoDescription: "Sì, le batterie a bottone vanno nel bagaglio a mano. Quelle al litio sfuse, come la CR2032, sono vietate in stiva, salvo se inserite in un dispositivo.",
+    whatIsThis: "Sì, puoi portare le batterie a bottone in aereo, ma quelle al litio sfuse, come la CR2032, solo nel bagaglio a mano. In stiva sono ammesse soltanto se inserite in un dispositivo, come un orologio, la chiave dell’auto o un localizzatore per bagagli.",
+    carryOnReason: "Le batterie a bottone sono ammesse in cabina, comprese quelle al litio sfuse come la CR2032 o la CR2025. Proteggi i contatti con la confezione originale, del nastro adesivo o una bustina.",
+    checkedReason: "Ammesse solo se inserite in un dispositivo. Le batterie a bottone al litio sfuse, come la CR2032, non possono viaggiare in stiva. Quelle alcaline, come la LR44, sì.",
+    faq: [
+      {
+        question: "Si possono portare le batterie a bottone in aereo (2026)?",
+        answer: "Sì. In cabina sono ammesse tutte le comuni batterie a bottone. In stiva dipende dal tipo: quelle al litio sfuse sono vietate, quelle alcaline sono consentite.",
+      },
+      {
+        question: "Si possono portare le batterie a bottone nel bagaglio a mano?",
+        answer: "Sì, anche sfuse come ricambio. Evita che si tocchino tra loro o che tocchino monete e chiavi, per non causare un cortocircuito.",
+      },
+      {
+        question: "Si possono mettere le batterie a bottone nella valigia in stiva?",
+        answer: "Quelle al litio, come la CR2032, solo dentro un dispositivo. La FAA, l’autorità dell’aviazione statunitense, impone di tenere in cabina quelle sfuse. Quelle alcaline, come la LR44, possono viaggiare in entrambi i bagagli.",
+      },
+      {
+        question: "Come capisco se la mia batteria a bottone è al litio?",
+        answer: "Guarda la sigla: i modelli che iniziano con CR, come CR2032, CR2025 o CR2016, sono al litio. Quelli che iniziano con LR, come la LR44, sono alcalini.",
+      },
+      {
+        question: "Cosa accade ai controlli di sicurezza con Batterie a bottone?",
+        answer: "Se gli addetti aeroportuali individuano Batterie a bottone ai raggi X, il bagaglio potrà essere sottoposto a verifica manuale. La decisione definitiva spetta al personale di sicurezza.",
+      },
+      {
+        question: "Le regole per Batterie a bottone variano sui voli internazionali?",
+        answer: "In Europa vigono gli standard EASA/ENAC per gli articoli di categoria Elettronica. Verificate sempre le politiche specifiche della vostra compagnia di volo.",
+      },
+    ],
+  },
+  'rechargeable-batteries': {
+    seoDescription: "Sì, le batterie ricaricabili vanno nel bagaglio a mano. Quelle agli ioni di litio sfuse sono vietate in stiva; le NiMH (AA, AAA) sono ammesse in entrambi.",
+    whatIsThis: "Sì, puoi portare le batterie ricaricabili in aereo. Quelle agli ioni di litio sfuse viaggiano solo nel bagaglio a mano. Le NiMH e NiCd, cioè le comuni AA e AAA ricaricabili, possono andare anche in stiva.",
+    carryOnReason: "Le batterie ricaricabili sono ammesse in cabina, sia quelle agli ioni di litio sia le NiMH e NiCd. Riponi quelle sfuse in una custodia, con del nastro sui contatti o in bustine separate, per evitare cortocircuiti.",
+    checkedReason: "Le batterie agli ioni di litio sfuse sono vietate in stiva. Le NiMH e NiCd sono consentite se i contatti sono protetti dai cortocircuiti.",
+    faq: [
+      {
+        question: "Si possono portare le batterie ricaricabili in aereo (2026)?",
+        answer: "Sì. Conta il tipo: quelle agli ioni di litio sfuse solo in cabina, le NiMH e NiCd in cabina o in stiva.",
+      },
+      {
+        question: "Si possono portare le batterie ricaricabili nel bagaglio a mano?",
+        answer: "Sì, ed è la soluzione più semplice per qualsiasi batteria ricaricabile. Tieni separate quelle sfuse, in modo che i contatti non si tocchino.",
+      },
+      {
+        question: "Si possono mettere le batterie ricaricabili nella valigia in stiva?",
+        answer: "Quelle agli ioni di litio sfuse no, perché possono prendere fuoco nella stiva. Le NiMH e NiCd sì. Un dispositivo imbarcato con la batteria al litio inserita deve essere completamente spento e protetto dagli urti.",
+      },
+      {
+        question: "Come capisco che tipo di batteria ricaricabile ho?",
+        answer: "Leggi l’etichetta: «Li-ion» indica gli ioni di litio, «NiMH» o «Ni-MH» il nichel-metallo idruro. Se non si legge, porta la batteria in cabina.",
+      },
+      {
+        question: "Cosa accade ai controlli di sicurezza con Batterie ricaricabili?",
+        answer: "Se gli addetti aeroportuali individuano Batterie ricaricabili ai raggi X, il bagaglio potrà essere sottoposto a verifica manuale. La decisione definitiva spetta al personale di sicurezza.",
+      },
+      {
+        question: "Le regole per Batterie ricaricabili variano sui voli internazionali?",
+        answer: "In Europa vigono gli standard EASA/ENAC per gli articoli di categoria Elettronica. Verificate sempre le politiche specifiche della vostra compagnia di volo.",
+      },
+    ],
+  },
 };

@@ -18,7 +18,7 @@ import { Ruler, ChevronDown, Info } from "@lucide/astro";
 import { langParams, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
 import { useToolStrings, toolStringsFor, type ToolKey } from "../../i18n/tools";
-import { CARRY_ON_SPECS, REGION_ORDER, type CarryOnSpec } from "../../data/carryOnSizes";
+import { CARRY_ON_SPECS, REGION_ORDER, cmToIn, LB_PER_KG, type CarryOnSpec } from "../../data/carryOnSizes";
 import { checkFit, type BagInput, type FitResult } from "../../lib/carryOnFit";
 import { TOOLS_LOCAL } from "../../i18n/toolsLocal";
 import { TRIP_DEFAULT_AIRLINE } from "../../i18n/tripCheck";
@@ -46,6 +46,9 @@ const rulesHref = (s: CarryOnSpec) => (s.flightsPage ? translatePath(`/flights/$
 
 const fmtDims = (d: [number, number, number] | null) => (d ? `${d.join(" × ")} cm` : "—");
 const fmtKg = (s: CarryOnSpec) => (s.cabinKg ? `${s.cabinKg} kg${s.combinedKg ? "*" : ""}` : g("sz.noWeight"));
+/** English readers use both systems, so the English chart also shows inches and pounds. */
+const altDims = (d: [number, number, number] | null) => (lang === "en" && d ? `${d.map(cmToIn).join(" × ")} in` : "");
+const altKg = (s: CarryOnSpec) => (lang === "en" && s.cabinKg ? `${Math.round(s.cabinKg * LB_PER_KG * 10) / 10} lb` : "");
 const notesFor = (s: CarryOnSpec) => {
   const out: string[] = [];
   if (s.cabinFare === "paid") out.push(g("sz.note.paid"));
@@ -116,6 +119,7 @@ const faqSchema = {
 
 const runtime = {
   strings: toolStringsFor(lang, "sz."),
+  both: lang === "en",
   specs: specs.map((s) => ({ ...s, href: rulesHref(s) })),
 };
 ---
@@ -225,9 +229,9 @@ const runtime = {
               <span class="text-sm font-semibold text-ink notranslate">{s.name}</span>
               <span class="hidden text-[10px] font-mono font-semibold uppercase tracking-wider text-link" data-your-airline>{L.yourAirline}</span>
             </span>
-            <span class="block mt-2 text-xs text-body">{g("sz.col.cabin")}: <strong class="text-ink">{fmtDims(s.cabin)}</strong></span>
-            <span class="block text-xs text-body">{g("sz.col.weight")}: <strong class="text-ink">{fmtKg(s)}</strong></span>
-            <span class="block text-xs text-body">{g("sz.col.personal")}: <strong class="text-ink">{fmtDims(s.personal)}</strong></span>
+            <span class="block mt-2 text-xs text-body">{g("sz.col.cabin")}: <strong class="text-ink">{fmtDims(s.cabin)}</strong>{altDims(s.cabin) && ` (${altDims(s.cabin)})`}</span>
+            <span class="block text-xs text-body">{g("sz.col.weight")}: <strong class="text-ink">{fmtKg(s)}</strong>{altKg(s) && ` (${altKg(s)})`}</span>
+            <span class="block text-xs text-body">{g("sz.col.personal")}: <strong class="text-ink">{fmtDims(s.personal)}</strong>{altDims(s.personal) && ` (${altDims(s.personal)})`}</span>
             {notesFor(s).length > 0 && <span class="block mt-1 text-[11px] text-mute">{notesFor(s).join(" · ")}</span>}
           </a>
         ))}
@@ -260,9 +264,9 @@ const runtime = {
                     <span class="block text-[11px] text-mute">{s.iata} · {g(`sz.region.${s.region}` as ToolKey)}</span>
                     {notes.length > 0 && <span class="block text-[11px] text-mute mt-0.5">{notes.join(" · ")}</span>}
                   </th>
-                  <td class="px-3 py-2 whitespace-nowrap sz-cabin">{fmtDims(s.cabin)}</td>
-                  <td class="px-3 py-2 whitespace-nowrap sz-kg">{fmtKg(s)}</td>
-                  <td class="px-3 py-2 whitespace-nowrap sz-personal">{fmtDims(s.personal)}</td>
+                  <td class="px-3 py-2 whitespace-nowrap sz-cabin">{fmtDims(s.cabin)}{altDims(s.cabin) && <span class="block text-[11px] text-mute">{altDims(s.cabin)}</span>}</td>
+                  <td class="px-3 py-2 whitespace-nowrap sz-kg">{fmtKg(s)}{altKg(s) && <span class="block text-[11px] text-mute">{altKg(s)}</span>}</td>
+                  <td class="px-3 py-2 whitespace-nowrap sz-personal">{fmtDims(s.personal)}{altDims(s.personal) && <span class="block text-[11px] text-mute">{altDims(s.personal)}</span>}</td>
                   <td class={`px-3 py-2 sz-result font-semibold ${badgeClass[r.status]}`}>{resultText(r)}</td>
                 </tr>
               );
@@ -308,6 +312,8 @@ const runtime = {
         <li><a href={translatePath("/airlines/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("sz.relatedAirlines")}</a></li>
         <li><a href={translatePath("/packing-list-generator/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("sz.relatedGenerator")}</a></li>
         <li><a href={translatePath("/checklist/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{g("sz.relatedChecklist")}</a></li>
+        <li><a href={translatePath("/compare/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{t("nav.toolCompare")}</a></li>
+        <li><a href={translatePath("/")} class="inline-block border border-hairline rounded-sm px-3 py-1.5 text-ink hover:border-link">{t("nav.toolItemChecker")}</a></li>
       </ul>
     </nav>
   </div>
@@ -320,7 +326,7 @@ const runtime = {
   import { cmToIn, LB_PER_KG, CM_PER_IN, type CarryOnSpec } from "../../data/carryOnSizes";
 
   type Spec = CarryOnSpec & { href: string };
-  const runtime: { strings: Record<string, string>; specs: Spec[] } = JSON.parse(
+  const runtime: { strings: Record<string, string>; specs: Spec[]; both?: boolean } = JSON.parse(
     document.getElementById("sz-runtime")?.textContent || "{}",
   );
   const S = (key: string, vars?: Record<string, string | number>) => {
@@ -360,9 +366,20 @@ const runtime = {
   let lastBag: BagInput = { dims: [55, 35, 20], kg: 7, kind: "cabin" };
 
   const fmtLen = (cm: number) => (imperial ? `${cmToIn(cm)} in` : `${Math.round(cm * 10) / 10} cm`);
-  const fmtDims = (d: [number, number, number] | null) =>
-    d ? (imperial ? `${d.map(cmToIn).join(" × ")} in` : `${d.join(" × ")} cm`) : "—";
-  const fmtW = (kg: number) => (imperial ? `${Math.round(kg * LB_PER_KG * 10) / 10} lb` : `${kg} kg`);
+  const dimsIn = (d: [number, number, number], inches: boolean) => (inches ? `${d.map(cmToIn).join(" × ")} in` : `${d.join(" × ")} cm`);
+  const weightIn = (kg: number, pounds: boolean) => (pounds ? `${Math.round(kg * LB_PER_KG * 10) / 10} lb` : `${kg} kg`);
+  const fmtW = (kg: number) => weightIn(kg, imperial);
+  /** Chosen unit first; the English chart keeps the other unit underneath. */
+  function setCell(cell: Element, main: string, alt: string) {
+    cell.textContent = main;
+    if (!runtime.both || !alt) return;
+    const small = document.createElement("span");
+    small.className = "block text-[11px] text-mute";
+    small.textContent = alt;
+    cell.append(small);
+  }
+  const setDims = (cell: Element, d: [number, number, number] | null) =>
+    setCell(cell, d ? dimsIn(d, imperial) : "—", d ? dimsIn(d, !imperial) : "");
 
   function resultText(r: FitResult): string {
     const names = [S("sz.length"), S("sz.width"), S("sz.height")];
@@ -410,9 +427,13 @@ const runtime = {
         total++;
         if (r.status === "fits") fit++;
       }
-      tr.querySelector(".sz-cabin")!.textContent = fmtDims(s.cabin);
-      tr.querySelector(".sz-personal")!.textContent = fmtDims(s.personal);
-      tr.querySelector(".sz-kg")!.textContent = s.cabinKg ? `${fmtW(s.cabinKg)}${s.combinedKg ? "*" : ""}` : S("sz.noWeight");
+      setDims(tr.querySelector(".sz-cabin")!, s.cabin);
+      setDims(tr.querySelector(".sz-personal")!, s.personal);
+      setCell(
+        tr.querySelector(".sz-kg")!,
+        s.cabinKg ? `${fmtW(s.cabinKg)}${s.combinedKg ? "*" : ""}` : S("sz.noWeight"),
+        s.cabinKg ? weightIn(s.cabinKg, !imperial) : "",
+      );
       const cell = tr.querySelector<HTMLElement>(".sz-result")!;
       cell.className = `px-3 py-2 sz-result font-semibold ${badge[r.status]}`;
       cell.textContent = resultText(r);
@@ -489,6 +510,8 @@ const runtime = {
   window.addEventListener("resize", draw);
 
   update();
+  // US visitors measure in inches and pounds: start there (the switch still works both ways).
+  if (runtime.both && navigator.language === "en-US") form?.querySelector<HTMLInputElement>('input[name="units"][value="imperial"]')?.click();
 </script>
 
 <style is:global>

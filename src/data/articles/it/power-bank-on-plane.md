@@ -20,7 +20,7 @@ isLegal: false
 | Cappelliera | no: sempre a vista | no: tasca del sedile, sotto il sedile o addosso |
 | A bordo | verificate le indicazioni dell'equipaggio | vietato usarli o ricaricarli |
 
-Per tutti valgono i limiti internazionali: fino a **100 Wh** senza formalità, tra 100 e 160 Wh con l'autorizzazione della compagnia, oltre 160 Wh non si viaggia.
+Per tutti valgono i limiti internazionali: fino a **100 Wh** senza formalità, tra 100 e 160 Wh con l'autorizzazione della compagnia, ma solo fino al 31 dicembre 2026. Dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh, nemmeno con l'autorizzazione. Oltre 160 Wh non si viaggia in nessun caso.
 
 ---
 
@@ -33,7 +33,7 @@ Molti power bank riportano solo i mAh. La formula è: **mAh × volt ÷ 1.000 = W
 | 10.000 mAh | 37 Wh | sì |
 | 20.000 mAh | 74 Wh | sì |
 | 26.800 mAh | 99 Wh | sì, appena sotto il limite |
-| 30.000 mAh | 111 Wh | solo con l'ok della compagnia |
+| 30.000 mAh | 111 Wh | no dal 1º gennaio 2027 secondo la IATA (prima, solo con l'ok della compagnia) |
 | oltre circa 43.300 mAh | oltre 160 Wh | no |
 
 ---
@@ -64,4 +64,4 @@ Se vi fanno imbarcare il trolley in stiva al gate (succede spesso su Ryanair, ea
 
 ---
 
-*Aggiornato il 19 dicembre 2026. Fonti: The Flight Club (16-01-2026, power bank ITA Airways); Clubic (19-01-2026, gruppo Lufthansa); Eurowings (oggetti pericolosi, dal 15-01-2026). Le regole cambiano: prima di partire controllate il sito della vostra compagnia e dell'aeroporto di partenza.*
+*Aggiornato il 19 dicembre 2026. Fonti: [IATA (novità 2027)](https://www.iata.org/contentassets/9dece0d6bb3c41d2bd95456b18215908/dgr-68-en-significant-changes.pdf); The Flight Club (16-01-2026, power bank ITA Airways); Clubic (19-01-2026, gruppo Lufthansa); Eurowings (oggetti pericolosi, dal 15-01-2026). Le regole cambiano: prima di partire controllate il sito della vostra compagnia e dell'aeroporto di partenza.*

@@ -71,6 +71,10 @@
   ],
   "faq": [
     {
+      "question": "Can I put a smartwatch or Apple Watch in checked luggage?",
+      "answer": "Yes, on domestic and international flights leaving the US, if it is completely powered off and protected from damage. The FAA recommends carry-on for devices with lithium batteries, and wearing the watch is easiest."
+    },
+    {
       "question": "Is smartwatch allowed in carry-on bags?",
       "answer": "Smartwatch is allowed in carry-on luggage. Smartwatches containing small lithium batteries are allowed in carry-on and checked luggage. Cabin carry-on is recommended."
     },
@@ -99,5 +103,7 @@
     }
   ],
   "restrictionType": "Jewelry",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring a Smartwatch on a Plane? Carry-On & Checked Luggage ({year} TSA Rules)",
+  "seoDescription": "Yes. You can wear an Apple Watch or other smartwatch, or pack it in carry-on. In checked luggage it must be fully powered off and protected from damage."
 }

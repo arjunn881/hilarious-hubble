@@ -19,7 +19,7 @@ isLegal: false
 | Chargeur USB-C de téléphone | oui | oui |
 | Câbles et adaptateurs de prise | oui | oui |
 | Multiprise sans batterie | oui | oui |
-| Batterie externe pour ordinateur | oui, jusqu'à 100 Wh (ou 160 Wh avec accord) | **non** |
+| Batterie externe pour ordinateur | oui, jusqu'à 100 Wh (160 Wh avec accord, seulement jusqu'au 31-12-2026) | **non** |
 
 ---
 

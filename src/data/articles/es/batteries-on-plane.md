@@ -17,7 +17,7 @@ isLegal: false
 |---|---|---|
 | Pilas alcalinas AA, AAA, C, D, 9 V | sí | sí |
 | Pilas recargables NiMH | sí | sí |
-| Pilas de botón (CR2032) | sí | sí |
+| Pilas de botón (CR2032) | sí, con los polos protegidos | solo dentro de un aparato; sueltas, **no** |
 | Baterías de litio sueltas (cámara, dron) hasta 100 Wh | sí, con los polos protegidos | **no** |
 | Baterías de litio de 100 a 160 Wh | máx. 2, con aprobación de la aerolínea | **no** |
 | Baterías externas | sí (Iberia: máx. 2) | **no** |
@@ -48,7 +48,7 @@ Muchas baterías solo indican los mAh. La fórmula es **mAh × voltios ÷ 1.000 
 | 10.000 mAh | 37 Wh | sí |
 | 20.000 mAh | 74 Wh | sí |
 | 26.800 mAh | 99 Wh | sí, justo por debajo del límite |
-| 30.000 mAh | 111 Wh | solo con aprobación de la aerolínea |
+| 30.000 mAh | 111 Wh | no desde el 1 de enero de 2027, según la IATA (antes, solo con aprobación de la aerolínea) |
 | más de unos 43.300 mAh | más de 160 Wh | no |
 
 ---

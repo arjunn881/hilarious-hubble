@@ -39,7 +39,7 @@ import NewsletterSignup from "../../../../components/NewsletterSignup.astro";
 import DutyFreeReminderCard from "../../../../components/DutyFreeReminderCard.astro";
 import Breadcrumbs from "../../../../components/seo/Breadcrumbs.astro";
 import RelatedLinksWidget from "../../../../components/seo/RelatedLinksWidget.astro";
-import AirlineCountrySelector from "../../../../components/AirlineCountrySelector.astro";
+import { NOINDEX_TEST_PATHS } from "../../../../data/noindexTest.mjs";
 import { 
   getAirlineCombinationsForItem, 
   getCountryCombinationsForItem, 
@@ -49,7 +49,7 @@ import {
 import { categorySlug } from "../../../../i18n/categories";
 import { getDisplayAliases } from "../../../../lib/itemAliases";
 import { getItemDates } from "../../../../lib/contentDates";
-import { AIRLINES, COMBO_RULES_REVIEWED, getAirlineContent, possessive } from "../../../../data/comboRules";
+import { AIRLINES, COMBO_RULES_REVIEWED, classifyItem, getAirlineContent, possessive } from "../../../../data/comboRules";
 
 export async function getStaticPaths() {
   const items = getAllItems();
@@ -104,6 +104,7 @@ const airlineDifferences = getAirlineDifferences(item);
 const stepByStepPacking = getStepByStepPackingGuide(item);
 
 const canonicalUrl = `https://bringonplane.com/items/${item.slug}/airline/${airline.primarySlug || airline.slug}/`;
+const noIndexTest = NOINDEX_TEST_PATHS.has(new URL(canonicalUrl).pathname) ? "noindex, follow" : false;
 const currentUrl = new URL(Astro.url.pathname, "https://bringonplane.com").toString();
 const currentYear = new Date().getFullYear();
 
@@ -186,6 +187,25 @@ const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
   ? `No — ${item.name} is NOT allowed in carry-on bags on ${airline.name}. ${item.carryOn.reason || ''} Pack it in your checked hold baggage instead.`
   : `${item.name} is restricted in carry-on bags on ${airline.name}. ${item.carryOn.reason || ''}`;
 
+/**
+ * Power banks and spare lithium batteries stay with the passenger: most airlines
+ * ban them from the overhead bin, so the generic "overhead or personal item"
+ * answer must never be used for them.
+ */
+const batteryFlags = classifyItem(item.slug, item.category);
+const isPowerBankItem = batteryFlags.has("powerBank");
+const isSpareBatteryItem = batteryFlags.has("spareBattery");
+const rulesReviewed = (isPowerBankItem || isSpareBatteryItem) && airlineProfile?.powerBanksReviewed
+  ? airlineProfile.powerBanksReviewed
+  : COMBO_RULES_REVIEWED;
+const batteryCabinAnswer = isPowerBankItem && airlineProfile
+  ? `Yes, but keep it with you, not in the overhead bin. ${airlineProfile.powerBanks}`
+  : isSpareBatteryItem
+  ? item.checkedBag.status === 'NOT_ALLOWED'
+    ? `Yes, and the cabin is the only place they can go. Keep spare lithium batteries in the bag under the seat in front of you or on your person, not in the overhead bin, with each battery's terminals covered or in its own pouch.`
+    : `Yes. If they are spare lithium batteries, they must stay in the cabin: keep them in the bag under the seat in front of you or on your person, not in the overhead bin, with each battery's terminals covered or in its own pouch.`
+  : undefined;
+
 // 8 Unique Detailed FAQs
 const faqs = [
   {
@@ -202,7 +222,9 @@ const faqs = [
   },
   {
     q: `Can I carry ${item.name.toLowerCase()} in my cabin bag on ${airline.name}?`,
-    a: item.carryOn.status === 'ALLOWED' 
+    a: item.carryOn.status === 'ALLOWED' && batteryCabinAnswer
+      ? batteryCabinAnswer
+      : item.carryOn.status === 'ALLOWED' 
       ? `Yes, you can carry it in your overhead or personal item cabin bag. Make sure the bag fits ${airline.name}'s cabin bag allowance: ${airline.cabinLimit}.`
       : item.carryOn.status === 'RESTRICTED' 
       ? `Cabin bag carriage on ${airline.name} is restricted: ${item.carryOn.reason}`
@@ -290,7 +312,7 @@ const articleSchema = {
 };
 ---
 
-<Layout title={seoTitle} description={seoDescription} canonicalURL={canonicalUrl}>
+<Layout title={seoTitle} description={seoDescription} canonicalURL={canonicalUrl} noIndex={noIndexTest}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(articleSchema)} />
 
@@ -524,7 +546,7 @@ const articleSchema = {
           ))}
         </div>
         <p class="text-xs text-mute mt-5">
-          Checked against {possessive(airline.name)} published policies on {COMBO_RULES_REVIEWED}. Rules change, so confirm on the
+          Checked against {possessive(airline.name)} published policies on {rulesReviewed}. Rules change, so confirm on the
           <a href={airlineProfile?.officialUrl} class="underline text-link-deep" rel="noopener" target="_blank">official {airline.name} baggage page</a> before you fly.
         </p>
       </section>
@@ -551,15 +573,6 @@ const articleSchema = {
     <!-- Return-Flight & Duty-Free Reminder Card (Liquids, Food, Personal Care, Electronics) -->
     <DutyFreeReminderCard category={item.category} context="item" lang="en" />
 
-    <!-- Interactive Airline & Country Baggage Selector Widget -->
-    <AirlineCountrySelector 
-      itemName={item.name} 
-      carryOnStatus={item.carryOn.status} 
-      checkedStatus={item.checkedBag.status} 
-      carryOnReason={item.carryOn.reason}
-      checkedReason={item.checkedBag.reason}
-      category={item.category}
-    />
 
     <!-- Regulatory Citation Panel -->
     <section class="my-10 p-6 rounded-lg bg-canvas-soft border border-hairline">

@@ -17,14 +17,14 @@ answerCheck:
       url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/gel-type-candles"
 ---
 
-[Candles](/items/candles/) are one of those items where the type genuinely matters. A solid wax candle is no problem at security — TSA treats it like any other solid item. A gel candle, on the other hand, falls under liquid rules and needs to fit in your 3-1-1 bag if you're carrying it on. Here's the full breakdown.
+[Candles](/items/candles/) are one of those items where the type genuinely matters. A solid wax candle is no problem at security — TSA treats it like any other solid item. A gel candle, on the other hand, is not allowed in your carry-on at all and has to go in a checked bag. Here's the full breakdown.
 
 ---
 
 ## TSA Rules Summary
 
 - **Solid [Wax Candles](/items/candles/) in Carry-On:** ✅ Allowed
-- **Gel Candles in Carry-On:** ❌ Not Allowed (classified as gel/liquid)
+- **Gel Candles in Carry-On:** ❌ Not Allowed, in any size
 - **All Candles in Checked Baggage:** ✅ Allowed
 - **Candle Wicks / [Matches](/items/matches/) / [Lighter](/items/lighter/):** Separate rules apply
 - **TSA Declaration Required:** No
@@ -49,13 +49,12 @@ This includes:
 
 ### Gel Candles
 
-Gel candles — made from a transparent or translucent gel compound — are **classified as a gel/liquid by the TSA**. This means they fall under the 3-1-1 rule:
+Gel candles — made from a transparent or translucent gel compound — are **classified as a gel/liquid by the TSA**. TSA lists gel-type candles separately from solid ones:
 
-- Must be in containers of **3.4 oz (100ml) or less**
-- Must fit in your **one quart-sized liquids bag**
-- Larger gel candles must go in **checked baggage**
+- **Carry-on:** not allowed, and the list gives no 3.4 oz (100ml) exception
+- **Checked baggage:** allowed
 
-A large decorative gel candle (typically 8–16 oz) cannot go in your carry-on.
+So a small gel candle that would fit your 3-1-1 liquids bag still belongs in your checked bag.
 
 ### Candle Accessories
 
@@ -115,13 +114,19 @@ Candles generally don't face customs restrictions internationally — they're no
 ## Frequently Asked Questions
 
 **Q: Can you bring candles on a plane?**
-A: Solid wax candles are allowed in carry-on and checked bags. Gel candles are treated as liquids and must be 3.4 oz or less in carry-on.
+A: Solid wax candles are allowed in carry-on and checked bags. Gel candles are not allowed in carry-on and must go in a checked bag.
 
 **Q: Can you carry candles on a plane in hand luggage?**
-A: Yes, if they're solid wax. Gel candles over 3.4 oz are not allowed in carry-on.
+A: Yes, if they're solid wax. Gel candles are not allowed in carry-on in any size.
 
 **Q: Can you take candles in checked luggage?**
 A: Yes. All types of candles (solid wax, gel, soy) are allowed in checked baggage.
+
+**Q: Can you take a candle in a glass jar on a plane?**
+A: Yes. TSA allows both solid candles and glass in carry-on and checked bags. Carry-on is safer for a glass jar, because checked bags are stacked and dropped.
+
+**Q: Do candles count as a liquid?**
+A: Solid wax does not, so it stays out of your quart-size liquids bag. Gel candles are treated differently and are not allowed in carry-on.
 
 **Q: Can you bring a Diptyque candle on a plane?**
 A: Yes. Diptyque candles are solid wax — they're carry-on approved.
@@ -133,7 +138,7 @@ A: Yes, if it's solid wax. [Scented candles](/items/candles/) are not prohibited
 
 ## Conclusion
 
-Solid wax candles — the most common type — are carry-on friendly and can be packed without TSA concern. Gel candles follow the liquids rule and must stay under 3.4 oz in carry-on or be checked. Pack your candles carefully in protective wrapping regardless of which bag they go in, and keep them in original packaging for easy security screening. For most popular candle brands, carry-on is a practical and safe choice.
+Solid wax candles — the most common type — are carry-on friendly and can be packed without TSA concern. Gel candles are not allowed in carry-on and must be checked. Pack your candles carefully in protective wrapping regardless of which bag they go in, and keep them in original packaging for easy security screening. For most popular candle brands, carry-on is a practical and safe choice.
 
 ---
 

@@ -84,6 +84,10 @@
   "relatedItems": [],
   "faq": [
     {
+      "question": "Can I put my iPad in checked luggage?",
+      "answer": "Yes, but carry-on is the better place. The FAA says devices with lithium batteries should travel in carry-on. If an iPad goes in a checked bag, switch it off completely (not sleep mode) and protect it from damage."
+    },
+    {
       "question": "Is ipad allowed in carry-on bags?",
       "answer": "iPad is allowed in carry-on luggage. iPads and other tablets are allowed in carry-on bags. You will be asked to remove them from your carrying case and place them in a bin for separate X-ray screening at security."
     },
@@ -107,5 +111,7 @@
     }
   ],
   "restrictionType": "Electronic",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring an iPad on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
+  "seoDescription": "Yes. Keep your iPad in carry-on if you can. In a checked bag, the FAA says it must be fully powered off and protected from damage. Tablet screening rules too."
 }

@@ -17,6 +17,7 @@ category: "Electronics"
 | Hasta 100 Wh | sin aprobación | sin aprobación |
 | 100 a 160 Wh | con aprobación, máx. 2 | con aprobación |
 | Baterías externas por persona | según la aerolínea | Iberia: máx. 2 |
+| Baterías externas de más de 100 Wh | no desde el 1 de enero de 2027 en aerolíneas que siguen a la IATA | no desde el 1 de enero de 2027 (IATA) |
 | Uso de baterías externas a bordo | según la aerolínea | Iberia y grupo Lufthansa: prohibido |
 
 ---
@@ -45,7 +46,7 @@ Muchas baterías solo indican los mAh. La fórmula es **mAh × voltios ÷ 1.000 
 | 10.000 mAh | 37 Wh | sí |
 | 20.000 mAh | 74 Wh | sí |
 | 26.800 mAh | 99 Wh | sí, justo por debajo del límite |
-| 30.000 mAh | 111 Wh | solo con aprobación de la aerolínea |
+| 30.000 mAh | 111 Wh | no desde el 1 de enero de 2027, según la IATA (antes, solo con aprobación de la aerolínea) |
 | más de unos 43.300 mAh | más de 160 Wh | no |
 
 ---

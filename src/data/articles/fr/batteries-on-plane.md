@@ -17,7 +17,7 @@ isLegal: false
 |---|---|---|
 | Piles alcalines AA, AAA, C, D, 9 V | oui | oui |
 | Piles rechargeables NiMH | oui | oui |
-| Piles bouton (CR2032) | oui | oui |
+| Piles bouton (CR2032) | oui, bornes protégées | seulement dans un appareil ; de rechange, **non** |
 | Batteries lithium seules (appareil photo, drone) jusqu'à 100 Wh | oui, bornes protégées | **non** |
 | Batteries lithium de 100 à 160 Wh | 2 maximum, avec accord de la compagnie | **non** |
 | Batteries externes | oui (Air France : 2 maximum) | **non** |
@@ -48,7 +48,7 @@ Beaucoup de batteries n'indiquent que les mAh. La formule : **mAh × volts ÷ 1 
 | 10 000 mAh | 37 Wh | oui |
 | 20 000 mAh | 74 Wh | oui |
 | 26 800 mAh | 99 Wh | oui, juste sous la limite |
-| 30 000 mAh | 111 Wh | seulement avec l'accord de la compagnie |
+| 30 000 mAh | 111 Wh | non à partir du 1er janvier 2027, selon l'IATA (avant : seulement avec l'accord de la compagnie) |
 | plus d'environ 43 300 mAh | plus de 160 Wh | non |
 
 ---

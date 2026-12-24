@@ -27,15 +27,15 @@ TSA has no restrictions on [shoes](/items/shoes/) in carry-on bags. None. You ca
 
 The Transportation Security Administration does not prohibit or restrict shoes in carry-on bags or personal items. You can pack as many pairs of shoes as fit in your bag without any TSA concern.
 
-However, **shoes worn through the security checkpoint** may need to be removed and sent through the X-ray machine separately:
+However, **shoes worn through the security checkpoint** usually stay on. TSA ended its shoe removal rule at U.S. airports in July 2025:
 
-- **Standard screening lanes:** Shoes must be removed and placed in a bin for X-ray
-- **TSA PreCheck lanes:** No shoe removal required (one of the key PreCheck benefits)
-- **Children under 12:** Do not need to remove shoes
-- **Adults over 75:** May keep shoes on (subject to officer discretion)
+- **Standard screening lanes:** Shoes can stay on for most travelers
+- **TSA PreCheck lanes:** No shoe removal required, as before
+- **Extra screening:** An officer can still ask anyone to take their shoes off
+- **Other countries:** Airports outside the U.S. set their own shoe rules
 
 > [!IMPORTANT]
-> The shoe screening requirement exists because of the 2001 "shoe bomber" incident, where Richard Reid concealed explosives in his shoe. This led to universal shoe removal at US airport security — a policy that remains in place today.
+> The shoe screening requirement exists because of the 2001 "shoe bomber" incident, where Richard Reid concealed explosives in his shoe. This led to universal shoe removal at US airport security, a policy that TSA ended in July 2025.
 
 ### What Shoes Can Go in Carry-On?
 
@@ -115,13 +115,13 @@ Shoes are not subject to customs restrictions in any major destination country f
 1. **Wear your heaviest shoes** — Boots and thick-soled shoes are heavy and bulky. Wearing them on the plane eliminates the weight and space problem entirely.
 2. **Use packing cubes** — Shoes compartmentalize beautifully in packing cubes, keeping them separate from clothes.
 3. **2-pair rule** — Most experienced travelers follow the 2-pair rule: 1 pair on your feet, 1 pair in the bag. It covers nearly any trip.
-4. **PreCheck for shoe convenience** — TSA PreCheck members don't remove shoes at security, making shoe choice less relevant at the checkpoint.
+4. **PreCheck for shoe convenience** — TSA PreCheck members don't remove shoes at security, and since July 2025 most travelers in standard lanes don't either.
 
 ---
 
 ## Common Mistakes to Avoid
 
-- **Mistake 1: Forgetting to remove shoes at standard security.** In standard (non-PreCheck) lanes, shoes must come off. Wearing slip-on shoes makes this significantly faster.
+- **Mistake 1: Assuming your shoes never come off.** Most travelers now keep shoes on at U.S. security, but an officer can still ask you to remove them, and some airports abroad require it. Slip-on shoes make this faster.
 - **Mistake 2: Packing shoes loose with clothes.** Dirty shoe soles will transfer to your clothes. Always use shoe bags.
 - **Mistake 3: Packing sports cleats in carry-on.** The metal studs/spikes on cleats can trigger officer discretion. Play it safe and check them.
 
@@ -142,16 +142,16 @@ A: Yes. High heels are fully permitted in carry-on luggage. There is no TSA rest
 A: Yes. Shoes fit in personal item bags (subject to the airline's size restrictions for personal items).
 
 **Q: Do I have to take my shoes off at airport security?**
-A: In standard TSA lanes, yes — shoes must be removed. TSA PreCheck members do not need to remove shoes.
+A: Usually not. TSA ended its shoe removal rule at U.S. airports in July 2025, in standard lanes as well as TSA PreCheck. An officer can still ask you to remove shoes for extra screening, and airports abroad set their own rules.
 
 **Q: Can you wear heels on a plane?**
-A: Yes. You can wear heels through security (shoes must be removed in standard lanes) and on the plane.
+A: Yes. You can wear heels through security and on the plane. They may set off the metal detector, so an officer might ask you to take them off.
 
 ---
 
 ## Conclusion
 
-Packing shoes in your carry-on is completely TSA-approved — no restrictions on type, quantity, or style. The only shoe-related rule is removing them at the security checkpoint (unless you have TSA PreCheck). Pack smart by wearing your bulkiest pair, stuffing socks inside shoes to save space, and using shoe bags to protect your clothes. Two pairs for most trips is the sweet spot.
+Packing shoes in your carry-on is completely TSA-approved — no restrictions on type, quantity, or style. You no longer have to take off the pair you are wearing at most U.S. checkpoints, unless an officer asks. Pack smart by wearing your bulkiest pair, stuffing socks inside shoes to save space, and using shoe bags to protect your clothes. Two pairs for most trips is the sweet spot.
 
 ---
 

@@ -6,7 +6,7 @@
  *
  * ONELINK & STORE RULES:
  *   • Server-rendered URLs ALWAYS use standard Amazon US Search URLs with
- *     tag=bringonplan01-20 so Amazon OneLink / Global Earning handles
+ *     tag=bringonplane-20 so Amazon OneLink / Global Earning handles
  *     UK, CA, DE, FR, IT, ES, NL, PL, SE, and linked OneLink stores.
  *   • India visitors are routed client-side by AmazonGeoRouter.astro to
  *     amazon.in with the existing India Store ID (arjunanayak-21).

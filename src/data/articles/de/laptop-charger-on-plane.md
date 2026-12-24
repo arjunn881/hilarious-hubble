@@ -38,7 +38,7 @@ Die meisten Laptop-Netzteile können 100 bis 240 V. Sie brauchen in den USA, Gro
 | Regel | Lufthansa Group (ab 15.01.2026) |
 |---|---|
 | Anzahl | höchstens **2** Powerbanks pro Person |
-| Kapazität | bis 100 Wh frei, 100 bis 160 Wh nur mit Genehmigung der Airline |
+| Kapazität | bis 100 Wh frei; 100 bis 160 Wh nur noch bis 31. Dezember 2026 mit Genehmigung der Airline, danach laut IATA nicht mehr erlaubt |
 | Ort | nur Handgepäck, nie im Koffer |
 | An Bord | weder benutzen noch laden, auch nicht am Sitzanschluss |
 | Aufbewahrung | Sitztasche, am Körper oder unter dem Sitz, **nicht** im Gepäckfach oben |

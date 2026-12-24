@@ -39,7 +39,7 @@ itemList:
 |---|---|
 | Dónde | solo en cabina, nunca facturada |
 | Hasta 100 Wh | permitida sin aprobación |
-| 100 a 160 Wh | con aprobación de la aerolínea |
+| 100 a 160 Wh | con aprobación de la aerolínea; desde el 1 de enero de 2027 ya no se admite, según la IATA |
 | Más de 160 Wh | prohibida |
 | A bordo | prohibido usarla o cargarla |
 | Dónde guardarla | no en el compartimento superior; bolsillo del asiento o bajo el asiento |
@@ -53,7 +53,7 @@ itemList:
 | Cantidad | máx. 2 | consulta a la aerolínea |
 | Uso a bordo | prohibido | prohibido |
 | Compartimento superior | no | no |
-| 100 a 160 Wh | con aprobación | con aprobación |
+| 100 a 160 Wh (solo hasta el 31-12-2026) | con aprobación | con aprobación |
 
 Si combinas un vuelo europeo hasta India con un vuelo interno de IndiGo, las normas son casi las mismas.
 
@@ -68,7 +68,7 @@ Muchas baterías solo indican los mAh. La fórmula es **mAh × voltios ÷ 1.000 
 | 10.000 mAh | 37 Wh | sí |
 | 20.000 mAh | 74 Wh | sí |
 | 26.800 mAh | 99 Wh | sí, justo por debajo del límite |
-| 30.000 mAh | 111 Wh | solo con aprobación de la aerolínea |
+| 30.000 mAh | 111 Wh | no desde el 1 de enero de 2027, según la IATA (antes, solo con aprobación de la aerolínea) |
 | más de unos 43.300 mAh | más de 160 Wh | no |
 
 ---

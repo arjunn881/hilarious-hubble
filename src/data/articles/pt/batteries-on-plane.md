@@ -20,7 +20,7 @@ isLegal: false
 | Pilhas de lítio AA avulsas | sim | **não** |
 | Baterias de íon de lítio avulsas (câmera, drone) | sim, até 100 Wh; 100-160 Wh com autorização | **não** |
 | Baterias dentro do aparelho | sim | sim, com o aparelho desligado (melhor na cabine) |
-| Baterias de botão (CR2032) | sim | sim |
+| Baterias de botão (CR2032) | sim, com os polos protegidos | só dentro do aparelho; avulsas, **não** |
 | Power bank | sim, 2 no máximo (ANAC) | **não** |
 
 ---
@@ -48,12 +48,12 @@ Baterias soltas podem entrar em curto com chaves e moedas. Leve:
 | Regra | Brasil (orientação da ANAC) | Grupo Lufthansa (desde 15-01-2026) |
 |---|---|---|
 | Quantidade | **2** no máximo por passageiro | **2** no máximo por passageiro |
-| Capacidade | até **100 Wh** cada (cerca de 27.000 mAh); 100 a 160 Wh com autorização | até 100 Wh; 100 a 160 Wh com autorização |
+| Capacidade | até **100 Wh** cada (cerca de 27.000 mAh); 100 a 160 Wh com autorização, só até 31-12-2026 | até 100 Wh; 100 a 160 Wh com autorização, só até 31-12-2026 |
 | Onde | só na cabine, nunca despachado | só na cabine |
 | Compartimento superior | **não**: embaixo do assento ou no bolsão | não |
 | A bordo | não pode ligar nas portas USB do avião | proibido usar ou recarregar |
 
-Acima de 160 Wh, a bateria não pode viajar como bagagem.
+A partir de 1º de janeiro de 2027, as regras da IATA não aceitam mais power banks acima de 100 Wh, nem com autorização. Acima de 160 Wh, nenhuma bateria pode viajar como bagagem.
 
 ---
 

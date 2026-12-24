@@ -22,7 +22,7 @@ export const esNative: ProseOverlay = {
     "travelTips": [
       "Puedes jugar a la Switch durante el vuelo, pero no cargarla con una batería externa.",
       "Una PlayStation o Xbox puede ir facturada en su caja original o bien acolchada; los mandos con batería, mejor en cabina.",
-      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las baterías de 100 a 160 Wh necesitan aprobación de la aerolínea y nunca van en la maleta facturada."
+      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las de 100 a 160 Wh necesitan aprobación de la aerolínea hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027, la IATA ya no las admite. Ninguna puede ir en la maleta facturada."
     ],
     "faq": [
       {
@@ -50,7 +50,7 @@ export const esNative: ProseOverlay = {
     "travelTips": [
       "A bordo no puedes reproducir música en alto.",
       "Si el altavoz también sirve para cargar el móvil, algunos controles pueden tratarlo como batería externa.",
-      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las baterías de 100 a 160 Wh necesitan aprobación de la aerolínea y nunca van en la maleta facturada."
+      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las de 100 a 160 Wh necesitan aprobación de la aerolínea hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027, la IATA ya no las admite. Ninguna puede ir en la maleta facturada."
     ],
     "faq": [
       {
@@ -78,7 +78,7 @@ export const esNative: ProseOverlay = {
     "travelTips": [
       "Ponlo en modo avión durante el despegue y el aterrizaje.",
       "Para entrar a México, la franquicia incluye hasta 3 teléfonos móviles por persona (ANAM).",
-      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las baterías de 100 a 160 Wh necesitan aprobación de la aerolínea y nunca van en la maleta facturada."
+      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las de 100 a 160 Wh necesitan aprobación de la aerolínea hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027, la IATA ya no las admite. Ninguna puede ir en la maleta facturada."
     ],
     "faq": [
       {
@@ -102,7 +102,7 @@ export const esNative: ProseOverlay = {
     "travelTips": [
       "Quítatelo en el control si te lo piden; el arco puede pitar.",
       "El cargador del reloj puede ir facturado; no tiene batería.",
-      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las baterías de 100 a 160 Wh necesitan aprobación de la aerolínea y nunca van en la maleta facturada."
+      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las de 100 a 160 Wh necesitan aprobación de la aerolínea hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027, la IATA ya no las admite. Ninguna puede ir en la maleta facturada."
     ],
     "faq": [
       {
@@ -126,7 +126,7 @@ export const esNative: ProseOverlay = {
     "travelTips": [
       "Pensados para ir dentro de la maleta facturada: así puedes ver dónde está si se pierde.",
       "Con «Compartir ubicación del objeto» puedes enviar a la aerolínea un enlace con la ubicación de la maleta perdida.",
-      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las baterías de 100 a 160 Wh necesitan aprobación de la aerolínea y nunca van en la maleta facturada."
+      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las de 100 a 160 Wh necesitan aprobación de la aerolínea hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027, la IATA ya no las admite. Ninguna puede ir en la maleta facturada."
     ],
     "faq": [
       {
@@ -142,7 +142,7 @@ export const esNative: ProseOverlay = {
     "travelTips": [
       "Un cargador con batería integrada cuenta como batería externa: solo cabina y, con Iberia, máximo 2 unidades.",
       "En EE. UU. y México el enchufe es de tipo A/B; la mayoría de cargadores funcionan de 100 a 240 V.",
-      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las baterías de 100 a 160 Wh necesitan aprobación de la aerolínea y nunca van en la maleta facturada."
+      "Desde 2026 rigen normas más estrictas para las baterías externas: Iberia limita a 2 unidades por pasajero, de 100 Wh como máximo cada una, prohíbe usarlas a bordo y guardarlas en los compartimentos superiores. Las de 100 a 160 Wh necesitan aprobación de la aerolínea hasta el 31 de diciembre de 2026; desde el 1 de enero de 2027, la IATA ya no las admite. Ninguna puede ir en la maleta facturada."
     ],
     "faq": [
       {
@@ -152,18 +152,9 @@ export const esNative: ProseOverlay = {
     ]
   },
   "coin-cell-batteries": {
-    "whatIsThis": "Las pilas de botón como la CR2032 son pequeñas pilas de litio metálico. En cantidades normales no dan problemas.",
-    "carryOnReason": "Pueden ir en el equipaje de mano.",
-    "checkedReason": "También facturadas, mejor en su blíster para evitar cortocircuitos.",
     "travelTips": [
       "Deja las pilas de repuesto en su envase o tapa los polos con cinta.",
       "Guárdalas lejos de los niños."
-    ],
-    "faq": [
-      {
-        "question": "¿Puedo llevar pilas de botón en la maleta?",
-        "answer": "Sí, en cantidades normales y protegidas contra cortocircuitos."
-      }
     ]
   },
   "heating-pad": {
@@ -784,6 +775,20 @@ export const esNative: ProseOverlay = {
         "question": "¿Cuenta el saco de dormir como equipaje de mano?",
         "answer": "Si va aparte, sí. Mejor dentro de la mochila o la maleta."
       }
+    ]
+  },
+  "cough-syrup": {
+    "carryOnReason": "Los frascos de hasta 100 ml van en la bolsa de líquidos de 1 litro. Un frasco más grande también puede ir en el equipaje de mano si lo necesitas durante el viaje: en la Unión Europea los medicamentos quedan fuera del límite de 100 ml, aunque sean sin receta. En Estados Unidos y Canadá también se admite si lo declaras en el control. La última palabra la tiene siempre el personal de seguridad.",
+    "carryOnConditions": [
+      "Si el frasco pasa de 100 ml, avisa en el control y sácalo para que lo revisen aparte",
+      "El Reino Unido pide un justificante de que te lo han recetado cuando supera los 100 ml, y Singapur, una carta del médico"
+    ],
+    "checkedReason": "En la maleta facturada puedes llevar jarabe para la tos, también en frasco grande. Es lo más cómodo si no lo vas a necesitar durante el vuelo.",
+    "checkedConditions": [
+      "Cierra bien el tapón y mete el frasco en una bolsa hermética por si gotea"
+    ],
+    "travelTips": [
+      "Lleva el jarabe en su frasco original, con la etiqueta a la vista: en el control se entiende al momento qué es."
     ]
   }
 };

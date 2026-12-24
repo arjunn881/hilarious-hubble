@@ -41,7 +41,7 @@
     "reason": "Electric heating pads are allowed in both carry-on luggage and checked baggage without restrictions.",
     "conditions": [
       "Ensure power cords are coiled neatly to avoid tangling.",
-      "If your warming pad utilizes lithium batteries, it must go in carry-on bags only."
+      "If your warming pad uses a lithium battery, keep it in carry-on. Spare batteries and power banks are not allowed in checked bags."
     ],
     "exceptions": []
   },
@@ -50,7 +50,7 @@
     "reason": "Electric heating pads are allowed in both carry-on luggage and checked baggage without restrictions.",
     "conditions": [
       "Ensure power cords are coiled neatly to avoid tangling.",
-      "If your warming pad utilizes lithium batteries, it must go in carry-on bags only."
+      "If your warming pad uses a lithium battery, keep it in carry-on. Spare batteries and power banks are not allowed in checked bags."
     ],
     "exceptions": []
   },
@@ -84,6 +84,18 @@
   ],
   "faq": [
     {
+      "question": "Can I bring a heating pad in my carry-on?",
+      "answer": "Yes, if it is electric. TSA allows electric heating pads in carry-on and checked bags with no size limit. Coil the cord so it is easy to see on the X-ray."
+    },
+    {
+      "question": "Can you use a heating pad on a plane?",
+      "answer": "Ask the crew first. Many seat outlets supply too little power for a plug-in heating pad, and some airlines do not allow heating devices to be used on board."
+    },
+    {
+      "question": "Can a battery-powered heating pad go in checked luggage?",
+      "answer": "Only if the battery is installed and the pad is completely powered off and protected from switching on. Spare lithium batteries and power banks must stay in carry-on, so carry-on is the simpler choice."
+    },
+    {
       "question": "Is electric heating pad allowed in carry-on bags?",
       "answer": "Electric Heating Pad is allowed in carry-on luggage. Electric heating pads are allowed in both carry-on luggage and checked baggage without restrictions."
     },
@@ -113,6 +125,20 @@
   ],
   "restrictionType": "Medical",
   "customNote": "",
-  "seoTitle": "Heating Pads on a Plane: Electric vs. Gel Rules (2026)",
-  "seoDescription": "Electric corded heating pads: yes, carry-on and checked. Liquid/gel heat packs over 3.4 oz: checked luggage only. Battery pads: carry-on ({year} TSA rules)."
+  "seoTitle": "Can You Bring a Heating Pad on a Plane? Electric vs. Gel Rules ({year} TSA)",
+  "seoDescription": "Yes, electric heating pads are allowed in carry-on and checked bags. Gel heating pads are not allowed in carry-on. Rules for battery pads and hand warmers.",
+  "answerCheck": {
+    "answer": "Yes, an electric heating pad can go in carry-on or checked bags. A gel heating pad can only go in checked bags. TSA also allows hand warmers in both.",
+    "checked": "2026-12-24",
+    "sources": [
+      {
+        "name": "TSA: Electric heating pads",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/heating-pads-electric"
+      },
+      {
+        "name": "TSA: Complete list",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all-list"
+      }
+    ]
+  }
 }

@@ -20,7 +20,7 @@ isLegal: false
 | Pile al litio stilo (non ricaricabili) di ricambio | sì | **no** |
 | Batterie agli ioni di litio di ricambio (fotocamera, drone) | sì, fino a 100 Wh; 100-160 Wh con ok | **no** |
 | Batterie dentro un dispositivo | sì | sì se il dispositivo è spento (meglio in cabina) |
-| Pile a bottone (CR2032) | sì | sì |
+| Pile a bottone (CR2032) | sì, con i poli protetti | solo dentro un dispositivo; sfuse **no** |
 | Power bank | sì, 2 al massimo su ITA Airways | **no** |
 
 ---
@@ -52,7 +52,7 @@ Le batterie sciolte possono andare in corto con chiavi e monete. Tenetele:
 | Cappelliera | no: sempre a vista | no: tasca del sedile, sotto il sedile o addosso |
 | A bordo | verificate le indicazioni dell'equipaggio | vietato usarli o ricaricarli |
 
-Per tutti valgono i limiti internazionali: fino a **100 Wh** senza formalità, tra 100 e 160 Wh con l'autorizzazione della compagnia, oltre 160 Wh non si viaggia.
+Per tutti valgono i limiti internazionali: fino a **100 Wh** senza formalità, tra 100 e 160 Wh con l'autorizzazione della compagnia, ma solo fino al 31 dicembre 2026. Dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh, nemmeno con l'autorizzazione. Oltre 160 Wh non si viaggia in nessun caso.
 
 ---
 

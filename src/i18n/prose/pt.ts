@@ -69,4 +69,68 @@ export const pt: ProseOverlay = {
       },
     ],
   },
+  'coin-cell-batteries': {
+    seoDescription: "Sim, baterias tipo botão vão na bagagem de mão. As de lítio soltas, como a CR2032, não podem ser despachadas; dentro de um relógio ou chave, podem.",
+    whatIsThis: "Sim, você pode levar baterias tipo botão no avião, mas as de lítio soltas, como a CR2032, só na bagagem de mão. Na mala despachada, elas são permitidas apenas dentro de um aparelho, como relógio, chave do carro ou rastreador de bagagem.",
+    carryOnReason: "Baterias tipo botão são permitidas na cabine, inclusive as de lítio soltas, como a CR2032 e a CR2025. Proteja os contatos com a embalagem original, fita adesiva ou um saquinho.",
+    checkedReason: "Permitidas somente dentro de um aparelho. Baterias tipo botão de lítio soltas, como a CR2032, não podem ir na mala despachada. As alcalinas, como a LR44, podem.",
+    faq: [
+      {
+        question: "É permitido levar baterias tipo botão no avião (2026)?",
+        answer: "Sim. Na cabine, todas as baterias tipo botão comuns são aceitas. No porão, depende do tipo: as de lítio soltas são proibidas e as alcalinas são permitidas.",
+      },
+      {
+        question: "Posso levar baterias tipo botão na bagagem de mão?",
+        answer: "Sim, mesmo soltas, como reserva. Não deixe que encostem umas nas outras nem em moedas e chaves, para evitar curto-circuito.",
+      },
+      {
+        question: "Posso despachar baterias tipo botão na mala de porão?",
+        answer: "As de lítio, como a CR2032, só dentro de um aparelho. A FAA, autoridade de aviação dos Estados Unidos, exige que as soltas fiquem na cabine. As alcalinas, como a LR44, podem ir em qualquer uma das malas.",
+      },
+      {
+        question: "Como saber se a minha bateria tipo botão é de lítio?",
+        answer: "Veja o código: modelos que começam com CR, como CR2032, CR2025 ou CR2016, são de lítio. Os que começam com LR, como a LR44, são alcalinos.",
+      },
+      {
+        question: "O que acontece na inspeção de segurança com Baterias tipo botão?",
+        answer: "Ao passar pelo equipamento de raio-X, o agente de segurança poderá solicitar inspeção manual da mala. A palavra final cabe ao agente de serviço no posto.",
+      },
+      {
+        question: "As regras para Baterias tipo botão mudam em voos internacionais?",
+        answer: "As regras da ANAC e da EASA cobrem itens da categoria Eletrônicos. Verifique sempre as diretrizes da sua companhia aérea (como TAP ou LATAM) e da alfândega de destino.",
+      },
+    ],
+  },
+  'rechargeable-batteries': {
+    seoDescription: "Sim, pilhas recarregáveis vão na bagagem de mão. As de íon de lítio soltas não podem ser despachadas; as NiMH (AA, AAA) são aceitas nas duas malas.",
+    whatIsThis: "Sim, você pode levar pilhas recarregáveis no avião. As de íon de lítio soltas vão somente na bagagem de mão. As de NiMH e NiCd, ou seja, as AA e AAA recarregáveis mais comuns, também podem ser despachadas.",
+    carryOnReason: "Pilhas recarregáveis são permitidas na cabine, tanto as de íon de lítio quanto as de NiMH e NiCd. Guarde as soltas em um estojo, com fita nos contatos ou em saquinhos separados, para evitar curto-circuito.",
+    checkedReason: "Pilhas de íon de lítio soltas são proibidas na mala despachada. As de NiMH e NiCd são permitidas se os contatos estiverem protegidos contra curto-circuito.",
+    faq: [
+      {
+        question: "É permitido levar pilhas recarregáveis no avião (2026)?",
+        answer: "Sim. O que importa é o tipo: as de íon de lítio soltas, só na cabine; as de NiMH e NiCd, na cabine ou no porão.",
+      },
+      {
+        question: "Posso levar pilhas recarregáveis na bagagem de mão?",
+        answer: "Sim, e essa é a opção mais simples para qualquer pilha recarregável. Separe as soltas para que os contatos não se encostem.",
+      },
+      {
+        question: "Posso despachar pilhas recarregáveis na mala de porão?",
+        answer: "As de íon de lítio soltas, não, porque podem pegar fogo no porão. As de NiMH e NiCd, sim. Um aparelho despachado com bateria de lítio instalada deve estar totalmente desligado e protegido contra danos.",
+      },
+      {
+        question: "Como saber qual é o tipo da minha pilha recarregável?",
+        answer: "Leia o rótulo: “Li-ion” indica íon de lítio e “NiMH” ou “Ni-MH”, níquel-hidreto metálico. Se não der para ler, leve a pilha na cabine.",
+      },
+      {
+        question: "O que acontece na inspeção de segurança com Pilhas recarregáveis?",
+        answer: "Ao passar pelo equipamento de raio-X, o agente de segurança poderá solicitar inspeção manual da mala. A palavra final cabe ao agente de serviço no posto.",
+      },
+      {
+        question: "As regras para Pilhas recarregáveis mudam em voos internacionais?",
+        answer: "As regras da ANAC e da EASA cobrem itens da categoria Eletrônicos. Verifique sempre as diretrizes da sua companhia aérea (como TAP ou LATAM) e da alfândega de destino.",
+      },
+    ],
+  },
 };

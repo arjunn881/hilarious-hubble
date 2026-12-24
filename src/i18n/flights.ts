@@ -165,7 +165,7 @@ export const flightsI18n: Record<Lang, FlightsDictionary> = {
     sec3Sub: "Land with active mobile data, medical coverage, and automated delay compensation.",
     eeatHeading: "Pre-Booking Baggage & Security Checks (2026)",
     eeat1Title: "1. Basic Economy vs Main Cabin Carry-On Rights",
-    eeat1Body: "Ultra-low-cost airlines (Ryanair, Spirit, Frontier, Vueling, Wizz Air) and transatlantic Basic Economy fares on select carriers restrict free bags to an under-seat personal item. Upgrading early online is usually 40–65% cheaper than paying at the boarding gate.",
+    eeat1Body: "Ultra-low-cost airlines (Ryanair, Frontier, Vueling, Wizz Air, and Spirit until it closed in May 2026) and transatlantic Basic Economy fares on select carriers restrict free bags to an under-seat personal item. Upgrading early online is usually 40–65% cheaper than paying at the boarding gate.",
     eeat2Title: "2. Lithium Power Banks & ICAO 2-Unit Limit",
     eeat2Body: "All FAA, IATA, and EASA airlines ban loose lithium batteries and power banks in checked bags. Carry them strictly in your cabin bag (under 100Wh free; international 2026 rules limit passengers to max 2 personal power banks without in-flight recharging).",
     eeat3Title: "3. Kiwi.com Virtual Interlining Baggage Transfers",
@@ -235,7 +235,7 @@ export const flightsI18n: Record<Lang, FlightsDictionary> = {
     faqs: [
       {
         q: "Does Basic Economy include a carry-on bag in 2026?",
-        a: "It depends on the airline: Delta, American Airlines, Iberia, and ITA Airways include a free overhead carry-on on Basic Economy, whereas United Airlines (domestic), Ryanair, Vueling, Spirit, and Frontier allow only a small under-seat personal item unless you buy an upgrade."
+        a: "It depends on the airline: Delta, American Airlines, Iberia, and ITA Airways include a free overhead carry-on on Basic Economy, whereas United Airlines (domestic), Ryanair, Vueling, and Frontier (and Spirit, until it closed in May 2026) allow only a small under-seat personal item unless you buy an upgrade."
       },
       {
         q: "How do baggage transfers work on Kiwi.com virtual interlining split tickets?",
@@ -243,7 +243,7 @@ export const flightsI18n: Record<Lang, FlightsDictionary> = {
       },
       {
         q: "Can I bring a power bank or lithium battery on budget airlines?",
-        a: "Yes, power banks under 100Wh (~27,000 mAh) are allowed in cabin bags only on all FAA, EASA, and IATA airlines—including Ryanair, Spirit, and Vueling—and strictly banned from checked luggage. Effective 2026 ICAO/IATA guidance caps personal power banks on international flights at 2 units."
+        a: "Yes, power banks under 100Wh (~27,000 mAh) are allowed in cabin bags only on all FAA, EASA, and IATA airlines—including Ryanair, Frontier, and Vueling (and Spirit, until it closed in May 2026)—and strictly banned from checked luggage. Effective 2026 ICAO/IATA guidance caps personal power banks on international flights at 2 units."
       },
       {
         q: "What are the 2026 US REAL ID and $45 TSA ConfirmID rules for domestic/connecting flights?",
@@ -370,7 +370,7 @@ export const flightsI18n: Record<Lang, FlightsDictionary> = {
     faqs: [
       {
         q: "¿La tarifa Basic Economy incluye maleta de mano en 2026?",
-        a: "Depende de la aerolínea: Iberia, Delta, American Airlines e ITA Airways incluyen maleta en el compartimento superior en tarifa básica, mientras que Ryanair, Vueling, United (doméstico EE. UU.), Spirit y Frontier solo permiten gratis un bolso bajo el asiento."
+        a: "Depende de la aerolínea: Iberia, Delta, American Airlines e ITA Airways incluyen maleta en el compartimento superior en tarifa básica, mientras que Ryanair, Vueling, United (doméstico EE. UU.), Frontier (y Spirit, hasta su cierre en mayo de 2026) solo permiten gratis un bolso bajo el asiento."
       },
       {
         q: "¿Cómo funciona el equipaje en conexiones virtual interlining de Kiwi.com?",

@@ -41,7 +41,7 @@ The primary benefit of TSA PreCheck is an effortless, uninterrupted screening pr
 ```
 Standard Security Lane                 TSA PreCheck Lane
 ──────────────────────                 ──────────────────
-• Remove shoes & [boots](/items/boots/)                 • Keep shoes on
+• Keep shoes & [boots](/items/boots/) on (since July 2025) • Keep shoes on
 • Pull out laptops/[tablets](/items/ipad/)             • Leave electronics in carry-on
 • Extract 3-1-1 liquids bag            • Leave liquids packed inside
 • Remove belt and outerwear jacket     • Keep light jacket & belt on

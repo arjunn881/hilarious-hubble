@@ -74,6 +74,10 @@
   "relatedItems": [],
   "faq": [
     {
+      "question": "Can you take a PlayStation on a plane internationally?",
+      "answer": "Yes. Airlines treat it like any other electronic item, and the small battery inside each wireless controller is fine in carry-on. Check two things first: your airline's cabin weight limit, and the voltage printed near the power socket, because you may need a plug adapter abroad."
+    },
+    {
       "question": "Is gaming console allowed in carry-on bags?",
       "answer": "Gaming Console is allowed in carry-on luggage. Gaming consoles (Nintendo Switch, Steam Deck, PlayStation, Xbox) are allowed in carry-on bags. Handhelds with built-in lithium batteries must travel in the cabin."
     },
@@ -134,8 +138,8 @@
       "badge": null
     }
   ],
-  "seoTitle": "PS5 & Xbox on a Plane: Carry-On vs. Checked Rules (2026)",
-  "seoDescription": "Yes, PS5 and Xbox consoles are allowed in carry-on and checked bags, but TSA advises carry-on only. Remove consoles from bags at X-ray checkpoints.",
+  "seoTitle": "Can You Bring a PS5 or Xbox on a Plane? Carry-On vs. Checked Rules ({year})",
+  "seoDescription": "Yes, a PS5, PlayStation or Xbox can go in carry-on or checked bags. TSA recommends carry-on, in its own bin at the X-ray. Sizes, weight and packing tips.",
   "answerCheck": {
     "answer": "Yes. TSA allows full-size game consoles like the PS5 and Xbox in carry-on and checked bags; put the console in its own bin at the X-ray. Handhelds with a built-in battery (Switch, Steam Deck) are best in carry-on, and can only be checked if fully powered off.",
     "checked": "2026-12-18",

@@ -17,7 +17,7 @@ isLegal: false
 |---|---|---|
 | AA/AAA Alkaline | erlaubt | erlaubt |
 | AA/AAA NiMH-Akkus (z. B. Eneloop) | erlaubt | erlaubt |
-| Knopfzellen (CR2032) | erlaubt | erlaubt |
+| Knopfzellen (CR2032) | erlaubt, Kontakte schützen | nur eingebaut im Gerät, lose **verboten** |
 | Lose Lithium-Ionen-Akkus (Kamera, Drohne) | erlaubt, Pole schützen | **verboten** |
 | Powerbanks | erlaubt (Lufthansa Group: max. 2) | **verboten** |
 | Kfz-Batterie, auslaufende Nassbatterien | verboten | verboten |
@@ -33,7 +33,7 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 | 10.000 mAh | 37 Wh | erlaubt |
 | 20.000 mAh | 74 Wh | erlaubt |
 | 26.800 mAh | 99 Wh | gerade noch erlaubt |
-| 30.000 mAh | 111 Wh | nur mit Genehmigung der Airline |
+| 30.000 mAh | 111 Wh | ab 1. Januar 2027 nach IATA-Regeln verboten (bis dahin nur mit Genehmigung der Airline) |
 | ab etwa 43.300 mAh | über 160 Wh | verboten |
 
 ---
@@ -55,7 +55,7 @@ Laptops, Kameras und Handys mit eingebautem Akku dürfen ausgeschaltet auch in d
 | Regel | Lufthansa Group (ab 15.01.2026) |
 |---|---|
 | Anzahl | höchstens **2** Powerbanks pro Person |
-| Kapazität | bis 100 Wh frei, 100 bis 160 Wh nur mit Genehmigung der Airline |
+| Kapazität | bis 100 Wh frei; 100 bis 160 Wh nur noch bis 31. Dezember 2026 mit Genehmigung der Airline, danach laut IATA nicht mehr erlaubt |
 | Ort | nur Handgepäck, nie im Koffer |
 | An Bord | weder benutzen noch laden, auch nicht am Sitzanschluss |
 | Aufbewahrung | Sitztasche, am Körper oder unter dem Sitz, **nicht** im Gepäckfach oben |

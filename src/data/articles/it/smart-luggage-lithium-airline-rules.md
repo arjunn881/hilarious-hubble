@@ -54,7 +54,7 @@ Sì. La batteria rimovibile di una valigia è un **power bank**: su ITA Airways 
 | Cappelliera | no: sempre a vista | no: tasca del sedile, sotto il sedile o addosso |
 | A bordo | verificate le indicazioni dell'equipaggio | vietato usarli o ricaricarli |
 
-Per tutti valgono i limiti internazionali: fino a **100 Wh** senza formalità, tra 100 e 160 Wh con l'autorizzazione della compagnia, oltre 160 Wh non si viaggia.
+Per tutti valgono i limiti internazionali: fino a **100 Wh** senza formalità, tra 100 e 160 Wh con l'autorizzazione della compagnia, ma solo fino al 31 dicembre 2026. Dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh, nemmeno con l'autorizzazione. Oltre 160 Wh non si viaggia in nessun caso.
 
 ---
 

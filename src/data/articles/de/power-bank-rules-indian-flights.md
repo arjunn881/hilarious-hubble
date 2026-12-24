@@ -39,7 +39,7 @@ itemList:
 |---|---|
 | Ort | nur Handgepäck, nie im Koffer |
 | bis 100 Wh | ohne Genehmigung erlaubt |
-| 100 bis 160 Wh | nur mit Genehmigung der Airline |
+| 100 bis 160 Wh | nur mit Genehmigung der Airline; ab 1. Januar 2027 laut IATA nicht mehr erlaubt |
 | über 160 Wh | verboten |
 | An Bord | weder benutzen noch laden |
 | Aufbewahrung | nicht im Gepäckfach, sondern Sitztasche oder Fußraum |
@@ -53,7 +53,7 @@ itemList:
 | Anzahl | höchstens 2 | bei der Airline prüfen |
 | An Bord nutzen | verboten | verboten |
 | Gepäckfach | verboten | verboten |
-| 100 bis 160 Wh | Genehmigung | Genehmigung |
+| 100 bis 160 Wh (nur bis 31. Dezember 2026) | Genehmigung | Genehmigung |
 
 Wer mit Lufthansa nach Indien fliegt und mit IndiGo weiterreist, hat damit fast dieselben Regeln.
 
@@ -68,7 +68,7 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 | 10.000 mAh | 37 Wh | erlaubt |
 | 20.000 mAh | 74 Wh | erlaubt |
 | 26.800 mAh | 99 Wh | gerade noch erlaubt |
-| 30.000 mAh | 111 Wh | nur mit Genehmigung der Airline |
+| 30.000 mAh | 111 Wh | ab 1. Januar 2027 nach IATA-Regeln verboten (bis dahin nur mit Genehmigung der Airline) |
 | ab etwa 43.300 mAh | über 160 Wh | verboten |
 
 ---

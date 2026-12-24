@@ -57,6 +57,14 @@
   "relatedItems": [],
   "faq": [
     {
+      "question": "Is pomade considered a liquid by TSA?",
+      "answer": "Pack it as one. Pomade, styling wax and hair gel are treated as gels, so a carry-on jar should be 3.4 oz (100 ml) or less and go in your quart-size liquids bag."
+    },
+    {
+      "question": "Can I bring a 4 oz jar of pomade in my carry-on?",
+      "answer": "No. A 4 oz jar is over the 3.4 oz (100 ml) limit even when it is partly used. Put it in checked baggage or move some into a smaller container."
+    },
+    {
       "question": "Is hair gel allowed in carry-on bags?",
       "answer": "Hair Gel is restricted in carry-on luggage. Hair gel, styling wax, and pomades are subject to the 3-1-1 liquids rule. Carry-on containers must be 3.4 oz (100 ml) or less."
     },
@@ -80,5 +88,7 @@
     }
   ],
   "restrictionType": "Liquid/Solid",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Hair Gel or Pomade on a Plane? 3.4 oz Carry-On ({year} TSA Rules)",
+  "seoDescription": "Yes, in carry-on containers of 3.4 oz (100 ml) or less. Hair gel, pomade and styling wax all follow the TSA liquids rule. Full-size jars go in checked bags."
 }

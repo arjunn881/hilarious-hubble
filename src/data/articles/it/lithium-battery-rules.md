@@ -7,7 +7,7 @@ isMedical: false
 isLegal: true
 ---
 
-**In breve: le batterie al litio sono ammesse in aereo, ma con regole precise: le batterie di ricambio e i power bank solo in cabina, fino a 100 Wh senza formalità, tra 100 e 160 Wh con l'autorizzazione della compagnia, oltre 160 Wh mai. Le regole vengono da ICAO e IATA e valgono in Italia come negli Stati Uniti.**
+**In breve: le batterie al litio sono ammesse in aereo, ma con regole precise: le batterie di ricambio e i power bank solo in cabina, fino a 100 Wh senza formalità, tra 100 e 160 Wh con l'autorizzazione della compagnia, oltre 160 Wh mai. Dal 1º gennaio 2027 i power bank oltre 100 Wh non sono più ammessi, nemmeno con l'autorizzazione. Le regole vengono da ICAO e IATA e valgono in Italia come negli Stati Uniti.**
 
 ---
 
@@ -30,7 +30,7 @@ Molti power bank riportano solo i mAh. La formula è: **mAh × volt ÷ 1.000 = W
 | 10.000 mAh | 37 Wh | sì |
 | 20.000 mAh | 74 Wh | sì |
 | 26.800 mAh | 99 Wh | sì, appena sotto il limite |
-| 30.000 mAh | 111 Wh | solo con l'ok della compagnia |
+| 30.000 mAh | 111 Wh | no dal 1º gennaio 2027 secondo la IATA (prima, solo con l'ok della compagnia) |
 | oltre circa 43.300 mAh | oltre 160 Wh | no |
 
 ---

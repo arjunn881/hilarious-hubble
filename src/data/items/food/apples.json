@@ -61,12 +61,16 @@
   "relatedItems": [],
   "faq": [
     {
-      "question": "Is apples allowed in carry-on bags?",
-      "answer": "Apples is allowed in carry-on luggage. Apples are solid foods and are allowed through security. Agricultural customs controls apply for international arrivals."
+      "question": "Will my apple be thrown away at the airport?",
+      "answer": "Not at the TSA checkpoint on a normal domestic flight, because apples are solid food. Flights from Hawaii, Puerto Rico or the U.S. Virgin Islands to the mainland are different: TSA says most fresh fruit can't travel on them. An apple is also likely to be taken when you land in the US from another country: almost all fresh fruit is prohibited, including fruit handed out on the plane."
+    },
+    {
+      "question": "Are apples allowed in carry-on bags?",
+      "answer": "Apples are allowed in carry-on luggage. Apples are solid foods and are allowed through security. Agricultural customs controls apply for international arrivals."
     },
     {
       "question": "Can you pack apples in checked baggage?",
-      "answer": "Yes, Apples is allowed in checked bags. Apples are allowed in checked baggage, subject to local agricultural rules."
+      "answer": "Yes, Apples are allowed in checked bags. Apples are allowed in checked baggage, subject to local agricultural rules."
     }
   ],
   "metadata": {
@@ -84,5 +88,7 @@
     }
   ],
   "restrictionType": "Solid Food",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Apples on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
+  "seoDescription": "Yes, whole or sliced apples are allowed in carry-on and checked bags. On flights into the US from abroad, most fresh fruit is not allowed and must be declared."
 }

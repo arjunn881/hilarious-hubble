@@ -13,6 +13,7 @@ import {
   useTranslations,
   type Lang,
 } from "../i18n/utils";
+import { SEARCH_HIDDEN_PATHS } from "../data/searchHidden.mjs";
 
 interface Props {
   title?: string;
@@ -43,12 +44,15 @@ const {
   nextURL,
   type = "website",
   keywords: keywordsProp,
-  noIndex = false,
+  noIndex: noIndexProp = false,
   lang: langProp,
   speakableSummary,
   breadcrumbItems,
   hideTopFlightSearch = false,
 } = Astro.props;
+
+/** Owner-approved hidden pages (src/data/searchHidden.mjs) act as if noIndex="noindex, follow" was passed. */
+const noIndex = SEARCH_HIDDEN_PATHS.has(Astro.url.pathname.replace(/\/?$/, "/")) ? "noindex, follow" : noIndexProp;
 
 /**
  * The URL is the source of truth for the active locale — every localised route
@@ -620,7 +624,7 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
           height: 512,
         },
         sameAs: ["https://www.instagram.com/bringonplane/"],
-        foundingDate: "2024",
+        foundingDate: "2026",
         description: t("site.blurb"),
         areaServed: "Worldwide",
         knowsAbout: [
@@ -799,7 +803,7 @@ const isHomePage = getCanonicalUrl(Astro.url.pathname, lang) === localeHomeUrl;
           for (var i = 0; i < indiaEls.length; i++) {
             indiaEls[i].style.display = "";
           }
-          // amazon.com blocks (bringonplan01-20) stay visible for everyone,
+          // amazon.com blocks (bringonplane-20) stay visible for everyone,
           // India visitors included: Amazon must be able to see the tag.
         }
 

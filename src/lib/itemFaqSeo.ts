@@ -190,7 +190,7 @@ const CURATED_ITEM_FAQS: Record<string, SeoFaqItem[]> = {
     {
       question: 'Does TSA count gel candles as a liquid?',
       answer:
-        'Yes, the TSA classifies gel-based candles and semi-liquid wax melts under the 3-1-1 liquids rule. Any gel candle larger than 3.4 oz (100 ml) will be confiscated at airport security checkpoints unless it is packed safely inside your checked hold luggage.',
+        'TSA is stricter than that: its list does not allow gel-type candles in carry-on bags in any size, so the 3.4 oz (100 ml) liquids rule does not help. Pack gel candles in checked luggage. Solid wax candles are allowed in both bags.',
     },
     {
       question: 'Do candles trigger extra TSA airport security screening?',
@@ -295,7 +295,7 @@ const CURATED_ITEM_FAQS: Record<string, SeoFaqItem[]> = {
     {
       question: 'Are gel heating pads subject to the TSA 3.4 oz liquid rule?',
       answer:
-        'Yes, liquid-filled or gel heating pads—including click-to-heat reusable hot packs—fall under the TSA 3-1-1 liquids limit unless declared medically necessary at screening. Standard non-medical gel packs larger than 3.4 oz (100 ml) must ride inside checked luggage rather than cabin carry-on bags.',
+        'TSA lists gel heating pads as not allowed in carry-on bags and gives no 3.4 oz (100 ml) exception, so pack them in checked luggage. If you need one for a medical reason, contact TSA before you fly and tell the officer about it at screening.',
     },
     {
       question: 'Can cordless battery-powered heating pads go in checked bags?',

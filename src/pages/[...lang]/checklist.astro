@@ -21,6 +21,14 @@ import {
 import { langParams, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, localeMeta, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
 import { getChecklistHubFaqs, getChecklistHowTo } from "../../i18n/localizedHubFaqs";
+import { CHECKLIST_TOOL } from "../../i18n/checklistTool";
+import { TOOLS_LOCAL } from "../../i18n/toolsLocal";
+import { useToolStrings } from "../../i18n/tools";
+import { getItemName } from "../../i18n/items";
+import { getAllItems } from "../../lib/items";
+import { STARTER_PRESETS, LIQUID_SLUGS } from "../../lib/checklistStore";
+import { CARRY_ON_SPECS, cmToIn, LB_PER_KG, type CarryOnSpec } from "../../data/carryOnSizes";
+import ToolLinks from "../../components/ToolLinks.astro";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -29,6 +37,11 @@ export function getStaticPaths() {
 const lang: Lang = resolveLang(Astro.params.lang);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
+const g = useToolStrings(lang);
+const C = CHECKLIST_TOOL[lang];
+const itemsBySlug = new Map(getAllItems().map((i) => [i.slug, i]));
+/** Rounded down to a ten, so "280+" stays true as items are added. */
+const itemCount = Math.floor(itemsBySlug.size / 10) * 10;
 
 const currentYear = new Date().getFullYear();
 /** Locale-aware absolute URLs so every translation gets its own canonical + graph. */
@@ -53,11 +66,11 @@ const breadcrumbSchema = {
 };
 
 const _enChecklistFaqs = [
-  { q: "How does the Smart Packing Assistant verify TSA baggage compliance?", a: "The Smart Packing Assistant queries our comprehensive database of over 196+ categorized travel items mapped directly against Transportation Security Administration (TSA), Federal Aviation Administration (FAA), and International Air Transport Association (IATA) regulations. Every item you add is evaluated for status (Allowed, Restricted, or Prohibited) in both carry-on cabin bags and checked hold baggage." },
+  { q: "How does the Smart Packing Assistant verify TSA baggage compliance?", a: "The Smart Packing Assistant queries our comprehensive database of over 280 categorized travel items mapped directly against Transportation Security Administration (TSA), Federal Aviation Administration (FAA), and International Air Transport Association (IATA) regulations. Every item you add is evaluated for status (Allowed, Restricted, or Prohibited) in both carry-on cabin bags and checked hold baggage." },
   { q: "Are my travel packing lists stored on external servers or private?", a: "Your packing lists and itinerary data are stored 100% locally inside your browser's private localStorage memory and URL parameters. No personal travel data is ever sent to external cloud servers, guaranteeing absolute privacy and instant shareability." },
   { q: "How does the 3-1-1 liquids rule work when building a packing list?", a: "Under TSA's 3-1-1 liquids rule, any liquid, aerosol, gel, cream, or paste carried in hand luggage must be in containers of 3.4 ounces (100 milliliters) or smaller. All containers must fit comfortably inside one clear, quart-sized, resealable plastic bag. The checklist automatically flags liquid items with a ≤100ml reminder." },
   { q: "Where must portable power banks and lithium batteries be packed?", a: "Standalone lithium-ion battery power banks, cell phone battery cases, and spare laptop batteries MUST be carried in cabin hand luggage ONLY. FAA and aviation authorities strictly prohibit loose lithium batteries in checked hold baggage due to thermal runaway fire hazards." },
-  { q: "What items are strictly prohibited in carry-on cabin luggage?", a: "Strictly prohibited carry-on items include pocket knives, safety razor blades, scissors with blades over 4 inches, metal tent stakes, hiking poles, baseball bats, strike-anywhere matches, and liquid containers larger than 3.4 oz. These items must be packed in checked hold baggage or left at home." },
+  { q: "What items are strictly prohibited in carry-on cabin luggage?", a: "Strictly prohibited carry-on items include pocket knives, safety razor blades, scissors with blades over 4 inches, metal tent stakes, sharp-tipped hiking poles, baseball bats, and liquid containers larger than 3.4 oz. These items must be packed in checked hold baggage or left at home. Strike-anywhere matches are banned from both carry-on and checked bags." },
   { q: "Can I print my packing list or export it as a PDF?", a: "Yes. Click the 'Print / Save as PDF' button to generate a clean, ink-friendly black-and-white printable checklist with empty checkboxes and a bringonplane.com header." },
   { q: "What items are exempt from the 3.4 oz liquid rule?", a: "Medically necessary liquids (prescription cough syrups, eye drops, saline solutions), baby formula, breast milk, and toddler juice are fully exempt from the 3.4 oz container limit. However, you must declare these liquids to security officers for standalone X-ray screening." },
   { q: "How do I pack liquid prescription medications for flights?", a: "Keep liquid medications in their original pharmacy-labeled containers inside carry-on baggage. Inform TSA officers before screening begins. A doctor's letter is recommended for international travel." },
@@ -67,7 +80,8 @@ const _enChecklistFaqs = [
   { q: "How do preset packing templates work in the checklist?", a: "One-click starter presets (Weekend Carry-On, International Flight, Beach Vacation, Business Trip) pre-load curated gear, TSA status badges, and category groups with a single tap so you never start from a blank list." }
 ];
 
-const checklistFaqs = getChecklistHubFaqs(lang, _enChecklistFaqs);
+// Existing FAQs first, then the native extras for this language (additive).
+const checklistFaqs = [...getChecklistHubFaqs(lang, _enChecklistFaqs), ...C.faqs];
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -88,7 +102,7 @@ const localizedHowTo = getChecklistHowTo(lang, {
   description: "Create, verify, share, and print a TSA-compliant travel packing checklist in seconds.",
   steps: [
     { name: "Pick a 1-Click Starter Preset", text: "Load Weekend Carry-On, International Flight, Beach Vacation, or Business Trip in one second." },
-    { name: "Search & Add Real TSA Items", text: "Search 210+ database items or type custom gear to add them to your category-grouped list." },
+    { name: "Search & Add Real TSA Items", text: "Search 280+ database items or type custom gear to add them to your category-grouped list." },
     { name: "Check Carry-On & Checked Badges", text: "Review instant Carry-On Only, ≤100ml Liquid, and Checked Only badges on every row." },
     { name: "Check Off Packed Items", text: "Track live progress with the sticky packing progress bar saved automatically to localStorage and URL." },
     { name: "Share or Print PDF Checklist", text: "Copy your shareable link, send via WhatsApp, or print a clean B&W checklist with checkboxes." }
@@ -109,17 +123,63 @@ const howToSchema = {
   }))
 };
 
-const airlineLimits = [
-  { name: "Delta Air Lines", carryOn: "22 x 14 x 9 in (No weight limit)", checked: "50 lbs (23 kg)" },
-  { name: "United Airlines", carryOn: "22 x 14 x 9 in (17 lbs / 8 kg)", checked: "50 lbs (23 kg)" },
-  { name: "American Airlines", carryOn: "22 x 14 x 9 in (22 lbs / 10 kg)", checked: "50 lbs (23 kg)" },
-  { name: "Lufthansa", carryOn: "21.6 x 15.7 x 9 in (17 lbs / 8 kg)", checked: "50 lbs (23 kg)" },
-  { name: "Air France", carryOn: "21.7 x 13.8 x 9.9 in (26 lbs / 12 kg)", checked: "50 lbs (23 kg)" },
-  { name: "British Airways", carryOn: "22 x 18 x 10 in (50 lbs / 23 kg)", checked: "50 lbs (23 kg)" },
-  { name: "Ryanair", carryOn: "21.6 x 15.7 x 7.8 in (22 lbs / 10 kg)", checked: "44 lbs (20 kg)" },
-  { name: "Emirates", carryOn: "22 x 15 x 8 in (15 lbs / 7 kg)", checked: "66 lbs (30 kg)" },
-  { name: "Singapore Airlines", carryOn: "22 x 15 x 8 in (15 lbs / 7 kg)", checked: "66 lbs (30 kg)" }
-];
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: C.h1,
+  url: currentUrl,
+  description: t("chk.description"),
+  applicationCategory: "TravelApplication",
+  operatingSystem: "Any",
+  inLanguage: localeMeta[lang].hreflang,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: { "@type": "Organization", name: "BringOnPlane", url: "https://bringonplane.com/" },
+};
+
+/** What each 1-click template contains, rendered at build time with its bag verdicts. */
+const badgeFor = (slug: string): string => {
+  const it = itemsBySlug.get(slug);
+  if (!it) return "";
+  if (it.carryOn === "RESTRICTED") return LIQUID_SLUGS.has(slug) ? C.s["b.liquid"] : C.s["b.restricted"];
+  if (it.carryOn === "NOT_ALLOWED") return it.checked === "NOT_ALLOWED" ? C.s["b.prohibited"] : C.s["b.checkedOnly"];
+  if (it.checked === "NOT_ALLOWED") return C.s["b.cabinOnly"];
+  return it.checked === "ALLOWED" ? C.s["b.both"] : C.s["b.cabinOk"];
+};
+const starterLists = Object.entries(STARTER_PRESETS).map(([key, preset]) => ({
+  key,
+  label: C.s[`p.${key}`],
+  items: preset.slugs
+    .filter((slug) => itemsBySlug.has(slug))
+    .map((slug) => ({ name: getItemName(slug, itemsBySlug.get(slug)!.name, lang), href: translatePath(`/items/${slug}/`), badge: badgeFor(slug) })),
+  custom: preset.custom.map((c) => C.s[`c.${c.name}`] ?? c.name),
+}));
+
+/** Cabin limits come from the size checker's data, so the two tools always agree. */
+const cabinLimit = (s: CarryOnSpec): string => {
+  const size = lang === "en"
+    ? `${s.cabin.map((n) => Math.round(cmToIn(n) * 10) / 10).join(" x ")} in (${s.cabin.join(" x ")} cm)`
+    : `${s.cabin.join(" × ")} cm`;
+  const weight = s.cabinKg === null
+    ? g("sz.noWeight")
+    : lang === "en" ? `${Math.round(s.cabinKg * LB_PER_KG)} lbs / ${s.cabinKg} kg` : `${s.cabinKg} kg`;
+  return `${size} · ${weight}${s.combinedKg ? "*" : ""}`;
+};
+const checkedLimits: Record<string, string> = {
+  "delta": "50 lbs (23 kg)",
+  "united": "50 lbs (23 kg)",
+  "american": "50 lbs (23 kg)",
+  "lufthansa": "50 lbs (23 kg)",
+  "air-france": "50 lbs (23 kg)",
+  "british-airways": "50 lbs (23 kg)",
+  "ryanair": "44 lbs (20 kg)",
+  "emirates": "66 lbs (30 kg)",
+  "singapore-airlines": "66 lbs (30 kg)",
+};
+const airlineLimits = Object.entries(checkedLimits).flatMap(([slug, checked]) => {
+  const s = CARRY_ON_SPECS.find((x) => x.slug === slug);
+  return s ? [{ name: s.name, href: translatePath(`/flights/${slug}-baggage-and-tickets/`), carryOn: cabinLimit(s), checked }] : [];
+});
 
 const relatedWidgetGroups = [
   { title: t("chk.groupPresets"), links: [
@@ -131,41 +191,30 @@ const relatedWidgetGroups = [
     { title: t("packingList.crumb", { trip: t("trip.family-vacation") }), url: translatePath("/packing-list/family-vacation/") }
   ]},
   { title: t("chk.groupDirectories"), links: [
-    { title: t("nav.viewAllItems", { count: 210 }), url: `${translatePath("/")}#categories` },
+    { title: t("nav.viewAllItems", { count: itemCount }), url: `${translatePath("/")}#categories` },
     { title: t("rel.airlineRules"), url: translatePath("/airlines/") },
     { title: t("rel.countryRules"), url: translatePath("/countries/") },
     { title: t("nav.faq"), url: translatePath("/faq/") }
   ]}
 ];
 
-const missingEssentials = [
-  {
-    title: "TSA-Approved 3-1-1 Clear Toiletry Bag & 100ml Bottles",
-    why: "Prevent airport liquid confiscation with quart-sized bags and leak-proof bottles.",
-    query: "tsa approved 3-1-1 clear toiletry bag travel bottles",
-    badge: "3-1-1 Compliant"
-  },
-  {
-    title: "Airline-Safe 100Wh Portable Power Bank",
-    why: "FAA carry-on compliant charging under 100Wh (27,000mAh) for long flights.",
-    query: "tsa approved power bank under 100wh",
-    badge: "Carry-On Safe"
-  },
-  {
-    title: "Digital Portable Luggage Weight Scale",
-    why: "Weigh your bags at home before check-in to skip $50–$100 overweight baggage fees.",
-    query: "digital portable luggage scale travel",
-    badge: "Fee Saver"
-  }
+const gearQueries = [
+  "tsa approved 3-1-1 clear toiletry bag travel bottles",
+  "tsa approved power bank under 100wh",
+  "digital portable luggage scale travel",
 ];
+const missingEssentials = C.gear.map((gear, i) => ({ ...gear, query: gearQueries[i] }));
 
 function buildAmazonSearchUrl(query: string): string {
   return `https://www.${AMAZON_DOMAIN}/s?k=${encodeURIComponent(query)}&tag=${AMAZON_TAG}`;
 }
 
 const checklistConfig = {
-  indexUrl: "/search-index.json",
+  indexUrl: lang === "en" ? "/search-index.json" : `/search-index-${lang}.json`,
   itemBasePath: translatePath("/items/"),
+  s: C.s,
+  count: itemCount,
+  dateLocale: localeMeta[lang].dateLocale,
   statuses: {
     ALLOWED: t("status.allowed"),
     PROHIBITED: t("status.prohibited"),
@@ -179,7 +228,9 @@ const checklistConfig = {
   title={t("chk.title", { year: currentYear })}
   description={t("chk.description")}
   lang={lang}
+  speakableSummary={C.quick}
 >
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(appSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(howToSchema)} />
   <script type="application/json" id="chk-runtime-config" is:inline set:html={JSON.stringify(checklistConfig).replace(/</g, "\\u003c")} />
@@ -196,14 +247,11 @@ const checklistConfig = {
       <div class="flex items-baseline justify-between gap-4">
         <div>
           <p class="text-xs font-mono uppercase tracking-wider font-bold">bringonplane.com</p>
-          <h2 class="text-2xl font-bold tracking-tight mt-0.5">Flight Packing Checklist</h2>
+          <p class="text-2xl font-bold tracking-tight mt-0.5">{C.h1}</p>
         </div>
         <p class="text-xs font-mono" id="print-meta-date"></p>
       </div>
     </div>
-
-    <!-- Above-the-fold sponsored travel services bar -->
-    <TravelServicesBar slug="checklist" />
 
     <!-- Hero Title & Intro -->
     <header class="mb-6 no-print">
@@ -213,13 +261,14 @@ const checklistConfig = {
         </div>
         <div>
           <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-ink">
-            Flight Packing Checklist
+            {C.h1}
           </h1>
           <p class="text-xs text-body mt-0.5">
-            Build, verify TSA carry-on &amp; checked rules, share via link or WhatsApp, or print clean PDF checklists — 100% browser-saved.
+            {C.sub}
           </p>
         </div>
       </div>
+      <p class="speakable-answer mt-4 text-sm text-ink max-w-[760px] leading-relaxed border-l-4 border-link pl-3" data-quick-answer><strong>{TOOLS_LOCAL[lang].quickLabel}:</strong> {C.quick}</p>
     </header>
 
     <!-- Shared URL Notice Banner (visible ONLY when ?items= / ?custom= URL params are present) -->
@@ -256,7 +305,7 @@ const checklistConfig = {
             id="active-trip-badge"
             class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-link-bg-soft text-link-deep border border-link/25"
           >
-            Default Trip
+            {C.s.defaultTrip}
           </span>
         </div>
 
@@ -317,15 +366,16 @@ const checklistConfig = {
       </form>
     </section>
 
+    <!-- The wrapper keeps the sticky bar with the list, off the content below it -->
+    <div>
     <!-- Sticky Packing Progress Bar + Actions -->
     <div class="sticky top-[4.25rem] z-20 mb-4 bg-canvas/95 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-level-2 no-print">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-2.5">
         <div class="flex items-center gap-3 flex-wrap">
           <span class="text-sm font-bold text-ink" id="progress-summary-text">
-            0 of 0 items packed — 0%
+            {C.s.progress.replace("{packed}", "0").replace("{total}", "0").replace("{units}", "0").replace("{pct}", "0")}
           </span>
           <span id="tsa-alert-pill" class="hidden text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-warning-soft text-warning-deep border border-warning/30">
-            0 TSA alerts
           </span>
         </div>
 
@@ -342,7 +392,7 @@ const checklistConfig = {
               id="copy-share-toast"
               class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-0.5 text-[10px] font-mono font-semibold text-white bg-ink rounded shadow-sm opacity-0 pointer-events-none transition-opacity whitespace-nowrap"
             >
-              Link Copied!
+              {C.s.linkCopied}
             </span>
           </button>
 
@@ -363,17 +413,17 @@ const checklistConfig = {
             class="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-ink bg-canvas border border-hairline hover:border-hairline-strong rounded-md transition-all cursor-pointer"
           >
             <Printer class="w-3.5 h-3.5" />
-            <span>Print / Save PDF</span>
+            <span>{C.s.print}</span>
           </button>
 
           <button
             type="button"
             id="btn-reset-checklist"
             class="inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-medium text-error-deep bg-error-soft hover:bg-error-soft-2 border border-error/25 rounded-md transition-all cursor-pointer"
-            title="Clear all items"
+            title={C.s.resetTitle}
           >
             <RotateCcw class="w-3.5 h-3.5" />
-            <span>Reset</span>
+            <span>{C.s.reset}</span>
           </button>
         </div>
       </div>
@@ -464,7 +514,7 @@ const checklistConfig = {
                 id="airport-mode-count-pill"
                 class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-warning-soft text-warning-deep border border-warning/30"
               >
-                0 pull-out items
+                {C.s.pull.replace("{n}", "0")}
               </span>
             </div>
             <p class="text-[11px] text-body mt-0.5">
@@ -505,23 +555,23 @@ const checklistConfig = {
         </span>
         <button type="button" data-preset="weekend" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
           <Luggage class="w-3.5 h-3.5 text-link" aria-hidden="true" />
-          <span>Weekend Carry-On</span>
+          <span>{C.s["p.weekend"]}</span>
         </button>
         <button type="button" data-preset="international" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
           <Globe class="w-3.5 h-3.5 text-link" aria-hidden="true" />
-          <span>International Flight</span>
+          <span>{C.s["p.international"]}</span>
         </button>
         <button type="button" data-preset="baby" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
           <Baby class="w-3.5 h-3.5 text-link" aria-hidden="true" />
-          <span>Traveling with Baby</span>
+          <span>{C.s["p.baby"]}</span>
         </button>
         <button type="button" data-preset="beach" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
           <Sun class="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
-          <span>Beach Vacation</span>
+          <span>{C.s["p.beach"]}</span>
         </button>
         <button type="button" data-preset="business" class="preset-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-canvas-soft border border-hairline hover:border-link hover:text-link transition-colors cursor-pointer">
           <Briefcase class="w-3.5 h-3.5 text-ink" aria-hidden="true" />
-          <span>Business Trip</span>
+          <span>{C.s["p.business"]}</span>
         </button>
       </div>
 
@@ -531,7 +581,8 @@ const checklistConfig = {
           <input
             type="text"
             id="checklist-search-input"
-            placeholder="Search 210+ TSA items (Power Bank, Sunscreen, Laptop) or type any custom item…"
+            placeholder={C.s.search.replace("{count}", String(itemCount))}
+            aria-label={C.s.search.replace("{count}", String(itemCount))}
             autocomplete="off"
             class="w-full h-10 px-3.5 bg-canvas border border-hairline rounded-md text-sm text-ink outline-none focus:border-link transition-colors"
           />
@@ -543,14 +594,14 @@ const checklistConfig = {
 
         <select
           id="checklist-category-select"
-          aria-label="Category for custom item"
+          aria-label={C.s.catLabel}
           class="h-10 px-3 bg-canvas border border-hairline rounded-md text-xs text-ink outline-none focus:border-link cursor-pointer"
         >
-          <option value="Essentials">Essentials</option>
-          <option value="Liquids / Toiletries">Liquids / Toiletries</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Clothing">Clothing</option>
-          <option value="Documents">Documents</option>
+          <option value="Essentials">{C.s["g.Essentials"]}</option>
+          <option value="Liquids / Toiletries">{C.s["g.Liquids / Toiletries"]}</option>
+          <option value="Electronics">{C.s["g.Electronics"]}</option>
+          <option value="Clothing">{C.s["g.Clothing"]}</option>
+          <option value="Documents">{C.s["g.Documents"]}</option>
         </select>
 
         <button
@@ -559,7 +610,7 @@ const checklistConfig = {
           class="h-10 px-4 bg-primary hover:bg-ink text-on-primary text-xs sm:text-sm font-semibold rounded-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shadow-xs"
         >
           <Plus class="w-4 h-4" />
-          <span>Add Item</span>
+          <span>{C.s.add}</span>
         </button>
       </form>
       <p id="checklist-add-feedback" class="hidden mt-2 text-xs font-medium text-link-deep" role="status"></p>
@@ -567,8 +618,42 @@ const checklistConfig = {
 
     <!-- Main Interactive Category-Grouped Checklist -->
     <section id="checklist-groups-container" class="flex flex-col gap-5 mb-4" aria-live="polite">
-      <!-- Populated client-side by TypeScript controller -->
+      <!-- Empty state; the client script replaces it with the saved list -->
+      <div class="bg-canvas border border-hairline rounded-xl p-7 sm:p-10 text-center">
+        <p class="text-base font-semibold text-ink mb-1">{C.s.emptyTitle}</p>
+        <p class="text-xs text-body max-w-md mx-auto">{C.s.emptyBody.replace("{count}", String(itemCount))}</p>
+      </div>
     </section>
+
+    </div>
+
+    <!-- What each starter template contains (static, with item links and verdicts) -->
+    <section class="mb-10 mt-4 no-print" aria-labelledby="chk-starters">
+      <h2 id="chk-starters" class="text-xl font-semibold tracking-[-0.4px] text-ink mb-2">{C.startersTitle}</h2>
+      <p class="text-sm text-body mb-4 max-w-[760px]">{C.startersIntro}</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {starterLists.map((list) => (
+          <div class="bg-canvas border border-hairline rounded-xl p-4">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <h3 class="text-sm font-semibold text-ink">{list.label}</h3>
+              <button type="button" data-preset={list.key} data-scroll class="preset-btn text-xs font-semibold text-link hover:underline cursor-pointer whitespace-nowrap">{C.useTemplate}</button>
+            </div>
+            <ul class="space-y-1.5">
+              {list.items.map((it) => (
+                <li class="flex items-baseline justify-between gap-3 text-sm">
+                  <a href={it.href} class="text-ink hover:text-link hover:underline">{it.name}</a>
+                  <span class="text-[11px] text-mute text-right">{it.badge}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-2 pt-2 border-t border-hairline text-xs text-body">+ {list.custom.join(" · ")}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Sponsored travel services bar (below the tool) -->
+    <TravelServicesBar slug="checklist" />
 
     <!-- Inline PWA Install Prompt (shows once >=3 checklist items or >=2 starred items) -->
     <OfflineInstallPrompt context="checklist" lang={lang} />
@@ -580,13 +665,13 @@ const checklistConfig = {
     <NewsletterSignup lang={lang} placement="checklist" />
 
     <!-- Subtle Monetization: Missing Travel Essentials? (Amazon OneLink + India Geo-Routed) -->
-    <section class="mb-10 bg-canvas border border-hairline rounded-xl p-5 shadow-xs no-print" aria-label="Missing travel essentials">
+    <section class="mb-10 bg-canvas border border-hairline rounded-xl p-5 shadow-xs no-print" aria-label={C.gearTitle}>
       <div class="flex items-center justify-between gap-2 mb-3">
         <h2 class="text-sm font-semibold text-ink tracking-tight">
-          Missing Travel Essentials?
+          {C.gearTitle}
         </h2>
         <span class="text-[10px] font-mono uppercase tracking-wider text-mute">
-          TSA-Ready Gear
+          {C.gearTag}
         </span>
       </div>
 
@@ -613,7 +698,7 @@ const checklistConfig = {
               </p>
             </div>
             <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#8a5600] group-hover:underline">
-              Check Price on Amazon &rarr;
+              {C.gearCta} &rarr;
             </span>
           </a>
         ))}
@@ -726,7 +811,7 @@ const checklistConfig = {
             <tbody class="divide-y divide-hairline/60 text-xs">
               {airlineLimits.map(al => (
                 <tr class="hover:bg-canvas-soft/50 transition-colors">
-                  <td class="py-3 px-4 font-semibold text-ink notranslate">{al.name}</td>
+                  <td class="py-3 px-4 font-semibold text-ink notranslate"><a href={al.href} class="hover:text-link hover:underline">{al.name}</a></td>
                   <td class="py-3 px-4 font-mono text-body">{al.carryOn}</td>
                   <td class="py-3 px-4 font-mono text-body">{al.checked}</td>
                 </tr>
@@ -734,9 +819,10 @@ const checklistConfig = {
             </tbody>
           </table>
         </div>
+        <p class="mt-2 text-xs text-mute">* {g("sz.note.combined")}</p>
       </div>
 
-      <!-- 12 FAQ Accordions -->
+      <!-- FAQ Accordions -->
       <div class="my-10">
         <h3 class="text-lg font-semibold text-ink mb-5 tracking-tight">{t("item.faqHeadingShort")}</h3>
         <div class="space-y-3">
@@ -763,6 +849,7 @@ const checklistConfig = {
 
       <!-- Related Links Widget -->
       <RelatedLinksWidget groups={relatedWidgetGroups} />
+      <ToolLinks lang={lang} current="/checklist/" />
 
     </section>
   </div>
@@ -802,6 +889,17 @@ const checklistConfig = {
     }
   }
 
+  const pageCfg = () => getConfig() as { s?: Record<string, string>; count?: number; dateLocale?: string; statuses?: Record<string, string> };
+  let STR: Record<string, string> = {};
+  /** Page string by key. With an `n` of 1 the singular form (`key1`) is used when there is one. */
+  function tr(key: string, vars: Record<string, string | number> = {}): string {
+    const raw = (vars.n === 1 && STR[`${key}1`]) || STR[key] || key;
+    return raw.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  }
+  /** Stored names stay "Default Trip" / "Shared Trip"; only the display is translated. */
+  const tripLabel = (name: string) => (name === "Default Trip" ? tr("defaultTrip") : name === "Shared Trip" ? tr("sharedTrip") : name);
+  const customName = (name: string) => STR[`c.${name}`] || name;
+
   function trackGA4(eventName: string, params: Record<string, any>) {
     if (typeof (window as any).gtag === "function") {
       (window as any).gtag("event", eventName, params);
@@ -821,7 +919,7 @@ const checklistConfig = {
     const db = entry.slug ? dbMap.get(entry.slug) : undefined;
     if (!db) {
       return {
-        label: "Custom Item",
+        label: tr("b.custom"),
         cls: "bg-canvas-soft-2 text-mute border-hairline",
         isAlert: false,
       };
@@ -830,48 +928,48 @@ const checklistConfig = {
     const { carryOn, checked, slug } = db;
     if (carryOn === "RESTRICTED" && LIQUID_SLUGS.has(slug)) {
       return {
-        label: "≤100ml Liquid",
+        label: tr("b.liquid"),
         cls: "bg-warning-soft text-warning-deep border-warning/30",
         isAlert: true,
       };
     }
     if (carryOn === "ALLOWED" && checked === "NOT_ALLOWED") {
       return {
-        label: "Carry-On Only",
+        label: tr("b.cabinOnly"),
         cls: "bg-link-bg-soft text-link-deep border-link/30",
         isAlert: true,
       };
     }
     if (carryOn === "NOT_ALLOWED" && checked === "ALLOWED") {
       return {
-        label: "Checked Only",
+        label: tr("b.checkedOnly"),
         cls: "bg-warning-soft text-warning-deep border-warning/30",
         isAlert: true,
       };
     }
     if (carryOn === "NOT_ALLOWED" && checked === "NOT_ALLOWED") {
       return {
-        label: "Prohibited",
+        label: tr("b.prohibited"),
         cls: "bg-error-soft text-error-deep border-error/30",
         isAlert: true,
       };
     }
     if (carryOn === "RESTRICTED") {
       return {
-        label: "Carry-On Restricted",
+        label: tr("b.restricted"),
         cls: "bg-warning-soft text-warning-deep border-warning/30",
         isAlert: true,
       };
     }
     if (carryOn === "ALLOWED" && checked === "ALLOWED") {
       return {
-        label: "Carry-On & Checked OK",
+        label: tr("b.both"),
         cls: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
         isAlert: false,
       };
     }
     return {
-      label: "Carry-On OK",
+      label: tr("b.cabinOk"),
       cls: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
       isAlert: false,
     };
@@ -891,6 +989,10 @@ const checklistConfig = {
     const cfg = getConfig();
     const indexUrl: string = cfg.indexUrl || "/search-index.json";
     const itemBasePath: string = cfg.itemBasePath || "/items/";
+    STR = pageCfg().s || {};
+    const dateLocale = pageCfg().dateLocale || "en-US";
+    const itemCount = pageCfg().count || 280;
+    const statusLabel = (status: string) => pageCfg().statuses?.[status === "NOT_ALLOWED" ? "PROHIBITED" : status] || status;
 
     // Bind FAQ accordions cleanly
     document.querySelectorAll(".faq-header-btn").forEach((btn) => {
@@ -969,7 +1071,7 @@ const checklistConfig = {
     const btnReset = document.getElementById("btn-reset-checklist");
 
     if (printDateEl) {
-      printDateEl.textContent = new Date().toLocaleDateString("en-US", {
+      printDateEl.textContent = new Date().toLocaleDateString(dateLocale, {
         year: "numeric",
         month: "short",
         day: "numeric",
@@ -1008,11 +1110,11 @@ const checklistConfig = {
     }
 
     function getCurrentTripName(): string {
-      return isViewingShared ? sharedTripName : getActiveTrip(store).name;
+      return tripLabel(isViewingShared ? sharedTripName : getActiveTrip(store).name);
     }
 
     function getShareUrl(): string {
-      const qs = buildShareQueryString(items, getCurrentTripName());
+      const qs = buildShareQueryString(items, isViewingShared ? sharedTripName : getActiveTrip(store).name);
       return `${window.location.origin}${window.location.pathname}${qs}`;
     }
 
@@ -1032,6 +1134,9 @@ const checklistConfig = {
         items,
         dbMap,
         shareUrl: getShareUrl(),
+        tr,
+        statusLabel,
+        dateLocale,
       });
 
       if (btnGoogleCal) {
@@ -1039,7 +1144,7 @@ const checklistConfig = {
       }
       if (flightReminderStatus) {
         const alertCount = items.filter((it) => Boolean(getAirportSecurityAction(it, it.slug ? dbMap.get(it.slug) : undefined))).length;
-        flightReminderStatus.textContent = `Reminder set 24h before flight (${cal.reminderDateLabel}) · ${alertCount} checkpoint item${alertCount === 1 ? "" : "s"}`;
+        flightReminderStatus.textContent = tr("reminder", { date: cal.reminderDateLabel, n: alertCount });
       }
     }
 
@@ -1049,7 +1154,7 @@ const checklistConfig = {
       const shareUrl = getShareUrl();
 
       if (btnWhatsApp) {
-        const msg = `Check out my TSA-verified flight packing checklist (${getCurrentTripName()}) on BringOnPlane:\n${shareUrl}`;
+        const msg = `${tr("whatsapp", { name: getCurrentTripName() })}\n${shareUrl}`;
         btnWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       }
 
@@ -1076,7 +1181,7 @@ const checklistConfig = {
     function renderTripProfiles(): void {
       const active = getActiveTrip(store);
       if (activeTripBadge) {
-        activeTripBadge.textContent = isViewingShared ? `${sharedTripName} (Shared Preview)` : active.name;
+        activeTripBadge.textContent = isViewingShared ? tr("sharedPreview", { name: tripLabel(sharedTripName) }) : tripLabel(active.name);
       }
       if (btnDeleteTrip) {
         btnDeleteTrip.disabled = store.trips.length <= 1;
@@ -1095,7 +1200,7 @@ const checklistConfig = {
               data-trip-id="${escapeHtml(trip.id)}"
               class="trip-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${baseCls}"
             >
-              <span>${escapeHtml(trip.name)}</span>
+              <span>${escapeHtml(tripLabel(trip.name))}</span>
               <span class="text-[10px] font-mono ${isActive ? "opacity-80" : "text-mute"}">(${trip.items.length})</span>
             </button>
           `;
@@ -1128,7 +1233,7 @@ const checklistConfig = {
         btnToggleAirportMode.classList.toggle("bg-link-bg-soft", airportModeActive);
       }
       if (airportModeStateLabel) {
-        airportModeStateLabel.textContent = airportModeActive ? "ON — Pull-Out Items" : "Off — All Items";
+        airportModeStateLabel.textContent = airportModeActive ? tr("amOn") : tr("amOff");
       }
       if (airportModeTrack) {
         airportModeTrack.classList.toggle("bg-link", airportModeActive);
@@ -1148,13 +1253,13 @@ const checklistConfig = {
         isViewingShared = true;
         sharedTripName = fromUrl.tripName;
         if (sharedBannerText) {
-          sharedBannerText.textContent = `Viewing shared packing list (${fromUrl.tripName}) — Save to customize locally`;
+          sharedBannerText.textContent = tr("sharedBanner", { name: tripLabel(fromUrl.tripName) });
         }
         sharedBanner?.classList.remove("hidden");
         if (flightDateInput) flightDateInput.value = defaultTomorrowDateIso();
         if (btnWhatsApp) {
           const shareUrl = getShareUrl();
-          btnWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(`Check out my TSA-verified flight packing checklist on BringOnPlane:\n${shareUrl}`)}`;
+          btnWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(`${tr("whatsapp", { name: getCurrentTripName() })}\n${shareUrl}`)}`;
         }
         syncReminderControls();
         return;
@@ -1178,7 +1283,7 @@ const checklistConfig = {
       const pct = items.length > 0 ? Math.round((packedItems / items.length) * 100) : 0;
 
       if (progressText) {
-        progressText.textContent = `${packedItems} of ${items.length} items packed (${totalUnits} total units) — ${pct}%`;
+        progressText.textContent = tr("progress", { packed: packedItems, total: items.length, units: totalUnits, pct });
       }
       if (progressFill) {
         progressFill.style.width = `${pct}%`;
@@ -1194,7 +1299,7 @@ const checklistConfig = {
 
       if (tsaAlertPill) {
         if (alertCount > 0) {
-          tsaAlertPill.textContent = `${alertCount} TSA rule alert${alertCount > 1 ? "s" : ""}`;
+          tsaAlertPill.textContent = tr("alerts", { n: alertCount });
           tsaAlertPill.classList.remove("hidden");
         } else {
           tsaAlertPill.classList.add("hidden");
@@ -1202,7 +1307,7 @@ const checklistConfig = {
       }
 
       if (airportModeCountPill) {
-        airportModeCountPill.textContent = `${securityPullCount} pull-out item${securityPullCount === 1 ? "" : "s"}`;
+        airportModeCountPill.textContent = tr("pull", { n: securityPullCount });
       }
 
       syncAirportModeUI();
@@ -1211,17 +1316,17 @@ const checklistConfig = {
       if (items.length === 0) {
         groupsContainer!.innerHTML = `
           <div class="bg-canvas border border-hairline rounded-xl p-7 sm:p-10 text-center">
-            <p class="text-base font-semibold text-ink mb-1">Start your TSA-verified packing checklist</p>
-            <p class="text-xs text-body max-w-md mx-auto mb-5">Pick a 1-click starter template below or search 210+ items to auto-check 3-1-1 liquids and lithium battery rules.</p>
+            <p class="text-base font-semibold text-ink mb-1">${escapeHtml(tr("emptyTitle"))}</p>
+            <p class="text-xs text-body max-w-md mx-auto mb-5">${escapeHtml(tr("emptyBody", { count: itemCount }))}</p>
             <div class="flex flex-wrap items-center justify-center gap-2.5">
               <button type="button" data-empty-preset="weekend" class="empty-preset-btn px-3.5 py-2 text-xs font-semibold rounded-lg bg-link text-white hover:bg-link-deep transition-colors cursor-pointer">
-                + Weekend Carry-On
+                + ${escapeHtml(tr("p.weekend"))}
               </button>
               <button type="button" data-empty-preset="international" class="empty-preset-btn px-3.5 py-2 text-xs font-semibold rounded-lg bg-canvas-soft text-ink border border-hairline hover:border-link transition-colors cursor-pointer">
-                + International Flight
+                + ${escapeHtml(tr("p.international"))}
               </button>
               <button type="button" data-empty-preset="baby" class="empty-preset-btn px-3.5 py-2 text-xs font-semibold rounded-lg bg-canvas-soft text-ink border border-hairline hover:border-link transition-colors cursor-pointer">
-                + Traveling with Baby
+                + ${escapeHtml(tr("p.baby"))}
               </button>
             </div>
           </div>
@@ -1229,7 +1334,7 @@ const checklistConfig = {
         groupsContainer!.querySelectorAll(".empty-preset-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = (btn as HTMLElement).getAttribute("data-empty-preset") || "weekend";
-            items = buildPresetItems(key, dbMap);
+            items = buildPresetItems(key, dbMap, customName);
             syncUrlAndStorage(true);
             renderChecklist();
           });
@@ -1253,10 +1358,10 @@ const checklistConfig = {
       if (airportModeActive && visibleEntries.length === 0) {
         groupsContainer!.innerHTML = `
           <div class="bg-canvas border border-link/30 rounded-xl p-8 text-center">
-            <p class="text-sm font-semibold text-ink mb-1">No checkpoint pull-out items flagged in "${escapeHtml(getCurrentTripName())}"</p>
-            <p class="text-xs text-body mb-4">No 3-1-1 liquids, laptops/tablets, spare lithium power banks, or medically exempt liquids matched among your ${items.length} saved item${items.length === 1 ? "" : "s"}.</p>
+            <p class="text-sm font-semibold text-ink mb-1">${escapeHtml(tr("noPullTitle", { name: getCurrentTripName() }))}</p>
+            <p class="text-xs text-body mb-4">${escapeHtml(tr("noPullBody"))}</p>
             <button type="button" id="btn-exit-airport-mode" class="px-4 py-2 text-xs font-semibold rounded-lg bg-link text-white hover:bg-link-deep transition-colors cursor-pointer">
-              Show All ${items.length} Saved Item${items.length === 1 ? "" : "s"}
+              ${escapeHtml(tr("showAll", { n: items.length }))}
             </button>
           </div>
         `;
@@ -1281,7 +1386,7 @@ const checklistConfig = {
       if (airportModeActive) {
         sectionsHtml.push(`
           <div class="px-4 py-3 rounded-xl bg-link-bg-soft border border-link/30 text-xs text-link-deep font-medium">
-            <strong>Airport Security Line Filter Active:</strong> Showing ${visibleEntries.length} item${visibleEntries.length === 1 ? "" : "s"} requiring checkpoint action (3-1-1 liquids, laptops/tablets, power banks, or medical/baby liquids).
+            <strong>${escapeHtml(tr("filterTitle"))}</strong> ${escapeHtml(tr("filterBody", { n: visibleEntries.length }))}
           </div>
         `);
       }
@@ -1297,11 +1402,11 @@ const checklistConfig = {
             const qty = clampQty(entry.qty);
             const ruleLink =
               entry.slug && !entry.custom
-                ? `<a href="${escapeHtml(itemBasePath + entry.slug + "/")}" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center gap-0.5 text-[11px] font-mono font-medium text-link hover:underline whitespace-nowrap">Rule ↗</a>`
+                ? `<a href="${escapeHtml(itemBasePath + entry.slug + "/")}" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center gap-0.5 text-[11px] font-mono font-medium text-link hover:underline whitespace-nowrap">${escapeHtml(tr("rule"))} ↗</a>`
                 : "";
             const securityNoteHtml =
               airportModeActive && secAction
-                ? `<p class="mt-1 text-[11px] text-link-deep leading-snug"><span class="font-mono font-bold uppercase text-[9px] px-1.5 py-0.5 rounded bg-link-bg-soft border border-link/25 mr-1.5">${escapeHtml(secAction.badge)}</span>${escapeHtml(secAction.reminder)}</p>`
+                ? `<p class="mt-1 text-[11px] text-link-deep leading-snug"><span class="font-mono font-bold uppercase text-[9px] px-1.5 py-0.5 rounded bg-link-bg-soft border border-link/25 mr-1.5">${escapeHtml(tr(`sec.${secAction.bucket}`))}</span>${escapeHtml(tr(`secr.${secAction.bucket}`))}</p>`
                 : "";
 
             return `
@@ -1323,10 +1428,10 @@ const checklistConfig = {
                 </label>
 
                 <div class="flex flex-wrap items-center gap-2 flex-shrink-0 pl-7 sm:pl-0">
-                  <div class="no-print inline-flex items-center border border-hairline rounded-md bg-canvas-soft overflow-hidden" aria-label="Quantity controls">
-                    <button type="button" class="chk-qty-dec px-1.5 py-1 text-[11px] font-mono text-ink hover:bg-canvas-soft-2 cursor-pointer" data-idx="${index}" aria-label="Decrease quantity for ${escapeHtml(entry.name)}">-</button>
+                  <div class="no-print inline-flex items-center border border-hairline rounded-md bg-canvas-soft overflow-hidden" aria-label="${escapeHtml(tr("qty"))}">
+                    <button type="button" class="chk-qty-dec px-1.5 py-1 text-[11px] font-mono text-ink hover:bg-canvas-soft-2 cursor-pointer" data-idx="${index}" aria-label="${escapeHtml(tr("dec", { name: entry.name }))}">-</button>
                     <span class="px-1.5 text-[11px] font-mono font-semibold text-ink min-w-[20px] text-center">${qty}</span>
-                    <button type="button" class="chk-qty-inc px-1.5 py-1 text-[11px] font-mono text-ink hover:bg-canvas-soft-2 cursor-pointer" data-idx="${index}" aria-label="Increase quantity for ${escapeHtml(entry.name)}">+</button>
+                    <button type="button" class="chk-qty-inc px-1.5 py-1 text-[11px] font-mono text-ink hover:bg-canvas-soft-2 cursor-pointer" data-idx="${index}" aria-label="${escapeHtml(tr("inc", { name: entry.name }))}">+</button>
                   </div>
 
                   <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${badge.cls} whitespace-nowrap">
@@ -1337,7 +1442,7 @@ const checklistConfig = {
                     type="button"
                     class="chk-remove-btn no-print p-1 text-mute hover:text-error-deep rounded transition-colors cursor-pointer"
                     data-idx="${index}"
-                    aria-label="Remove ${escapeHtml(entry.name)}"
+                    aria-label="${escapeHtml(tr("remove", { name: entry.name }))}"
                   >
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path d="M18 6 6 18M6 6l12 12"/>
@@ -1353,10 +1458,10 @@ const checklistConfig = {
           <div class="checklist-category-card bg-canvas border border-hairline rounded-xl overflow-hidden shadow-xs">
             <div class="px-4 py-2.5 bg-canvas-soft border-b border-hairline flex items-center justify-between">
               <h2 class="text-xs font-mono font-bold uppercase tracking-wider text-ink">
-                ${escapeHtml(groupName)}
+                ${escapeHtml(tr(`g.${groupName}`))}
               </h2>
               <span class="text-[11px] font-mono text-mute no-print">
-                ${groupPacked} / ${list.length} packed
+                ${escapeHtml(tr("packed", { a: groupPacked, b: list.length }))}
               </span>
             </div>
             <div>${rowsHtml}</div>
@@ -1417,7 +1522,7 @@ const checklistConfig = {
       const cleanName = rawName.trim();
       if (!cleanName) {
         searchInput?.focus();
-        showFeedback("Type an item name above (e.g., Power Bank, Laptop) or pick a 1-click template.", true);
+        showFeedback(tr("typeHint"), true);
         return;
       }
 
@@ -1495,8 +1600,8 @@ const checklistConfig = {
       renderChecklist();
       showFeedback(
         switchedToAll
-          ? `Added "${addedDisplayName}" to ${getCurrentTripName()} (showing all items).`
-          : `Added "${addedDisplayName}" to ${getCurrentTripName()}.`
+          ? tr("addedAll", { item: addedDisplayName, name: getCurrentTripName() })
+          : tr("added", { item: addedDisplayName, name: getCurrentTripName() })
       );
     }
 
@@ -1504,7 +1609,7 @@ const checklistConfig = {
     function openTripEditor(mode: "create" | "rename") {
       editorMode = mode;
       if (!tripEditorForm || !tripEditorInput) return;
-      tripEditorInput.value = mode === "rename" ? getActiveTrip(store).name : "";
+      tripEditorInput.value = mode === "rename" ? tripLabel(getActiveTrip(store).name) : "";
       tripEditorForm.classList.remove("hidden");
       tripEditorInput.focus();
     }
@@ -1550,7 +1655,7 @@ const checklistConfig = {
     btnDeleteTrip?.addEventListener("click", () => {
       if (store.trips.length <= 1) return;
       const active = getActiveTrip(store);
-      if (!confirm(`Delete trip "${active.name}" and its checklist?`)) return;
+      if (!confirm(tr("confirmDelete", { name: tripLabel(active.name) }))) return;
       store.trips = store.trips.filter((t) => t.id !== active.id);
       store.activeTripId = store.trips[0].id;
       const next = getActiveTrip(store);
@@ -1563,7 +1668,7 @@ const checklistConfig = {
 
     // Save shared list -> clones as a dedicated Trip Profile in localStorage
     btnSaveShared?.addEventListener("click", () => {
-      const clonedName = sharedTripName && sharedTripName !== "Default Trip" ? sharedTripName : `Shared Trip (${store.trips.length + 1})`;
+      const clonedName = sharedTripName && sharedTripName !== "Default Trip" ? tripLabel(sharedTripName) : `${tr("sharedTrip")} (${store.trips.length + 1})`;
       const newId = `trip-${Date.now()}`;
       store.trips.push({
         id: newId,
@@ -1602,6 +1707,9 @@ const checklistConfig = {
         items,
         dbMap,
         shareUrl: getShareUrl(),
+        tr,
+        statusLabel,
+        dateLocale,
       });
 
       const blob = new Blob([cal.icsContent], { type: "text/calendar;charset=utf-8" });
@@ -1654,7 +1762,7 @@ const checklistConfig = {
               data-slug="${escapeHtml(m.slug)}"
             >
               <span class="font-semibold text-ink">${escapeHtml(m.name)}</span>
-              <span class="text-[10px] font-mono text-mute">${escapeHtml(grp)}</span>
+              <span class="text-[10px] font-mono text-mute">${escapeHtml(tr(`g.${grp}`))}</span>
             </button>
           `;
         })
@@ -1686,13 +1794,15 @@ const checklistConfig = {
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-preset") || "weekend";
+        // The overview buttons are far from the list, so ask before replacing a saved one.
+        if (btn.hasAttribute("data-scroll") && !isViewingShared && items.length > 0 && !confirm(tr("confirmClear", { name: getCurrentTripName() }))) return;
         airportModeActive = false;
-        items = buildPresetItems(key, dbMap);
+        items = buildPresetItems(key, dbMap, customName);
         if (isViewingShared) {
           const newId = `trip-${Date.now()}`;
           store.trips.push({
             id: newId,
-            name: STARTER_PRESETS[key]?.label || "New Trip",
+            name: STARTER_PRESETS[key] ? tr(`p.${key}`) : tr("newTrip"),
             items,
             flightDate: flightDateInput?.value || defaultTomorrowDateIso(),
             flightTime: flightTimeInput?.value || "09:00",
@@ -1703,6 +1813,8 @@ const checklistConfig = {
         }
         syncUrlAndStorage(true);
         renderChecklist();
+        // Buttons in the template overview sit below the list: bring the loaded list into view.
+        if (btn.hasAttribute("data-scroll")) document.getElementById("trip-profiles-bar")?.scrollIntoView({ block: "start" });
       });
     });
 
@@ -1745,7 +1857,7 @@ const checklistConfig = {
     // Reset / Clear Active Trip
     btnReset?.addEventListener("click", () => {
       if (items.length === 0) return;
-      if (confirm(`Clear all items from "${getCurrentTripName()}"?`)) {
+      if (confirm(tr("confirmClear", { name: getCurrentTripName() }))) {
         items = [];
         syncUrlAndStorage(true);
         renderChecklist();

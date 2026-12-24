@@ -72,7 +72,7 @@ Understanding ATL's unique Domestic Terminal layout is essential for choosing th
 - **Traffic Profile:** This is the most visible checkpoint from the terminal entry doors and often draws the longest lines of casual travelers.
 
 ### 3. The North Security Checkpoint
-- **Access:** North side of the Atrium (closest to American, United, Spirit, Frontier, and Southwest check-in desks).
+- **Access:** North side of the Atrium (closest to American, United, Frontier, and Southwest check-in desks; Spirit used this side until it stopped flying in May 2026).
 - **Rules:** Standard screening. When the Main Checkpoint line spills into the atrium, walking down to the North Checkpoint can shave 15–20 minutes off your wait.
 
 ### 4. The International Terminal Checkpoint (Concourse F)

@@ -97,6 +97,17 @@ const CEASED_AIRLINES: Record<string, Record<string, string>> = {
   },
 };
 const ceasedNotice = airline ? (CEASED_AIRLINES[airline.slug]?.[lang] ?? CEASED_AIRLINES[airline.slug]?.en) : undefined;
+/** Intro for airlines that no longer fly: same topic, without the invitation to compare fares. */
+const CEASED_INTRO: Record<string, string> = {
+  en: "These were the {airline} ({code}) carry-on dimensions, Basic Economy bag restrictions, and lithium battery limits before the airline closed.",
+  de: "Das waren die Handgepäckmaße, Basic-Economy-Regeln und Lithium-Akku-Grenzen von {airline} ({code}), bevor die Airline den Betrieb einstellte.",
+  es: "Estas eran las medidas de equipaje de mano, las condiciones de la tarifa básica y las normas de power banks de {airline} ({code}) antes de su cierre.",
+  fr: "Voici les dimensions cabine, les conditions du tarif de base et les règles sur les batteries externes de {airline} ({code}) avant sa fermeture.",
+  it: "Queste erano le misure del bagaglio a mano, le condizioni della tariffa base e le regole sui power bank di {airline} ({code}) prima della chiusura.",
+  pt: "Estas eram as medidas da bagagem de mão, as condições da tarifa básica e as regras de power banks da {airline} ({code}) antes do encerramento.",
+  ja: "運航停止前の{airline}（{code}）の機内持ち込みサイズ、ベーシック運賃の手荷物条件、モバイルバッテリーの制限をまとめています。",
+  ko: "운항 중단 전 {airline}({code})의 기내 수하물 규격, 기본 운임 수하물 조건, 보조배터리 제한을 정리했습니다.",
+};
 const destination = props.destination;
 
 const localizedCity = destination ? (destination.cityNames[lang] || destination.city) : "";
@@ -137,7 +148,9 @@ const pageH1 = isAirline && airline
     })
   : f.h1;
 
-const pageIntro = isAirline && airline
+const pageIntro = isAirline && airline && ceasedNotice
+  ? formatTpl(CEASED_INTRO[lang] ?? CEASED_INTRO.en, { airline: airline.name, code: airline.code })
+  : isAirline && airline
   ? formatTpl(ui.airlineIntroTpl, { airline: airline.name, code: airline.code })
   : destination
   ? formatTpl(ui.destIntroTpl, {
@@ -387,10 +400,12 @@ const relatedDestinations = FLIGHT_DESTINATIONS_PSEO.filter((d) => !destination 
           <Plane class="w-3.5 h-3.5" aria-hidden="true" />
           <span>{isAirline ? labels.airlineBadge : labels.destBadge}</span>
         </div>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold">
-          <BadgeCheck class="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{f.geoVerifiedBadge}</span>
-        </span>
+        {!ceasedNotice && (
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold">
+            <BadgeCheck class="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{f.geoVerifiedBadge}</span>
+          </span>
+        )}
       </div>
 
       <h1 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight mb-3 text-balance">
@@ -407,9 +422,11 @@ const relatedDestinations = FLIGHT_DESTINATIONS_PSEO.filter((d) => !destination 
     </header>
 
     {/* ── Kiwi / Travelpayouts Flight Search Widget (Locale + Pre-filled Destination, CLS-Safe) ── */}
-    <div class="mb-6 w-full">
-      <TopFlightSearchBar lang={lang} embedded={true} defaultDestination={defaultDestinationHint} />
-    </div>
+    {!ceasedNotice && (
+      <div class="mb-6 w-full">
+        <TopFlightSearchBar lang={lang} embedded={true} defaultDestination={defaultDestinationHint} />
+      </div>
+    )}
 
     {/* ── Manual AdSense Verdict Unit (Preserved Placement) ── */}
     <AdSenseVerdictUnit />
@@ -462,14 +479,16 @@ const relatedDestinations = FLIGHT_DESTINATIONS_PSEO.filter((d) => !destination 
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            data-compare-fares-btn="true"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-          >
-            <Plane class="w-4 h-4" aria-hidden="true" />
-            <span>{f.compareFaresCta}</span>
-          </button>
+          {!ceasedNotice && (
+            <button
+              type="button"
+              data-compare-fares-btn="true"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            >
+              <Plane class="w-4 h-4" aria-hidden="true" />
+              <span>{f.compareFaresCta}</span>
+            </button>
+          )}
           <a
             href={`${flightsHubUrl}#airline-comparison-table`}
             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-canvas border border-hairline hover:border-link/40 text-xs sm:text-sm font-semibold text-ink hover:text-link-deep transition-colors"
@@ -750,7 +769,7 @@ const relatedDestinations = FLIGHT_DESTINATIONS_PSEO.filter((d) => !destination 
         <h2 id="heading-pseo-faqs" class="text-xl font-bold text-ink tracking-tight">
           {f.faqHeading}
         </h2>
-        <p class="text-xs text-mute mt-1">{labels.faqSub}</p>
+        {!ceasedNotice && <p class="text-xs text-mute mt-1">{labels.faqSub}</p>}
       </div>
 
       <div class="space-y-3">

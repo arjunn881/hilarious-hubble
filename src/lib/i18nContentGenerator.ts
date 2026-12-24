@@ -24,6 +24,7 @@ import type { Lang } from '../i18n/config';
 type Status = 'ALLOWED' | 'NOT_ALLOWED' | 'RESTRICTED' | 'UNKNOWN';
 
 interface ItemLike {
+  slug?: string;
   name: string;
   category: string;
   carryOn: { status: Status; reason?: string; conditions?: string[]; exceptions?: string[] };
@@ -540,7 +541,7 @@ export function getLocalizedRegulatoryDetails(item: ItemLike, itemName: string, 
 
     case 'ja':
       if (cat.includes('electronic') || cat.includes('battery')) {
-        return `日本の航空法（国土交通省 航空局 危険物基準）および国際航空運送協会（IATA）危険物規則書に基づき、${itemName}に用いられるリチウムイオン電池は単体容量100Wh（または160Wh以下の航空会社承認制）に制限されます。予備電池の受託手荷物は全面禁止です。`;
+        return `日本の航空法（国土交通省 航空局 危険物基準）および国際航空運送協会（IATA）危険物規則書に基づき、${itemName}に用いられるリチウムイオン電池は単体容量100Wh（または160Wh以下の航空会社承認制）に制限されます。${['power-bank', 'portable-charger', 'battery-pack'].includes(item.slug ?? '') ? '2027年1月1日からはIATAの規則により、100Whを超えるモバイルバッテリーは承認があっても持ち込めません。' : ''}予備電池の受託手荷物は全面禁止です。`;
       }
       return `${itemName}の航空機への搭載基準は、国土交通省（航空局・危険物輸送基準）および米国TSA（運輸保安庁）のセキュリティ基準に準拠しています。`;
 

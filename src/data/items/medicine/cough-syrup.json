@@ -23,17 +23,18 @@
   "description": "Guidelines for traveling with over-the-counter cough syrup in your luggage.",
   "carryOn": {
     "status": "RESTRICTED",
-    "reason": "OTC cough syrups in carry-on baggage must conform strictly to the 3.4 oz liquids limit. If the bottle is larger than 3.4 oz, it must go in checked baggage, even if partially empty.",
+    "reason": "Bottles of 3.4 oz (100 ml) or less go in your quart-size liquids bag. A bigger bottle can also go in your carry-on if you need it for the trip: TSA allows medically necessary liquids over 3.4 oz in reasonable amounts when you declare them, and the officer at the checkpoint makes the final decision. Canada also allows cough syrup over 100 ml, without documents, if you declare it.",
     "conditions": [
-      "Only prescription liquid medications enjoy the volume exemption."
+      "Bottles over 3.4 oz (100 ml) must be declared to the security officer and screened separately.",
+      "Other countries can ask for proof: UK airports want proof that a liquid medicine over 100 ml is prescribed to you, and Singapore asks for a doctor's letter."
     ],
     "exceptions": []
   },
   "checkedBag": {
     "status": "ALLOWED",
-    "reason": "OTC cough syrups in carry-on baggage must conform strictly to the 3.4 oz liquids limit. If the bottle is larger than 3.4 oz, it must go in checked baggage, even if partially empty.",
+    "reason": "Cough syrup of any normal bottle size can go in checked baggage. It is the simplest choice for a big bottle you won't need during the flight.",
     "conditions": [
-      "Only prescription liquid medications enjoy the volume exemption."
+      "Close the cap tightly and seal the bottle in a plastic bag in case it leaks."
     ],
     "exceptions": []
   },
@@ -52,12 +53,24 @@
       "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/all",
       "verified": "2026-06-30",
       "priority": 1
+    },
+    {
+      "name": "TSA: traveling with medication",
+      "url": "https://www.tsa.gov/travel/frequently-asked-questions/i-am-traveling-medication-are-there-any-requirements-i-should-be",
+      "verified": "2026-12-22",
+      "priority": 1
+    },
+    {
+      "name": "CATSA: cough syrup",
+      "url": "https://www.catsa-acsta.gc.ca/en/what-can-bring/item/cough-syrup",
+      "verified": "2026-12-22",
+      "priority": 1
     }
   ],
   "airlines": [],
   "international": {},
   "travelTips": [
-    "Only prescription liquid medications enjoy the volume exemption."
+    "Tell the officer about a big bottle before your bag is screened, and keep the syrup in its original labelled bottle."
   ],
   "relatedItems": [
     "liquid-medicine",
@@ -68,7 +81,7 @@
   "faq": [
     {
       "question": "Is over-the-counter cough syrup allowed in carry-on bags?",
-      "answer": "Over-the-Counter Cough Syrup is restricted in carry-on luggage. OTC cough syrups in carry-on baggage must conform strictly to the 3.4 oz liquids limit. If the bottle is larger than 3.4 oz, it must go in checked baggage, even if partially empty."
+      "answer": "Over-the-Counter Cough Syrup is restricted in carry-on luggage. Bottles of 3.4 oz (100 ml) or less go in your quart-size liquids bag. A bigger bottle can also go in your carry-on if you need it for the trip: TSA allows medically necessary liquids over 3.4 oz in reasonable amounts when you declare them, and the officer at the checkpoint makes the final decision. Canada also allows cough syrup over 100 ml, without documents, if you declare it."
     },
     {
       "question": "Can you pack over-the-counter cough syrup in checked baggage?",

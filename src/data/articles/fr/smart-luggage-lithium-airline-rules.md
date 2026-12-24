@@ -50,12 +50,12 @@ Oui. La batterie amovible d'une valise est une **batterie externe** : chez Air F
 | Règle | Air France | Groupe Lufthansa (depuis le 15-01-2026) |
 |---|---|---|
 | Nombre | **2** maximum par passager | **2** maximum par passager |
-| Capacité | jusqu'à 100 Wh sans formalité ; 100 à 160 Wh avec accord préalable | jusqu'à 100 Wh ; 100 à 160 Wh avec accord |
+| Capacité | jusqu'à 100 Wh sans formalité ; 100 à 160 Wh avec accord préalable, jusqu'au 31-12-2026 | jusqu'à 100 Wh ; 100 à 160 Wh avec accord, jusqu'au 31-12-2026 |
 | Où | en cabine uniquement, jamais en soute | en cabine uniquement |
 | À bord | interdit de les utiliser ou de les recharger | interdit de les utiliser ou de les recharger |
 | Coffre à bagages | non : à portée de main, sous surveillance | non : poche du siège, sous le siège ou sur soi |
 
-Au-delà de 160 Wh, une batterie ne peut pas voyager comme bagage.
+À partir du 1er janvier 2027, les règles de l'IATA n'acceptent plus les batteries externes de plus de 100 Wh, même avec l'accord de la compagnie. Au-delà de 160 Wh, aucune batterie ne peut voyager comme bagage.
 
 ---
 

@@ -42,7 +42,7 @@
   "description": "TSA rules for e-readers and Kindle devices on planes.",
   "carryOn": {
     "status": "ALLOWED",
-    "reason": "E-readers (Kindle, Kobo, Nook) are fully allowed in carry-on baggage. They do not need to be removed separately at security checkpoints.",
+    "reason": "E-readers (Kindle, Kobo, Nook) are fully allowed in carry-on baggage. In standard lanes, TSA asks you to take them out of your bag for the X-ray.",
     "conditions": [],
     "exceptions": []
   },
@@ -73,7 +73,7 @@
   "international": {},
   "travelTips": [
     "E-readers are ideal for flights — long battery life and lightweight",
-    "No need to remove from bag during TSA screening"
+    "Keep it easy to reach: TSA asks for e-readers to come out of the bag in standard lanes"
   ],
   "relatedItems": [
     "kindle",
@@ -87,7 +87,7 @@
     },
     {
       "question": "Do I need to take my e-reader out of my bag at security?",
-      "answer": "No, e-readers do not need to be removed separately from your bag at TSA security screening."
+      "answer": "Usually yes. TSA asks you to remove devices larger than a cell phone and names e-readers as an example. TSA PreCheck travelers can normally leave them in the bag, and some newer scanners do not need them out."
     }
   ],
   "metadata": {

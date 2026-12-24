@@ -57,6 +57,14 @@
   "relatedItems": [],
   "faq": [
     {
+      "question": "Is lotion considered a liquid when flying?",
+      "answer": "Yes. TSA treats lotion, hand cream and body cream as liquids or gels, so they follow the 3-1-1 rule in carry-on bags: containers of 3.4 oz (100 ml) or less, together in one quart-size clear bag."
+    },
+    {
+      "question": "Can I bring a half-empty 8 oz lotion bottle in my carry-on?",
+      "answer": "No. The size printed on the container is what counts, not how much is left. Move some lotion into a 3.4 oz (100 ml) travel bottle, or pack the large bottle in checked baggage."
+    },
+    {
       "question": "Is lotion allowed in carry-on bags?",
       "answer": "Lotion is restricted in carry-on luggage. Body and face lotions are subject to the 3-1-1 liquids rule. Tubes in carry-on must be 3.4 oz (100 ml) or less."
     },
@@ -80,5 +88,7 @@
     }
   ],
   "restrictionType": "Liquid/Solid",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Lotion on a Plane? 3.4 oz Carry-On Limit ({year} TSA Rules)",
+  "seoDescription": "Yes. Lotion is considered a liquid when flying, so carry-on tubes must be 3.4 oz (100 ml) or less. Larger bottles go in checked bags."
 }

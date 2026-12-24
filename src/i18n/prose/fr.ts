@@ -21,9 +21,9 @@ import type { ProseOverlay } from './index';
 export const fr: ProseOverlay = {
   'power-bank': {
     seoTitle: 'Batterie externe en avion : Cabine uniquement (2026)',
-    seoDescription: "INTERDITE en soute. Autorisée uniquement en bagage cabine jusqu'à 100 Wh (160 Wh avec accord compagnie). Vérifiez les règles DGAC, TSA et IATA 2026.",
+    seoDescription: "INTERDITE en soute. Autorisée uniquement en bagage cabine jusqu'à 100 Wh (160 Wh avec accord compagnie, en 2026 seulement). Vérifiez les règles DGAC, TSA et IATA 2026.",
     description: 'Réglementation DGAC, TSA et IATA 2026 pour transporter une batterie externe (power bank) au lithium en bagage cabine et capacité maximale en Wh.',
-    carryOnReason: 'Autorisée exclusivement en bagage cabine ou sous le siège jusqu’à 100 Wh par unité (entre 101 et 160 Wh sur accord préalable de la compagnie).',
+    carryOnReason: 'Autorisée exclusivement en bagage cabine ou sous le siège jusqu’à 100 Wh par unité (entre 101 et 160 Wh sur accord préalable de la compagnie, et plus du tout à partir du 1er janvier 2027 selon l’IATA).',
     checkedReason: 'Strictement INTERDITE en bagage en soute en raison des risques d’incendie thermique liés aux batteries lithium-ion.',
     faq: [
       {
@@ -32,7 +32,7 @@ export const fr: ProseOverlay = {
       },
       {
         question: 'Quelle capacité maximale (mAh / Wh) de batterie externe est autorisée en avion ?',
-        answer: 'La limite standard sans autorisation est de 100 Wh (environ 27 000 mAh à 3,7 V). De 101 à 160 Wh, l’accord préalable de la compagnie est exigé (max 2 unités) ; au-delà de 160 Wh, le transport est interdit.',
+        answer: 'La limite standard sans autorisation est de 100 Wh (environ 27 000 mAh à 3,7 V). De 101 à 160 Wh, l’accord préalable de la compagnie est exigé (max 2 unités) ; au-delà de 160 Wh, le transport est interdit. À partir du 1er janvier 2027, l’IATA n’accepte plus les batteries externes de plus de 100 Wh, même avec accord.',
       },
       {
         question: 'Combien de batteries externes peut-on emporter en cabine ?',
@@ -191,6 +191,70 @@ export const fr: ProseOverlay = {
       {
         question: 'Les médicaments liquides dépassant 100 ml passent-ils en bagage cabine ?',
         answer: 'Oui, les sirops, gouttes et médicaments liquides indispensables pendant le vol bénéficient d’une dérogation au-delà de 100 ml sur déclaration au contrôle accompagnée de votre ordonnance.',
+      },
+    ],
+  },
+  'coin-cell-batteries': {
+    seoDescription: "Oui, les piles bouton sont autorisées en cabine. Les piles au lithium en vrac, comme la CR2032, sont interdites en soute, sauf installées dans un appareil.",
+    whatIsThis: "Oui, vous pouvez prendre des piles bouton en avion, mais les piles au lithium de rechange, comme la CR2032, uniquement en cabine. En soute, elles ne sont admises que si elles sont installées dans un appareil : montre, clé de voiture ou traceur de bagage.",
+    carryOnReason: "Les piles bouton sont autorisées en cabine, y compris les piles au lithium de rechange comme la CR2032 ou la CR2025. Protégez les contacts avec l’emballage d’origine, du ruban adhésif ou un petit sachet.",
+    checkedReason: "Autorisées seulement si elles sont installées dans un appareil. Les piles bouton au lithium de rechange, comme la CR2032, sont interdites en soute. Les piles alcalines, comme la LR44, y sont admises.",
+    faq: [
+      {
+        question: "Peut-on emporter des piles bouton en avion (2026) ?",
+        answer: "Oui. En cabine, toutes les piles bouton courantes sont acceptées. En soute, tout dépend du type : les piles au lithium de rechange sont interdites, les alcalines sont autorisées.",
+      },
+      {
+        question: "Peut-on mettre des piles bouton dans son bagage cabine ?",
+        answer: "Oui, même en rechange. Évitez qu’elles se touchent entre elles ou qu’elles touchent des pièces ou des clés, pour prévenir un court-circuit.",
+      },
+      {
+        question: "Peut-on mettre des piles bouton en soute ?",
+        answer: "Les piles au lithium, comme la CR2032, seulement à l’intérieur d’un appareil. La FAA, l’autorité américaine de l’aviation, impose de garder les piles de rechange en cabine. Les piles alcalines, comme la LR44, peuvent voyager dans les deux bagages.",
+      },
+      {
+        question: "Comment savoir si ma pile bouton est au lithium ?",
+        answer: "Regardez son code : les modèles qui commencent par CR, comme CR2032, CR2025 ou CR2016, sont au lithium. Ceux qui commencent par LR, comme la LR44, sont alcalins.",
+      },
+      {
+        question: "Que se passe-t-il au contrôle de sûreté avec Piles bouton ?",
+        answer: "Si Piles bouton attire l'attention des agents au scanner, un contrôle manuel ou une détection de traces d'explosifs peut être effectuée. La décision finale appartient à l'agent de sûreté.",
+      },
+      {
+        question: "Les règles pour Piles bouton changent-elles selon les pays ou compagnies ?",
+        answer: "En Europe, les directives de l'EASA et de la DGAC s'appliquent pour les articles de type Électronique. Vérifiez également les règles de votre compagnie aérienne (Air France, Transavia, etc.).",
+      },
+    ],
+  },
+  'rechargeable-batteries': {
+    seoDescription: "Oui, les piles rechargeables sont autorisées en cabine. Celles au lithium-ion sont interdites en soute si elles sont en vrac ; les NiMH (AA, AAA) y sont admises.",
+    whatIsThis: "Oui, vous pouvez prendre des piles rechargeables en avion. Les modèles lithium-ion de rechange voyagent uniquement en cabine. Les piles NiMH et NiCd, c’est-à-dire les AA et AAA rechargeables les plus courantes, peuvent aussi aller en soute.",
+    carryOnReason: "Les piles rechargeables sont autorisées en cabine, qu’elles soient lithium-ion, NiMH ou NiCd. Rangez les piles de rechange dans un étui, avec du ruban adhésif sur les contacts ou dans des sachets séparés, pour éviter un court-circuit.",
+    checkedReason: "Les piles lithium-ion de rechange sont interdites en soute. Les piles NiMH et NiCd sont autorisées si leurs contacts sont protégés contre les courts-circuits.",
+    faq: [
+      {
+        question: "Peut-on emporter des piles rechargeables en avion (2026) ?",
+        answer: "Oui. C’est le type qui compte : les piles lithium-ion de rechange uniquement en cabine, les NiMH et NiCd en cabine ou en soute.",
+      },
+      {
+        question: "Peut-on mettre des piles rechargeables dans son bagage cabine ?",
+        answer: "Oui, et c’est la solution la plus simple pour toutes les piles rechargeables. Séparez les piles de rechange pour que leurs contacts ne se touchent pas.",
+      },
+      {
+        question: "Peut-on mettre des piles rechargeables en soute ?",
+        answer: "Pas les piles lithium-ion de rechange, car elles peuvent prendre feu en soute. Les NiMH et NiCd sont autorisées. Un appareil enregistré avec sa batterie au lithium doit être complètement éteint et protégé contre les chocs.",
+      },
+      {
+        question: "Comment savoir quel type de pile rechargeable j’ai ?",
+        answer: "Lisez l’étiquette : « Li-ion » désigne le lithium-ion, « NiMH » ou « Ni-MH » le nickel-hydrure métallique. Si elle est illisible, gardez la pile en cabine.",
+      },
+      {
+        question: "Que se passe-t-il au contrôle de sûreté avec Piles rechargeables ?",
+        answer: "Si Piles rechargeables attire l'attention des agents au scanner, un contrôle manuel ou une détection de traces d'explosifs peut être effectuée. La décision finale appartient à l'agent de sûreté.",
+      },
+      {
+        question: "Les règles pour Piles rechargeables changent-elles selon les pays ou compagnies ?",
+        answer: "En Europe, les directives de l'EASA et de la DGAC s'appliquent pour les articles de type Électronique. Vérifiez également les règles de votre compagnie aérienne (Air France, Transavia, etc.).",
       },
     ],
   },

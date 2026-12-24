@@ -83,7 +83,7 @@
     "status": "ALLOWED",
     "reason": "Lithium-ion power banks are strictly prohibited in checked baggage because of the risk of thermal runaway and fire in the cargo hold. They must be carried in the cabin.",
     "conditions": [
-      "Limited to a capacity of 100 watt-hours (Wh) per battery without airline approval.",
+      "Limited to a capacity of 100 watt-hours (Wh) per battery without airline approval. From January 1, 2027, IATA airline rules no longer allow larger power banks at all.",
       "Terminal connections must be protected from short circuits (e.g. by keeping in retail packaging or tape over terminals)."
     ],
     "exceptions": []
@@ -92,7 +92,7 @@
     "status": "NOT_ALLOWED",
     "reason": "Lithium-ion power banks are strictly prohibited in checked baggage because of the risk of thermal runaway and fire in the cargo hold. They must be carried in the cabin.",
     "conditions": [
-      "Limited to a capacity of 100 watt-hours (Wh) per battery without airline approval.",
+      "Limited to a capacity of 100 watt-hours (Wh) per battery without airline approval. From January 1, 2027, IATA airline rules no longer allow larger power banks at all.",
       "Terminal connections must be protected from short circuits (e.g. by keeping in retail packaging or tape over terminals)."
     ],
     "exceptions": []
@@ -118,37 +118,37 @@
     {
       "name": "Air France",
       "status": "ALLOWED",
-      "notes": "Max 100Wh allowed in carry-on without approval (max 2 spare units between 100Wh-160Wh with airline permission). Prohibited in checked hold."
+      "notes": "Max 100Wh allowed in carry-on without approval (max 2 units between 100Wh-160Wh with airline permission until December 31, 2026; not allowed after that under IATA rules). Keep it within reach, not in the overhead bin; no using or recharging it on board. Prohibited in checked hold."
     },
     {
       "name": "Delta Air Lines",
       "status": "ALLOWED",
-      "notes": "Lithium power banks permitted in carry-on only (under 100Wh). Prohibited in checked luggage."
+      "notes": "Lithium power banks permitted in carry-on only: max 2 per person, up to 100Wh each, not in the overhead bin and not recharged on board. Prohibited in checked luggage."
     },
     {
       "name": "United Airlines",
       "status": "ALLOWED",
-      "notes": "Power banks allowed in cabin bags only. Checked hold carriage strictly prohibited."
+      "notes": "Power banks allowed in cabin bags only, within reach and not in the overhead bin. Max 2 batteries of 100Wh-160Wh with approval; from January 1, 2027, IATA rules no longer allow power banks over 100Wh. Checked hold carriage strictly prohibited."
     },
     {
       "name": "Lufthansa",
       "status": "ALLOWED",
-      "notes": "Max 2 portable power banks (up to 100Wh each) in carry-on. Prohibited in checked hold."
+      "notes": "Max 2 portable power banks (up to 100Wh each) in carry-on, not in the overhead bin. No using or charging them on board. Prohibited in checked hold."
     },
     {
       "name": "Emirates",
       "status": "ALLOWED",
-      "notes": "Lithium power banks must be carried in cabin baggage (under 100Wh). Checked luggage prohibited."
+      "notes": "Only 1 lithium power bank per person, carried in the cabin (up to 100Wh), not in the overhead bin. No using or charging it on board. Checked luggage prohibited."
     },
     {
       "name": "Singapore Airlines",
       "status": "ALLOWED",
-      "notes": "Must be in carry-on baggage. Max 100Wh standard; 100Wh-160Wh requires airline approval."
+      "notes": "Must be in carry-on baggage: max 2 per person, not in the overhead compartment, no using or charging on board. Max 100Wh standard; 100Wh-160Wh requires airline approval until December 31, 2026 and is not allowed after that under IATA rules."
     }
   ],
   "international": {},
   "travelTips": [
-    "Limited to a capacity of 100 watt-hours (Wh) per battery without airline approval."
+    "Limited to a capacity of 100 watt-hours (Wh) per battery without airline approval. From January 1, 2027, IATA airline rules no longer allow larger power banks at all."
   ],
   "relatedItems": [
     "electric-toothbrush",
@@ -163,11 +163,11 @@
     },
     {
       "question": "Can you pack power bank (lithium battery) in checked baggage?",
-      "answer": "Yes, Power Bank (Lithium Battery) is not allowed in checked bags."
+      "answer": "No, Power Bank (Lithium Battery) is not allowed in checked bags."
     },
     {
       "question": "What are the power bank rules for Air France, Delta, and United?",
-      "answer": "Power banks and portable chargers must ALWAYS be packed in carry-on baggage and are strictly prohibited in checked luggage. Standard limit is 100Wh (approx. 27,000mAh) per power bank."
+      "answer": "Power banks and portable chargers must ALWAYS be packed in carry-on baggage and are strictly prohibited in checked luggage. Standard limit is 100Wh (approx. 27,000mAh) per power bank. International rules since March 27, 2026 allow two power banks per passenger and no recharging them on board. Delta allows two; Air France, Delta and United all want them within reach, not in the overhead bin."
     }
   ],
   "metadata": {

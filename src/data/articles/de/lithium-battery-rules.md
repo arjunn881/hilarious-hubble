@@ -7,7 +7,7 @@ isMedical: false
 isLegal: true
 ---
 
-**Kurz gesagt: Lithium-Akkus bis 100 Wh sind erlaubt, 100 bis 160 Wh nur mit Genehmigung der Airline, über 160 Wh verboten. Lose Akkus und Powerbanks dürfen nur ins Handgepäck.** Seit Januar 2026 kommen bei der Lufthansa Group strengere Regeln für Powerbanks an Bord dazu.
+**Kurz gesagt: Lithium-Akkus bis 100 Wh sind erlaubt, 100 bis 160 Wh nur mit Genehmigung der Airline, über 160 Wh verboten. Lose Akkus und Powerbanks dürfen nur ins Handgepäck.** Seit Januar 2026 kommen bei der Lufthansa Group strengere Regeln für Powerbanks an Bord dazu. Ab dem 1. Januar 2027 sind Powerbanks über 100 Wh nach den IATA-Regeln gar nicht mehr erlaubt, auch nicht mit Genehmigung.
 
 ---
 
@@ -42,7 +42,7 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 | 10.000 mAh | 37 Wh | erlaubt |
 | 20.000 mAh | 74 Wh | erlaubt |
 | 26.800 mAh | 99 Wh | gerade noch erlaubt |
-| 30.000 mAh | 111 Wh | nur mit Genehmigung der Airline |
+| 30.000 mAh | 111 Wh | ab 1. Januar 2027 nach IATA-Regeln verboten (bis dahin nur mit Genehmigung der Airline) |
 | ab etwa 43.300 mAh | über 160 Wh | verboten |
 
 ---
@@ -52,7 +52,7 @@ Auf vielen Powerbanks steht nur die mAh-Zahl. Die Formel lautet: **mAh × Volt �
 | Regel | Lufthansa Group (ab 15.01.2026) |
 |---|---|
 | Anzahl | höchstens **2** Powerbanks pro Person |
-| Kapazität | bis 100 Wh frei, 100 bis 160 Wh nur mit Genehmigung der Airline |
+| Kapazität | bis 100 Wh frei; 100 bis 160 Wh nur noch bis 31. Dezember 2026 mit Genehmigung der Airline, danach laut IATA nicht mehr erlaubt |
 | Ort | nur Handgepäck, nie im Koffer |
 | An Bord | weder benutzen noch laden, auch nicht am Sitzanschluss |
 | Aufbewahrung | Sitztasche, am Körper oder unter dem Sitz, **nicht** im Gepäckfach oben |

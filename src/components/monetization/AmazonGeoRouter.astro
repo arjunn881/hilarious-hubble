@@ -4,13 +4,13 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * 16 Dec 2026: this component no longer rewrites Amazon links.
  *
- * It used to change every amazon.com link (tag bringonplan01-20) into an
+ * It used to change every amazon.com link (tag bringonplane-20) into an
  * amazon.in link with the India Store ID for visitors who looked Indian
  * (timezone / en-IN). That meant anyone checking the site from India,
- * including Amazon's own reviewers, never saw a bringonplan01-20 link, and
+ * including Amazon's own reviewers, never saw a bringonplane-20 link, and
  * Amazon declined the store ID for "no tracking IDs in links".
  *
- * Now every visitor sees the amazon.com + bringonplan01-20 links exactly as
+ * Now every visitor sees the amazon.com + bringonplane-20 links exactly as
  * they are server-rendered. India visitors get an EXTRA amazon.in link
  * (arjunanayak-21) through the [data-india-only] blocks revealed by the
  * India geo script in Layout.astro, never a replacement.

@@ -16,12 +16,12 @@ isLegal: false
 | Règle | Air France | Groupe Lufthansa (depuis le 15-01-2026) |
 |---|---|---|
 | Nombre | **2** maximum par passager | **2** maximum par passager |
-| Capacité | jusqu'à 100 Wh sans formalité ; 100 à 160 Wh avec accord préalable | jusqu'à 100 Wh ; 100 à 160 Wh avec accord |
+| Capacité | jusqu'à 100 Wh sans formalité ; 100 à 160 Wh avec accord préalable, jusqu'au 31-12-2026 | jusqu'à 100 Wh ; 100 à 160 Wh avec accord, jusqu'au 31-12-2026 |
 | Où | en cabine uniquement, jamais en soute | en cabine uniquement |
 | À bord | interdit de les utiliser ou de les recharger | interdit de les utiliser ou de les recharger |
 | Coffre à bagages | non : à portée de main, sous surveillance | non : poche du siège, sous le siège ou sur soi |
 
-Au-delà de 160 Wh, une batterie ne peut pas voyager comme bagage.
+À partir du 1er janvier 2027, les règles de l'IATA n'acceptent plus les batteries externes de plus de 100 Wh, même avec l'accord de la compagnie. Au-delà de 160 Wh, aucune batterie ne peut voyager comme bagage.
 
 ---
 
@@ -34,7 +34,7 @@ Beaucoup de batteries n'indiquent que les mAh. La formule : **mAh × volts ÷ 1 
 | 10 000 mAh | 37 Wh | oui |
 | 20 000 mAh | 74 Wh | oui |
 | 26 800 mAh | 99 Wh | oui, juste sous la limite |
-| 30 000 mAh | 111 Wh | seulement avec l'accord de la compagnie |
+| 30 000 mAh | 111 Wh | non à partir du 1er janvier 2027, selon l'IATA (avant : seulement avec l'accord de la compagnie) |
 | plus d'environ 43 300 mAh | plus de 160 Wh | non |
 
 ---
@@ -67,4 +67,4 @@ Les batteries rappelées pour risque de surchauffe (par exemple certains modèle
 
 ---
 
-*Mis à jour le 19 décembre 2026. Sources : Selectra (25-08-2026, conditions de transport Air France), Clubic (19-01-2026, Lufthansa et Air France) ; Eurowings (objets dangereux, depuis le 15-01-2026) ; Journal du Geek (17-11-2026). Les règles changent : avant de partir, vérifiez le site de votre compagnie et de votre aéroport de départ.*
+*Mis à jour le 19 décembre 2026. Sources : [IATA (changements 2027)](https://www.iata.org/contentassets/9dece0d6bb3c41d2bd95456b18215908/dgr-68-en-significant-changes.pdf) ; Selectra (25-08-2026, conditions de transport Air France), Clubic (19-01-2026, Lufthansa et Air France) ; Eurowings (objets dangereux, depuis le 15-01-2026) ; Journal du Geek (17-11-2026). Les règles changent : avant de partir, vérifiez le site de votre compagnie et de votre aéroport de départ.*

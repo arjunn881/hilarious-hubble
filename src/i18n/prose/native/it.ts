@@ -23,7 +23,7 @@ export const itNative: ProseOverlay = {
     "travelTips": [
       "Sulla Switch si può giocare durante il volo, ma non ricaricarla con il power bank se la compagnia lo vieta, come ITA Airways dal 2026.",
       "Una PS5 o una Xbox può andare in stiva nella scatola originale o ben imbottita; i controller con batteria meglio in cabina.",
-      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia."
+      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia, e dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh."
     ],
     "faq": [
       {
@@ -51,7 +51,7 @@ export const itNative: ProseOverlay = {
     "travelTips": [
       "A bordo non si può ascoltare musica ad alto volume.",
       "Se la cassa serve anche a ricaricare il telefono, ai controlli può essere trattata come un power bank.",
-      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia."
+      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia, e dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh."
     ],
     "faq": [
       {
@@ -79,7 +79,7 @@ export const itNative: ProseOverlay = {
     "travelTips": [
       "Sono fatti apposta per la valigia in stiva: se si perde, vedete dove si trova.",
       "Con \"Condividi posizione oggetto\" potete mandare alla compagnia un link alla posizione della valigia smarrita.",
-      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia."
+      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia, e dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh."
     ],
     "faq": [
       {
@@ -103,7 +103,7 @@ export const itNative: ProseOverlay = {
     "travelTips": [
       "Scaricate i libri prima di partire: il Wi-Fi a bordo è spesso a pagamento.",
       "Ai controlli di solito resta nello zaino, salvo richiesta.",
-      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia."
+      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia, e dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh."
     ],
     "faq": [
       {
@@ -127,7 +127,7 @@ export const itNative: ProseOverlay = {
     "travelTips": [
       "Si può usare per tutto il volo, decollo compreso, in modalità aereo.",
       "Una custodia rigida evita lo schermo incrinato in uno zaino pieno.",
-      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia."
+      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia, e dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh."
     ],
     "faq": [
       {
@@ -151,7 +151,7 @@ export const itNative: ProseOverlay = {
     "travelTips": [
       "Nelle corsie con scanner tradizionali potrebbero chiedervi di toglierlo dallo zaino; con i nuovi scanner TC di solito no.",
       "Scaricate film e serie prima del volo: su molti voli Ryanair o easyJet non c'è intrattenimento a bordo.",
-      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia."
+      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia, e dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh."
     ],
     "faq": [
       {
@@ -175,7 +175,7 @@ export const itNative: ProseOverlay = {
     "travelTips": [
       "Toglietelo ai controlli se ve lo chiedono: il metal detector può suonare.",
       "Un orologio di valore comprato fuori UE rientra nella franchigia di 430 euro al ritorno; lo scontrino aiuta in dogana.",
-      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia."
+      "Dal 2026 le regole sui power bank sono più severe: ITA Airways ne ammette al massimo 2 a persona, da tenere sempre a vista, mai in stiva e mai nelle cappelliere. Di norma la capacità deve restare entro 100 Wh; tra 100 e 160 Wh serve l'autorizzazione della compagnia, e dal 1º gennaio 2027 le regole IATA non ammettono più power bank oltre 100 Wh."
     ],
     "faq": [
       {
@@ -705,7 +705,7 @@ export const itNative: ProseOverlay = {
   },
   "candles": {
     "whatIsThis": "Le candele di cera solida sono ammesse; quelle in gel contano come gel.",
-    "carryOnReason": "Le candele di cera passano in cabina. Quelle in gel solo fino a 100 ml.",
+    "carryOnReason": "Le candele di cera passano in cabina. Quelle in gel solo fino a 100 ml, e non sono ammesse in cabina sui voli in partenza dagli Stati Uniti.",
     "checkedReason": "Anche in stiva.",
     "travelTips": [
       "Le candele profumate in vasetto di vetro vanno avvolte nei vestiti.",
@@ -836,6 +836,20 @@ export const itNative: ProseOverlay = {
         "question": "I tacchi a spillo sono ammessi in cabina?",
         "answer": "Sì."
       }
+    ]
+  },
+  "cough-syrup": {
+    "carryOnReason": "I flaconi fino a 100 ml vanno nella busta dei liquidi da 1 litro. Anche un flacone più grande può viaggiare in cabina se vi serve durante il viaggio: nell'Unione europea i farmaci sono esclusi dal limite dei 100 ml, anche quelli senza ricetta. Stati Uniti e Canada lo ammettono se lo dichiarate ai controlli. L'ultima parola spetta sempre agli addetti alla sicurezza.",
+    "carryOnConditions": [
+      "Se il flacone supera i 100 ml, segnalatelo ai controlli e presentatelo a parte",
+      "Il Regno Unito chiede la prova della prescrizione oltre i 100 ml, Singapore una lettera del medico"
+    ],
+    "checkedReason": "In stiva lo sciroppo per la tosse è ammesso anche in flacone grande. È la soluzione più semplice se non vi serve durante il volo.",
+    "checkedConditions": [
+      "Chiudete bene il tappo e mettete il flacone in un sacchetto a tenuta, nel caso perda"
+    ],
+    "travelTips": [
+      "Tenete lo sciroppo nel flacone originale con l'etichetta: ai controlli si capisce subito di che cosa si tratta."
     ]
   }
 };

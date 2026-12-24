@@ -13,6 +13,9 @@ export type DestHint =
   | "firearm" | "pets" | "valuables" | "none";
 export type BanKey = "vapeSG" | "cbdSG" | "gumSG" | "cbdCA";
 
+/** Medicine; baby milk and food; contact lens solution (exempt in the US, not in the UK or Singapore). */
+export type LiquidExempt = "med" | "baby" | "lens";
+
 export interface TripCheckDict {
   eyebrow: string;
   heading: string;
@@ -30,6 +33,8 @@ export interface TripCheckDict {
   cabin: Record<"ALLOWED" | "RESTRICTED" | "NOT_ALLOWED" | "UNKNOWN", string>;
   checked: Record<"ALLOWED" | "RESTRICTED" | "NOT_ALLOWED" | "UNKNOWN", string>;
   liquid: string;
+  /** Shown instead of `liquid` when security exempts the item from the 100 ml limit. */
+  liquidExempt: Record<LiquidExempt, string>;
   cabinOnly: string;
   bagSize: string;
   kg: string;
@@ -76,6 +81,11 @@ export const TRIP_CHECK: Record<Lang, TripCheckDict> = {
       UNKNOWN: "Ask your airline before you pack {item} in your checked bag.",
     },
     liquid: "It counts as a liquid: 3.4 oz (100 ml) per container, all in one quart-size clear bag. Some airports outside the US with new CT scanners let you carry more, but TSA checkpoints still use the limit.",
+    liquidExempt: {
+      med: "Medicine you need for the trip can go over the 3.4 oz (100 ml) liquids limit. Tell the security officer about it, and carry the prescription or a doctor's letter: the UK and Singapore ask for proof above 100 ml, and other airports may too.",
+      baby: "It can go over the 3.4 oz (100 ml) liquids limit: take what the baby needs for the trip and tell the security officer. Some airports, including in Japan and Singapore, only allow this when the baby is travelling with you, so check first if you're flying without the baby.",
+      lens: "US checkpoints treat it as a medically necessary liquid, so a bottle over 3.4 oz (100 ml) can go through if you declare it. The UK and Singapore keep it to 100 ml, so a small bottle is the safe choice on international trips.",
+    },
     cabinOnly: "It must go in the cabin, never in a checked bag.",
     bagSize: "{airline} cabin bag: up to {dims}, {kg}.",
     kg: "{kg} kg max",
@@ -138,6 +148,11 @@ export const TRIP_CHECK: Record<Lang, TripCheckDict> = {
       UNKNOWN: "{item} im Aufgabegepäck: Fragen Sie vorher bei Ihrer Airline nach.",
     },
     liquid: "Zählt als Flüssigkeit: höchstens 100 ml pro Behälter, alles in einem durchsichtigen 1-Liter-Beutel. An einigen Flughäfen mit neuen CT-Scannern darf mehr mit, verlassen Sie sich aber nicht darauf.",
+    liquidExempt: {
+      med: "Für Medikamente, die Sie unterwegs brauchen, gilt die 100-ml-Grenze nicht. Zeigen Sie sie an der Sicherheitskontrolle vor und nehmen Sie Rezept oder ärztliches Attest mit: Großbritannien und Singapur verlangen über 100 ml einen Nachweis, andere Flughäfen können ebenfalls danach fragen.",
+      baby: "Hier sind mehr als 100 ml erlaubt: Nehmen Sie mit, was Ihr Baby auf der Reise braucht, und zeigen Sie es an der Kontrolle vor. Manche Flughäfen, etwa in Japan und Singapur, lassen das nur zu, wenn das Baby mitfliegt. Ohne Baby also vorher beim Flughafen nachfragen.",
+      lens: "In den USA gilt sie als medizinisch notwendige Flüssigkeit, größere Flaschen gehen dort durch, wenn Sie sie anmelden. In Großbritannien und Singapur bleibt es bei 100 ml. Mit einer kleinen Flasche sind Sie überall auf der sicheren Seite.",
+    },
     cabinOnly: "Gehört in die Kabine, nie ins Aufgabegepäck.",
     bagSize: "Handgepäck bei {airline}: bis {dims}, {kg}.",
     kg: "max. {kg} kg",
@@ -200,6 +215,11 @@ export const TRIP_CHECK: Record<Lang, TripCheckDict> = {
       UNKNOWN: "{item} en la maleta facturada: consulta antes con tu aerolínea.",
     },
     liquid: "Cuenta como líquido: 100 ml como máximo por envase, todo en una bolsa transparente de 1 litro. Algunos aeropuertos con escáneres nuevos dejan pasar más, pero no cuentes con ello.",
+    liquidExempt: {
+      med: "Los medicamentos que necesites durante el viaje pueden superar los 100 ml. Avisa en el control y lleva la receta o un informe médico: Reino Unido y Singapur piden justificante a partir de 100 ml, y otros aeropuertos también pueden pedirlo.",
+      baby: "Puede superar los 100 ml: lleva lo que el bebé vaya a necesitar en el viaje y avisa en el control. En algunos aeropuertos, como los de Japón y Singapur, solo se permite si el bebé viaja contigo, así que pregunta antes si vuelas sin él.",
+      lens: "En los controles de Estados Unidos se considera un líquido médico y puedes pasar un bote de más de 100 ml si lo declaras. En Reino Unido y Singapur el máximo sigue siendo 100 ml, así que para un viaje internacional lo más seguro es un bote pequeño.",
+    },
     cabinOnly: "Tiene que ir en cabina, nunca en la maleta facturada.",
     bagSize: "Equipaje de mano en {airline}: hasta {dims}, {kg}.",
     kg: "máx. {kg} kg",
@@ -262,6 +282,11 @@ export const TRIP_CHECK: Record<Lang, TripCheckDict> = {
       UNKNOWN: "{item} en soute : renseignez-vous d'abord auprès de votre compagnie.",
     },
     liquid: "C'est un liquide : 100 ml maximum par contenant, le tout dans un sachet transparent d'un litre. Quelques aéroports équipés de nouveaux scanners acceptent davantage, mais ne comptez pas dessus.",
+    liquidExempt: {
+      med: "Les médicaments dont vous avez besoin pendant le voyage peuvent dépasser 100 ml. Signalez-les au contrôle et gardez l'ordonnance ou un certificat médical sur vous : le Royaume-Uni et Singapour exigent un justificatif au-delà de 100 ml, et d'autres aéroports peuvent le demander.",
+      baby: "La limite de 100 ml ne s'applique pas ici : emportez ce qu'il faut au bébé pour le trajet et signalez-le au contrôle. Certains aéroports, notamment au Japon et à Singapour, ne l'acceptent que si le bébé voyage avec vous ; sans lui, renseignez-vous avant de partir.",
+      lens: "Aux États-Unis, c'est un liquide à usage médical : un flacon de plus de 100 ml passe si vous le déclarez. Le Royaume-Uni et Singapour s'en tiennent à 100 ml. Pour un voyage à l'étranger, un petit flacon reste le plus sûr.",
+    },
     cabinOnly: "Il doit voyager en cabine, jamais en soute.",
     bagSize: "Bagage cabine chez {airline} : jusqu'à {dims}, {kg}.",
     kg: "{kg} kg maximum",
@@ -324,6 +349,11 @@ export const TRIP_CHECK: Record<Lang, TripCheckDict> = {
       UNKNOWN: "{item} in stiva: chiedi prima alla compagnia.",
     },
     liquid: "Conta come liquido: al massimo 100 ml per contenitore, tutto in una busta trasparente da 1 litro. In alcuni aeroporti con i nuovi scanner, anche in Italia, si passa con contenitori fino a 2 litri, ma informati sul tuo prima di partire.",
+    liquidExempt: {
+      med: "I farmaci che ti servono in viaggio possono superare i 100 ml. Dichiarali ai controlli e porta con te la ricetta o un certificato medico: Regno Unito e Singapore chiedono un documento sopra i 100 ml, e possono farlo anche altri aeroporti.",
+      baby: "Qui il limite dei 100 ml non vale: porta quello che serve al bambino per il viaggio e dichiaralo ai controlli. In alcuni aeroporti, per esempio in Giappone e a Singapore, è ammesso solo se il bambino viaggia con te: se voli senza di lui, informati prima.",
+      lens: "Negli Stati Uniti è considerata un liquido di uso medico e un flacone oltre i 100 ml passa se lo dichiari. Regno Unito e Singapore restano a 100 ml, quindi per un viaggio all'estero il flacone piccolo è la scelta più sicura.",
+    },
     cabinOnly: "Deve viaggiare in cabina, mai in stiva.",
     bagSize: "Bagaglio a mano con {airline}: fino a {dims}, {kg}.",
     kg: "massimo {kg} kg",
@@ -386,6 +416,11 @@ export const TRIP_CHECK: Record<Lang, TripCheckDict> = {
       UNKNOWN: "{item} na mala despachada: confirme antes com a companhia.",
     },
     liquid: "Conta como líquido: no máximo 100 ml por frasco, tudo num saquinho transparente de 1 litro. Em voos domésticos no Brasil não há esse limite, mas em voos internacionais ele vale.",
+    liquidExempt: {
+      med: "Remédios de que você precisa durante a viagem podem passar de 100 ml. Avise no raio-X e leve a receita ou um atestado médico: Reino Unido e Singapura pedem comprovante acima de 100 ml, e outros aeroportos também podem pedir.",
+      baby: "Pode passar de 100 ml: leve o que o bebê vai precisar na viagem e avise no raio-X. Em alguns aeroportos, como os do Japão e de Singapura, isso só vale se o bebê estiver viajando com você. Se for voar sem ele, confirme antes.",
+      lens: "Nos Estados Unidos ela é tratada como líquido de uso médico, e um frasco acima de 100 ml passa se você declarar. Reino Unido e Singapura mantêm o limite de 100 ml. Em viagem internacional, o mais seguro é levar um frasco pequeno.",
+    },
     cabinOnly: "Tem que ir na cabine, nunca na mala despachada.",
     bagSize: "Bagagem de mão na {airline}: até {dims}, {kg}.",
     kg: "no máximo {kg} kg",
@@ -448,6 +483,11 @@ export const TRIP_CHECK: Record<Lang, TripCheckDict> = {
       UNKNOWN: "{item}の預け入れ：事前に航空会社へ確認してください。",
     },
     liquid: "液体物の扱いです。国際線では1容器100ml以下、すべてを容量1リットル以下の透明袋にまとめます。日本の国内線には国際線のような100ml制限はありません。",
+    liquidExempt: {
+      med: "旅行中に必要な医薬品は、国際線の100ml制限の対象外です。保安検査で係員に申告し、処方箋の写しや診断書を用意しておきましょう。イギリスとシンガポールでは100mlを超える場合に証明が必要で、ほかの空港でも求められることがあります。",
+      baby: "国際線の100ml制限の対象外です。旅行中に赤ちゃんに必要な分を持ち、保安検査で申告してください。日本やシンガポールなど、赤ちゃんが同行している場合に限って認める空港もあるため、赤ちゃんを連れずに運ぶときは事前に確認しましょう。",
+      lens: "アメリカの保安検査では医療上必要な液体として扱われ、申告すれば100mlを超えるボトルも持ち込めます。一方、イギリスとシンガポールでは100mlまでです。海外旅行には小さいボトルが安心です。",
+    },
     cabinOnly: "必ず機内に持ち込み、預け入れ手荷物には入れないでください。",
     bagSize: "{airline}の機内持ち込み手荷物：{dims}以内、{kg}。",
     kg: "{kg}kgまで",
@@ -510,6 +550,11 @@ export const TRIP_CHECK: Record<Lang, TripCheckDict> = {
       UNKNOWN: "{item} 위탁 수하물: 미리 항공사에 확인하세요.",
     },
     liquid: "액체류로 취급됩니다. 국제선은 용기 하나에 100ml 이하, 모두 1리터 이하 투명 지퍼백 하나에 넣어야 합니다.",
+    liquidExempt: {
+      med: "여행 중 필요한 의약품은 국제선 100ml 제한을 넘겨도 됩니다. 보안검색 때 직원에게 알리고 처방전이나 의사 소견서를 챙기세요. 영국과 싱가포르는 100ml를 넘으면 증빙을 요구하며, 다른 공항에서도 요청할 수 있습니다.",
+      baby: "국제선 100ml 제한을 넘겨도 됩니다. 여행 중 아기에게 필요한 만큼만 챙기고 보안검색 때 알려 주세요. 일본과 싱가포르처럼 아기와 함께 탈 때만 허용하는 공항도 있으니, 아기 없이 가져간다면 미리 확인하세요.",
+      lens: "미국 보안검색에서는 의료용 액체로 보아 신고하면 100ml가 넘는 병도 가져갈 수 있습니다. 영국과 싱가포르는 100ml까지만 허용하므로 해외여행에는 작은 병이 안전합니다.",
+    },
     cabinOnly: "반드시 기내에 가지고 타야 하며, 위탁 수하물에는 넣을 수 없습니다.",
     bagSize: "{airline} 기내 수하물: {dims} 이내, {kg}.",
     kg: "최대 {kg}kg",

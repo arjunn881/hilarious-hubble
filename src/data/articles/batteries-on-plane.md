@@ -8,7 +8,7 @@ lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
 answerCheck:
-  answer: "Yes, with limits. AA and AAA alkaline batteries can go in carry-on or checked bags. Spare lithium batteries and power banks must be in carry-on only: up to 100 Wh each for lithium-ion (101 to 160 Wh needs airline approval, two max) and 2 g of lithium for lithium-metal."
+  answer: "Yes, with limits. AA and AAA alkaline batteries can go in carry-on or checked bags. Spare lithium batteries and power banks must be in carry-on only: up to 100 Wh each for lithium-ion (101 to 160 Wh needs airline approval, two max, and from January 1, 2027 IATA airline rules no longer allow power banks over 100 Wh) and 2 g of lithium for lithium-metal."
   checked: "2026-12-18"
   sources:
     - name: "TSA: Lithium batteries"
@@ -29,12 +29,12 @@ Batteries are genuinely one of the more confusing things to pack for a flight �
 | AAA alkaline batteries | ✅ Allowed | ✅ Allowed |
 | C and D batteries | ✅ Allowed | ✅ Allowed |
 | 9V alkaline batteries | ✅ Allowed | ✅ Allowed |
-| Lithium AA/AAA (non-rechargeable) | ✅ Allowed | ✅ Allowed |
+| Lithium AA/AAA (non-rechargeable) | ✅ Allowed | ⚠️ In device only (spares carry-on only) |
 | Lithium-ion (rechargeable, under 100Wh) | ✅ Allowed | ⚠️ In device only |
 | Lithium-ion (spare, under 100Wh) | ✅ Carry-on only | ❌ Prohibited |
 | Lithium-ion (100–160Wh) | ✅ With airline approval | ❌ Prohibited |
-| Button/[coin cell batteries](/items/coin-cell-batteries/) | ✅ Allowed | ✅ Allowed |
-| [CR2032](/items/coin-cell-batteries/) batteries | ✅ Allowed | ✅ Allowed |
+| Alkaline button cells | ✅ Allowed | ✅ Allowed |
+| [CR2032](/items/coin-cell-batteries/) and other lithium [coin cell batteries](/items/coin-cell-batteries/) | ✅ Allowed | ⚠️ In device only (spares carry-on only) |
 | Car batteries (lead-acid) | ❌ Prohibited | ❌ Prohibited |
 
 ---
@@ -55,7 +55,8 @@ Lithium batteries are where aviation rules get specific. There are two types:
 **Lithium Metal (Non-Rechargeable)**
 - Common in: certain AA/AAA batteries, CR123A, CR2032 button cells
 - Carry-on: ✅ Allowed
-- Checked bags: Allowed **if installed in a device**; spare lithium metal batteries limited to 2g lithium content per battery
+- Checked bags: Allowed **only if installed in a device**; spare lithium metal batteries must go in carry-on
+- Limit: 2g of lithium per battery
 
 **Lithium-Ion (Rechargeable)**
 - Common in: smartphones, laptops, [power banks](/items/portable-charger/), [cameras](/items/camera/)
@@ -71,10 +72,10 @@ Lithium batteries are where aviation rules get specific. There are two types:
 
 ### Button / [Coin Cell](/items/coin-cell-batteries/) Batteries (CR2032, CR2025, etc.)
 
-[Button cell batteries](/items/coin-cell-batteries/) (watch batteries, hearing aid batteries, key fob batteries, CR2032) follow alkaline battery rules:
-- **Carry-on:** ✅ Allowed
-- **Checked bags:** ✅ Allowed
-- No quantity restrictions for personal use
+[Button cell batteries](/items/coin-cell-batteries/) (watch batteries, hearing aid batteries, key fob batteries, CR2032) come in two kinds:
+- **Alkaline button cells:** ✅ Allowed in carry-on and checked bags
+- **Lithium coin cells (codes starting with CR, such as CR2032):** ✅ Loose ones in carry-on only, because the FAA bans spare lithium metal batteries in checked bags
+- **Already inside a watch, key fob or tracker:** ✅ Allowed in both bags
 
 ### Rechargeable AA/AAA Batteries (NiMH)
 
@@ -112,7 +113,7 @@ Most airlines follow FAA regulations, but some have additional rules:
 1. **Spare lithium batteries always in carry-on** — Never put loose rechargeable batteries in a checked bag. This is the single most important battery rule.
 2. **Protect terminals on loose batteries** — A short-circuited [lithium battery](/items/camera-battery/) can cause a fire. Keep batteries in cases or original packaging.
 3. **Bring enough for the trip** — Many international destinations have limited stocks of specific battery types (like CR123A for camera equipment). Bring spares in your carry-on.
-4. **Know your device's Wh** — If you're traveling with large [battery packs](/items/battery-pack/), check the Wh rating before you fly. Over 100Wh requires airline approval.
+4. **Know your device's Wh** — If you're traveling with large [battery packs](/items/battery-pack/), check the Wh rating before you fly. Over 100Wh requires airline approval, and from January 1, 2027 IATA airline rules no longer allow power banks over 100Wh.
 
 ---
 
@@ -129,6 +130,9 @@ Most airlines follow FAA regulations, but some have additional rules:
 **Q: Can you bring batteries on a plane?**
 A: AA, AAA, and alkaline batteries are allowed in carry-on and checked bags. Lithium-ion spare batteries must be in carry-on only.
 
+**Q: Can you take AA batteries in hand luggage or checked bags?**
+A: Both. TSA allows non-lithium AA, AAA, C, D and 9-volt batteries in carry-on and checked bags if they are protected from damage and short circuit. Loose lithium AA batteries (the label says "lithium") go in carry-on only.
+
 **Q: Are AA batteries allowed on planes?**
 A: Yes. AA alkaline batteries are permitted in carry-on and checked baggage with no restrictions.
 
@@ -139,7 +143,7 @@ A: Yes. AAA alkaline batteries are fully permitted in both carry-on and checked 
 A: Yes. Triple-A (AAA) batteries are allowed in carry-on and checked bags without restriction.
 
 **Q: Can CR2032 batteries go in checked luggage?**
-A: Yes. CR2032 and other button cell batteries are allowed in both carry-on and checked baggage.
+A: Only inside a device, such as a watch, key fob or luggage tracker. Loose CR2032 batteries are lithium metal batteries, and the FAA requires spare lithium batteries to go in carry-on.
 
 **Q: Are lithium batteries allowed on planes?**
 A: Lithium batteries installed in devices are allowed in checked bags. Spare lithium batteries must travel in carry-on only, in original packaging or with protected terminals.
@@ -151,7 +155,7 @@ A: Yes. NiMH rechargeable AA/AAA are unrestricted. Lithium-ion rechargeable spar
 
 ## Conclusion
 
-Alkaline batteries (AA, AAA, C, D, 9V) are the simplest case — they go anywhere in any quantity. The critical rule is for lithium-ion batteries: spare rechargeable batteries must always be in carry-on, never in checked bags. Protect all loose battery terminals to prevent short circuits, and you'll have no issues at any airport security checkpoint worldwide.
+Alkaline batteries (AA, AAA, C, D, 9V) are the simplest case — they go anywhere in any quantity. The critical rule is for lithium batteries: loose ones, rechargeable or not, must always be in carry-on, never in checked bags. Protect all loose battery terminals to prevent short circuits, and you'll have no issues at any airport security checkpoint worldwide.
 
 ---
 

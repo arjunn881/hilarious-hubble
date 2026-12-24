@@ -198,7 +198,7 @@ export const AFFILIATE_MATRIX: AffiliateOffer[] = [
 // ─── § 1. Tracking IDs ───────────────────────────────────────────────────────
 
 /** Amazon Associates tag for USA & international visitors (amazon.com) */
-export const AMAZON_TAG_US = "bringonplan01-20";
+export const AMAZON_TAG_US = "bringonplane-20";
 export const AMAZON_DOMAIN_US = "amazon.com";
 
 /** Amazon Associates tag for Indian visitors (amazon.in) */

@@ -39,7 +39,7 @@ itemList:
 |---|---|
 | Onde | só na cabine, nunca despachado |
 | Até 100 Wh | permitido sem autorização |
-| 100-160 Wh | com autorização da companhia |
+| 100-160 Wh | com autorização da companhia; a partir de 1º de janeiro de 2027, não é mais aceito, segundo a IATA |
 | Acima de 160 Wh | proibido |
 | A bordo | proibido usar ou recarregar |
 | Onde guardar | fora do compartimento superior; bolsão ou embaixo do assento |
@@ -53,7 +53,7 @@ itemList:
 | Quantidade | 2 no máximo | confira com a companhia |
 | Compartimento superior | não | não |
 | Despacho | não | não |
-| 100-160 Wh | com autorização | com autorização |
+| 100-160 Wh (só até 31-12-2026) | com autorização | com autorização |
 
 As regras são quase iguais: quem sai do Brasil já está acostumado.
 
@@ -68,7 +68,7 @@ Muitos power banks mostram só os mAh. A fórmula é: **mAh × volts ÷ 1.000 = 
 | 10.000 mAh | 37 Wh | sim |
 | 20.000 mAh | 74 Wh | sim |
 | 26.800 mAh | 99 Wh | sim, logo abaixo do limite |
-| 30.000 mAh | 111 Wh | só com autorização da companhia |
+| 30.000 mAh | 111 Wh | não a partir de 1º de janeiro de 2027, segundo a IATA (antes, só com autorização da companhia) |
 | acima de cerca de 43.300 mAh | acima de 160 Wh | não |
 
 ---

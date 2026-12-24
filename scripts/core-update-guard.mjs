@@ -28,6 +28,8 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
+import { NOINDEX_TEST_PATHS } from '../src/data/noindexTest.mjs';
+import { SEARCH_HIDDEN_PATHS } from '../src/data/searchHidden.mjs';
 
 const DIST = 'dist';
 const BASELINE = 'scripts/core-guard-baseline.json';
@@ -214,6 +216,10 @@ if (UPDATE || !existsSync(BASELINE)) {
   const missing = [], retitled = [], reh1 = [], lostDesc = [], lostCanon = [], lostHreflang = [];
   for (const [u, b] of Object.entries(base.pages)) {
     const c = current[u];
+    // Pages in the owner-approved noindex test (src/data/noindexTest.mjs) are skipped on purpose.
+    if (!c && NOINDEX_TEST_PATHS.has('/' + u.replace(/index\.html$/, ''))) continue;
+    // Same for the owner-approved hidden pages (src/data/searchHidden.mjs).
+    if (!c && SEARCH_HIDDEN_PATHS.has('/' + u.replace(/index\.html$/, ''))) continue;
     if (!c) { missing.push(u); continue; }
     if (c[0] !== b[0]) retitled.push(u);
     if (c[1] !== b[1]) reh1.push(u);

@@ -117,7 +117,7 @@ High-capacity portable power stations (e.g., Jackery Explorer 300, Anker PowerHo
 ## Frequently Asked Questions
 
 **Can I bring a 30,000 mAh power bank on a plane?**
-A 30,000 mAh power bank at 3.7V nominal voltage equals approximately 111 Wh — this exceeds the standard 100 Wh limit and requires prior airline approval. Maximum 2 units of 101–160 Wh batteries are permitted with approval.
+A 30,000 mAh power bank at 3.7V nominal voltage equals approximately 111 Wh — this exceeds the standard 100 Wh limit. Until December 31, 2026 it needs prior airline approval (maximum 2 units of 101–160 Wh). From January 1, 2027, IATA airline rules no longer allow power banks over 100 Wh.
 
 **Are AA and AAA [alkaline batteries](/items/aa-batteries/) allowed on planes?**
 Yes. Standard alkaline, NiMH, and NiCd [rechargeable batteries](/items/rechargeable-batteries/) (AA, AAA, 9V, D, C) are permitted in both carry-on and checked baggage without quantity or Wh restrictions. Only lithium-based chemistries have the strict regulations described above.

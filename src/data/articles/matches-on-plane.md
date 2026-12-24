@@ -7,6 +7,14 @@ category: "Fire & Hazardous"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes, one book of safety matches, in your carry-on or in your pocket. No matches of any kind can go in checked bags, and strike-anywhere matches are not allowed in either bag."
+  checked: "2026-12-24"
+  sources:
+    - name: "TSA: Safety matches"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches-safety-matches"
+    - name: "FAA: Matches"
+      url: "https://www.faa.gov/hazmat/packsafe/matches"
 ---
 
 [Matches](/items/matches/) have oddly specific TSA rules. The type of match matters enormously, the carry-on vs. checked bag rules are counterintuitive, and the limits are stricter than most people expect. Here's exactly what's allowed.
@@ -15,7 +23,7 @@ isLegal: false
 
 ## TSA Rules Summary
 
-- **[Safety Matches](/items/matches/) in Carry-On:** ✅ One book of safety matches allowed (on your person)
+- **[Safety Matches](/items/matches/) in Carry-On:** ✅ One book of safety matches allowed (in your bag or on your person)
 - **Safety Matches in Checked Baggage:** ❌ Not Allowed
 - **Strike-Anywhere Matches in Carry-On:** ❌ Never allowed
 - **Strike-Anywhere Matches in Checked Baggage:** ❌ Never allowed
@@ -36,14 +44,15 @@ isLegal: false
 
 ### Safety Matches: The One-Book Rule
 
-The TSA and FAA permit travelers to carry **one book of safety matches** on their person (not in luggage, but in a pocket or similar). The specific rules are:
+The TSA and FAA permit travelers to carry **one book of safety matches**, either in a carry-on bag or on their person (in a pocket, for example). The specific rules are:
 
 - **One book only** — typically 20 matches
 - Must be **safety matches** (not strike-anywhere)
-- Must be **on your person** — not stored in carry-on bags, backpacks, or any luggage
+- Can be in your **carry-on bag or on your person**
+- Must come out of the bag and stay with you if your carry-on is **checked at the gate**
 - **Not permitted in checked baggage** — this surprises most travelers
 
-Yes, you read that correctly: you CAN carry one safety matchbook on your person at security, but you CANNOT put matches in your checked luggage.
+Yes, you read that correctly: you CAN carry one safety matchbook in your carry-on or pocket at security, but you CANNOT put matches in your checked luggage.
 
 ### Why Are Matches Banned from Checked Baggage?
 
@@ -53,7 +62,7 @@ This comes down to FAA fire safety regulations. In the cargo hold, a fire from a
 
 ## Matchbooks vs. Boxes: Does Format Matter?
 
-| Match Type | Carry-On (on person) | Checked Baggage |
+| Match Type | Carry-On (bag or pocket) | Checked Baggage |
 |---|---|---|
 | Safety matchbook (paper) | ✅ One book only | ❌ Prohibited |
 | [Safety matchbox](/items/matchbox/) (wooden stick) | ✅ One box only | ❌ Prohibited |
@@ -89,8 +98,8 @@ Always confirm with your specific airline before traveling internationally with 
 
 ## Essential Traveler Tips
 
-1. **Keep matches in your shirt/jacket pocket** — Not your backpack, carry-on, or any bag that goes through the X-ray. On your person is the correct way to carry them through security.
-2. **Consider a lighter instead** — A Bic-style disposable lighter is permitted in carry-on bags (not just on your person), making it far more convenient.
+1. **Keep matches easy to reach** — A pocket or the top of your carry-on both work. If the airline checks your carry-on at the gate, you have to take the matches out and keep them with you.
+2. **Consider a lighter instead** — A Bic-style disposable lighter is also permitted in carry-on bags or on your person, and it lasts longer than one book of matches.
 3. **For camping trips** — Buy matches or a lighter at your destination. Most outdoor stores, gas stations, and camping supply shops carry both.
 4. **Check with your airline** — Even if TSA permits one book, your specific airline may prohibit matches entirely on international routes.
 
@@ -100,23 +109,23 @@ Always confirm with your specific airline before traveling internationally with 
 
 - **Mistake 1: Packing matches in checked luggage.** Many travelers assume "if I can't bring it in carry-on, I'll just check it." For matches, this logic fails — matches are prohibited in checked bags too.
 - **Mistake 2: Bringing strike-anywhere matches thinking they're fine.** Strike-anywhere matches are not permitted anywhere on the aircraft. No exceptions.
-- **Mistake 3: Putting a matchbook in your carry-on bag.** The one-book rule requires matches to be on your person — in a pocket — not inside any bag that goes through X-ray.
+- **Mistake 3: Leaving a matchbook in a bag that gets checked at the gate.** The FAA says matches must be removed from the bag and kept with you in the cabin.
 
 ---
 
 ## Frequently Asked Questions
 
 **Q: Can you bring matches on a plane?**
-A: Yes, with strict conditions. One book of safety matches is allowed on your person (in a pocket). Strike-anywhere matches are prohibited entirely.
+A: Yes, with strict conditions. One book of safety matches is allowed in your carry-on or on your person. Strike-anywhere matches are prohibited entirely.
 
 **Q: Can you bring matches in carry-on luggage?**
-A: No — even safety matches should be on your person (pocket), not inside a carry-on bag. However, in practice, a matchbook in a carry-on rarely gets flagged.
+A: Yes, one book of safety matches. TSA and the FAA both allow it in carry-on, and a pocket is fine too. Strike-anywhere matches are not allowed.
 
 **Q: Can you put matches in checked baggage?**
 A: No. All matches — including safety matches — are prohibited in checked baggage per FAA regulations.
 
 **Q: Are matchbooks allowed on planes?**
-A: One safety matchbook may be carried on your person. Matchbooks in carry-on or checked luggage are technically not permitted.
+A: Yes, one matchbook of safety matches, in your carry-on or on your person. Matchbooks are not permitted in checked luggage.
 
 **Q: Can you take matches on a plane to the UK?**
 A: Yes, UK rules mirror ICAO standards — one safety matchbook on your person is permitted.
@@ -128,7 +137,7 @@ A: No. Waterproof matches are treated the same as strike-anywhere matches and ar
 
 ## Conclusion
 
-Matches are among the most restricted common items in aviation. Remember the two key rules: **only safety matches** are allowed (never strike-anywhere), and they must be carried **on your person** — not in any bag. Checked baggage is off-limits for all matches. If you need fire for your trip, a standard disposable lighter in your carry-on is actually a simpler and more flexible option. When in doubt, buy matches or a lighter at your destination.
+Matches are among the most restricted common items in aviation. Remember the two key rules: **only safety matches** are allowed (never strike-anywhere), and only **one book**, in your carry-on or on your person. Checked baggage is off-limits for all matches. If you need fire for your trip, a standard disposable lighter in your carry-on is actually a simpler and more flexible option. When in doubt, buy matches or a lighter at your destination.
 
 ---
 

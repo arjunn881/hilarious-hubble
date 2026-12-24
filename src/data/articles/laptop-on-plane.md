@@ -1,10 +1,20 @@
 ﻿---
 title: "Can You Bring a Laptop on a Plane? TSA Rules for Electronics"
 description: "Can you bring a laptop on a plane? TSA rules for laptops in carry-on and checked bags, how to pack at security, and international rules for electronics."
+seoTitle: "Can You Bring a Laptop on a Plane? TSA Laptop Rules for Carry-On & Checked"
+seoDescription: "Yes, in carry-on and checked bags. TSA rules for taking laptops and tablets out at security, TSA PreCheck, and packing electronics in a checked bag."
 category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. Laptops are allowed in carry-on and checked bags, and carry-on is the safer place. In standard lanes, take the laptop out and put it in its own bin. In a checked bag it must be fully powered off and protected from damage."
+  checked: "2026-12-24"
+  sources:
+    - name: "TSA: Laptops"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/laptops"
+    - name: "FAA: batteries"
+      url: "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
 ---
 
 Laptops are one of the few items at security where there's an actual procedure to follow, not just rules about where to pack them. If you've ever held up the line because you didn't know what to do with your laptop, this is worth a read.
@@ -34,17 +44,19 @@ The reason: laptops are dense enough to obscure other items in an X-ray image. R
 - [MacBooks](/items/laptop/) — Yes, remove
 - Chromebooks — Yes, remove
 - Gaming laptops — Yes, remove
-- 2-in-1 [tablet](/items/ipad/)/laptops — TSA guidance says [tablets](/items/tablet/) generally don't need removal, but larger 2-in-1s (like Surface Pro) may be requested to be removed
+- 2-in-1 [tablet](/items/ipad/)/laptops (like Surface Pro) — Yes, remove
+- [Tablets](/items/tablet/) (iPad, Android tablets) — Yes, remove
+- [E-readers](/items/e-reader/) (Kindle) and handheld game consoles — Yes, remove
+
+TSA's rule covers every personal electronic device larger than a cell phone. Some checkpoints with newer scanners let you leave them in the bag, so follow the officer's instructions.
 
 **Items you do NOT need to remove:**
-- Tablets (iPad, Android tablets)
 - Phones
-- [E-readers](/items/e-reader/) (Kindle)
 - Laptop chargers
 - Cables and accessories
 
 > [!IMPORTANT]
-> TSA PreCheck members do not need to remove laptops, [shoes](/items/shoes/), or liquids at the checkpoint. If you travel frequently with a laptop, TSA PreCheck (currently $85 for 5 years) pays for itself in convenience within a few trips.
+> TSA PreCheck members do not need to remove laptops, [shoes](/items/shoes/), or liquids at the checkpoint. If you travel frequently with a laptop, TSA PreCheck ($78 for 5 years) pays for itself in convenience within a few trips.
 
 ### Laptops in Checked Baggage
 
@@ -140,7 +152,7 @@ For most personal laptops, there are no customs issues when traveling internatio
 
 ## Essential Traveler Tips
 
-1. **Get TSA PreCheck** — If you travel with a laptop more than twice a year, the convenience of not removing your laptop at security alone justifies the $17/year cost.
+1. **Get TSA PreCheck** — If you travel with a laptop more than twice a year, the convenience of not removing your laptop at security alone justifies the cost of about $16 a year.
 2. **Use a bag with an external laptop sleeve** — Some bags allow you to pull just the laptop compartment open at security without unzipping the whole bag.
 3. **Never put laptop in checked luggage without protection** — Use a hard shell case and additional padding if you must check it.
 4. **Back up before flying** — Regardless of where you pack it, back up your laptop data before any trip.
@@ -160,6 +172,9 @@ For most personal laptops, there are no customs issues when traveling internatio
 
 **Q: Can you bring a laptop on a plane?**
 A: Yes. Laptops are allowed in carry-on bags on all flights. Remove it at standard security checkpoints.
+
+**Q: What are the TSA laptop rules?**
+A: In a standard lane, take the laptop out of your bag and place it in a bin with nothing on top of it or under it. TSA PreCheck travelers leave laptops in the bag.
 
 **Q: Can you put a laptop in checked luggage?**
 A: Technically yes, but it's strongly discouraged due to theft risk, damage risk, and lithium battery fire concerns.

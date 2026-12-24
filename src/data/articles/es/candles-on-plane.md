@@ -7,7 +7,7 @@ isMedical: false
 isLegal: false
 ---
 
-**En resumen: las velas de cera sólida pueden ir en cabina y en la maleta, en España y en EE. UU. Las velas de gel cuentan como gel: en cabina, solo hasta 100 ml. Lo que no puede ir son las cerillas o mecheros de más para encenderlas.**
+**En resumen: las velas de cera sólida pueden ir en cabina y en la maleta, en España y en EE. UU. Las velas de gel cuentan como gel: en cabina, solo hasta 100 ml, y en vuelos desde EE. UU. no se admiten en cabina. Lo que no puede ir son las cerillas o mecheros de más para encenderlas.**
 
 ---
 
@@ -17,7 +17,7 @@ isLegal: false
 |---|---|---|
 | Vela de cera, parafina o soja | sí | sí |
 | Vela aromática en vaso de cristal | sí | sí, bien envuelta |
-| Vela de gel | hasta 100 ml | sí |
+| Vela de gel | hasta 100 ml; desde EE. UU., **no** | sí |
 | Vela con pilas (LED) | sí | sí |
 | Bengalas y velas que chisporrotean | **no** | **no** |
 

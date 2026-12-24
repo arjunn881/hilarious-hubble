@@ -19,7 +19,7 @@ isLegal: false
 | Cargador USB-C del móvil | sí | sí |
 | Cables y adaptadores de enchufe | sí | sí |
 | Regleta sin batería | sí | sí |
-| Batería externa para portátil | sí, si no pasa de 100 Wh (o con aprobación hasta 160 Wh) | **no** |
+| Batería externa para portátil | sí, si no pasa de 100 Wh (hasta 160 Wh con aprobación, solo hasta el 31-12-2026) | **no** |
 
 ---
 

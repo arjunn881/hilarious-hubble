@@ -84,10 +84,10 @@ This is critical: while you can bring unlimited cigarettes through TSA security,
 |---|---|
 | **USA (arriving)** | 200 cigarettes (1 carton) or 50 [cigars](/items/cigars/) |
 | **Canada** | 200 cigarettes + 50 cigars (if 18/19+) |
-| **UK** | 200 cigarettes or 250g tobacco |
-| **EU countries** | 200 cigarettes or 250g tobacco |
-| **Australia** | 25 cigarettes or 25g tobacco |
-| **Japan** | 200 cigarettes for non-residents |
+| **UK** | 200 cigarettes or 250g tobacco (aged 17 or over; go over and you pay tax on all of it) |
+| **EU countries** | 200 cigarettes or 250g tobacco (some countries, such as Estonia and Romania, allow only 40 cigarettes) |
+| **Australia** | 25 cigarettes or 25g tobacco (over that, you pay duty on all of it) |
+| **Japan** | 200 cigarettes per adult aged 20 or over |
 | **Singapore** | ❌ No duty-free tobacco allowance |
 
 > [!IMPORTANT]
@@ -134,6 +134,12 @@ Always research vaping laws at your specific destination before you travel.
 
 **Q: Can you bring cigarettes on a plane?**
 A: Yes. TSA does not restrict cigarettes in carry-on or checked baggage. International customs limits apply at your destination.
+
+**Q: Can you bring cigarettes on a plane on an international flight?**
+A: Yes. Security lets them through in carry-on or checked bags, but the country you land in decides how many are duty-free. The UK, Japan and most EU countries allow 200, Australia allows 25, and Singapore allows none without duty.
+
+**Q: Can you take tobacco on a plane?**
+A: Yes. TSA allows tobacco in carry-on and checked bags. Customs limits for loose tobacco are set by weight: 250g for the UK and most EU countries, and 25g for Australia.
 
 **Q: Can you take cigarettes in hand luggage?**
 A: Yes. Cigarettes are allowed in carry-on bags with no TSA quantity limit.

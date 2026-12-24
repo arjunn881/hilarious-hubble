@@ -69,4 +69,68 @@ export const de: ProseOverlay = {
       },
     ],
   },
+  'coin-cell-batteries': {
+    seoDescription: "Ja, Knopfzellen dürfen ins Handgepäck. Lose Lithium-Knopfzellen wie CR2032 gehören nicht in den Koffer, eingebaut in Uhr oder Schlüssel sind sie erlaubt.",
+    whatIsThis: "Ja, Knopfzellen dürfen mit ins Flugzeug, lose Lithium-Knopfzellen wie CR2032 aber nur im Handgepäck. Im Aufgabegepäck sind sie nur erlaubt, wenn sie in einem Gerät eingebaut sind, zum Beispiel in einer Armbanduhr, einem Autoschlüssel oder einem Gepäcktracker.",
+    carryOnReason: "Knopfzellen sind im Handgepäck erlaubt, auch lose Lithiumzellen wie CR2032 oder CR2025. Schützen Sie die Kontakte mit der Originalverpackung, Klebeband oder einem kleinen Beutel.",
+    checkedReason: "Nur eingebaut in einem Gerät erlaubt. Lose Lithium-Knopfzellen wie CR2032 dürfen nicht in den Koffer. Alkalische Knopfzellen wie LR44 sind auch dort zulässig.",
+    faq: [
+      {
+        question: "Darf man Knopfzellen im Flugzeug mitnehmen (2026)?",
+        answer: "Ja. Im Handgepäck sind alle üblichen Knopfzellen erlaubt. Im Koffer kommt es auf den Typ an: Lose Lithium-Knopfzellen sind dort verboten, alkalische sind erlaubt.",
+      },
+      {
+        question: "Dürfen Knopfzellen ins Handgepäck?",
+        answer: "Ja, auch lose als Ersatz. Achten Sie darauf, dass sich die Zellen nicht gegenseitig und keine Münzen oder Schlüssel berühren, damit kein Kurzschluss entsteht.",
+      },
+      {
+        question: "Dürfen Knopfzellen in den Koffer (Aufgabegepäck)?",
+        answer: "Lithium-Knopfzellen wie CR2032 nur, wenn sie in einem Gerät stecken. Lose Ersatzzellen müssen laut US-Luftfahrtbehörde FAA ins Handgepäck. Alkalische Knopfzellen wie LR44 dürfen in beide Gepäckstücke.",
+      },
+      {
+        question: "Woran erkenne ich eine Lithium-Knopfzelle?",
+        answer: "An der Bezeichnung: Typen, die mit CR beginnen, etwa CR2032, CR2025 oder CR2016, enthalten Lithium. Typen mit LR, etwa LR44, sind alkalisch.",
+      },
+      {
+        question: "Was passiert bei der Sicherheitskontrolle mit Knopfzellen?",
+        answer: "Wenn das Sicherheitspersonal bei der Röntgenkontrolle Knopfzellen überprüft, kann eine Nachkontrolle durchgeführt werden. Halten Sie den Gegenstand bei Aufforderung bereit. Die finale Entscheidung liegt beim diensthabenden Kontrollpersonal.",
+      },
+      {
+        question: "Gelten für Knopfzellen bei internationalen Flügen andere Regeln?",
+        answer: "Während in den USA die TSA-Regeln gelten, richten sich europäische Flüge nach EASA-Standards. Für Artikel der Kategorie Elektronik können einzelne Zielländer oder Fluggesellschaften zusätzliche Gepäckbestimmungen vorschreiben.",
+      },
+    ],
+  },
+  'rechargeable-batteries': {
+    seoDescription: "Ja, Akkus dürfen ins Handgepäck. Lose Lithium-Ionen-Akkus sind im Koffer verboten, NiMH-Akkus (AA, AAA) sind in beiden Gepäckstücken erlaubt.",
+    whatIsThis: "Ja, Akkus dürfen mit ins Flugzeug. Lose Lithium-Ionen-Akkus gehören ausschließlich ins Handgepäck. NiMH- und NiCd-Akkus, also die üblichen wiederaufladbaren AA- und AAA-Zellen, dürfen auch in den Koffer.",
+    carryOnReason: "Akkus sind im Handgepäck erlaubt, Lithium-Ionen-Akkus ebenso wie NiMH- und NiCd-Akkus. Schützen Sie lose Akkus mit einer Akkubox, Klebeband auf den Kontakten oder einzelnen Beuteln vor Kurzschluss.",
+    checkedReason: "Lose Lithium-Ionen-Akkus sind im Koffer verboten. NiMH- und NiCd-Akkus sind erlaubt, wenn die Kontakte vor Kurzschluss geschützt sind.",
+    faq: [
+      {
+        question: "Darf man Akkus im Flugzeug mitnehmen (2026)?",
+        answer: "Ja. Entscheidend ist der Typ: Lose Lithium-Ionen-Akkus nur im Handgepäck, NiMH- und NiCd-Akkus im Handgepäck oder im Koffer.",
+      },
+      {
+        question: "Dürfen Akkus ins Handgepäck?",
+        answer: "Ja, das ist für alle Akkus der einfachste Weg. Verpacken Sie lose Akkus einzeln, damit sich die Kontakte nicht berühren.",
+      },
+      {
+        question: "Dürfen Akkus in den Koffer (Aufgabegepäck)?",
+        answer: "Lose Lithium-Ionen-Akkus nicht, denn sie können im Frachtraum Feuer fangen. NiMH- und NiCd-Akkus sind erlaubt. Ein Gerät mit eingebautem Lithium-Akku muss im Koffer ganz ausgeschaltet und vor Beschädigung geschützt sein.",
+      },
+      {
+        question: "Woran erkenne ich, welchen Akku ich habe?",
+        answer: "Am Aufdruck: „Li-Ion“ steht für Lithium-Ionen, „NiMH“ oder „Ni-MH“ für Nickel-Metallhydrid. Ist nichts zu erkennen, nehmen Sie den Akku ins Handgepäck.",
+      },
+      {
+        question: "Was passiert bei der Sicherheitskontrolle mit Akkus?",
+        answer: "Wenn das Sicherheitspersonal bei der Röntgenkontrolle Akkus überprüft, kann eine Nachkontrolle durchgeführt werden. Halten Sie den Gegenstand bei Aufforderung bereit. Die finale Entscheidung liegt beim diensthabenden Kontrollpersonal.",
+      },
+      {
+        question: "Gelten für Akkus bei internationalen Flügen andere Regeln?",
+        answer: "Während in den USA die TSA-Regeln gelten, richten sich europäische Flüge nach EASA-Standards. Für Artikel der Kategorie Elektronik können einzelne Zielländer oder Fluggesellschaften zusätzliche Gepäckbestimmungen vorschreiben.",
+      },
+    ],
+  },
 };

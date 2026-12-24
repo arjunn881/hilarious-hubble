@@ -54,14 +54,14 @@ Each airline defines its own personal item size limit. These are the most common
 | **Southwest Airlines** | Must fit under seat |
 | **JetBlue** | 17" x 13" x 8" |
 | **Alaska Airlines** | 17" x 13" x 6" |
-| **Spirit Airlines** | 18" x 14" x 8" |
+| **Spirit Airlines** (stopped flying 2 May 2026) | 18" x 14" x 8" |
 | **Frontier Airlines** | 18" x 14" x 8" |
 | **Ryanair** | 40 x 30 x 20 cm (personal item is the FREE bag) |
 | **easyJet** | 45 x 36 x 20 cm |
 | **Lufthansa** | 40 x 30 x 10 cm (second carry-on) |
 
 > [!IMPORTANT]
-> Size limits are enforced at the gate on some airlines (especially Spirit and Frontier) using bag sizers. If your personal item doesn't fit, you'll be charged to check it — often $99+ at the gate.
+> Size limits are enforced at the gate on some airlines (especially Frontier, and Spirit before it stopped flying in May 2026) using bag sizers. If your personal item doesn't fit, you'll be charged to check it — often $99+ at the gate.
 
 ---
 
@@ -76,7 +76,7 @@ The standard carry-on size is **22" x 14" x 9"** (56 x 36 x 23 cm), but airlines
 | **United Airlines** | 22" x 14" x 9" | None (domestic) |
 | **Southwest Airlines** | 24" x 16" x 10" | None |
 | **JetBlue** | 22" x 14" x 9" | None |
-| **Spirit Airlines** | 22" x 18" x 10" | 40 lbs |
+| **Spirit Airlines** (stopped flying 2 May 2026) | 22" x 18" x 10" | 40 lbs |
 | **Frontier Airlines** | 24" x 16" x 10" | None |
 | **Ryanair** | 55 x 40 x 20 cm | 10 kg (with Priority boarding) |
 | **British Airways** | 56 x 45 x 25 cm | 23 kg |
@@ -140,7 +140,7 @@ A: On standard fares, yes. On Basic Economy fares with American, United, or Delt
 A: A small backpack, purse, laptop bag, briefcase, camera bag, or tote that fits under the seat in front of you. The exact size varies by airline but is typically around 18" x 14" x 8" or smaller.
 
 **Q: Can I bring a personal item AND a carry-on for free?**
-A: On most airlines with standard fares, yes — both are included in your ticket price. On ultra-low-cost carriers like Spirit and Frontier, carry-on bags cost extra (personal items are free).
+A: On most airlines with standard fares, yes — both are included in your ticket price. On ultra-low-cost carriers like Frontier (and Spirit, until it stopped flying in May 2026), carry-on bags cost extra (personal items are free).
 
 **Q: Does a purse count as a personal item?**
 A: Yes. A purse is the quintessential personal item. As long as it fits under the seat, it counts as your personal item.

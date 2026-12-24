@@ -111,6 +111,10 @@
   ],
   "faq": [
     {
+      "question": "Can you bring nuts into the United States?",
+      "answer": "Usually, if you declare them. USDA allows nuts that have been roasted, cooked, boiled, steamed, ground or oven dried. For raw nuts or nuts in the shell, check with USDA before you travel."
+    },
+    {
       "question": "Can I bring nuts on a plane?",
       "answer": "Yes, all types of nuts (almonds, cashews, peanuts, pistachios) and trail mix are fully allowed in carry-on and checked bags."
     },
@@ -142,5 +146,7 @@
     }
   ],
   "restrictionType": "Solid Food",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Nuts on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
+  "seoDescription": "Yes. Almonds, cashews, pistachios and peanuts are allowed in carry-on and checked bags with no TSA limit. Nut butters follow the 3.4 oz liquids rule."
 }

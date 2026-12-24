@@ -63,6 +63,10 @@
   "relatedItems": [],
   "faq": [
     {
+      "question": "Can you take Advil on a plane?",
+      "answer": "Yes. Advil is a brand of ibuprofen, and tablets, caplets and gel capsules are allowed in both carry-on and checked bags. Liquid ibuprofen is screened as a liquid medicine: declare any bottle over 3.4 oz to the officer."
+    },
+    {
       "question": "Is ibuprofen allowed in carry-on bags?",
       "answer": "Ibuprofen is allowed in carry-on luggage. Ibuprofen (Advil, Motrin) and other pain relievers in tablet/gummy form are fully allowed through security checkpoints."
     },
@@ -86,5 +90,7 @@
     }
   ],
   "restrictionType": "Medical",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Ibuprofen (Advil) on a Plane? Yes, Carry-On ({year} TSA Rules)",
+  "seoDescription": "Yes. Ibuprofen tablets such as Advil and Motrin are allowed in carry-on and checked bags. Keep them in carry-on, and check local rules before flying abroad."
 }

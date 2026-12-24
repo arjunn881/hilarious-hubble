@@ -21,9 +21,9 @@ import type { ProseOverlay } from './index';
 export const es: ProseOverlay = {
   'power-bank': {
     seoTitle: 'Batería externa (Power Bank) en el avión: Reglas (2026)',
-    seoDescription: 'PROHIBIDA en equipaje facturado. Se permite en equipaje de mano hasta 100 Wh (hasta 160 Wh con permiso de aerolínea). Consulta las reglas TSA y IATA 2026.',
+    seoDescription: 'PROHIBIDA en equipaje facturado. Se permite en equipaje de mano hasta 100 Wh (hasta 160 Wh con permiso de aerolínea, solo en 2026). Consulta las reglas TSA y IATA 2026.',
     description: 'Normativa TSA, FAA e IATA 2026 para llevar baterías externas (power banks) de litio en equipaje de mano, capacidad en Wh y prohibición en bodega.',
-    carryOnReason: 'Permitida exclusivamente en el equipaje de mano o junto al asiento hasta 100 Wh por unidad (entre 101 y 160 Wh requiere aprobación de la aerolínea).',
+    carryOnReason: 'Permitida exclusivamente en el equipaje de mano o junto al asiento hasta 100 Wh por unidad (entre 101 y 160 Wh requiere aprobación de la aerolínea, y desde el 1 de enero de 2027 la IATA ya no lo admite).',
     checkedReason: 'Estrictamente PROHIBIDA en el equipaje facturado (bodega) por riesgo de incendio térmico de las baterías de ion-litio.',
     faq: [
       {
@@ -32,7 +32,7 @@ export const es: ProseOverlay = {
       },
       {
         question: '¿Cuántos mAh o Wh de power bank se permiten en el avión en 2026?',
-        answer: 'Sin permiso especial se permiten baterías externas de hasta 100 Wh (aproximadamente 27.000 mAh a 3,7 V). Unidades entre 101 Wh y 160 Wh exigen autorización previa de la aerolínea (máximo 2 unidades), y más de 160 Wh están prohibidas.',
+        answer: 'Sin permiso especial se permiten baterías externas de hasta 100 Wh (aproximadamente 27.000 mAh a 3,7 V). Unidades entre 101 Wh y 160 Wh exigen autorización previa de la aerolínea (máximo 2 unidades), y más de 160 Wh están prohibidas. Desde el 1 de enero de 2027, las normas de la IATA ya no admiten baterías externas de más de 100 Wh.',
       },
       {
         question: '¿Cuántos power banks se pueden subir al avión por persona?',
@@ -191,6 +191,70 @@ export const es: ProseOverlay = {
       {
         question: '¿Los medicamentos líquidos y jarabes superan el límite de 100 ml en cabina?',
         answer: 'Sí: cualquier medicamento líquido necesario durante el vuelo puede superar los 100 ml en equipaje de mano siempre que lo declares al agente de seguridad antes de pasar el escáner.',
+      },
+    ],
+  },
+  'coin-cell-batteries': {
+    seoDescription: "Sí, las pilas de botón van en el equipaje de mano. Las de litio sueltas, como la CR2032, no pueden ir en bodega; dentro de un reloj o una llave, sí.",
+    whatIsThis: "Sí, puedes llevar pilas de botón en el avión, pero las de litio sueltas, como la CR2032, solo en el equipaje de mano. En la maleta facturada se admiten únicamente si están instaladas en un aparato, como un reloj, la llave del coche o un localizador de equipaje.",
+    carryOnReason: "Las pilas de botón están permitidas en cabina, también las de litio sueltas como la CR2032 o la CR2025. Protege los contactos con el envase original, cinta adhesiva o una bolsita.",
+    checkedReason: "Solo si están instaladas en un aparato. Las pilas de botón de litio sueltas, como la CR2032, no pueden ir en la maleta facturada. Las alcalinas, como la LR44, sí.",
+    faq: [
+      {
+        question: "¿Se pueden llevar pilas de botón en el avión (2026)?",
+        answer: "Sí. En cabina se admiten todas las pilas de botón habituales. En bodega depende del tipo: las de litio sueltas están prohibidas y las alcalinas están permitidas.",
+      },
+      {
+        question: "¿Se pueden llevar pilas de botón en la maleta de mano?",
+        answer: "Sí, incluso sueltas como repuesto. Evita que se toquen entre sí o con monedas y llaves para que no haya un cortocircuito.",
+      },
+      {
+        question: "¿Se pueden facturar pilas de botón en la maleta?",
+        answer: "Las de litio, como la CR2032, solo dentro de un aparato. La FAA, la autoridad de aviación de Estados Unidos, exige llevar las sueltas en cabina. Las alcalinas, como la LR44, pueden ir en cualquiera de las dos maletas.",
+      },
+      {
+        question: "¿Cómo sé si mi pila de botón es de litio?",
+        answer: "Mira el código: las que empiezan por CR, como CR2032, CR2025 o CR2016, son de litio. Las que empiezan por LR, como la LR44, son alcalinas.",
+      },
+      {
+        question: "¿Qué sucede en el control de seguridad con Pilas de botón?",
+        answer: "Al pasar por el escáner de rayos X, el agente puede apartar su equipaje para una inspección visual. Coopere siempre con el personal de seguridad aeroportuaria.",
+      },
+      {
+        question: "¿Varían las normas de Pilas de botón según la aerolínea o el país?",
+        answer: "Aunque la TSA y EASA establecen estándares generales para Electrónica, cada aerolínea (como Iberia o Vueling) y las aduanas de destino pueden aplicar límites de peso y franquicia propios.",
+      },
+    ],
+  },
+  'rechargeable-batteries': {
+    seoDescription: "Sí, las pilas recargables van en el equipaje de mano. Las de ion de litio sueltas no pueden ir en bodega; las NiMH (AA, AAA) se admiten en ambos equipajes.",
+    whatIsThis: "Sí, puedes llevar pilas recargables en el avión. Las de ion de litio sueltas van solo en el equipaje de mano. Las de NiMH y NiCd, es decir, las AA y AAA recargables más comunes, también pueden ir en la maleta facturada.",
+    carryOnReason: "Las pilas recargables están permitidas en cabina, tanto las de ion de litio como las de NiMH y NiCd. Lleva las sueltas en un estuche, con cinta en los contactos o en bolsitas separadas para evitar cortocircuitos.",
+    checkedReason: "Las pilas de ion de litio sueltas están prohibidas en bodega. Las de NiMH y NiCd están permitidas si los contactos van protegidos contra cortocircuitos.",
+    faq: [
+      {
+        question: "¿Se pueden llevar pilas recargables en el avión (2026)?",
+        answer: "Sí. Lo que cuenta es el tipo: las de ion de litio sueltas, solo en cabina; las de NiMH y NiCd, en cabina o en bodega.",
+      },
+      {
+        question: "¿Se pueden llevar pilas recargables en la maleta de mano?",
+        answer: "Sí, y es la opción más sencilla para cualquier pila recargable. Guarda las sueltas por separado para que los contactos no se toquen.",
+      },
+      {
+        question: "¿Se pueden facturar pilas recargables en la maleta?",
+        answer: "Las de ion de litio sueltas no, porque pueden incendiarse en la bodega. Las de NiMH y NiCd sí. Si facturas un aparato con batería de litio instalada, debe ir completamente apagado y protegido contra golpes.",
+      },
+      {
+        question: "¿Cómo sé qué tipo de pila recargable tengo?",
+        answer: "Lee la etiqueta: «Li-ion» indica ion de litio y «NiMH» o «Ni-MH», níquel-hidruro metálico. Si no se lee, llévala en cabina.",
+      },
+      {
+        question: "¿Qué sucede en el control de seguridad con Pilas recargables?",
+        answer: "Al pasar por el escáner de rayos X, el agente puede apartar su equipaje para una inspección visual. Coopere siempre con el personal de seguridad aeroportuaria.",
+      },
+      {
+        question: "¿Varían las normas de Pilas recargables según la aerolínea o el país?",
+        answer: "Aunque la TSA y EASA establecen estándares generales para Electrónica, cada aerolínea (como Iberia o Vueling) y las aduanas de destino pueden aplicar límites de peso y franquicia propios.",
       },
     ],
   },

@@ -65,12 +65,20 @@
   "relatedItems": [],
   "faq": [
     {
-      "question": "Is tea bags allowed in carry-on bags?",
-      "answer": "Tea Bags is allowed in carry-on luggage. Dry tea bags and loose leaf tea are fully allowed through security checkpoints."
+      "question": "Can I bring tea bags into the United States?",
+      "answer": "Yes, if you declare them. USDA allows any quantity of products made only of tea leaves, such as black, green, oolong and white tea. Herbal teas are inspected, and a few ingredients, including coca leaves, are restricted or prohibited."
+    },
+    {
+      "question": "Can I bring brewed tea through airport security?",
+      "answer": "Not in a large cup or bottle. Brewed tea is a liquid, so the 3.4 oz (100 ml) carry-on limit applies. Bring dry tea bags and ask for hot water after security."
+    },
+    {
+      "question": "Are tea bags allowed in carry-on bags?",
+      "answer": "Tea bags are allowed in carry-on luggage. Dry tea bags and loose leaf tea are fully allowed through security checkpoints."
     },
     {
       "question": "Can you pack tea bags in checked baggage?",
-      "answer": "Yes, Tea Bags is allowed in checked bags. Tea bags are allowed in checked baggage."
+      "answer": "Yes, Tea bags are allowed in checked bags. Tea bags are allowed in checked baggage."
     }
   ],
   "metadata": {
@@ -88,5 +96,7 @@
     }
   ],
   "restrictionType": "Solid Food",
-  "customNote": ""
+  "customNote": "",
+  "seoTitle": "Can You Bring Tea Bags on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
+  "seoDescription": "Yes, tea bags and loose leaf tea are allowed in carry-on and checked bags in any amount. Declare tea when you enter the US; some herbal teas are restricted."
 }

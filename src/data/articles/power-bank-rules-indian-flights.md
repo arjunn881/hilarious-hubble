@@ -45,7 +45,7 @@ In early 2026 India's aviation regulator, the DGCA, issued a dangerous goods adv
 |---|---|
 | Cabin bag only | Power banks and spare lithium batteries go in your hand baggage. They are banned in checked bags. |
 | Up to 100 Wh | Allowed without asking the airline. That covers almost every phone power bank. |
-| 100 to 160 Wh | Needs airline approval before you fly. |
+| 100 to 160 Wh | Needs airline approval before you fly. From January 1, 2027, IATA airline rules no longer allow power banks this size. |
 | Over 160 Wh | Not allowed on passenger flights. |
 | No use in flight | You can't charge your phone from a power bank, or charge the power bank from the seat USB port, during the flight. |
 | Not in the overhead bin | Keep it with you, in the seat pocket or under the seat in front, so the crew can reach it if it overheats. |
@@ -68,7 +68,7 @@ Airlines use watt-hours (Wh), but power banks are sold by milliamp-hours (mAh). 
 | 10,000 mAh | 37 Wh | Yes, in cabin bag |
 | 20,000 mAh | 74 Wh | Yes, in cabin bag |
 | 26,800 mAh | 99 Wh | Yes, just under the limit |
-| 30,000 mAh | 111 Wh | Only with airline approval |
+| 30,000 mAh | 111 Wh | Not from January 1, 2027 under IATA airline rules (before then, only with airline approval) |
 | 50,000 mAh | 185 Wh | No |
 
 If the Wh number is printed on the label, security staff will use that. A power bank with no readable label can be refused, so avoid unbranded ones.
@@ -88,7 +88,7 @@ Two practical tips:
 
 ## Flying From India to the US, UK, Europe or the Gulf
 
-The 100 Wh and 160 Wh limits come from ICAO and IATA, so they're the same almost everywhere:
+The 100 Wh and 160 Wh limits come from ICAO and IATA, so they're the same almost everywhere. From January 1, 2027, IATA airline rules no longer allow power banks over 100 Wh, even with approval. Here is how it looks by country and airline:
 
 - **USA (FAA and TSA):** Carry-on only, up to 100 Wh freely, 100 to 160 Wh with airline approval (two spares at most). Some US airlines, such as Southwest, have added their own rules for using power banks on board.
 - **UK (CAA) and Europe (EASA):** Same Wh limits. Several European and Asian airlines now ban using power banks on board too.
@@ -120,7 +120,7 @@ No. Power banks and spare lithium batteries are banned in checked bags on all In
 No. Since the 2026 DGCA advisory, you can carry it in your cabin bag but can't use it or charge it during the flight.
 
 **How many power banks can I carry?**
-For power banks under 100 Wh, the DGCA doesn't set a small number, but airlines may limit how many you bring. Two is safe on most airlines. For 100 to 160 Wh, two at most, with airline approval.
+For power banks under 100 Wh, the DGCA doesn't set a small number, but airlines may limit how many you bring. Two is safe on most airlines. For 100 to 160 Wh, two at most, with airline approval, and only until December 31, 2026. After that, IATA airline rules no longer allow power banks over 100 Wh.
 
 **Is a 30,000 mAh power bank allowed?**
-At 3.7 V a 30,000 mAh power bank is about 111 Wh, which needs airline approval. Many airlines won't approve it at check-in, so a 20,000 mAh model is the safer choice.
+At 3.7 V a 30,000 mAh power bank is about 111 Wh, which IATA airline rules no longer allow from January 1, 2027. Before that it needs airline approval. A 20,000 mAh model is the safer choice.

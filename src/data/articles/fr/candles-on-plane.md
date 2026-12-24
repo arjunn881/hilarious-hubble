@@ -7,7 +7,7 @@ isMedical: false
 isLegal: false
 ---
 
-**En bref : les bougies en cire solide passent en cabine et en soute, en France comme aux États-Unis. Les bougies en gel comptent comme gel : en cabine, 100 ml maximum. Ce qui ne passe pas, ce sont les allumettes ou briquets en trop pour les allumer.**
+**En bref : les bougies en cire solide passent en cabine et en soute, en France comme aux États-Unis. Les bougies en gel comptent comme gel : en cabine, 100 ml maximum, et au départ des États-Unis elles sont interdites en cabine. Ce qui ne passe pas, ce sont les allumettes ou briquets en trop pour les allumer.**
 
 ---
 
@@ -17,7 +17,7 @@ isLegal: false
 |---|---|---|
 | Bougie en cire, paraffine ou soja | oui | oui |
 | Bougie parfumée en verre | oui | oui, bien emballée |
-| Bougie en gel | 100 ml maximum | oui |
+| Bougie en gel | 100 ml maximum ; au départ des États-Unis, **non** | oui |
 | Bougie LED à piles | oui | oui |
 | Feux de Bengale, bougies étincelantes | **non** | **non** |
 

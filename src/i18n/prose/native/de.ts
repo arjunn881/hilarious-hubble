@@ -381,7 +381,7 @@ export const deNative: ProseOverlay = {
     "travelTips": [
       "Die Switch an Bord zu spielen ist erlaubt; laden Sie sie aber nicht über eine Powerbank.",
       "Stationäre Konsolen ohne Akku dürfen in den Koffer, am besten in der Originalverpackung.",
-      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
+      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline und ab 1. Januar 2027 nach den IATA-Regeln gar nicht mehr). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
     ],
     "faq": [
       {
@@ -408,7 +408,7 @@ export const deNative: ProseOverlay = {
     ],
     "travelTips": [
       "An Bord dürfen Sie Lautsprecher nicht laut abspielen.",
-      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
+      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline und ab 1. Januar 2027 nach den IATA-Regeln gar nicht mehr). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
     ],
     "faq": [
       {
@@ -436,7 +436,7 @@ export const deNative: ProseOverlay = {
     "travelTips": [
       "Das Ladecase zählt nicht als Powerbank und nicht zur Grenze von zwei Powerbanks.",
       "Ein Adapter für das Kopfhörerkabel des Bordunterhaltungssystems ist praktisch.",
-      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
+      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline und ab 1. Januar 2027 nach den IATA-Regeln gar nicht mehr). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
     ],
     "faq": [
       {
@@ -460,7 +460,7 @@ export const deNative: ProseOverlay = {
     "travelTips": [
       "In Düsseldorf müssen an der Kontrolle alle elektronischen Geräte separat vorgezeigt werden (bis 15 Geräte pro Person); an CT-Spuren können sie im Gepäck bleiben.",
       "Ein E-Reader ist die leichteste Bordunterhaltung, auch für lange Flüge.",
-      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
+      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline und ab 1. Januar 2027 nach den IATA-Regeln gar nicht mehr). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
     ],
     "faq": [
       {
@@ -484,7 +484,7 @@ export const deNative: ProseOverlay = {
     "travelTips": [
       "Laden Sie den Kindle vor dem Flug; der Akku hält meist wochenlang.",
       "An Bord laden nur über den Sitzanschluss, nicht über eine Powerbank.",
-      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
+      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline und ab 1. Januar 2027 nach den IATA-Regeln gar nicht mehr). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
     ],
     "faq": [
       {
@@ -508,7 +508,7 @@ export const deNative: ProseOverlay = {
     "travelTips": [
       "AirTags sind im Koffer erlaubt und beliebt, um verlorenes Gepäck zu finden.",
       "Mit der Funktion „Objektstandort teilen“ können Sie Airlines den Standort eines verlorenen Koffers zeigen.",
-      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
+      "Seit dem 15. Januar 2026 gilt bei der Lufthansa Group (u. a. Lufthansa, Eurowings, Discover, Austrian, Swiss, Brussels, ITA): höchstens zwei Powerbanks pro Person, nur im Handgepäck, bis 100 Wh (100 bis 160 Wh nur mit Genehmigung der Airline und ab 1. Januar 2027 nach den IATA-Regeln gar nicht mehr). An Bord dürfen Powerbanks weder benutzt noch geladen werden und gehören in die Sitztasche, an den Körper oder unter den Sitz, nicht ins Gepäckfach."
     ],
     "faq": [
       {
@@ -518,18 +518,9 @@ export const deNative: ProseOverlay = {
     ]
   },
   "coin-cell-batteries": {
-    "whatIsThis": "Knopfzellen wie CR2032 sind kleine Lithium-Metall-Batterien. In haushaltsüblichen Mengen sind sie unproblematisch.",
-    "carryOnReason": "Knopfzellen dürfen ins Handgepäck.",
-    "checkedReason": "Auch im Koffer erlaubt, am besten in der Originalverpackung gegen Kurzschluss.",
     "travelTips": [
       "Ersatzbatterien am besten in der Blisterpackung lassen oder die Pole abkleben.",
       "Knopfzellen außer Reichweite von Kindern aufbewahren."
-    ],
-    "faq": [
-      {
-        "question": "Darf ich Knopfzellen in den Koffer packen?",
-        "answer": "Ja, in normalen Mengen und gegen Kurzschluss geschützt."
-      }
     ]
   },
   "heating-pad": {
@@ -638,7 +629,7 @@ export const deNative: ProseOverlay = {
   },
   "candles": {
     "whatIsThis": "Kerzen aus festem Wachs sind an der Kontrolle unproblematisch. Gelkerzen bestehen aus Gel und zählen als Flüssigkeit.",
-    "carryOnReason": "Wachskerzen dürfen ins Handgepäck. Gelkerzen fallen unter die 100-ml-Regel.",
+    "carryOnReason": "Wachskerzen dürfen ins Handgepäck. Gelkerzen fallen unter die 100-ml-Regel und sind auf Flügen ab den USA nicht erlaubt.",
     "checkedReason": "Im Koffer erlaubt, auch Gelkerzen.",
     "travelTips": [
       "Feuerzeuge und Streichhölzer nicht in den Koffer: Am BER sind Streichhölzer verboten, und pro Person darf nur ein Gasfeuerzeug am Körper mit.",
@@ -647,7 +638,7 @@ export const deNative: ProseOverlay = {
     "faq": [
       {
         "question": "Darf man Kerzen mit ins Flugzeug nehmen?",
-        "answer": "Ja, Wachskerzen im Handgepäck und im Koffer. Gelkerzen im Handgepäck nur bis 100 ml."
+        "answer": "Ja, Wachskerzen im Handgepäck und im Koffer. Gelkerzen im Handgepäck nur bis 100 ml, ab den USA gar nicht."
       }
     ]
   },
@@ -820,6 +811,20 @@ export const deNative: ProseOverlay = {
         "question": "Darf ein Feuerstahl in den Koffer?",
         "answer": "Ohne Brennstoff je nach Airline ja. Fragen Sie vorher nach."
       }
+    ]
+  },
+  "cough-syrup": {
+    "carryOnReason": "Flaschen bis 100 ml gehören in den 1-Liter-Beutel. Eine größere Flasche Hustensaft darf ebenfalls ins Handgepäck, wenn Sie ihn auf der Reise brauchen: Medikamente sind in der EU von der 100-ml-Grenze ausgenommen, auch rezeptfreie. In den USA und in Kanada geht das ebenso, wenn Sie die Flasche an der Kontrolle anmelden. Das letzte Wort hat immer das Kontrollpersonal.",
+    "carryOnConditions": [
+      "Flaschen über 100 ml an der Kontrolle unaufgefordert vorzeigen und getrennt prüfen lassen",
+      "Großbritannien verlangt bei mehr als 100 ml einen Nachweis, dass Ihnen das Mittel verschrieben wurde, Singapur ein ärztliches Schreiben"
+    ],
+    "checkedReason": "Im Koffer ist Hustensaft auch in der großen Flasche erlaubt. Das ist die einfachste Lösung, wenn Sie ihn während des Flugs nicht brauchen.",
+    "checkedConditions": [
+      "Deckel fest zudrehen und die Flasche in einen dichten Beutel stecken, falls sie ausläuft"
+    ],
+    "travelTips": [
+      "Lassen Sie den Hustensaft in der Originalflasche mit Etikett. So sieht das Kontrollpersonal sofort, worum es sich handelt."
     ]
   }
 };

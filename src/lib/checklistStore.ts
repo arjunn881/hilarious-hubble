@@ -541,7 +541,9 @@ export function removeItemFromActiveChecklist(slug: string): void {
 
 export function buildPresetItems(
   presetKey: string,
-  dbMap: Map<string, SearchIndexEntry>
+  dbMap: Map<string, SearchIndexEntry>,
+  /** Native names for the preset's custom rows (non-English pages). */
+  customName: (name: string) => string = (name) => name
 ): ChecklistItemState[] {
   const preset = STARTER_PRESETS[presetKey] || STARTER_PRESETS.weekend;
   const list: ChecklistItemState[] = [];
@@ -558,7 +560,7 @@ export function buildPresetItems(
   });
   preset.custom.forEach((c) => {
     list.push({
-      name: c.name,
+      name: customName(c.name),
       category: c.category,
       custom: true,
       checked: false,
@@ -766,6 +768,11 @@ export function buildFlightReminderCalendar(options: {
   items: ChecklistItemState[];
   dbMap: Map<string, SearchIndexEntry>;
   shareUrl: string;
+  /** Page strings (i18n/checklistTool.ts) so the reminder is in the page's language. */
+  tr: (key: string, vars?: Record<string, string | number>) => string;
+  /** Localized label for a carry-on / checked status. */
+  statusLabel: (status: RuleStatus) => string;
+  dateLocale: string;
 }): {
   icsContent: string;
   googleCalendarUrl: string;
@@ -791,26 +798,27 @@ export function buildFlightReminderCalendar(options: {
     const action = getAirportSecurityAction(entry, db);
     const qtyPrefix = clampQty(entry.qty) > 1 ? `${clampQty(entry.qty)}x ` : "";
     if (action) {
-      flaggedLines.push(`• ${qtyPrefix}${entry.name} [${action.badge}]`);
+      flaggedLines.push(`• ${qtyPrefix}${entry.name} [${options.tr(`sec.${action.bucket}`)}]`);
     } else if (db && (db.carryOn !== "ALLOWED" || db.checked !== "ALLOWED")) {
       flaggedLines.push(
-        `• ${qtyPrefix}${entry.name} [Carry-On: ${db.carryOn} / Checked: ${db.checked}]`
+        `• ${qtyPrefix}${entry.name} [${options.tr("cal.bags", { a: options.statusLabel(db.carryOn), b: options.statusLabel(db.checked) })}]`
       );
     }
   });
 
-  const summary = `Airport Security Check (24h Before Flight): ${options.tripName}`;
+  const { tr } = options;
+  const summary = tr("cal.title", { name: options.tripName });
   const detailsLines = [
-    `Trip: ${options.tripName} (${options.items.length} packed/planned items)`,
+    tr("cal.trip", { name: options.tripName, n: options.items.length }),
     "",
     flaggedLines.length > 0
-      ? "Restricted & Checkpoint Items to Double-Check:"
-      : "No restricted checkpoint items flagged — quick final bag verify:",
+      ? tr("cal.flagged")
+      : tr("cal.none"),
     ...(flaggedLines.length > 0
       ? flaggedLines
-      : ["• Verify electronics, 3-1-1 liquids (<=100ml), and ID/boarding pass."]),
+      : [`• ${tr("cal.noneLine")}`]),
     "",
-    `Open your saved checklist: ${options.shareUrl}`,
+    tr("cal.open", { url: options.shareUrl }),
   ];
   const plainDetails = detailsLines.join("\n");
 
@@ -848,7 +856,7 @@ export function buildFlightReminderCalendar(options: {
   return {
     icsContent,
     googleCalendarUrl: `https://calendar.google.com/calendar/render?${gcalParams.toString()}`,
-    reminderDateLabel: reminderStart.toLocaleString("en-US", {
+    reminderDateLabel: reminderStart.toLocaleString(options.dateLocale, {
       month: "short",
       day: "numeric",
       year: "numeric",
