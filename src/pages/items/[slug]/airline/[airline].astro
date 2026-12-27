@@ -50,6 +50,7 @@ import { categorySlug } from "../../../../i18n/categories";
 import { getDisplayAliases } from "../../../../lib/itemAliases";
 import { getItemDates } from "../../../../lib/contentDates";
 import { getComboReviewed } from "../../../../data/comboRules";
+import { applyAnswers, applyNotes, getPairRewrite } from "../../../../data/pairRewrites";
 import { AUTHOR_SCHEMA, authorByline } from "../../../../lib/author";
 import { itemPronoun, itemVerb } from "../../../../lib/itemVerb";
 import { getItemAdvice } from "../../../../data/itemAdvice";
@@ -94,19 +95,21 @@ if (!item) {
   return Astro.redirect("/404");
 }
 
-const whatIsThisItem = getWhatIsThisItem(item);
+/** Text written for this one page (see data/pairRewrites.ts). Most pages have none. */
+const rewrite = getPairRewrite("airline", item.slug, airline.primarySlug || airline.slug);
+const whatIsThisItem = rewrite?.whatIs ?? getWhatIsThisItem(item);
 /** Real alternative names only; the search phrases stay in the JSON for site search. */
 const displayAliases = getDisplayAliases(item.aliases, item.name);
 /** Item × airline facts that only apply to this pairing (see data/comboRules.ts). */
-const combo = getAirlineContent(item, airline.primarySlug || airline.slug);
+const combo = applyNotes(getAirlineContent(item, airline.primarySlug || airline.slug), rewrite);
 /** Content date: the later of the item's last change and the airline rules review. */
 const itemDates = getItemDates(item.slug);
 const pairChecked = getComboReviewed("airline", item, airline.primarySlug || airline.slug);
-const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED, pairChecked].filter(Boolean).sort().pop();
-const screeningProcedure = getScreeningProcedure(item);
+const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED, pairChecked, rewrite?.checked].filter(Boolean).sort().pop();
+const screeningProcedure = rewrite?.screening ?? getScreeningProcedure(item);
 const regulatoryDetails = getRegulatoryDetails(item);
 const airlineDifferences = `Airport security decides whether ${item.name.toLowerCase()} can go through the checkpoint. ${airline.name} decides how big and heavy your bags can be: ${airline.cabinLimit} in the cabin and ${airline.checkedLimit} for checked bags. If a connecting flight is on another airline, pack for the smaller limit.`;
-const stepByStepPacking = getStepByStepPackingGuide(item);
+const stepByStepPacking = rewrite?.steps ?? getStepByStepPackingGuide(item);
 
 const canonicalUrl = `https://bringonplane.com/items/${item.slug}/airline/${airline.primarySlug || airline.slug}/`;
 const noIndexTest = NOINDEX_TEST_PATHS.has(new URL(canonicalUrl).pathname) ? "noindex, follow" : false;
@@ -189,7 +192,7 @@ const seoDescription = seoDescriptionFull.length > 160
 
 const airlineBan = getAirlineBan(item.slug, airline.primarySlug || airline.slug);
 const bannedInBoth = item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED';
-const featuredSnippetAnswer = airlineBan
+const featuredSnippetAnswer = rewrite?.quickAnswer ? rewrite.quickAnswer : airlineBan
   ? `No. ${airlineBan}`
   : bannedInBoth
   ? `No — ${item.name} ${itemVerb(item.name)} NOT allowed on ${airline.name}, in carry-on or checked bags. ${item.carryOn.reason || ''}`
@@ -219,7 +222,7 @@ const batteryCabinAnswer = isPowerBankItem && airlineProfile
   : undefined;
 
 // 8 Unique Detailed FAQs
-const faqs = [
+const faqs = applyAnswers([
   {
     q: `Can I bring ${item.name.toLowerCase()} on ${airline.name} flights?`,
     a: airlineBan ? `No. ${airlineBan}` : `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'No.' : item.carryOn.status === 'ALLOWED' && item.checkedBag.status === 'ALLOWED' ? 'Yes.' : 'Yes, but it depends on the bag.'} Under ${securityName} and ${airline.name} rules, ${item.name.toLowerCase()} ${itemVerb(item.name)} ${statusLabel(item.carryOn.status)} in carry-on bags and ${statusLabel(item.checkedBag.status)} in checked bags.`
@@ -267,7 +270,7 @@ const faqs = [
     a: `Keep ${item.name.toLowerCase()} in protective cases or leak-proof pouches near the top of your bag for quick screening.`
   },
   ...(combo?.faqs ?? [])
-];
+], rewrite);
 
 // Schema JSON-LD blocks
 const breadcrumbSchema = {
@@ -561,6 +564,11 @@ const articleSchema = {
           Checked against {possessive(airline.name)} published policies on {rulesReviewed}. Rules change, so confirm on the
           <a href={airlineProfile?.officialUrl} class="underline text-link-deep" rel="noopener" target="_blank">official {airline.name} baggage page</a> before you fly.
         </p>
+        {rewrite && (
+          <p class="text-xs text-mute mt-2">
+            Sources for this page: {rewrite.sources.map((s, i) => (<>{i > 0 && "; "}<a href={s.url} class="underline text-link-deep" rel="noopener" target="_blank">{s.label}</a></>))}.
+          </p>
+        )}
       </section>
     )}
 
@@ -580,6 +588,7 @@ const articleSchema = {
     <section class="mt-8 mb-10">
       <h2 class="text-xl font-semibold text-ink mb-3 tracking-tight">What {itemVerb(item.name)} {item.name.toLowerCase()}?</h2>
       <p class="text-sm text-body leading-[1.7] text-pretty">{whatIsThisItem}</p>
+      {rewrite && <p class="text-sm text-body leading-[1.7] text-pretty mt-4">{rewrite.policy}</p>}
     </section>
 
     <!-- Return-Flight & Duty-Free Reminder Card (Liquids, Food, Personal Care, Electronics) -->

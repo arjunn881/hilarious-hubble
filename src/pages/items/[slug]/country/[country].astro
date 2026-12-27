@@ -50,6 +50,7 @@ import { getDisplayAliases } from "../../../../lib/itemAliases";
 import { getItemDates } from "../../../../lib/contentDates";
 import { FOOD_SOURCES, getFoodEntryNote, getFoodEntryStatus } from "../../../../data/foodEntryRules";
 import { getComboReviewed } from "../../../../data/comboRules";
+import { applyAnswers, applyNotes, getPairRewrite, getSecurityNote } from "../../../../data/pairRewrites";
 import { AUTHOR_SCHEMA, authorByline } from "../../../../lib/author";
 import { isPluralItem, itemPronoun, itemVerb } from "../../../../lib/itemVerb";
 import { COUNTRIES, COMBO_RULES_REVIEWED, classifyItem, getCountryContent, getEntryBan } from "../../../../data/comboRules";
@@ -86,11 +87,15 @@ if (!item) {
   return Astro.redirect("/404");
 }
 
-const whatIsThisItem = getWhatIsThisItem(item);
+/** Text written for this one page (see data/pairRewrites.ts). Most pages have none. */
+const rewrite = getPairRewrite("country", item.slug, country.slug);
+/** Corrected security lines for one page, when the shared ones contradict this country's rule. */
+const securityNote = getSecurityNote(item.slug, country.slug);
+const whatIsThisItem = rewrite?.whatIs ?? securityNote?.whatIs ?? getWhatIsThisItem(item);
 /** Real alternative names only; the search phrases stay in the JSON for site search. */
 const displayAliases = getDisplayAliases(item.aliases, item.name);
 /** Item × country facts that only apply to this pairing (see data/comboRules.ts). */
-const combo = getCountryContent(item, country.slug);
+const combo = applyNotes(getCountryContent(item, country.slug), rewrite);
 /** Allowed on the plane but illegal to bring into this country: the page leads with that. */
 const entryBan = getEntryBan(item, country.slug);
 /** Country name for use inside a sentence ("into the United States"). Titles keep country.name. */
@@ -100,16 +105,16 @@ const itemFlags = classifyItem(item.slug, item.category);
 /** Content date: the later of the item's last change and the country rules review. */
 const itemDates = getItemDates(item.slug);
 const pairChecked = getComboReviewed("country", item, country.slug);
-const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED, pairChecked].filter(Boolean).sort().pop();
-const screeningProcedure = getScreeningProcedure(item);
+const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED, pairChecked, rewrite?.checked, securityNote?.checked].filter(Boolean).sort().pop();
+const screeningProcedure = rewrite?.screening ?? getScreeningProcedure(item);
 const regulatoryDetails = getRegulatoryDetails(item);
 /** Entry rule for this food, when an official source answers it. */
 const foodNote = getFoodEntryNote(item.slug, country.slug, countryInText);
 const securityLine = `At airport security, ${item.name.toLowerCase()} ${itemVerb(item.name)} ${item.carryOn.status === 'ALLOWED' ? 'allowed' : item.carryOn.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in carry-on bags and ${item.checkedBag.status === 'ALLOWED' ? 'allowed' : item.checkedBag.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in checked bags.`;
-const internationalConsiderations = countryProfile
+const internationalConsiderations = rewrite ? rewrite.policy : countryProfile
   ? `Two different checks apply to ${item.name.toLowerCase()} on this trip. Security at the airport you leave from decides what goes on the plane, and ${countryProfile.customsAgency} decides what comes into ${countryInText}. ${countryProfile.passport}`
   : getInternationalConsiderations(item);
-const stepByStepPacking = getStepByStepPackingGuide(item);
+const stepByStepPacking = rewrite?.steps ?? getStepByStepPackingGuide(item);
 
 const currentUrl = new URL(Astro.url.pathname, "https://bringonplane.com").toString();
 const noIndexTest = NOINDEX_TEST_PATHS.has(new URL(currentUrl).pathname) ? "noindex, follow" : false;
@@ -169,18 +174,18 @@ const seoDescription = seoDescriptionFull.length <= 160
 
 /** The country rule that fits this item best, instead of one general line for every item. */
 const topRule = combo?.notes[0]?.body ?? country.declarationLimit;
-const featuredSnippetAnswer = entryBan
+const featuredSnippetAnswer = rewrite?.quickAnswer ? rewrite.quickAnswer : entryBan
   ? `No — ${entryBan} TSA lets ${item.name.toLowerCase()} through airport security, but that doesn't make it legal to bring into ${countryInText}.`
   : foodNote
   ? `${securityLine} Bringing ${itemPronoun(item.name)} into ${countryInText} is a separate question. ${foodNote.body}`
   : item.carryOn.status === 'ALLOWED'
-  ? `Yes — ${item.name} ${itemVerb(item.name)} allowed when traveling to ${country.name}. ${topRule} ${item.carryOn.reason || ''}`
+  ? `Yes — ${item.name} ${itemVerb(item.name)} allowed when traveling to ${country.name}. ${topRule} ${securityNote?.quick ?? (item.carryOn.reason || '')}`
   : item.carryOn.status === 'NOT_ALLOWED'
   ? `No — ${item.name} ${itemVerb(item.name)} prohibited in carry-on luggage when flying to ${country.name}. ${item.carryOn.reason || ''}`
   : `${item.name} ${itemVerb(item.name)} restricted when bringing ${itemPronoun(item.name)} to ${country.name}. ${topRule} ${item.carryOn.reason || ''}`;
 
 // 8 Unique Detailed FAQs
-const faqs = [
+const faqs = applyAnswers([
   {
     q: `Can I bring ${item.name.toLowerCase()} to ${country.name}?`,
     a: entryBan ? `No. ${entryBan}` : foodNote ? `${securityLine} At ${country.name} customs: ${foodNote.body}` : `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'Not on the plane.' : 'Yes, subject to local customs rules.'} Under TSA rules ${item.name.toLowerCase()} ${itemVerb(item.name)} ${item.carryOn.status === 'ALLOWED' ? 'allowed' : item.carryOn.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in carry-on bags and ${item.checkedBag.status === 'ALLOWED' ? 'allowed' : item.checkedBag.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in checked bags; on arrival, ${country.agency} applies ${country.name}'s customs rules.`
@@ -227,7 +232,7 @@ const faqs = [
     a: `${country.slug === 'uk' ? 'At some airports, yes.' : 'Not much.'} ${countryProfile?.liquids ?? 'Most airports enforce a 100 ml (3.4 oz) limit per container in carry-on bags.'}`
   },
   ...(combo?.faqs ?? [])
-];
+], rewrite);
 
 // Schema JSON-LD blocks
 const breadcrumbSchema = {
@@ -335,7 +340,7 @@ const articleSchema = {
           </span>
           <div>
             <p class="text-sm font-bold text-emerald-800">YES — Allowed in Carry-on Bags to {country.name}</p>
-            <p class="text-xs text-emerald-700 leading-snug mt-0.5">{item.carryOn.reason}</p>
+            <p class="text-xs text-emerald-700 leading-snug mt-0.5">{rewrite?.bannerNote ?? securityNote?.banner ?? item.carryOn.reason}</p>
           </div>
         </div>
       )}
@@ -473,7 +478,7 @@ const articleSchema = {
           <p class="text-lg font-semibold text-ink mb-2">
             {item.carryOn.status === 'ALLOWED' ? 'Allowed In Cabin' : item.carryOn.status === 'NOT_ALLOWED' ? 'Prohibited In Cabin' : 'Restricted In Cabin'}
           </p>
-          <p class="text-xs text-body leading-relaxed mb-4">{item.carryOn.reason}</p>
+          <p class="text-xs text-body leading-relaxed mb-4">{rewrite?.bannerNote ?? securityNote?.banner ?? item.carryOn.reason}</p>
         </div>
         <div class="pt-3 border-t border-hairline flex items-center justify-between text-xs font-mono">
           <span class="text-mute">Security Authority:</span>
@@ -529,9 +534,14 @@ const articleSchema = {
           ))}
         </div>
         <p class="text-xs text-mute mt-5">
-          Checked against official {country.name} customs guidance on {pairChecked}.{foodNote && (<> Food rule: <a href={FOOD_SOURCES[country.slug]} class="underline text-link-deep" rel="noopener" target="_blank">official source</a>.</>)} Allowances change, so confirm with
+          Checked against official {country.name} customs guidance on {rewrite?.checked ?? pairChecked}.{foodNote && (<> Food rule: <a href={FOOD_SOURCES[country.slug]} class="underline text-link-deep" rel="noopener" target="_blank">official source</a>.</>)} Allowances change, so confirm with
           <a href={countryProfile?.officialUrl} class="underline text-link-deep" rel="noopener" target="_blank">{countryProfile?.customsAgency}</a> before you travel.
         </p>
+        {rewrite && (
+          <p class="text-xs text-mute mt-2">
+            Sources for this page: {rewrite.sources.map((s, i) => (<>{i > 0 && "; "}<a href={s.url} class="underline text-link-deep" rel="noopener" target="_blank">{s.label}</a></>))}.
+          </p>
+        )}
       </section>
     )}
 
