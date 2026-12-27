@@ -33,8 +33,7 @@ According to TSA policy, sharp objects with pointed tips — including tent stak
 
 [Metal tent stakes](/items/tent-stakes/), especially steel or titanium ground anchors, are typically **pointed at one end and heavy at the other** — exactly the profile TSA officers are trained to flag.
 
-> [!IMPORTANT]
-> TSA's official guidance states that any sharp object in carry-on bags must be sheathed or securely wrapped. For tent stakes, this is rarely sufficient to satisfy an officer's judgment call. Your safest bet is always **checked baggage**.
+> **Important:** TSA's official guidance states that any sharp object in carry-on bags must be sheathed or securely wrapped. For tent stakes, this is rarely sufficient to satisfy an officer's judgment call. Your safest bet is always **checked baggage**.
 
 ### Checked Baggage: Always the Safe Choice
 
@@ -44,9 +43,9 @@ Tent stakes in any quantity, size, or material are **fully permitted in checked 
 
 Tent poles (aluminum, carbon fiber, or fiberglass) are handled separately:
 
-- **Tent poles in carry-on:** Generally NOT allowed if they are rigid and could function as a striking weapon
+- **Tent poles in carry-on:** Generally allowed by [TSA](https://www.tsa.gov/travel/security-screening/whatcanibring/items/tent-poles), but the officer makes the final decision at the checkpoint
 - **Tent poles in checked baggage:** ✅ Allowed
-- Collapsible tent poles packed in their stuff sack are sometimes allowed if they're short enough, but officer discretion applies
+- Folded poles still have to fit your airline's cabin bag size. If you're checking a bag anyway, put them there
 
 ---
 

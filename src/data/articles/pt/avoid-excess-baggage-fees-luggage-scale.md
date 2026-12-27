@@ -38,7 +38,7 @@ itemList:
 |---|---|---|
 | LATAM, GOL, Azul (Brasil) | 10 kg | 23 kg, quando incluída |
 | TAP | 10 kg | normalmente 23 kg |
-| Ryanair | 10 kg (Priority) | paga, 10 ou 20 kg |
+| Ryanair | 10 kg (Priority) | paga, 10, 20 ou 23 kg |
 | easyJet | 15 kg | paga, conforme a tarifa |
 
 Em voos internacionais entre o Brasil e os Estados Unidos ou a Europa, a classe econômica costuma incluir uma ou duas malas de 23 kg, conforme a tarifa.

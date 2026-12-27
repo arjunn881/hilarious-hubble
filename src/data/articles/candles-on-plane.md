@@ -44,8 +44,7 @@ This includes:
 - Tea light candles (solid wax)
 - Soy or beeswax candles in jars (where the wax itself is solid)
 
-> [!IMPORTANT]
-> The key is that the wax must be fully solid. A candle that has been partially burned and has a pool of liquid wax around the wick may be treated differently by TSA officers.
+> **Important:** The key is that the wax must be fully solid. A candle that has been partially burned and has a pool of liquid wax around the wick may be treated differently by TSA officers.
 
 ### Gel Candles
 

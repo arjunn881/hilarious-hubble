@@ -107,8 +107,7 @@ TSA PreCheck members at IAH typically wait **under 10 minutes** even during peak
 ### JFK TSA PreCheck Wait Times
 JFK is one of the highest-volume airports in the country. TSA PreCheck members typically wait **5–15 minutes** — far better than standard lanes during peak times.
 
-> [!TIP]
-> JFK Terminal 4 (Delta's international terminal) is consistently one of the busiest security checkpoints in the U.S. If departing from Terminal 4, arrive at least 2.5–3 hours early for international flights.
+> **Tip:** JFK Terminal 4 (Delta's international terminal) is consistently one of the busiest security checkpoints in the U.S. If departing from Terminal 4, arrive at least 2.5–3 hours early for international flights.
 
 ---
 

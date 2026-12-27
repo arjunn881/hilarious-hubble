@@ -42,8 +42,7 @@ TSA and FAA recommend that **devices with non-removable lithium batteries be car
 
 For premium electric toothbrushes like [Oral-B](/items/electric-toothbrush/) iO, Philips [Sonicare](/items/electric-toothbrush/) DiamondClean, and Waterpik Sonic Fusion — all of which have built-in lithium batteries — **carry-on is the safest and TSA-preferred option**.
 
-> [!NOTE]
-> While checked baggage is technically allowed for most consumer lithium battery devices, you protect yourself by keeping your electric toothbrush in your carry-on. It also prevents potential damage from checked bag handling.
+> **Note:** While checked baggage is technically allowed for most consumer lithium battery devices, you protect yourself by keeping your electric toothbrush in your carry-on. It also prevents potential damage from checked bag handling.
 
 ---
 

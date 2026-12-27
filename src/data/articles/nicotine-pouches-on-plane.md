@@ -7,11 +7,11 @@ isMedical: false
 isLegal: true
 ---
 
-ZYN, Velo, On!, Rogue — [nicotine pouches](/items/nicotine-pouches/) have become the go-to travel companion for anyone trying to stay nicotine-satisfied on a long flight without dealing with cravings at 35,000 feet. No smoke, no vapor, no smell. They're discreet, they're solid, and for most of the world, they're completely unrestricted.
+ZYN, Velo, On!, Rogue — [nicotine pouches](/items/nicotine-pouches/) have become the go-to travel companion for anyone trying to stay nicotine-satisfied on a long flight without dealing with cravings at 35,000 feet. No smoke, no vapor, no smell. They're discreet, they're solid, and for much of the world, they're unrestricted.
 
 **In the US and across most of Europe, [nicotine pouches](/items/nicotine-pouches/) are fully allowed in both carry-on and checked bags.** No TSA declaration, no quantity limit, no issues.
 
-But there's a short list of countries where "mostly fine" becomes "serious legal problem" — and Singapore is at the top of it. If your route touches Singapore Changi, you need to read this carefully.
+But there's a short list of countries where "mostly fine" becomes "serious legal problem" — and Singapore, Australia and France are on it. If your route touches Singapore Changi, you need to read this carefully.
 
 ---
 
@@ -20,8 +20,9 @@ But there's a short list of countries where "mostly fine" becomes "serious legal
 - **Carry-On Baggage:** ✅ **ALLOWED** (Solid item, zero 3-1-1 liquid restrictions)
 - **Checked Baggage:** ✅ **ALLOWED** (Permitted in hold luggage)
 - **TSA Rules:** ✅ Allowed without declaration on US flights
-- **Singapore / Changi Airport:** ❌ **STRICTLY PROHIBITED** (Up to SGD $2,000 fine)
-- **Australia:** ⚠️ **Restricted** (Prescription required for nicotine pouches)
+- **Singapore / Changi Airport:** ❌ **STRICTLY PROHIBITED** (Up to SGD $10,000 fine)
+- **Australia:** ❌ **BANNED** (Travellers can't bring them in since 24 July 2026, even with a prescription)
+- **France:** ❌ **BANNED** (Importing, possessing and using them has been illegal since 1 April 2026)
 - **Using On Board:** ⚠️ Permitted discreetly on most airlines (no vapor or smoke)
 
 ---
@@ -30,7 +31,7 @@ But there's a short list of countries where "mostly fine" becomes "serious legal
 
 Here's a scenario worth understanding: you're connecting through Amsterdam Schiphol on your way from New York to Sydney. Three tins of ZYN 6mg are in your carry-on. The Dutch security officer doesn't look twice — they're a solid consumer product, no different than a tin of mints on the scanner. You board, fly for 12 hours, and land in Singapore for your connection.
 
-That's where things can go badly wrong. Singapore Changi isn't a simple transit point. If you need to clear immigration or if your bags get re-checked to a new flight, Singapore Customs can — and does — [screen](/items/ipad/) for nicotine [pouches](/items/baby-food/). The fine is up to SGD $2,000. They don't negotiate.
+That's where things can go badly wrong. Singapore Changi isn't a simple transit point. If you need to clear immigration or if your bags get re-checked to a new flight, Singapore Customs can — and does — [screen](/items/ipad/) for nicotine [pouches](/items/baby-food/). The fine is up to SGD $10,000. They don't negotiate.
 
 Knowing which countries are totally fine with pouches and which ones will seize them is genuinely important if you travel internationally.
 
@@ -48,26 +49,26 @@ Using them on the plane is also fine on most airlines. Unlike smoking or vaping,
 
 ## Critical International Regulations: Singapore Changi Airport Ban
 
-> [!WARNING]
 > **Singapore Ban on Nicotine Pouches & [Vapes](/items/vape/)**  
-> Under Singapore's *[Tobacco](/items/cigarettes/) (Control of Advertisements and Sale) Act*, all tobacco-free nicotine pouches, oral [snus](/items/nicotine-pouches/), and [e-cigarettes](/items/e-cigarette/) are **completely illegal to import, possess, or purchase in Singapore**.
+> Under Singapore's *[Tobacco](/items/cigarettes/) and Vaporisers Control Act*, all tobacco-free nicotine pouches, oral [snus](/items/nicotine-pouches/), and [e-cigarettes](/items/e-cigarette/) are **completely illegal to import, possess, or purchase in Singapore**.
 > 
-> - **Fine:** Up to SGD $2,000 for possession or import at Singapore Changi Airport.
+> - **Fine:** Up to SGD $10,000 for possession or use since 1 May 2026. Importers face mandatory prison.
 > - **Transit Passengers:** If you have to clear immigration or change terminals with baggage re-check, your bags are subject to Singapore Customs scanning. Do not bring nicotine pouches into Singapore.
 
 ---
 
 ## The Countries That Actually Matter
 
-### Australia — Prescription Required
-Australia is the trickiest English-speaking destination for nicotine pouches. Since 2021, the TGA (Therapeutic Goods Administration) has classified non-tobacco nicotine products as Schedule 4 prescription-only medicines.
+### Australia — Banned for Travellers
+Australia changed its rules on 24 July 2026. The [TGA](https://www.tga.gov.au/products/unapproved-therapeutic-goods/nicotine-pouches) (Therapeutic Goods Administration) says travellers can no longer bring nicotine pouches into the country, because the traveller's exemption stopped applying to them.
 
-You *can* bring them in — up to a 3-month personal supply — but only if you have a valid Australian doctor's prescription. Without one, Australian Border Force can seize them at the border.
+A prescription doesn't help any more: pouches can't be imported under the Personal Importation Scheme or supplied on prescription. Any found at the border are seized and destroyed by the Australian Border Force.
 
-If you use nicotine pouches daily, the practical move is to consult an Australian GP via telehealth before your trip. It's a 10-minute appointment and it covers you for your entire stay.
+### France — Banned Since April 2026
+France bans importing, possessing, buying and using nicotine pouches and other oral nicotine products, according to [Service Public](https://www.service-public.gouv.fr/particuliers/actualites/A18450?lang=en). Nicotine replacement medicines used to stop smoking, such as pharmacy gum, are exempt.
 
 ### Canada — Fine, Within Reason
-Canada sells nicotine pouches in convenience stores. Health Canada regulates them as novel tobacco products, but travelers arriving with a personal quantity — roughly 200 pouches or less — won't be questioned at the CBSA border checkpoint. No declaration needed.
+It depends on the strength. The [CBSA](https://www.cbsa-asfc.gc.ca/publications/dm-md/d19/d19-9-1-eng.html) treats pouches with 4 mg of nicotine or less each as natural health products, and anyone can bring a 90-day supply for personal use. Pouches above 4 mg count as a prescription drug: visitors can bring a 90-day supply, but returning residents can't.
 
 ### UAE — Genuinely Unclear
 The UAE is the one destination where we'd say: just don't risk it. Enforcement is inconsistent, the rules keep shifting, and "some travelers are fine" is not the same as "it's legal." The UAE's Ministry of Health bans products it hasn't approved, and nicotine pouches are in an unclear position. Leave them at home if you're going to Dubai or Abu Dhabi.
@@ -83,10 +84,11 @@ Thailand classifies nicotine pouches under its [e-cigarette](/items/vape/) analo
 |---|---|---|
 | **United States (TSA / CBP)** | ✅ Fully Allowed | Allowed in carry-on and checked luggage |
 | **United Kingdom (Border Force)** | ✅ Allowed | Allowed for personal consumption |
-| **European Union (Schengen Zone)** | ✅ Allowed | Legal across most EU nations for personal use |
-| **Canada (CBSA)** | ✅ Allowed | Personal quantities permitted |
+| **European Union (Schengen Zone)** | ✅ Allowed | Legal in many EU countries, but banned in France; check each country |
+| **France** | ❌ Banned | Import, possession and use banned since 1 April 2026 |
+| **Canada (CBSA)** | ✅ Allowed | 90-day personal supply; stricter above 4 mg per pouch |
 | **Singapore (ICA / HSA)** | ❌ Strictly Banned | Banned as tobacco analogues (fines apply) |
-| **Australia (ABF / TGA)** | ⚠️ Prescription Only | Non-therapeutic nicotine requires TGA import permission |
+| **Australia (ABF / TGA)** | ❌ Banned | Seized at the border since 24 July 2026, even with a prescription |
 | **United Arab Emirates** | ⚠️ Grey Area | Enforcement inconsistent; avoid to be safe |
 | **Thailand** | ❌ Banned | Risk of confiscation at customs |
 | **Japan** | ✅ Allowed | ZYN and equivalent pouches legal and sold locally |
@@ -128,10 +130,10 @@ Yes! ZYN and all solid nicotine pouches are allowed in carry-on and personal ite
 Yes, nicotine pouches contain no [lithium batteries](/items/lithium-batteries/) or fire hazards, so they can be safely packed in checked suitcases.
 
 ### What happens if you bring nicotine pouches to Singapore airport?
-Singapore Customs and airport security at Changi Airport will confiscate the pouches and issue on-the-spot fines up to SGD $2,000 for possession of banned tobacco analogues.
+Singapore Customs and airport security at Changi Airport will confiscate the pouches and you can be fined up to SGD $10,000 for possession of banned tobacco analogues.
 
 ### Are nicotine pouches legal to bring into Australia?
-Only with a valid Australian prescription. Without one, the Australian Border Force can seize them. Obtain a prescription from an Australian telehealth provider before your trip.
+No. Since 24 July 2026 travellers can't bring nicotine pouches into Australia, even with a prescription. The Australian Border Force seizes and destroys them.
 
 ### Can you use nicotine pouches on a plane?
 Most airlines do not explicitly ban tobacco-free oral pouches. They produce no smoke, vapor, or odor. Use them discreetly and dispose of used pouches hygienically.

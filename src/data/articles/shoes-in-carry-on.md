@@ -34,8 +34,7 @@ However, **shoes worn through the security checkpoint** usually stay on. TSA end
 - **Extra screening:** An officer can still ask anyone to take their shoes off
 - **Other countries:** Airports outside the U.S. set their own shoe rules
 
-> [!IMPORTANT]
-> The shoe screening requirement exists because of the 2001 "shoe bomber" incident, where Richard Reid concealed explosives in his shoe. This led to universal shoe removal at US airport security, a policy that TSA ended in July 2025.
+> **Important:** The shoe screening requirement exists because of the 2001 "shoe bomber" incident, where Richard Reid concealed explosives in his shoe. This led to universal shoe removal at US airport security, a policy that TSA ended in July 2025.
 
 ### What Shoes Can Go in Carry-On?
 

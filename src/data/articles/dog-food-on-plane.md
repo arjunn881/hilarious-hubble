@@ -44,8 +44,7 @@ Wet dog food, [wet cat food](/items/cat-food/), and food in [pouches](/items/bab
 
 A standard can of wet dog food (5.5 oz to 13 oz) **cannot go in your carry-on bag** — it exceeds the liquid limit. Small travel-sized pouches under 3.4 oz are the only wet food option for carry-on.
 
-> [!IMPORTANT]
-> The same rule applies to [canned cat food](/items/cat-food/), wet puppy food, and pet food pouches. If it's liquid, gel, or paste — it falls under the 3-1-1 rule.
+> **Important:** The same rule applies to [canned cat food](/items/cat-food/), wet puppy food, and pet food pouches. If it's liquid, gel, or paste — it falls under the 3-1-1 rule.
 
 ### Dog Treats
 
@@ -107,8 +106,7 @@ Pet food — especially meat-based products — can carry:
 - Must declare pet food and associated animal products
 - Commercially sealed pet food from certain countries permitted
 
-> [!IMPORTANT]
-> The safest approach for international travel is to **not bring pet food from home**. Buy pet food at your destination from local pet stores. Most destinations stock international brands (Royal Canin, Hill's Science Diet, etc.).
+> **Important:** The safest approach for international travel is to **not bring pet food from home**. Buy pet food at your destination from local pet stores. Most destinations stock international brands (Royal Canin, Hill's Science Diet, etc.).
 
 ---
 

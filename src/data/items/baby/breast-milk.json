@@ -20,16 +20,16 @@
     "reason": "Breast milk is allowed in carry-on bags in reasonable quantities and is exempt from the 3-1-1 limit. The child does not need to be present to carry breast milk.",
     "conditions": [
       "Declare breast milk at the start of security screening.",
-      "Ice packs or gel packs used to cool breast milk are also allowed but must be frozen solid; if slushy/liquid, they are subject to standard liquids limits."
+      "Ice packs or gel packs that keep breast milk cold are allowed too, even if partly melted. Tell the officer about them."
     ],
     "exceptions": []
   },
   "checkedBag": {
     "status": "ALLOWED",
-    "reason": "Breast milk is allowed in carry-on bags in reasonable quantities and is exempt from the 3-1-1 limit. The child does not need to be present to carry breast milk.",
+    "reason": "Breast milk is allowed in checked bags in any amount. Keep what you need for the trip in the cabin, in case the bag is late.",
     "conditions": [
       "Declare breast milk at the start of security screening.",
-      "Ice packs or gel packs used to cool breast milk are also allowed but must be frozen solid; if slushy/liquid, they are subject to standard liquids limits."
+      "Ice packs or gel packs that keep breast milk cold are allowed too, even if partly melted. Tell the officer about them."
     ],
     "exceptions": []
   },

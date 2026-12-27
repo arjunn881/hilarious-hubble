@@ -45,8 +45,7 @@ Batteries are genuinely one of the more confusing things to pack for a flight �
 
 Standard alkaline batteries — the kind you buy for remotes, flashlights, and toys — are **allowed in both carry-on and checked baggage** with no quantity restrictions. [AA batteries](/items/aa-batteries/), [AAA batteries](/items/aaa-batteries/), C batteries, D batteries, and 9V batteries are all fully permitted anywhere in your luggage.
 
-> [!IMPORTANT]
-> Even though alkaline batteries are unrestricted, loose batteries in checked luggage can short-circuit if they contact metal objects. For safety, keep batteries in their original packaging or in a battery case, and tape the terminals of any batteries not in their original packaging.
+> **Important:** Even though alkaline batteries are unrestricted, loose batteries in checked luggage can short-circuit if they contact metal objects. For safety, keep batteries in their original packaging or in a battery case, and tape the terminals of any batteries not in their original packaging.
 
 ### [Lithium Batteries](/items/lithium-batteries/) — The Complex Case
 

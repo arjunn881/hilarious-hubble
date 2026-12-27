@@ -256,13 +256,13 @@ interface LocalizedDestCopy {
 const DEST_LOCALIZED_RULES: Record<string, LocalizedDestCopy> = {
   london: {
     customsSummary: {
-      es: 'En Heathrow, Gatwick y Stansted mantén líquidos de hasta 100 ml salvo señalización de escáner CT de 2 L; carne y lácteos fuera de la UE están restringidos.',
-      ja: 'ヒースロー・ガトウィック・スタンステッド空港では案内表示がある場合を除き液体100ml以下を維持。EU圏外からの肉・乳製品は原則持込禁止です。',
-      fr: 'À Heathrow, Gatwick et Stansted, gardez les flacons ≤100 ml hors files CT 2 L signalées ; viandes et produits laitiers hors UE sont restreints.',
-      de: 'In Heathrow, Gatwick und Stansted gilt meist weiter das 100-ml-Limit (außer an freigegebenen CT-Spuren); Fleisch und Milch aus Nicht-EU-Staaten sind verboten.',
-      pt: 'Em Heathrow, Gatwick e Stansted mantenha líquidos até 100 ml salvo indicação de scanner CT de 2 L; carnes e laticínios de fora da UE são restritos.',
-      ko: '히스로·개트윅·스탠스테드 공항에서는 별도 CT 2L 안내가 없는 한 액체 100ml 기준을 유지하며 비EU발 육류·유제품 반입이 제한됩니다.',
-      it: 'A Heathrow, Gatwick e Stansted mantieni i liquidi entro 100 ml salvo diverse indicazioni scanner CT; carni e latticini extra-UE sono vietati.',
+      es: 'Heathrow y Gatwick ya admiten líquidos en envases de hasta 2 L; en los demás aeropuertos de Londres, no pases de 100 ml salvo que se indique otra cosa. La mayoría de la carne y todos los lácteos están prohibidos, también desde la UE.',
+      ja: 'ヒースローとガトウィックでは2リットルまでの容器の液体を持ち込めます。ロンドンのほかの空港では、案内がない限り100ml以下にしてください。肉のほとんどと乳製品は、EUからでも持ち込み禁止です。',
+      fr: 'Heathrow et Gatwick acceptent désormais les liquides en contenants de 2 L maximum ; dans les autres aéroports de Londres, restez à 100 ml sauf indication contraire. La plupart des viandes et tous les produits laitiers sont interdits, même depuis l’UE.',
+      de: 'Heathrow und Gatwick erlauben inzwischen Flüssigkeiten in Behältern bis 2 Liter. An den anderen Londoner Flughäfen gelten 100 ml, wenn nichts anderes ausgeschildert ist. Fast alle Fleisch- und alle Milchprodukte sind verboten, auch aus der EU.',
+      pt: 'Heathrow e Gatwick já aceitam líquidos em frascos de até 2 L; nos outros aeroportos de Londres, fique nos 100 ml, a menos que haja outra indicação. A maioria das carnes e todos os laticínios são proibidos, mesmo vindos da UE.',
+      ko: '히스로와 개트윅에서는 2리터 이하 용기의 액체를 가지고 들어갈 수 있습니다. 런던의 다른 공항에서는 별도 안내가 없으면 100ml 이하로 준비하세요. 대부분의 육류와 모든 유제품은 EU에서 가져와도 반입이 금지됩니다.',
+      it: 'Heathrow e Gatwick ora accettano liquidi in contenitori fino a 2 litri; negli altri aeroporti di Londra resta sui 100 ml, salvo indicazioni diverse. Quasi tutte le carni e tutti i latticini sono vietati, anche dall’UE.',
     },
     transitSummary: {
       es: 'El tren Heathrow Express (15 min a Paddington) o Gatwick Express permiten pago contactless o reserva anticipada.',

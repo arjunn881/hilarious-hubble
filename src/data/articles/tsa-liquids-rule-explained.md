@@ -24,7 +24,7 @@ affiliateLinks:
     why: "Solid, so it doesn't take up space in your liquids bag."
 ---
 
-# TSA 3-1-1 Liquids Rule Explained
+## TSA 3-1-1 Liquids Rule Explained
 
 The 3-1-1 rule is TSA's shorthand for its carry-on liquid limits: containers must be 3.4 oz (100 ml) or smaller, all fitting in 1 quart-sized clear bag, and you get 1 bag per person. It applies to liquids, gels, aerosols, pastes, and creams. Here's what that actually means in practice.
 
@@ -125,7 +125,7 @@ As of 2026, CT scanners have been installed at hundreds of major U.S. airport se
 
 The 3-1-1 rule originated in the United States after the 2006 liquid explosives plot, but most countries have adopted similar restrictions. However, important differences exist:
 
-* **United Kingdom:** The UK is in the process of rolling out advanced CT scanners at major airports like London Heathrow (LHR) and London Gatwick (LGW). Once fully deployed at those lanes, the existing 100ml limit may be relaxed. Travelers should check the latest UK government guidance before departure.
+* **United Kingdom:** London Heathrow (LHR) and London Gatwick (LGW) now use advanced CT scanners and allow liquids in containers of up to 2 liters. Most UK airports still apply the 100ml limit, so check your departure airport first ([GOV.UK](https://www.gov.uk/hand-luggage-restrictions/liquids)).
 * **European Union:** EU airports follow the same 100ml / 1 liter bag standard, though individual member states are also advancing CT scanner rollouts at their hub airports.
 * **Canada:** Transport Canada enforces an identical 100ml limit with a 1-litre clear resealable bag requirement.
 * **Australia:** The Australian Border Force follows 100ml per container rules with the same bag requirements.

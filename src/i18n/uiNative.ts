@@ -7,6 +7,9 @@
  * translated. Brand names (Trip.com, Kiwi, Amazon, TSA, FAA) stay as they are.
  */
 import type { Lang } from './config';
+import { UI_NATIVE_MORE } from './uiNativeMore';
+import { NEW_TRANSLATIONS_LIVE } from './newTranslations';
+import { PAGE_LANGS, UI_NATIVE_PAGES, UI_NATIVE_PATTERNS } from './uiNativePages';
 
 type Row = [en: string, t: Partial<Record<Exclude<Lang, 'en'>, string>>];
 
@@ -308,6 +311,24 @@ for (const [en, t] of ROWS) {
   }
 }
 
+if (NEW_TRANSLATIONS_LIVE) {
+for (const [lang, rows] of Object.entries(UI_NATIVE_MORE) as [Lang, Record<string, string>][]) {
+  const m = (UI_NATIVE[lang] ??= new Map());
+  for (const [en, v] of Object.entries(rows)) if (!m.has(norm(en))) m.set(norm(en), v);
+}
+for (const [en, row] of Object.entries(UI_NATIVE_PAGES)) {
+  PAGE_LANGS.forEach((lang, i) => {
+    const m = (UI_NATIVE[lang] ??= new Map());
+    if (!m.has(norm(en))) m.set(norm(en), row[i]);
+  });
+}
+// The first airline note is two known sentences in one text node.
+for (const m of Object.values(UI_NATIVE)) {
+  const a = 'Follows standard TSA cabin baggage rules.', b = 'Lithium batteries must remain in carry-on.';
+  if (m.has(a) && m.has(b)) m.set(`${a} ${b}`, `${m.get(a)} ${m.get(b)}`);
+}
+}
+
 const decode = (s: string) => s.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -323,7 +344,7 @@ export function nativizeHtml(html: string, lang: Lang): string {
     parts[i] = parts[i].replace(/>([^<]+)</g, (m, text: string) => {
       const key = norm(decode(text));
       if (!key) return m;
-      const v = dict.get(key);
+      const v = dict.get(key) ?? (NEW_TRANSLATIONS_LIVE ? UI_NATIVE_PATTERNS.find(([re]) => re.test(key))?.[1][PAGE_LANGS.indexOf(lang as (typeof PAGE_LANGS)[number])] : undefined);
       if (!v) return m;
       const lead = text.match(/^\s*/)![0];
       const trail = text.match(/\s*$/)![0];

@@ -62,8 +62,7 @@ A **TSA shutdown** occurs as part of a broader **U.S. government shutdown** — 
 - **Security screening continues normally** at all U.S. airports
 - **TSA PreCheck enrollment may slow** — some non-essential administrative operations may be paused
 
-> [!IMPORTANT]
-> Your flights are not cancelled and airports remain open during a government shutdown. TSA checkpoints continue operating. The main impact is that TSA employees work without pay until Congress restores funding.
+> **Important:** Your flights are not cancelled and airports remain open during a government shutdown. TSA checkpoints continue operating. The main impact is that TSA employees work without pay until Congress restores funding.
 
 ### Is TSA Getting Paid Now?
 
@@ -104,8 +103,7 @@ TSA Transportation Security Officers (TSOs) receive federal government salaries.
 | **H Band** | $65,000 – $103,000 | Management (Federal Security Director staff) |
 | **I Band** | $78,000 – $117,000 | Senior management |
 
-> [!NOTE]
-> In 2023, TSA overhauled its pay structure to address recruitment and retention issues. Prior to the overhaul, entry-level TSOs earned as little as $17–$19/hour. The 2023 pay raise brought TSA salaries in line with the General Schedule (GS) pay scale used by other federal agencies.
+> **Note:** In 2023, TSA overhauled its pay structure to address recruitment and retention issues. Prior to the overhaul, entry-level TSOs earned as little as $17–$19/hour. The 2023 pay raise brought TSA salaries in line with the General Schedule (GS) pay scale used by other federal agencies.
 
 ### TSA Agent Benefits
 

@@ -49,7 +49,11 @@ import {
 import { categorySlug } from "../../../../i18n/categories";
 import { getDisplayAliases } from "../../../../lib/itemAliases";
 import { getItemDates } from "../../../../lib/contentDates";
-import { AIRLINES, COMBO_RULES_REVIEWED, classifyItem, getAirlineContent, possessive } from "../../../../data/comboRules";
+import { getComboReviewed } from "../../../../data/comboRules";
+import { AUTHOR_SCHEMA, authorByline } from "../../../../lib/author";
+import { itemPronoun, itemVerb } from "../../../../lib/itemVerb";
+import { getItemAdvice } from "../../../../data/itemAdvice";
+import { AIRLINES, COMBO_RULES_REVIEWED, classifyItem, getAirlineContent, getAirlineBan, possessive } from "../../../../data/comboRules";
 
 export async function getStaticPaths() {
   const items = getAllItems();
@@ -97,10 +101,11 @@ const displayAliases = getDisplayAliases(item.aliases, item.name);
 const combo = getAirlineContent(item, airline.primarySlug || airline.slug);
 /** Content date: the later of the item's last change and the airline rules review. */
 const itemDates = getItemDates(item.slug);
-const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED].filter(Boolean).sort().pop();
+const pairChecked = getComboReviewed("airline", item, airline.primarySlug || airline.slug);
+const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED, pairChecked].filter(Boolean).sort().pop();
 const screeningProcedure = getScreeningProcedure(item);
 const regulatoryDetails = getRegulatoryDetails(item);
-const airlineDifferences = getAirlineDifferences(item);
+const airlineDifferences = `Airport security decides whether ${item.name.toLowerCase()} can go through the checkpoint. ${airline.name} decides how big and heavy your bags can be: ${airline.cabinLimit} in the cabin and ${airline.checkedLimit} for checked bags. If a connecting flight is on another airline, pack for the smaller limit.`;
 const stepByStepPacking = getStepByStepPackingGuide(item);
 
 const canonicalUrl = `https://bringonplane.com/items/${item.slug}/airline/${airline.primarySlug || airline.slug}/`;
@@ -171,7 +176,8 @@ function getCfrCitation(category: string) {
   if (cat === 'medicine' || cat === 'health') return { code: isUsAirline ? "TSA medical screening guidance" : "ICAO / IATA medical carriage guidance", title: `Medical Item Guidelines on ${airline.name}`, source: isUsAirline ? "TSA" : "Aviation Standards" };
   return { code: isUsAirline ? "TSA prohibited items list" : `${airline.name} conditions of carriage`, title: `${airline.name} Carriage & Security Policy`, source: "IATA & Aviation Standards" };
 }
-const cfr = getCfrCitation(item.category);
+const itemAdvice = getItemAdvice(item);
+const cfr = itemAdvice ? { code: itemAdvice.code, title: itemAdvice.title, source: "US security and safety rules" } : getCfrCitation(item.category);
 
 const carryOnVerdict = item.carryOn.status === 'ALLOWED' ? 'YES' : item.carryOn.status === 'NOT_ALLOWED' ? 'NO' : 'RESTRICTED';
 const seoTitle = `Can You Bring ${item.name} on ${airline.name}? [${carryOnVerdict} Carry-On] (${currentYear} Rules)`;
@@ -181,11 +187,17 @@ const seoDescription = seoDescriptionFull.length > 160
   ? seoDescriptionFull.replace(" & packing advice", "").replace(", size limits", " & size limits")
   : seoDescriptionFull;
 
-const featuredSnippetAnswer = item.carryOn.status === 'ALLOWED'
-  ? `Yes — ${item.name} is allowed in carry-on bags on ${airline.name} flights. ${item.carryOn.reason || ''}`
+const airlineBan = getAirlineBan(item.slug, airline.primarySlug || airline.slug);
+const bannedInBoth = item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED';
+const featuredSnippetAnswer = airlineBan
+  ? `No. ${airlineBan}`
+  : bannedInBoth
+  ? `No — ${item.name} ${itemVerb(item.name)} NOT allowed on ${airline.name}, in carry-on or checked bags. ${item.carryOn.reason || ''}`
+  : item.carryOn.status === 'ALLOWED'
+  ? `Yes — ${item.name} ${itemVerb(item.name)} allowed in carry-on bags on ${airline.name} flights. ${item.carryOn.reason || ''}`
   : item.carryOn.status === 'NOT_ALLOWED'
-  ? `No — ${item.name} is NOT allowed in carry-on bags on ${airline.name}. ${item.carryOn.reason || ''} Pack it in your checked hold baggage instead.`
-  : `${item.name} is restricted in carry-on bags on ${airline.name}. ${item.carryOn.reason || ''}`;
+  ? `No — ${item.name} ${itemVerb(item.name)} NOT allowed in carry-on bags on ${airline.name}. ${item.carryOn.reason || ''} Pack ${itemPronoun(item.name)} in your checked hold baggage instead.`
+  : `${item.name} ${itemVerb(item.name)} restricted in carry-on bags on ${airline.name}. ${item.carryOn.reason || ''}`;
 
 /**
  * Power banks and spare lithium batteries stay with the passenger: most airlines
@@ -197,7 +209,7 @@ const isPowerBankItem = batteryFlags.has("powerBank");
 const isSpareBatteryItem = batteryFlags.has("spareBattery");
 const rulesReviewed = (isPowerBankItem || isSpareBatteryItem) && airlineProfile?.powerBanksReviewed
   ? airlineProfile.powerBanksReviewed
-  : COMBO_RULES_REVIEWED;
+  : pairChecked;
 const batteryCabinAnswer = isPowerBankItem && airlineProfile
   ? `Yes, but keep it with you, not in the overhead bin. ${airlineProfile.powerBanks}`
   : isSpareBatteryItem
@@ -210,11 +222,11 @@ const batteryCabinAnswer = isPowerBankItem && airlineProfile
 const faqs = [
   {
     q: `Can I bring ${item.name.toLowerCase()} on ${airline.name} flights?`,
-    a: `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'No.' : item.carryOn.status === 'ALLOWED' && item.checkedBag.status === 'ALLOWED' ? 'Yes.' : 'Yes, but it depends on the bag.'} Under ${securityName} and ${airline.name} rules, ${item.name.toLowerCase()} is ${statusLabel(item.carryOn.status)} in carry-on bags and ${statusLabel(item.checkedBag.status)} in checked bags.`
+    a: airlineBan ? `No. ${airlineBan}` : `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'No.' : item.carryOn.status === 'ALLOWED' && item.checkedBag.status === 'ALLOWED' ? 'Yes.' : 'Yes, but it depends on the bag.'} Under ${securityName} and ${airline.name} rules, ${item.name.toLowerCase()} ${itemVerb(item.name)} ${statusLabel(item.carryOn.status)} in carry-on bags and ${statusLabel(item.checkedBag.status)} in checked bags.`
   },
   {
     q: `Can I pack ${item.name.toLowerCase()} in checked baggage on ${airline.name}?`,
-    a: item.checkedBag.status === 'ALLOWED' 
+    a: airlineBan ? `No. ${airlineBan}` : item.checkedBag.status === 'ALLOWED' 
       ? `Yes, ${airline.name} permits packing ${item.name.toLowerCase()} in checked hold luggage, up to their checked weight limit of ${airline.checkedLimit}.`
       : item.checkedBag.status === 'RESTRICTED' 
       ? `Checked baggage carriage on ${airline.name} is restricted: ${item.checkedBag.reason}`
@@ -222,10 +234,10 @@ const faqs = [
   },
   {
     q: `Can I carry ${item.name.toLowerCase()} in my cabin bag on ${airline.name}?`,
-    a: item.carryOn.status === 'ALLOWED' && batteryCabinAnswer
+    a: airlineBan ? `No. ${airlineBan}` : item.carryOn.status === 'ALLOWED' && batteryCabinAnswer
       ? batteryCabinAnswer
       : item.carryOn.status === 'ALLOWED' 
-      ? `Yes, you can carry it in your overhead or personal item cabin bag. Make sure the bag fits ${airline.name}'s cabin bag allowance: ${airline.cabinLimit}.`
+      ? `Yes, you can carry ${itemPronoun(item.name)} in your overhead or personal item cabin bag. Make sure the bag fits ${airline.name}'s cabin bag allowance: ${airline.cabinLimit}.`
       : item.carryOn.status === 'RESTRICTED' 
       ? `Cabin bag carriage on ${airline.name} is restricted: ${item.carryOn.reason}`
       : `No, ${securityName} and ${airline.name} prohibit carrying ${item.name.toLowerCase()} in cabin luggage.`
@@ -240,11 +252,15 @@ const faqs = [
   },
   {
     q: `Does ${airline.name} enforce stricter rules than TSA for ${item.name.toLowerCase()}?`,
-    a: `Airlines reserve the right under IATA guidelines to enforce stricter cabin size, weight, or battery wattage limits than baseline airport security rules.`
+    a: `It can. Security rules cover the item itself, while ${airline.name} sets its own limits on bags (${airline.cabinLimit} in the cabin) and batteries. Whichever rule is stricter applies.`
   },
   {
     q: `What happens if I pack a restricted ${item.name.toLowerCase()} in my checked luggage?`,
-    a: `If flagged, security screeners will confiscate the item from your luggage, which may cause baggage delays or security fines.`
+    a: airline.slug === 'singapore-airlines' && ['aa-batteries', 'aaa-batteries', 'coin-cell-batteries', 'rechargeable-batteries'].includes(item.slug)
+      ? 'Singapore Airlines does not accept loose spare batteries in checked bags, even though TSA allows household ones. Move spares to your cabin bag before you hand the suitcase over.'
+      : item.checkedBag.status === 'ALLOWED'
+      ? `${item.name} ${itemVerb(item.name)} allowed in checked bags, so nothing happens as long as the bag stays within ${airline.name}'s limit of ${airline.checkedLimit}. Bags are screened out of your sight, and an officer may open yours.`
+      : `Hold bags are screened after you hand them in. If ${item.name.toLowerCase()} ${itemVerb(item.name)} found against the rules, ${itemPronoun(item.name)} can be removed, and your bag may miss the flight. Ask ${airline.name} at the check-in desk before the bag goes on the belt.`
   },
   {
     q: `How should I package ${item.name.toLowerCase()} for my ${airline.name} flight?`,
@@ -291,11 +307,7 @@ const articleSchema = {
     "@type": "SpeakableSpecification",
     "cssSelector": [".speakable-summary", "h1"]
   },
-  "author": {
-    "@type": "Organization",
-    "name": "BringOnPlane",
-    "url": "https://bringonplane.com/about/"
-  },
+  "author": AUTHOR_SCHEMA,
   "publisher": {
     "@type": "Organization",
     "name": "BringOnPlane",
@@ -566,7 +578,7 @@ const articleSchema = {
 
     <!-- "What is [item]?" Detailed Description matching reference image -->
     <section class="mt-8 mb-10">
-      <h2 class="text-xl font-semibold text-ink mb-3 tracking-tight">What is {item.name.toLowerCase()}?</h2>
+      <h2 class="text-xl font-semibold text-ink mb-3 tracking-tight">What {itemVerb(item.name)} {item.name.toLowerCase()}?</h2>
       <p class="text-sm text-body leading-[1.7] text-pretty">{whatIsThisItem}</p>
     </section>
 
@@ -628,7 +640,7 @@ const articleSchema = {
     </section>
 
     <!-- E-E-A-T Editorial Banner -->
-    <EEATBanner lastUpdated={comboModified ?? itemSummary.lastReviewed} />
+    <EEATBanner authorName={authorByline()} lastUpdated={comboModified ?? itemSummary.lastReviewed} />
 
     <!-- Contextual Airline Travel Services -->
     <ChecklistAddon context="AIRLINE" slug={`${item.slug}-${airline.slug}`} />

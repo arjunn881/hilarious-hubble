@@ -336,11 +336,11 @@ export const es = {
 
   // ── Traveler tip templates ────────────────────────────────────────────────
   'tip.prohibited':
-    'Guarda {item} bien protegido en el equipaje facturado antes de llegar al mostrador para que no te lo confisquen en el control de seguridad.',
+    "{item}: a la maleta grande antes de salir hacia el aeropuerto. En el control ya solo podrías dejarlo allí.",
   'tip.restricted':
-    'Pon {item} en una bolsa transparente en la parte superior del equipaje de mano. Los agentes suelen pedir que se saquen los artículos restringidos para un escaneo aparte.',
+    "{item}: ponlo arriba en el equipaje de mano. Lo que tiene límites suele revisarse con más calma.",
   'tip.allowed':
-    'Lleva {item} en el equipaje de mano para que viaje seguro, protegido y a tu alcance durante el vuelo. Evita facturar objetos personales de valor.',
+    "{item}: en el equipaje de mano va protegido y lo tienes cerca. Lo de valor, mejor no facturarlo.",
 
   // ── Language picker ───────────────────────────────────────────────────────
   'lang.label': 'Idioma',
@@ -429,7 +429,7 @@ export const es = {
   'home.faqQ9': '¿Puedo llevar melatonina en el avión al Reino Unido, Francia o Singapur?',
   'home.faqA9': '<strong>Sí.</strong> Las pastillas y las gominolas de melatonina pasan el control de la TSA tanto en cabina como en el equipaje facturado. La UK Border Force y la MHRA permiten a los visitantes entrar con hasta tres meses de suministro personal, Francia permite los suplementos de venta libre de menos de 1,9 mg y la HSA de Singapur la clasifica como un complemento de salud permitido.',
   'home.faqQ10': '¿Puedo llevar bolsitas de nicotina (ZYN) en el avión o a Singapur?',
-  'home.faqA10': 'Las bolsitas de nicotina están totalmente permitidas en los vuelos nacionales de EE. UU. y en toda Europa, tanto en cabina como en el equipaje facturado. Sin embargo, <strong>están terminantemente prohibidas en Singapur</strong>, con multas de hasta 2.000 SGD en el aeropuerto de Changi.',
+  'home.faqA10': 'Las bolsitas de nicotina están totalmente permitidas en los vuelos nacionales de EE. UU. y en la mayor parte de Europa, tanto en cabina como en el equipaje facturado. Sin embargo, <strong>están terminantemente prohibidas en Singapur</strong>, con multas de hasta 10.000 SGD, y tampoco se pueden llevar a Francia ni a Australia.',
   'home.seoEyebrow': 'Guía oficial {year}',
   'home.seoHeading': '¿Qué se puede llevar en un avión? La guía completa de la TSA para {year}',
   'home.seoLead': 'Una de las preguntas más frecuentes antes de volar es <strong>«¿puedo llevar esto en el avión?»</strong> y la respuesta depende de si el artículo va en el equipaje de mano o en el facturado, y de si le aplican las normas de líquidos de la TSA, las normas de seguridad de la FAA o las aduanas del destino. BringOnPlane responde a cada una de esas preguntas al instante.',
@@ -937,7 +937,7 @@ export const es = {
   'tsaRules.prohib2': 'Explosivos, fuegos artificiales, bengalas y detonadores',
   'tsaRules.prohib3': 'Líquidos inflamables como gasolina, pintura y aguarrás',
   'tsaRules.prohib4': 'Gases comprimidos (inflamables o tóxicos)',
-  'tsaRules.prohib5': 'Baterías externas de más de 160 Wh',
+  'tsaRules.prohib5': "Baterías externas de más de 100 Wh (desde el 1 de enero de 2027 según la IATA; hasta entonces, más de 160 Wh)",
   'tsaRules.prohib6': 'Samsung Galaxy Note 7 (prohibido de forma permanente en todos los vuelos de EE. UU.)',
   'tsaRules.prohib7': 'Cloro, lejía y oxidantes fuertes',
   'tsaRules.prohib8': 'Materiales radiactivos (salvo dispositivos médicos autorizados)',

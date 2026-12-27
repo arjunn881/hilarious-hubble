@@ -35,8 +35,7 @@ In practice, TSA regularly removes dumbbells from carry-on bags. While some ligh
 
 **Recommendation: Do not attempt to bring dumbbells in carry-on.** The risk of confiscation is high, and you have no recourse at the security checkpoint.
 
-> [!IMPORTANT]
-> TSA's rule is clear: any item an officer determines could be used as a club or bludgeon may be prohibited from the cabin. Metal dumbbells easily meet this threshold.
+> **Important:** TSA's rule is clear: any item an officer determines could be used as a club or bludgeon may be prohibited from the cabin. Metal dumbbells easily meet this threshold.
 
 ### Dumbbells in Checked Baggage
 

@@ -335,11 +335,11 @@ export const pt = {
 
   // ── Traveler tip templates ────────────────────────────────────────────────
   'tip.prohibited':
-    'Guarde {item} com segurança na bagagem despachada antes de chegar ao balcão do aeroporto, para que não seja confiscado na fila da inspeção.',
+    "{item}: na mala despachada antes de sair para o aeroporto. Na inspeção, só restaria deixar lá.",
   'tip.restricted':
-    'Coloque {item} em um saco transparente e no topo da bagagem de mão. Os agentes costumam pedir que itens restritos sejam retirados para inspeção separada no raio X.',
+    "{item}: coloque por cima na bagagem de mão. O que tem limite costuma ser olhado com mais calma.",
   'tip.allowed':
-    'Mantenha {item} na bagagem de mão para protegê-lo e tê-lo à mão durante o voo. Evite despachar objetos de valor.',
+    "{item}: na bagagem de mão fica protegido e perto de você. O que tem valor é melhor não despachar.",
 
   // ── Language picker ───────────────────────────────────────────────────────
   'lang.label': 'Idioma',
@@ -429,7 +429,7 @@ export const pt = {
   'home.faqQ9': 'Posso levar melatonina no avião para o Reino Unido, a França ou Singapura?',
   'home.faqA9': '<strong>Sim.</strong> Comprimidos e gomas de melatonina passam pela inspeção da TSA na bagagem de mão e na despachada. A UK Border Force e a MHRA permitem que visitantes entrem com até três meses de uso pessoal, a França aceita suplementos de venda livre abaixo de 1,9 mg e a HSA de Singapura classifica a substância como suplemento de saúde permitido.',
   'home.faqQ10': 'Posso levar sachês de nicotina (ZYN) no avião ou para Singapura?',
-  'home.faqA10': 'Os sachês de nicotina são totalmente permitidos em voos domésticos dos EUA e em toda a Europa, na bagagem de mão e na despachada. No entanto, <strong>são terminantemente proibidos em Singapura</strong>, com multas de até 2.000 SGD no aeroporto de Changi.',
+  'home.faqA10': 'Os sachês de nicotina são totalmente permitidos em voos domésticos dos EUA e na maior parte da Europa, na bagagem de mão e na despachada. No entanto, <strong>são terminantemente proibidos em Singapura</strong>, com multas de até 10.000 SGD, e também não podem ser levados para a França nem para a Austrália.',
   'home.seoEyebrow': 'Guia oficial {year}',
   'home.seoHeading': 'O que se pode levar no avião? O guia completo da TSA para {year}',
   'home.seoLead': 'Uma das perguntas mais buscadas antes de voar é <strong>“posso levar isso no avião?”</strong> e a resposta depende de o item ir na bagagem de mão ou na despachada, e de valerem as regras de líquidos da TSA, as normas de segurança da FAA ou as regras aduaneiras do destino. O BringOnPlane responde a cada uma dessas perguntas na hora.',
@@ -937,7 +937,7 @@ export const pt = {
   'tsaRules.prohib2': 'Explosivos, fogos de artifício, sinalizadores e espoletas',
   'tsaRules.prohib3': 'Líquidos inflamáveis como gasolina, tinta e aguarrás',
   'tsaRules.prohib4': 'Gases comprimidos (inflamáveis ou tóxicos)',
-  'tsaRules.prohib5': 'Power banks acima de 160 Wh',
+  'tsaRules.prohib5': "Power banks acima de 100 Wh (a partir de 1º de janeiro de 2027 pela IATA; até lá, acima de 160 Wh)",
   'tsaRules.prohib6': 'Samsung Galaxy Note 7 (proibido em definitivo em todos os voos dos EUA)',
   'tsaRules.prohib7': 'Cloro, água sanitária e oxidantes fortes',
   'tsaRules.prohib8': 'Materiais radioativos (exceto dispositivos médicos aprovados)',

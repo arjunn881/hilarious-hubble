@@ -54,8 +54,7 @@ This means honey is subject to the **3-1-1 liquids rule** in carry-on baggage:
 
 In practical terms, this means a standard full-size [jar of honey](/items/honey/) (typically 12–16 oz) **cannot go in your carry-on bag**. TSA will confiscate it at the security checkpoint.
 
-> [!IMPORTANT]
-> Small honey packets (like the single-serve packets you get from restaurants) and honey sticks are typically well under 3.4 oz and are fine in carry-on bags. Bring those instead of jars if you're not checking a bag.
+> **Important:** Small honey packets (like the single-serve packets you get from restaurants) and honey sticks are typically well under 3.4 oz and are fine in carry-on bags. Bring those instead of jars if you're not checking a bag.
 
 ### Honey in Checked Baggage
 

@@ -48,8 +48,7 @@ This is where the rules are strict and important:
 - E-liquid (vape juice) follows the 3-1-1 liquids rule in carry-on (3.4 oz or less per container)
 - Extra vape pods and cartridges can be in carry-on
 
-> [!IMPORTANT]
-> The FAA explicitly prohibits e-cigarettes and vaping devices in checked baggage. If you pack your vape in a checked bag, it will be confiscated at security or flagged at destination customs. Always pack vaping devices in your carry-on.
+> **Important:** The FAA explicitly prohibits e-cigarettes and vaping devices in checked baggage. If you pack your vape in a checked bag, it will be confiscated at security or flagged at destination customs. Always pack vaping devices in your carry-on.
 
 ### Smoking and Vaping on the Aircraft
 
@@ -90,8 +89,7 @@ This is critical: while you can bring unlimited cigarettes through TSA security,
 | **Japan** | 200 cigarettes per adult aged 20 or over |
 | **Singapore** | ❌ No duty-free tobacco allowance |
 
-> [!IMPORTANT]
-> Singapore is particularly strict — there is zero duty-free tobacco allowance. All tobacco must be declared and duty paid. Attempting to smuggle tobacco into Singapore carries heavy penalties.
+> **Important:** Singapore is particularly strict — there is zero duty-free tobacco allowance. All tobacco must be declared and duty paid. Attempting to smuggle tobacco into Singapore carries heavy penalties.
 
 If you bring more than the duty-free limit, you must declare the excess and pay import duty. Failure to declare is a customs violation.
 

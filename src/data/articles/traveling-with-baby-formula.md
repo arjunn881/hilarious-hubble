@@ -7,7 +7,7 @@ isMedical: true
 isLegal: false
 ---
 
-# Traveling with [Baby Formula](/items/baby-formula/), [Breast Milk](/items/baby-milk/) & Baby Food
+## Traveling with [Baby Formula](/items/baby-formula/), [Breast Milk](/items/baby-milk/) & Baby Food
 
 Flying with an infant is already a lot. TSA at least makes the [formula](/items/formula/) and [breast milk](/items/breast-milk/) part easy: both are classified as medically necessary liquids and explicitly exempt from the 3.4 oz (100 ml) liquid limit. Here's exactly how the exemption works and what to expect at the checkpoint.
 

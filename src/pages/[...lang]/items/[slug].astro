@@ -4,6 +4,7 @@ import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
 import { getAllItems, getRelatedItems, getItemBySlug } from "../../../lib/items";
 import { getItemDates } from "../../../lib/contentDates";
+import { AUTHOR_SCHEMA, authorByline } from "../../../lib/author";
 import { ITEM_VARIANTS } from "../../../data/itemVariants";
 import { getGuidesForItem } from "../../../data/guideItems";
 import { CheckCircle2, XCircle, AlertCircle, Calendar, ShieldAlert, ExternalLink, FileText, Globe, AlertTriangle, Check, Search, ClipboardCheck, Info } from "@lucide/astro";
@@ -39,6 +40,11 @@ import { langParams, localeMeta, resolveLang } from "../../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../../i18n/utils";
 import { getItemName } from "../../../i18n/items";
 import { getItemProse, localizeItemProse } from "../../../i18n/prose";
+import { getLocalScreening, getLocalTip } from "../../../i18n/itemAdviceLocal";
+import { NEW_TRANSLATIONS_LIVE } from "../../../i18n/newTranslations";
+import { getItemAdvice } from "../../../data/itemAdvice";
+import { getBannedSteps, getBannedTip, isBannedInBothBags } from "../../../i18n/bannedItems";
+import { getAlternativeNote, getCustomsNote, getExceptionNote, getPackingSteps } from "../../../i18n/itemTypeNotes";
 import { categorySlug, getCategoryName } from "../../../i18n/categories";
 import { buildIntlProgrammaticMeta } from "../../../i18n/itemMetaIntl";
 import { getGuideMeta } from "../../../i18n/guides";
@@ -142,21 +148,22 @@ function getVerb(name: string): "is" | "are" {
 }
 const verb = getVerb(item.name);
 
-const exceptions = prose?.exceptions ?? (lang === 'en' ? getExceptions(item) : getLocalizedExceptions(item, itemName, lang));
-const internationalConsiderations = prose?.international ?? (lang === 'en' ? getInternationalConsiderations(item) : getLocalizedInternational(item, itemName, lang));
-const alternativeItems = prose?.alternatives ?? (lang === 'en' ? getAlternativeItems(item) : getLocalizedAlternatives(item, itemName, lang));
+const exceptions = prose?.exceptions ?? getExceptionNote(item, itemName, lang);
+const internationalConsiderations = prose?.international ?? getCustomsNote(item, itemName, lang) ?? (lang === 'en' ? getInternationalConsiderations(item) : getLocalizedInternational(item, itemName, lang));
+const alternativeItems = prose?.alternatives ?? getAlternativeNote(item, itemName, lang);
 const itemRelatedGuides = getRelatedGuides(item);
 
-const screeningProcedure = prose?.screening ?? (lang === 'en' ? getScreeningProcedure(item) : getLocalizedScreeningProcedure(item, itemName, lang));
+const screeningProcedure = prose?.screening ?? (lang === 'en' ? getScreeningProcedure(item) : getLocalScreening(item.slug, lang) ?? getLocalizedScreeningProcedure(item, itemName, lang));
 const regulatoryDetails = prose?.regulatory ?? (lang === 'en' ? getRegulatoryDetails(item) : getLocalizedRegulatoryDetails(item, itemName, lang));
 const airlineDifferences = prose?.airlineDifferences ?? (lang === 'en' ? getAirlineDifferences(item) : getLocalizedAirlineDifferences(item, itemName, categoryLabel, lang));
-const stepByStepPacking = prose?.packingGuide ?? (lang === 'en' ? getStepByStepPackingGuide(item) : getLocalizedStepByStepPackingGuide(item, itemName, lang));
+const stepByStepPacking = isBannedInBothBags(item) ? getBannedSteps(lang === "en" ? itemName.toLowerCase() : itemName, lang) : prose?.packingGuide ?? (lang === 'en' ? getStepByStepPackingGuide(item) : getPackingSteps(item, getLocalizedStepByStepPackingGuide(item, itemName, lang), lang));
 const itemFaqs = lang === 'en'
   ? getEnSeoItemFaqs(item)
   : (prose?.faq ?? getLocalizedItemFAQs(item, itemName, categoryLabel, lang));
 
 const carryOnDisplayReason = prose?.carryOnReason ?? (lang === 'en' ? item.carryOn.reason : getLocalizedCarryOnReason(item, itemName, lang));
 const checkedDisplayReason = prose?.checkedReason ?? (lang === 'en' ? item.checkedBag.reason : getLocalizedCheckedReason(item, itemName, lang));
+const bannerReason = NEW_TRANSLATIONS_LIVE ? carryOnDisplayReason : item.carryOn.reason;
 
 // ── YMYL flag — triggers medical disclaimer block ────────────────────────────
 const isMedicine = item.category === "Medicine";
@@ -260,11 +267,15 @@ function getCfrCitation(category: string) {
   }
   return { code: "49 CFR § 1540.111", title: t("cfr.general"), source: t("cfr.sourceTSA") };
 }
-const cfr = getCfrCitation(item.category);
+const itemAdvice = lang === "en" ? getItemAdvice(item) : null;
+const cfr = itemAdvice ? { code: itemAdvice.code, title: itemAdvice.title, source: t("cfr.sourceTSA") } : getCfrCitation(item.category);
 
 
 
 function getTravelTip(itemData: typeof item) {
+  if (isBannedInBothBags(itemData)) return getBannedTip(lang === "en" ? itemName.toLowerCase() : itemName, lang);
+  const localTip = getLocalTip(itemData.slug, lang);
+  if (localTip) return localTip;
   if (itemData.carryOn.status === 'NOT_ALLOWED') return t("tip.prohibited", { item: itemName });
   if (itemData.carryOn.status === 'RESTRICTED') return t("tip.restricted", { item: itemName });
   return t("tip.allowed", { item: itemName });
@@ -400,11 +411,7 @@ const i18n = {
         "keywords": item.keywords.join(", "),
         "datePublished": itemDates?.published || item.metadata?.lastReviewed,
         "dateModified": itemDates?.modified || item.metadata?.lastReviewed,
-        "author": {
-          "@type": "Organization",
-          "name": "BringOnPlane",
-          "url": "https://bringonplane.com/about/"
-        },
+        "author": AUTHOR_SCHEMA,
         "publisher": {
           "@type": "Organization",
           "name": "BringOnPlane",
@@ -494,7 +501,7 @@ const i18n = {
 
         <span class="flex items-center gap-1.5 text-xs text-mute font-mono">
           <Calendar class="w-3.5 h-3.5" aria-hidden="true" />
-          {t("item.reviewed", { date: item.metadata.lastReviewed })}
+          {t("item.reviewed", { date: itemDates?.modified || item.metadata.lastReviewed })}
         </span>
       </div>
 
@@ -506,7 +513,7 @@ const i18n = {
           </span>
           <div>
             <p class="text-sm font-bold text-emerald-800">{t("banner.allowed")}</p>
-            <p class="text-xs text-emerald-700 leading-snug mt-0.5">{item.carryOn.reason}</p>
+            <p class="text-xs text-emerald-700 leading-snug mt-0.5">{bannerReason}</p>
           </div>
         </div>
       )}
@@ -517,7 +524,7 @@ const i18n = {
           </span>
           <div>
             <p class="text-sm font-bold text-red-800">{t("banner.notAllowed")}</p>
-            <p class="text-xs text-red-700 leading-snug mt-0.5">{item.carryOn.reason}</p>
+            <p class="text-xs text-red-700 leading-snug mt-0.5">{bannerReason}</p>
           </div>
         </div>
       )}
@@ -528,7 +535,7 @@ const i18n = {
           </span>
           <div>
             <p class="text-sm font-bold text-amber-800">{t("banner.restricted")}</p>
-            <p class="text-xs text-amber-700 leading-snug mt-0.5">{item.carryOn.reason}</p>
+            <p class="text-xs text-amber-700 leading-snug mt-0.5">{bannerReason}</p>
           </div>
         </div>
       )}
@@ -962,8 +969,8 @@ const i18n = {
           itemName={itemName}
           carryOnStatus={item.carryOn.status}
           checkedStatus={item.checkedBag.status}
-          carryOnReason={item.carryOn.reason}
-          checkedReason={item.checkedBag.reason}
+          carryOnReason={bannerReason}
+          checkedReason={NEW_TRANSLATIONS_LIVE ? checkedDisplayReason : item.checkedBag.reason}
           category={item.category}
           lang={lang}
         />
@@ -1038,7 +1045,7 @@ const i18n = {
 
     <!-- Editorial Team Seal Card replaced with EEAT Banner -->
     <div class="mb-10">
-      <EEATBanner lastUpdated={item.metadata.lastReviewed} lang={lang} />
+      <EEATBanner authorName={authorByline(lang)} lastUpdated={itemDates?.modified || item.metadata.lastReviewed} lang={lang} />
     </div>
 
     <!-- Regulatory Citations Card -->

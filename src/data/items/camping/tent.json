@@ -21,12 +21,12 @@
   "description": "Can you bring a tent on a plane? Rules for tent bodies, poles and stakes.",
   "carryOn": {
     "status": "RESTRICTED",
-    "reason": "The tent body, rainfly and footprint are allowed in carry-on. Tent poles and stakes are not allowed in carry-on in the US because they could be used as weapons. Pack them in checked bags.",
+    "reason": "The tent body, rainfly and footprint are allowed in carry-on. Tent stakes are not, so pack them in checked bags. TSA generally allows tent poles, but the officer decides at the checkpoint, so checking them is safer.",
     "conditions": [
       "Tent body and fly: carry-on OK."
     ],
     "exceptions": [
-      "Tent poles and stakes: checked only."
+      "Tent stakes: checked only. Tent poles: generally allowed, but the officer decides."
     ]
   },
   "checkedBag": {
@@ -57,7 +57,7 @@
     "note": "Australia and New Zealand require used tents to be clean of soil and plant matter."
   },
   "travelTips": [
-    "Split the tent: body in carry-on, poles and stakes in checked.",
+    "Split the tent: body in carry-on, stakes (and poles, to be safe) in checked.",
     "Wrap pole sections in the tent body to prevent damage.",
     "Clean dirt off tents; Australia and New Zealand inspect camping gear."
   ],
@@ -70,7 +70,7 @@
   "faq": [
     {
       "question": "Can you bring tent & tent poles in a carry-on bag?",
-      "answer": "Yes, with restrictions. The tent body, rainfly and footprint are allowed in carry-on. Tent poles and stakes are not allowed in carry-on in the US because they could be used as weapons. Pack them in checked bags."
+      "answer": "Yes, with restrictions. The tent body, rainfly and footprint are allowed in carry-on. Tent stakes are not, so check them. TSA generally allows tent poles, but the officer makes the final decision at the checkpoint."
     },
     {
       "question": "Can you pack tent & tent poles in checked baggage?",
@@ -78,11 +78,11 @@
     },
     {
       "question": "Can I bring tent poles in carry-on?",
-      "answer": "No. TSA requires tent poles and stakes to be checked."
+      "answer": "Usually, yes. TSA lists tent poles as generally allowed in carry-on and checked bags, but the officer makes the final decision. Stakes have to be checked. If you are checking a bag anyway, put the poles in it."
     },
     {
       "question": "Can I bring a tent in my carry-on?",
-      "answer": "The tent body, yes; the poles and stakes, no."
+      "answer": "The tent body, yes. The stakes, no. Poles are generally allowed, but the officer decides."
     }
   ],
   "metadata": {

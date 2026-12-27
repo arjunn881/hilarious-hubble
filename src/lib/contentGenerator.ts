@@ -1,3 +1,6 @@
+import { getItemAdvice } from "../data/itemAdvice";
+import { getBannedSteps, isBannedInBothBags } from "../i18n/bannedItems";
+import { isPluralItem, itemVerb } from './itemVerb';
 /**
  * Quick Answer Compiler Engine — Semantic Tokenization Edition
  *
@@ -23,18 +26,7 @@ export function getWhatIsThisItem(item: any): string {
 
   const name: string = item.name.trim();
 
-  // ── Verb resolver (IIFE) ───────────────────────────────────────────────────
-  const verb: "is" | "are" = (() => {
-    const lower = name.toLowerCase();
-    const irregulars = ["feet", "teeth", "mice", "geese", "oxen", "children"];
-    if (irregulars.includes(lower)) return "are";
-    if (
-      lower.endsWith("ies") ||
-      (lower.endsWith("s") && !lower.endsWith("ss") && !lower.endsWith("us") && !lower.endsWith("is"))
-    )
-      return "are";
-    return "is";
-  })();
+  const verb = itemVerb(name);
 
   // ── Data extraction — correct JSON field names ─────────────────────────────
   const cabinStatus: string = item.carryOn?.status  || "ALLOWED";        // "ALLOWED" | "NOT_ALLOWED" | "RESTRICTED"
@@ -171,13 +163,13 @@ export function getWhatIsThisItem(item: any): string {
 
 export function getExceptions(item: any): string {
   if (item.carryOn.status === 'ALLOWED' && item.checkedBag.status === 'ALLOWED') {
-    return `While ${item.name.toLowerCase()} is broadly permitted, there are always caveats at the security checkpoint. The primary exception applies if the item appears to have been modified or is concealed in a way that alarms the X-ray system. Furthermore, excessive quantities might be subject to additional screening. Officers maintain the final discretion to prohibit any item if it poses a perceived security threat.`;
+    return `While ${item.name.toLowerCase()} ${itemVerb(item.name)} broadly permitted, there are always caveats at the security checkpoint. The primary exception applies if the item appears to have been modified or is concealed in a way that alarms the X-ray system. Furthermore, excessive quantities might be subject to additional screening. Officers maintain the final discretion to prohibit any item if it poses a perceived security threat.`;
   }
   if (item.carryOn.status === 'NOT_ALLOWED') {
     return `The strict prohibition of ${item.name.toLowerCase()} in carry-on bags rarely has exceptions for general passengers. However, some specialized items might be permitted for credentialed individuals (like law enforcement or certified medical personnel) who have pre-arranged clearance. For the average traveler, do not expect any leniency at the passenger screening checkpoint—it must go in checked baggage or stay home.`;
   }
   if (item.carryOn.status === 'RESTRICTED') {
-    return `Because ${item.name.toLowerCase()} is categorized as restricted, exceptions are typically narrow. For example, if it is a medical necessity, you must declare it to the officer and present it for secondary inspection. If the restriction is based on size (such as the 3-1-1 liquids rule), exceptions are strictly limited to medically necessary liquids, baby formula, or breast milk, which require separate screening.`;
+    return `Because ${item.name.toLowerCase()} ${itemVerb(item.name)} categorized as restricted, exceptions are typically narrow. For example, if it is a medical necessity, you must declare it to the officer and present it for secondary inspection. If the restriction is based on size (such as the 3-1-1 liquids rule), exceptions are strictly limited to medically necessary liquids, baby formula, or breast milk, which require separate screening.`;
   }
   return `Always consult with your airline or the TSA directly if you believe you qualify for a special exception for carrying ${item.name.toLowerCase()}.`;
 }
@@ -212,6 +204,8 @@ export function getRelatedGuides(item: any): any[] {
 }
 
 export function getScreeningProcedure(item: any): string {
+  const advice = getItemAdvice(item);
+  if (advice) return advice.screening;
   const cat = item.category.toLowerCase();
   
   if (cat.includes('liquid') || cat.includes('beauty') || cat.includes('personal-care')) {
@@ -224,12 +218,14 @@ export function getScreeningProcedure(item: any): string {
     return `Medication and medical devices such as ${item.name.toLowerCase()} receive special consideration from TSA security personnel. Inform the officer at the start of the screening belt if you are carrying prescription drugs, liquid pharmaceuticals, or specialized equipment. Medical items are not required to fit inside a 3-1-1 liquids bag. Officers may visually inspect the containers, test for trace explosives, or ask you to open non-sterile outer packaging while ensuring your medical items remain sanitary.`;
   }
   if (cat.includes('tool') || cat.includes('camping') || cat.includes('sports')) {
-    return `Security officers evaluate ${item.name.toLowerCase()} under strict hazard criteria. Items with sharp edges, heavy weight, or weaponized potential will trigger an automatic secondary bag inspection. If ${item.name.toLowerCase()} is prohibited in carry-on bags, attempting to pass through the checkpoint with it will lead to mandatory confiscation. Ensure tools under 7 inches, sports equipment, or camping gear are clearly accessible in your bag if permitted, or securely wrapped inside checked luggage.`;
+    return `Security officers evaluate ${item.name.toLowerCase()} under strict hazard criteria. Items with sharp edges, heavy weight, or weaponized potential will trigger an automatic secondary bag inspection. If ${item.name.toLowerCase()} ${itemVerb(item.name)} prohibited in carry-on bags, attempting to pass through the checkpoint with it will lead to mandatory confiscation. Ensure tools under 7 inches, sports equipment, or camping gear are clearly accessible in your bag if permitted, or securely wrapped inside checked luggage.`;
   }
   return `At the airport screening lane, ${item.name.toLowerCase()} will pass through standard X-ray or CT scanning equipment. Keep ${item.name.toLowerCase()} neatly arranged in your luggage so officers can get a clear image. If an item appears opaque or clustered with wires or dense materials on the monitor, a secondary manual bag search will be conducted. Cooperate with TSA personnel and allow them to inspect the item without opening sealed packaging yourself.`;
 }
 
 export function getRegulatoryDetails(item: any): string {
+  const advice = getItemAdvice(item);
+  if (advice) return advice.regulatory;
   const cat = item.category.toLowerCase();
   if (cat.includes('electronic') || cat.includes('battery')) {
     return `Under Federal Aviation Administration (FAA) HazMat safety regulations (49 CFR § 175.10(a)(18)) and IATA Dangerous Goods Regulations, lithium-ion batteries powering ${item.name.toLowerCase()} are capped at 100 Watt-hours (Wh) per battery for standard carry-on. Spare batteries between 100 Wh and 160 Wh require explicit airline approval.${['power-bank', 'portable-charger', 'battery-pack'].includes(item.slug ?? '') ? ' From January 1, 2027, IATA airline rules no longer allow power banks over 100 Wh, even with approval.' : ''} Uninstalled lithium batteries are strictly prohibited in checked cargo holds because cargo fires involving lithium chemistries cannot be easily extinguished in flight.`;
@@ -240,7 +236,7 @@ export function getRegulatoryDetails(item: any): string {
   if (cat.includes('medicine') || cat.includes('health')) {
     return `TSA's published medical screening guidance permits medically necessary liquids, gels, and aerosols in reasonable quantities exceeding standard 3.4 oz limits. While prescription labels matching your photo ID are not strictly legally required by federal law, carrying original labeled pharmacy packaging drastically reduces checkpoint screening friction.`;
   }
-  return `Carriage of ${item.name.toLowerCase()} is governed by TSA screening rules: 49 CFR § 1540.111 bans carrying weapons, explosives and incendiaries in the cabin, and TSA's prohibited items list covers everything else. Security rules distinguish sharply between accessible passenger cabin space (where items that could serve as weapons or hazards are prohibited) and cargo hold baggage (where items are safely stowed during flight).`;
+  return `Carriage of ${item.name.toLowerCase()} ${itemVerb(item.name)} governed by TSA screening rules: 49 CFR § 1540.111 bans carrying weapons, explosives and incendiaries in the cabin, and TSA's prohibited items list covers everything else. Security rules distinguish sharply between accessible passenger cabin space (where items that could serve as weapons or hazards are prohibited) and cargo hold baggage (where items are safely stowed during flight).`;
 }
 
 export function getAirlineDifferences(item: any): string {
@@ -254,9 +250,12 @@ export function getStepByStepPackingGuide(item: any): string[] {
   const status = item.carryOn?.status || "ALLOWED";
 
   // ── 1. Checked-bag fallback (NOT_ALLOWED in cabin) ──────────────────────────
+  if (isBannedInBothBags(item)) return getBannedSteps(lname, "en");
+  const advice = getItemAdvice(item);
+  if (advice) return advice.steps;
   if (status === "NOT_ALLOWED") {
     return [
-      `Confirm that ${lname} is fully permitted in checked hold baggage and does not contain prohibited HAZMAT components or uninstalled lithium batteries.`,
+      `Confirm that ${lname} ${itemVerb(item.name)} fully permitted in checked hold baggage and ${isPluralItem(item.name) ? 'do' : 'does'} not contain prohibited HAZMAT components or uninstalled lithium batteries.`,
       `Wrap ${lname} in bubble wrap, heavy clothing, or a padded protective pouch to shield it from baggage handling turbulence.`,
       `Pack the item deep inside the center of your suitcase, buffered by clothing on all sides rather than pressed against outer luggage walls.`,
       `Secure your suitcase with a TSA-approved combination lock so airport screening agents can inspect and relock the bag without damage.`,
@@ -299,7 +298,7 @@ export function getStepByStepPackingGuide(item: any): string[] {
 
   if (isAppliance) {
     return [
-      `Ensure ${lname} is completely turned off, unplugged, and cooled to room temperature before packing inside luggage.`,
+      `Ensure ${lname} ${itemVerb(item.name)} completely turned off, unplugged, and cooled to room temperature before packing inside luggage.`,
       `Wrap the electrical cord loosely around the unit or secure it with a velcro tie; avoid tightly wrapping cords to protect internal wiring.`,
       `Check the voltage rating on ${lname} (110V vs 220V–240V); traveling overseas with single-voltage high-wattage styling tools requires a heavy-duty voltage converter, not just a plug adapter.`,
       `Cushion heating elements and motors by surrounding ${lname} with soft clothing inside your carry-on or checked luggage.`,
@@ -313,7 +312,7 @@ export function getStepByStepPackingGuide(item: any): string[] {
 
   if (isSolidToiletries) {
     return [
-      `Confirm that ${lname} is completely solid — solid bars and personal grooming tools are 100% exempt from the TSA 3-1-1 liquids rule.`,
+      `Confirm that ${lname} ${itemVerb(item.name)} completely solid — solid bars and personal grooming tools are 100% exempt from the TSA 3-1-1 liquids rule.`,
       `Store ${lname} in a breathable mesh pouch, aluminum travel tin, or compact toiletry organizer to keep it dry and intact.`,
       `Pack anywhere in your carry-on luggage without needing to place it inside your clear liquids quart bag.`,
       `Ensure sharp grooming tools (like tweezers or nail scissors) have blades under 4 inches from the pivot point to pass cabin security.`,
@@ -331,7 +330,7 @@ export function getStepByStepPackingGuide(item: any): string[] {
       `If travelling internationally, check the destination country's import limits on volumetric liquids or spirits before boarding.`,
     ],
     Food: [
-      `Confirm whether ${lname} is classified as a solid or a liquid/gel — spreads, pastes, and purees fall under the TSA 3-1-1 rule and must fit in your liquids bag.`,
+      `Confirm whether ${lname} ${itemVerb(item.name)} classified as a solid or a liquid/gel — spreads, pastes, and purees fall under the TSA 3-1-1 rule and must fit in your liquids bag.`,
       `Wrap individual pieces in food-grade plastic wrap, foil, or an airtight container to maintain freshness and prevent crushing in a packed bag.`,
       `Place fresh produce or loose food items in an easily accessible top compartment for rapid declaration at customs checkpoints.`,
       `Consume or properly dispose of fresh foods before crossing international borders — agricultural customs inspectors frequently confiscate fresh produce.`,
@@ -353,7 +352,7 @@ export function getStepByStepPackingGuide(item: any): string[] {
     ],
     Tools: [
       `Measure your ${lname} end-to-end. Hand tools 7 inches or shorter may go in carry-on; anything longer must travel in checked luggage.`,
-      `Ensure ${lname} does not feature cutting blades, knives, or sharp points, which are strictly prohibited in the passenger cabin.`,
+      `Ensure ${lname} ${isPluralItem(item.name) ? 'do' : 'does'} not feature cutting blades, knives, or sharp points, which are strictly prohibited in the passenger cabin.`,
       `Wrap exposed metallic points or heavy handles in protective padding to avoid puncturing luggage fabric or damaging other items.`,
       `Organise tools inside a dedicated zip pouch or tool roll to keep them contained and simple to present during inspection.`,
       `If packing tools in checked luggage, anchor heavy items against the main suitcase frame to keep baggage weight balanced.`,
@@ -555,7 +554,7 @@ export function getExpandedItemFAQs(item: any): Array<{ question: string; answer
   if (!existingQuestions.has(baselineQ1.toLowerCase())) {
     faqs.push({
       question: baselineQ1,
-      answer: `Yes, ${name} is ${item.carryOn.status.toLowerCase().replace('_', ' ')} in carry-on cabin baggage and ${item.checkedBag.status.toLowerCase().replace('_', ' ')} in checked hold luggage according to official TSA regulations. ${item.carryOn.reason || ''}`
+      answer: `${isBannedInBothBags(item) ? "No" : "Yes"}, ${name} ${itemVerb(item.name)} ${item.carryOn.status.toLowerCase().replace('_', ' ')} in carry-on cabin baggage and ${item.checkedBag.status.toLowerCase().replace('_', ' ')} in checked hold luggage according to official TSA regulations. ${item.carryOn.reason || ''}`
     });
   }
 
@@ -563,7 +562,7 @@ export function getExpandedItemFAQs(item: any): Array<{ question: string; answer
   if (!existingQuestions.has(baselineQ2.toLowerCase())) {
     faqs.push({
       question: baselineQ2,
-      answer: `${item.carryOn.status === 'ALLOWED' ? `Yes, ${name} is fully permitted in your carry-on bag.` : item.carryOn.status === 'RESTRICTED' ? `Yes, but ${name} is subject to specific restrictions in carry-on luggage.` : `No, ${name} is prohibited in carry-on bags.`} ${item.carryOn.conditions && item.carryOn.conditions.length > 0 ? item.carryOn.conditions.join(' ') : 'Ensure it is packed safely and complies with security guidelines.'}`
+      answer: `${item.carryOn.status === 'ALLOWED' ? `Yes, ${name} ${itemVerb(item.name)} fully permitted in your carry-on bag.` : item.carryOn.status === 'RESTRICTED' ? `Yes, but ${name} ${itemVerb(item.name)} subject to specific restrictions in carry-on luggage.` : `No, ${name} ${itemVerb(item.name)} prohibited in carry-on bags.`} ${item.carryOn.conditions && item.carryOn.conditions.length > 0 ? item.carryOn.conditions.join(' ') : 'Ensure it is packed safely and complies with security guidelines.'}`
     });
   }
 
@@ -571,7 +570,7 @@ export function getExpandedItemFAQs(item: any): Array<{ question: string; answer
   if (!existingQuestions.has(baselineQ3.toLowerCase())) {
     faqs.push({
       question: baselineQ3,
-      answer: `${item.checkedBag.status === 'ALLOWED' ? `Yes, ${name} can be safely packed in your checked hold bag without quantity restrictions.` : item.checkedBag.status === 'RESTRICTED' ? `Yes, ${name} is permitted in checked bags under strict conditions.` : `No, ${name} cannot be checked in cargo baggage.`} ${item.checkedBag.reason || ''}`
+      answer: `${item.checkedBag.status === 'ALLOWED' ? `Yes, ${name} can go in your checked bag.` : item.checkedBag.status === 'RESTRICTED' ? `Yes, ${name} ${itemVerb(item.name)} permitted in checked bags under strict conditions.` : `No, ${name} cannot be checked in cargo baggage.`} ${item.checkedBag.reason || ''}`
     });
   }
 

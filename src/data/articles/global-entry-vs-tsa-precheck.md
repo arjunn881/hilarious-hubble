@@ -88,8 +88,7 @@ For $42 more over 5 years — less than $1/month extra — Global Entry gives yo
 5. Complete interview (~10–15 min)
 6. Full approval — receive PASSID (which is also your TSA PreCheck KTN)
 
-> [!IMPORTANT]
-> Global Entry interviews are less immediately available than TSA PreCheck enrollment appointments. At busy airports, interview slots can be booked out 1–3 months. Apply early.
+> **Important:** Global Entry interviews are less immediately available than TSA PreCheck enrollment appointments. At busy airports, interview slots can be booked out 1–3 months. Apply early.
 
 ### 3. Background Check Depth
 
@@ -116,7 +115,6 @@ Both programs run criminal background checks, but Global Entry's is more thoroug
 - ✅ You frequently return to the U.S. from abroad and hate customs lines
 - ✅ You travel for business internationally
 
-> [!TIP]
 > **For most travelers who fly at all internationally: choose Global Entry.** The $42 premium over 5 years is negligible, and you get the full benefit of both programs in one.
 
 ---
@@ -158,8 +156,7 @@ Many premium travel credit cards reimburse the full application fee:
 | Citi Prestige | $100 (Global Entry) | Every 5 years |
 | Bank of America Premium Rewards | $100 (Global Entry) | Every 4 years |
 
-> [!TIP]
-> If you have any of these cards, apply for **Global Entry** (not just PreCheck) since the card reimburses up to $100 — covering Global Entry's $120 fee almost entirely.
+> **Tip:** If you have any of these cards, apply for **Global Entry** (not just PreCheck) since the card reimburses up to $100 — covering Global Entry's $120 fee almost entirely.
 
 ---
 

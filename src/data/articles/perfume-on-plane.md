@@ -45,8 +45,7 @@ Perfume, [cologne](/items/perfume/), eau de toilette, eau de parfum, and body sp
 | 200ml / 6.7 oz | ❌ Not allowed in carry-on |
 | 500ml / 16.9 oz | ❌ Not allowed in carry-on |
 
-> [!IMPORTANT]
-> The standard large perfume bottle sold in most department stores is 100ml or larger. A 125ml bottle — even if it's 90% empty — cannot go in your carry-on. TSA measures the container size, not the remaining perfume.
+> **Important:** The standard large perfume bottle sold in most department stores is 100ml or larger. A 125ml bottle — even if it's 90% empty — cannot go in your carry-on. TSA measures the container size, not the remaining perfume.
 
 ### Perfume in Checked Baggage
 

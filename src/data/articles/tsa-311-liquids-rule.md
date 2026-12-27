@@ -33,8 +33,7 @@ The numbers **3-1-1** represent the exact packing requirements you must follow:
 - **1**: All liquid containers must fit inside **one clear, quart-sized plastic bag**. The bag must be resealable (zip-top).
 - **1**: Each passenger is allowed only **one plastic bag** in their carry-on luggage.
 
-> [!IMPORTANT]
-> Any liquid container larger than 3.4 ounces must be packed in your checked baggage, regardless of the amount of liquid inside. Attempting to bring a half-empty 6 oz bottle of shampoo through security will result in immediate confiscation.
+> **Important:** Any liquid container larger than 3.4 ounces must be packed in your checked baggage, regardless of the amount of liquid inside. Attempting to bring a half-empty 6 oz bottle of shampoo through security will result in immediate confiscation.
 
 ### The Science Behind the Rule
 The 3-1-1 rule was established following the 2006 transatlantic aircraft plot, where terrorists planned to detonate liquid explosives disguised as ordinary beverages. The 3.4 oz limit was specifically calculated as a safe threshold; even if illicit liquids were combined from multiple small containers, it would not yield a critical mass required to compromise an aircraft hull.
@@ -67,8 +66,7 @@ This is one of the most common questions at airport security. The answer depends
 
 **Gel, aerosol, and cream deodorant** are subject to the TSA 3-1-1 liquid limit: each container must be 3.4 oz (100ml) or less and must fit inside your single quart-sized bag.
 
-> [!IMPORTANT]
-> A half-full gel deodorant tube that is larger than 3.4 oz is still not allowed in carry-on. TSA measures the container size, not the amount remaining.
+> **Important:** A half-full gel deodorant tube that is larger than 3.4 oz is still not allowed in carry-on. TSA measures the container size, not the amount remaining.
 
 ---
 
@@ -93,8 +91,7 @@ Yes — **toothpaste is classified as a gel/paste by TSA** and is subject to the
 - 3.4 oz (100ml) — ✅ Allowed in carry-on (max size)
 - 4.0 oz and larger — ❌ Must go in checked bag
 
-> [!TIP]
-> Toothpaste tablets are an excellent travel alternative. They are dry solids that are completely exempt from the liquid limit, require no toothpaste tube, and take up almost no space.
+> **Tip:** Toothpaste tablets are an excellent travel alternative. They are dry solids that are completely exempt from the liquid limit, require no toothpaste tube, and take up almost no space.
 
 ---
 

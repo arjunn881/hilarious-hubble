@@ -36,11 +36,11 @@ export const fr: ProseOverlay = {
       },
       {
         question: 'Combien de batteries externes peut-on emporter en cabine ?',
-        answer: 'La plupart des compagnies autorisent généralement jusqu’à 2 batteries externes de secours par passager, avec marquage Wh lisible et bornes protégées contre tout court-circuit.',
+        answer: 'Deux au maximum. C’est la limite internationale depuis mars 2026 et la compagnie ne peut pas en autoriser davantage. Les Wh doivent être lisibles et les prises protégées.',
       },
       {
         question: 'Peut-on recharger son téléphone avec un power bank pendant le vol ?',
-        answer: 'Plusieurs compagnies (notamment asiatiques et européennes en 2026) interdisent de recharger ou d’utiliser une batterie externe rangée en coffre supérieur ; gardez-la sur vous ou dans le vide-poche.',
+        answer: 'Cela dépend de la compagnie. Air France et le groupe Lufthansa l’interdisent, d’autres le tolèrent encore. Recharger la batterie externe elle-même à bord est interdit partout. Gardez-la sous le siège, pas dans le coffre.',
       },
     ],
   },

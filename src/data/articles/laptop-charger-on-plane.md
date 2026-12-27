@@ -46,8 +46,7 @@ People conflate two very different things: the brick that plugs into the wall, a
 | **Power Bank / Portable Battery** | Stores charge to power devices on the go | ✅ Yes | ✅ Yes (< 100Wh) | ❌ Prohibited |
 | **Laptop Itself** | [Computer](/items/laptop/) with an internal battery | ✅ Yes | ✅ Recommended | ⚠️ Technically ok, not advised |
 
-> [!IMPORTANT]
-> The simple way to remember it: if a device **plugs into the wall to draw power**, it has no battery and can go anywhere. If a device **stores energy on its own**, it's subject to lithium battery rules and must stay in your carry-on.
+> **Important:** The simple way to remember it: if a device **plugs into the wall to draw power**, it has no battery and can go anywhere. If a device **stores energy on its own**, it's subject to lithium battery rules and must stay in your carry-on.
 
 ---
 
@@ -165,7 +164,6 @@ Travelers often confuse **laptop chargers** (wall adapters) with **power banks**
 | **Power Bank / Portable Battery** | Stores rechargeable energy to charge devices on the go | ✅ **YES** | ✅ Allowed (< 100Wh) | ❌ **PROHIBITED** |
 | **Laptop Itself** | Computer containing internal lithium battery | ✅ **YES** | ✅ Allowed (Recommended) | ⚠️ Allowed if powered off (Not recommended) |
 
-> [!IMPORTANT]
 > **The Golden Rule of Packing Electronics:**  
 > If an electronic device or accessory **plugs into a wall outlet to draw electricity and has no internal [rechargeable battery](/items/camera-battery/)**, it is safe and allowed in checked luggage. Only devices that **store energy in loose or standalone lithium-ion batteries** must stay in your cabin baggage.
 

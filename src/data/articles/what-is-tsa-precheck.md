@@ -90,8 +90,7 @@ graph TD
 2. **Verify Your [Boarding Pass](/items/boarding-pass/):** When you check in 24 hours prior to departure, check your digital or printed boarding pass. It **must display the "TSA PRE✓" emblem** or text indicator.
 3. **Head to the Dedicated Lane:** Follow airport overhead signage for *TSA Pre✓*. Present your boarding pass and government ID at the podium, and proceed through the expedited line.
 
-> [!IMPORTANT]
-> Simply showing your TSA PreCheck approval card or receipt at the checkpoint is not accepted. The "TSA PRE✓" indicator **must be embedded digitally on your boarding pass** at the time of check-in.
+> **Important:** Simply showing your TSA PreCheck approval card or receipt at the checkpoint is not accepted. The "TSA PRE✓" indicator **must be embedded digitally on your boarding pass** at the time of check-in.
 
 ---
 

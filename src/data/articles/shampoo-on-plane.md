@@ -35,8 +35,7 @@ Both shampoo and [conditioner](/items/conditioner/) are classified as **liquids*
 
 A standard full-size bottle of shampoo is typically 12–33 oz (350–1000ml). These cannot go in your carry-on bag. Even if you've used half the bottle, a 12 oz container is still a 12 oz container — TSA measures the container, not the remaining liquid.
 
-> [!IMPORTANT]
-> A half-empty 16 oz bottle of shampoo is still not allowed in carry-on. The rule is about container size, not liquid amount. A 16 oz bottle with 2 oz of shampoo left is still prohibited.
+> **Important:** A half-empty 16 oz bottle of shampoo is still not allowed in carry-on. The rule is about container size, not liquid amount. A 16 oz bottle with 2 oz of shampoo left is still prohibited.
 
 ### Checked Baggage: No Restrictions
 

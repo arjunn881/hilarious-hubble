@@ -5,6 +5,7 @@
  */
 import { defineMiddleware } from 'astro:middleware';
 import { nativizeHtml } from './i18n/uiNative';
+import { fixKoreanParticles } from './i18n/nativeItemText';
 import type { Lang } from './i18n/config';
 
 const LANGS = new Set(['de', 'es', 'fr', 'it', 'pt', 'ja', 'ko']);
@@ -15,6 +16,8 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   if (!LANGS.has(first)) return res;
   const type = res.headers.get('content-type') || '';
   if (type && !type.includes('text/html')) return res;
-  const html = await res.text();
-  return new Response(nativizeHtml(html, first as Lang), { status: res.status, headers: res.headers });
+  let html = nativizeHtml(await res.text(), first as Lang);
+  // Titles, descriptions and h1 are left exactly as they are.
+  if (first === 'ko') html = html.split(/(<title>[\s\S]*?<\/title>|<meta[^>]*>|<h1[\s\S]*?<\/h1>)/i).map((p, i) => i % 2 ? p : fixKoreanParticles(p)).join('');
+  return new Response(html, { status: res.status, headers: res.headers });
 });

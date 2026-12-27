@@ -67,7 +67,6 @@ When smart luggage trackers first became mainstream, confusion arose because air
 
 However, the **FAA (Federal Aviation Administration)** and **ICAO (International Civil Aviation Organization)** officially clarified safety standards:
 
-> [!NOTE]
 > **FAA Official Guidance on Luggage Trackers:**  
 > Baggage tracking devices powered by small lithium metal coin cells containing **0.3 grams or less of lithium** (or lithium-ion cells under 2.7 watt-hours) are completely safe and permitted in checked baggage.
 > 

@@ -31,8 +31,7 @@ The TSA explicitly permits extension cords in both carry-on and checked baggage.
 
 Standard household extension cords — single-outlet, multi-outlet, retractable, or flat-cord varieties — all pass without issue.
 
-> [!IMPORTANT]
-> While TSA permits extension cords, **individual airlines and international aviation authorities may have restrictions**. Some airlines prohibit power strips with surge protection circuits in checked luggage due to internal electrical components.
+> **Important:** While TSA permits extension cords, **individual airlines and international aviation authorities may have restrictions**. Some airlines prohibit power strips with surge protection circuits in checked luggage due to internal electrical components.
 
 ### Power Strips and Surge Protectors
 

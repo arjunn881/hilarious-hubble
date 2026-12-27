@@ -18,8 +18,10 @@ import { categorySlug, getCategoryName, resolveCategoryTarget } from "../../../i
 import { getGuideMeta } from "../../../i18n/guides";
 import { indexArticleOverlay, pickArticle } from "../../../i18n/prose/articles";
 import { getArticleDates } from "../../../lib/contentDates";
+import { AUTHOR_SCHEMA, authorByline } from "../../../lib/author";
 import { GUIDE_TO_ITEM } from "../../../data/guideItems";
 import { getItemBySlug } from "../../../lib/items";
+import { itemVerb } from "../../../lib/itemVerb";
 import { ESIM_PARTNERS, AIRPORT_PARTNERS, NEW_PARTNER_LINKS } from "../../../components/monetization/AffiliateConfig";
 
 export async function getStaticPaths() {
@@ -162,11 +164,7 @@ const localizedKeywords = t('guide.keywords', {
     "url": pageUrl,
     "inLanguage": localeMeta[lang].hreflang,
     "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl },
-    "author": {
-      "@type": "Organization",
-      "name": "BringOnPlane",
-      "url": "https://bringonplane.com/about/"
-    },
+    "author": AUTHOR_SCHEMA,
     "publisher": {
       "@type": "Organization",
       "name": "BringOnPlane",
@@ -299,7 +297,7 @@ const localizedKeywords = t('guide.keywords', {
     </header>
 
     <div class="mb-10">
-      <EEATBanner lastUpdated={lastUpdated} isMedical={isMedical} isLegal={isLegal} lang={lang} />
+      <EEATBanner authorName={authorByline(lang)} lastUpdated={lastUpdated} isMedical={isMedical} isLegal={isLegal} lang={lang} />
     </div>
 
     <!-- Featured Hero Image (Google Discover / High-Res Visual Hook) -->
@@ -327,7 +325,7 @@ const localizedKeywords = t('guide.keywords', {
     <!-- Compiled HTML content from Markdown -->
     {lang === "en" && verdictItem && (
       <aside class="mb-8 p-4 rounded-md bg-canvas-soft border-l-4 border-link text-sm text-body leading-[1.7]" aria-label="Quick verdict">
-        <strong class="text-ink">Quick verdict:</strong> {verdictItem.name} {/s$/i.test(verdictItem.name.replace(/\s*\(.*\)$/, "")) ? "are" : "is"} {statusText(verdictItem.carryOn.status)} in carry-on bags and {statusText(verdictItem.checkedBag.status)} in checked bags under TSA rules.
+        <strong class="text-ink">Quick verdict:</strong> {verdictItem.slug === "lithium-batteries" ? "Spare lithium batteries" : verdictItem.name} {itemVerb(verdictItem.name)} {statusText(verdictItem.carryOn.status)} in carry-on bags and {statusText(verdictItem.checkedBag.status)} in checked bags under TSA rules.{verdictItem.slug === "lithium-batteries" && " Lithium batteries installed in a device can go in checked bags if the device is fully switched off and protected from damage."}{" "}
         This guide explains the why and the edge cases; for the status table, limits and airline- and country-specific rules, see
         <a href={`/items/${verdictItem.slug}/`} class="underline text-link-deep">{verdictItem.name.toLowerCase()} TSA rules at a glance</a>.
       </aside>

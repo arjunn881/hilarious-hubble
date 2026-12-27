@@ -49,8 +49,7 @@ This breaks down to roughly $15.60 per year, or about $1.30 per month. The fee i
 
 Renewal is cheaper than a new application and can be completed fully online without another in-person appointment in many cases.
 
-> [!TIP]
-> Many travel credit cards — including the Chase Sapphire Reserve, American Express Platinum, and Capital One Venture X — reimburse the TSA PreCheck application fee as a travel credit. Check your card benefits before paying out of pocket.
+> **Tip:** Many travel credit cards — including the Chase Sapphire Reserve, American Express Platinum, and Capital One Venture X — reimburse the TSA PreCheck application fee as a travel credit. Check your card benefits before paying out of pocket.
 
 ---
 
@@ -125,8 +124,7 @@ Renewing TSA PreCheck is simpler than the initial application:
 3. **Pay the $70 renewal fee**
 4. **Receive your renewed KTN** — usually within days
 
-> [!IMPORTANT]
-> Renew before your membership expires. If your PreCheck lapses, you will lose your KTN and must complete a brand-new application (including an in-person appointment and paying the $78 new applicant fee).
+> **Important:** Renew before your membership expires. If your PreCheck lapses, you will lose your KTN and must complete a brand-new application (including an in-person appointment and paying the $78 new applicant fee).
 
 ---
 
@@ -136,8 +134,7 @@ As of 2026, **TSA PreCheck lanes are open and operational** at 200+ U.S. airport
 
 PreCheck lanes are not available at every gate or during every hour — smaller airports may have limited PreCheck hours. Always check your boarding pass for the "TSA PRE✓" indicator to confirm you're enrolled correctly.
 
-> [!NOTE]
-> TSA PreCheck lanes are not the same as general "expedited" lines. You must have an approved KTN entered on your booking to access them.
+> **Note:** TSA PreCheck lanes are not the same as general "expedited" lines. You must have an approved KTN entered on your booking to access them.
 
 ---
 

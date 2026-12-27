@@ -60,8 +60,7 @@ Each airline defines its own personal item size limit. These are the most common
 | **easyJet** | 45 x 36 x 20 cm |
 | **Lufthansa** | 40 x 30 x 10 cm (second carry-on) |
 
-> [!IMPORTANT]
-> Size limits are enforced at the gate on some airlines (especially Frontier, and Spirit before it stopped flying in May 2026) using bag sizers. If your personal item doesn't fit, you'll be charged to check it — often $99+ at the gate.
+> **Important:** Size limits are enforced at the gate on some airlines (especially Frontier, and Spirit before it stopped flying in May 2026) using bag sizers. If your personal item doesn't fit, you'll be charged to check it — often $99+ at the gate.
 
 ---
 
@@ -80,7 +79,7 @@ The standard carry-on size is **22" x 14" x 9"** (56 x 36 x 23 cm), but airlines
 | **Frontier Airlines** | 24" x 16" x 10" | None |
 | **Ryanair** | 55 x 40 x 20 cm | 10 kg (with Priority boarding) |
 | **British Airways** | 56 x 45 x 25 cm | 23 kg |
-| **Emirates** | 55 x 38 x 20 cm | 7 kg |
+| **Emirates** | 55 x 38 x 22 cm | 7 kg |
 
 ---
 
@@ -94,8 +93,7 @@ This is the most important exception. **Basic Economy fares** on the three major
 | **United Airlines Basic Economy** | Personal item only. No overhead carry-on |
 | **Delta Basic Economy** | Personal item only on most routes. No overhead carry-on |
 
-> [!WARNING]
-> If you book Basic Economy and show up with a carry-on bag expecting overhead bin space, you will be required to check it and pay the checked bag fee (typically $35–$65) at the gate.
+> **Warning:** If you book Basic Economy and show up with a carry-on bag expecting overhead bin space, you will be required to check it and pay the checked bag fee (typically $35–$65) at the gate.
 
 **Southwest Airlines does NOT have Basic Economy** — all Southwest fares include one carry-on + one personal item + two free checked bags.
 

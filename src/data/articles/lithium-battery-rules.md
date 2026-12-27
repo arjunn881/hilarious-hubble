@@ -7,7 +7,7 @@ isMedical: false
 isLegal: true
 ---
 
-# [Lithium Battery](/items/camera-battery/) Safety Rules for Air Travel
+## [Lithium Battery](/items/camera-battery/) Safety Rules for Air Travel
 
 [Lithium batteries](/items/lithium-batteries/) power almost everything we travel with today. The FAA has strict rules about them because damaged cells can cause fires that are hard to suppress in a cargo hold. These rules are straightforward once you understand the two categories: lithium-ion (rechargeable) and lithium metal (non-rechargeable), and where each can go.
 

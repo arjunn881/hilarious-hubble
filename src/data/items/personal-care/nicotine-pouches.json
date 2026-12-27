@@ -142,7 +142,15 @@
   "international": {
     "Singapore": {
       "status": "NOT_ALLOWED",
-      "reason": "STRICTLY PROHIBITED. Singapore Customs and HSA ban all tobacco-free nicotine pouches (like ZYN), vaporizers, and chewing tobacco under the Tobacco Act. Fines up to SGD $2,000 apply at Changi Airport."
+      "reason": "STRICTLY PROHIBITED. Singapore Customs and HSA ban all tobacco-free nicotine pouches (like ZYN), vaporizers, and chewing tobacco under the Tobacco Act. Fines up to SGD $10,000 apply at Changi Airport."
+    },
+    "Australia": {
+      "status": "NOT_ALLOWED",
+      "reason": "Travellers can't bring nicotine pouches into Australia. Since 24 July 2026 they are seized and destroyed at the border, even with a prescription."
+    },
+    "France": {
+      "status": "NOT_ALLOWED",
+      "reason": "France has banned importing, possessing and using nicotine pouches since 1 April 2026."
     },
     "UK": {
       "status": "ALLOWED",
@@ -164,7 +172,7 @@
     },
     {
       "question": "Can I bring nicotine pouches to Singapore or Changi Airport?",
-      "answer": "No. Singapore enforces a strict zero-tolerance ban on nicotine pouches (such as ZYN), snus, and e-cigarettes. Possession or importation at Changi Airport carries heavy fines up to SGD $2,000."
+      "answer": "No. Singapore enforces a strict zero-tolerance ban on nicotine pouches (such as ZYN), snus, and e-cigarettes. Possession or importation at Changi Airport carries heavy fines up to SGD $10,000."
     },
     {
       "question": "Can you bring nicotine pouches on a plane in carry-on?",

@@ -39,8 +39,7 @@ This means your protein powder **will not be confiscated**, but large containers
 | Full tub (2–5 lbs) | ⚠️ Allowed, high chance of extra screening | ✅ Recommended for hassle-free travel |
 | Single-serve packets | ✅ No issues | ✅ No issues |
 
-> [!TIP]
-> For hassle-free travel, pack your full protein powder tub in your **checked bag**. Bring single-serve packets (or pre-measured small bags) in your carry-on for in-trip use.
+> **Tip:** For hassle-free travel, pack your full protein powder tub in your **checked bag**. Bring single-serve packets (or pre-measured small bags) in your carry-on for in-trip use.
 
 ---
 
@@ -60,8 +59,7 @@ In 2018, TSA began enhanced screening of **powder substances over 12 oz (350ml) 
 
 The rule does not prohibit bringing these items — it requires **placing containers over 12 oz separately in a bin** for X-ray screening, similar to how you remove laptops and liquids.
 
-> [!IMPORTANT]
-> Even if your protein powder is under 12 oz, it's still a good idea to place it in a separate bin if you notice TSA officers paying attention to powders. This keeps the line moving and avoids delays.
+> **Important:** Even if your protein powder is under 12 oz, it's still a good idea to place it in a separate bin if you notice TSA officers paying attention to powders. This keeps the line moving and avoids delays.
 
 ---
 
@@ -90,8 +88,7 @@ Protein powder is generally allowed on international flights as well, but custom
 - **Japan:** Personal use quantities allowed; declare if carrying a commercial-seeming amount
 - **UAE/Saudi Arabia:** Allowed for personal use; be cautious with pre-workout containing stimulants
 
-> [!WARNING]
-> Some pre-workout [supplements](/items/vitamins/) contain ingredients (like certain stimulants or nootropics) that are regulated or controlled in specific countries. Research your destination country's rules for specific supplement ingredients, especially if traveling to the Middle East or Southeast Asia.
+> **Warning:** Some pre-workout [supplements](/items/vitamins/) contain ingredients (like certain stimulants or nootropics) that are regulated or controlled in specific countries. Research your destination country's rules for specific supplement ingredients, especially if traveling to the Middle East or Southeast Asia.
 
 ---
 

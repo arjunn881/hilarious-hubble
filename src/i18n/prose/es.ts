@@ -36,11 +36,11 @@ export const es: ProseOverlay = {
       },
       {
         question: '¿Cuántos power banks se pueden subir al avión por persona?',
-        answer: 'La mayoría de aerolíneas permiten hasta 2 baterías portátiles de reserva para uso personal, siempre con la capacidad en Wh impresa de forma legible y con sus terminales protegidos frente a cortocircuitos.',
+        answer: 'Dos como máximo. Es el límite internacional desde marzo de 2026 y la aerolínea no puede autorizar más. La capacidad en Wh tiene que leerse bien y los conectores deben ir protegidos.',
       },
       {
         question: '¿Se puede usar la batería externa durante el vuelo?',
-        answer: 'Varias aerolíneas internacionales prohíben ahora cargar el móvil o recargar el power bank dentro de los compartimentos superiores durante el vuelo. Mantenlo bajo el asiento o en el bolsillo delantero del asiento.',
+        answer: 'Recargarla a bordo está prohibido en todas las aerolíneas. Usarla para cargar el móvil depende de cada una: el grupo Lufthansa y Air France, por ejemplo, no lo permiten. Llévala bajo el asiento y no en el compartimento superior.',
       },
     ],
   },

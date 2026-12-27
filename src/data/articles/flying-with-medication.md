@@ -7,7 +7,7 @@ isMedical: true
 isLegal: false
 ---
 
-# Flying with Medication: Complete TSA Guide
+## Flying with Medication: Complete TSA Guide
 
 Getting through security with your medications is simpler than most people think. TSA has a dedicated medical exemption that covers [prescription drugs](/items/prescription-pills/), OTC medications, and most medical devices. The key is knowing what paperwork you actually need (hint: less than you'd expect) and what the liquid exemption covers.
 

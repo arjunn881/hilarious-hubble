@@ -9,7 +9,7 @@ image: "/images/discover/the-12-most-confiscated-items-at-tsa.webp"
 imageAlt: "Airport checkpoint inspection trays with confiscated everyday items"
 ---
 
-# 12 Everyday Items TSA Confiscates Every Day
+## 12 Everyday Items TSA Confiscates Every Day
 
 Every single day, hundreds of thousands of otherwise law-abiding travelers watch in shock as TSA checkpoint officers seize belongings they were positive were permitted in carry-on baggage.
 

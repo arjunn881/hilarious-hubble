@@ -45,8 +45,7 @@ TSA's identity verification process is changing. Two programs are now part of th
 
 Yes. TSA Touchless ID / facial recognition is **optional**. You may decline the biometric scan and have your ID manually checked by the TSA officer. Simply tell the officer you prefer manual ID verification.
 
-> [!NOTE]
-> Opting out of facial recognition does not affect your TSA PreCheck status. You will still be processed through the PreCheck lane; the officer will verify your ID manually.
+> **Note:** Opting out of facial recognition does not affect your TSA PreCheck status. You will still be processed through the PreCheck lane; the officer will verify your ID manually.
 
 ---
 
@@ -113,8 +112,7 @@ At a standard TSA checkpoint (without PreCheck), you must present:
 - OR a **U.S. passport or passport card**
 - OR another TSA-accepted form of ID (military ID, permanent resident card, etc.)
 
-> [!IMPORTANT]
-> As of May 7, 2025, TSA requires REAL ID-compliant identification for domestic air travel. Standard driver's licenses without the REAL ID star marking are no longer accepted at security checkpoints. Effective **February 1, 2026**, travelers arriving without a REAL ID, passport, or accepted ID must complete **TSA ConfirmID** database verification, which carries a non-refundable **$45 fee** per 10-day travel period and does not guarantee security clearance.
+> **Important:** As of May 7, 2025, TSA requires REAL ID-compliant identification for domestic air travel. Standard driver's licenses without the REAL ID star marking are no longer accepted at security checkpoints. Effective **February 1, 2026**, travelers arriving without a REAL ID, passport, or accepted ID must complete **TSA ConfirmID** database verification, which carries a non-refundable **$45 fee** per 10-day travel period and does not guarantee security clearance.
 
 ### Alternative ID Options (Avoiding the $45 TSA ConfirmID Fee)
 

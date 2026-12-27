@@ -28,8 +28,7 @@ The TSA explicitly lists tweezers as **permitted in carry-on baggage**. Standard
 
 The TSA's position is that standard tweezers do not pose a meaningful security threat. They are classified alongside other permitted personal grooming tools.
 
-> [!IMPORTANT]
-> While TSA permits tweezers, individual TSA officers retain discretionary authority. In practice, tweezers are almost never flagged at checkpoints. However, very large, heavy, or unusually sharp tweezers may occasionally draw a second look.
+> **Important:** While TSA permits tweezers, individual TSA officers retain discretionary authority. In practice, tweezers are almost never flagged at checkpoints. However, very large, heavy, or unusually sharp tweezers may occasionally draw a second look.
 
 ### What Types of Tweezers Are Allowed?
 

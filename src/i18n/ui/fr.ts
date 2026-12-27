@@ -336,11 +336,11 @@ export const fr = {
 
   // ── Traveler tip templates ────────────────────────────────────────────────
   'tip.prohibited':
-    'Rangez {item} soigneusement dans votre bagage en soute avant d’arriver au comptoir, pour éviter une confiscation au poste de contrôle.',
+    "{item} : à mettre dans la valise avant de partir pour l’aéroport. Au contrôle, il ne resterait plus qu’à l’abandonner.",
   'tip.restricted':
-    'Placez {item} dans une pochette transparente, en haut de votre bagage cabine. Les agents demandent souvent de sortir les objets restreints pour un passage aux rayons X à part.',
+    "{item} : à placer en haut du bagage cabine. Les objets soumis à des limites sont souvent regardés de plus près.",
   'tip.allowed':
-    'Gardez {item} dans votre bagage cabine : il reste protégé et à portée de main pendant le vol. Évitez de mettre en soute des objets personnels de valeur.',
+    "{item} : bien protégé en cabine, et à portée de main pendant le vol. Les objets de valeur n’ont pas leur place en soute.",
 
   // ── Language picker ───────────────────────────────────────────────────────
   'lang.label': 'Langue',
@@ -429,7 +429,7 @@ export const fr = {
   'home.faqQ9': 'Puis-je emporter de la mélatonine en avion vers le Royaume-Uni, la France ou Singapour ?',
   'home.faqA9': '<strong>Oui.</strong> Les comprimés et les gommes de mélatonine passent le contrôle TSA en cabine comme en soute. La UK Border Force et la MHRA autorisent les visiteurs à entrer avec trois mois de consommation personnelle au maximum, la France autorise les compléments en vente libre sous 1,9 mg, et la HSA de Singapour la classe parmi les compléments de santé autorisés.',
   'home.faqQ10': 'Puis-je emporter des sachets de nicotine (ZYN) en avion ou à Singapour ?',
-  'home.faqA10': 'Les sachets de nicotine sont pleinement autorisés sur les vols intérieurs américains et partout en Europe, en cabine comme en soute. En revanche, <strong>ils sont strictement interdits à Singapour</strong>, avec des amendes pouvant atteindre 2 000 SGD à l’aéroport de Changi.',
+  'home.faqA10': 'Les sachets de nicotine sont pleinement autorisés sur les vols intérieurs américains et dans la plupart des pays d’Europe, en cabine comme en soute. En revanche, <strong>ils sont strictement interdits à Singapour</strong>, avec des amendes pouvant atteindre 10 000 SGD, et on ne peut pas non plus les apporter en France ni en Australie.',
   'home.seoEyebrow': 'Guide officiel {year}',
   'home.seoHeading': 'Que peut-on emporter en avion ? Le guide TSA complet pour {year}',
   'home.seoLead': 'Avant chaque vol, l’une des questions les plus tapées est <strong>« puis-je emporter cet objet en avion ? »</strong> et la réponse dépend du bagage choisi, à main ou en soute, et du texte applicable : règles TSA sur les liquides, consignes de sûreté de la FAA ou douane du pays d’arrivée. BringOnPlane répond immédiatement à chacune de ces questions.',
@@ -937,7 +937,7 @@ export const fr = {
   'tsaRules.prohib2': 'Explosifs, feux d’artifice, fusées de détresse, détonateurs',
   'tsaRules.prohib3': 'Liquides inflammables tels que l’essence, la peinture et la térébenthine',
   'tsaRules.prohib4': 'Gaz comprimés (inflammables ou toxiques)',
-  'tsaRules.prohib5': 'Batteries externes de plus de 160 Wh',
+  'tsaRules.prohib5': "Batteries externes de plus de 100 Wh (à partir du 1er janvier 2027 selon l’IATA ; 160 Wh jusque-là)",
   'tsaRules.prohib6': 'Samsung Galaxy Note 7 (interdit définitivement sur tous les vols américains)',
   'tsaRules.prohib7': 'Chlore, eau de Javel et oxydants puissants',
   'tsaRules.prohib8': 'Matières radioactives (sauf dispositifs médicaux approuvés)',

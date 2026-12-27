@@ -50,7 +50,7 @@ Sizes below come from our [carry-on size checker](/carry-on-size-checker/) (35 a
 | UK low-cost | easyJet | 56 x 45 x 25 cm | 15 kg; paid add-on |
 | Europe full-service | Lufthansa, SWISS, Turkish | 55 x 40 x 23 cm | 8 kg |
 | Europe full-service | Air France, KLM | 55 x 35 x 25 cm | 12 kg with personal item |
-| Middle East | Emirates | 55 x 38 x 20 cm | 7 kg |
+| Middle East | Emirates | 55 x 38 x 22 cm | 7 kg |
 | Middle East | Qatar Airways | 50 x 37 x 25 cm | 7 kg |
 | India | IndiGo | 55 x 35 x 25 cm (115 cm) | 7 kg |
 | India | Air India | 55 x 40 x 20 cm (115 cm) | 7 kg |

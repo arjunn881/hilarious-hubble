@@ -42,6 +42,7 @@ import { frNative } from './native/fr';
 import { itNative } from './native/it';
 import { ptNative } from './native/pt';
 import { nativeConditions } from '../conditionsNative';
+import { powerBankProse } from './powerBankRules';
 
 /**
  * Translated prose for one item. Every field is optional; an absent field falls
@@ -102,7 +103,9 @@ export const itemProse: Partial<Record<Lang, ProseOverlay>> = { es: withNative(e
 /** Translated prose for `slug`, or `undefined` when there is none yet. */
 export function getItemProse(slug: string, lang: Lang): ItemProse | undefined {
   if (lang === 'en') return undefined;
-  return itemProse[lang]?.[slug];
+  const own = itemProse[lang]?.[slug];
+  const rules = powerBankProse(slug, lang);
+  return rules ? { ...own, ...rules } : own;
 }
 
 /**

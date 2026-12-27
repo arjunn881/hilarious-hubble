@@ -34,7 +34,7 @@
     "status": "NOT_ALLOWED",
     "reason": "Tent pegs and stakes are generally prohibited in carry-on baggage because they can be used as weapons, but they are fully allowed in checked luggage.",
     "conditions": [
-      "Tent poles must also be packed in checked baggage.",
+      "Tent poles are generally allowed, but the officer decides. Checking them is safer.",
       "Ensure stakes are packed securely so they do not puncture checked bag walls."
     ],
     "exceptions": []
@@ -43,7 +43,7 @@
     "status": "ALLOWED",
     "reason": "Tent pegs and stakes are generally prohibited in carry-on baggage because they can be used as weapons, but they are fully allowed in checked luggage.",
     "conditions": [
-      "Tent poles must also be packed in checked baggage.",
+      "Tent poles are generally allowed, but the officer decides. Checking them is safer.",
       "Ensure stakes are packed securely so they do not puncture checked bag walls."
     ],
     "exceptions": []
@@ -68,7 +68,7 @@
   "airlines": [],
   "international": {},
   "travelTips": [
-    "Tent poles must also be packed in checked baggage."
+    "Tent poles are generally allowed, but the officer decides. Checking them is safer."
   ],
   "relatedItems": [
     "baseball-bat",

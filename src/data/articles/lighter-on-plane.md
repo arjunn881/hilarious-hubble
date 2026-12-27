@@ -39,8 +39,7 @@ These are standard lighters like Bic, Clipper, or generic disposable lighters wi
 - **Carry-on:** ❌ Prohibited — no exceptions
 - **Checked baggage:** ❌ Also prohibited — no exceptions
 
-> [!IMPORTANT]
-> If you smoke cigars and use a torch lighter — you cannot fly with it. Leave it at home or buy a disposable lighter for travel.
+> **Important:** If you smoke cigars and use a torch lighter — you cannot fly with it. Leave it at home or buy a disposable lighter for travel.
 
 ### What Is a DOT-Approved Lighter Case?
 

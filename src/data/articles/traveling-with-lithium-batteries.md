@@ -18,8 +18,7 @@ The rules differ significantly depending on whether a battery is **loose (spare)
 - **Spare Lithium Batteries**: Must go in **carry-on baggage only**. [Spare battery](/items/camera-battery/) terminals must be protected from short circuits (e.g. by taping terminals or packing in individual plastic pouches).
 - **Batteries Installed in Devices**: Laptops, phones, and [tablets](/items/ipad/) with built-in batteries are allowed in **both carry-on and checked luggage**. However, safety agencies strongly recommend carry-on packing.
 
-> [!WARNING]
-> Loose [power banks](/items/battery-pack/), [external battery](/items/battery-pack/) chargers, and spare lithium cells are **strictly prohibited in checked baggage**. If checked at the [ticket](/items/boarding-pass/) counter, security staff will remove them from your luggage.
+> **Warning:** Loose [power banks](/items/battery-pack/), [external battery](/items/battery-pack/) chargers, and spare lithium cells are **strictly prohibited in checked baggage**. If checked at the [ticket](/items/boarding-pass/) counter, security staff will remove them from your luggage.
 
 ---
 

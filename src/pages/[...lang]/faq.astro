@@ -10,6 +10,8 @@ import { langParams, localeMeta, resolveLang } from "../../i18n/config";
 import { getCanonicalUrl, useTranslations, useTranslatedPath, type Lang } from "../../i18n/utils";
 import type { UIKey } from "../../i18n/ui";
 import { getLocalizedGeneralFaqs } from "../../i18n/localizedHubFaqs";
+import { FAQ_NATIVE } from "../../i18n/faqNative";
+import { NEW_TRANSLATIONS_LIVE } from "../../i18n/newTranslations";
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -22,7 +24,8 @@ const translatePath = useTranslatedPath(lang);
 // ─── FAQ DATA ─── Grouped into keyword-cluster categories ─────────────────────
 // Each `id` doubles as the `faqCat.*` dictionary key for the section heading, so
 // the headings — the part search engines index — localize. The questions and
-// answers stay English until the long-form translation overlay lands.
+// answers for the other languages are written natively in i18n/faqNative.ts,
+// in the same order as this list.
 const categories = [
   {
     id: "food",
@@ -169,7 +172,7 @@ const categories = [
       },
       {
         q: "Can I bring a vape to international destinations — Japan, Thailand, Singapore, Indonesia, Australia, Mexico?",
-        a: "Each country has its own vape rules and local laws: Vaping is illegal in Thailand, Singapore, and India — bringing a vape there can result in fines or arrest. Australia: vapes without a doctor's prescription are illegal for personal import. Mexico and most of Europe allow vapes but regulate public use. Always research the destination country's laws before traveling internationally with a vape device."
+        a: "Each country has its own vape rules and local laws: Vaping is illegal in Thailand, Singapore, and India — bringing a vape there can result in fines or arrest. Australia: travelers can bring up to 2 vapes, 20 cartridges or pods and 200 ml of liquid for personal use. Mexico and most of Europe allow vapes but regulate public use. Always research the destination country's laws before traveling internationally with a vape device."
       },
       {
         q: "Can I bring a lighter on a plane?",
@@ -181,7 +184,7 @@ const categories = [
       },
       {
         q: "Can I bring nicotine pouches (ZYN) on a plane or to Singapore?",
-        a: "Nicotine pouches are allowed on domestic US flights and across most European airlines in carry-on and checked bags. However, nicotine pouches and e-cigarettes are strictly prohibited in Singapore, with fines up to SGD 2,000 at Changi Airport."
+        a: "Nicotine pouches are allowed on domestic US flights and across most European airlines in carry-on and checked bags. However, nicotine pouches and e-cigarettes are strictly prohibited in Singapore, with fines up to SGD 10,000, and travellers can't bring nicotine pouches into France or Australia either."
       },
       {
         q: "Can I bring edibles and THC gummies through TSA?",
@@ -376,7 +379,7 @@ const categories = [
       },
       {
         q: "How long does it take to get TSA PreCheck?",
-        a: "Most TSA PreCheck applicants receive their Known Traveler Number (KTN) within 3–5 business days after their in-person enrollment appointment. Some applications take up to 3 weeks if additional background check review is needed. You can check your application status at tsa.gov."
+        a: "Most TSA PreCheck applicants receive their Known Traveler Number (KTN) within 3–5 business days after their in-person enrollment appointment. Some applications take up to 60 days if additional background check review is needed. You can check your application status at tsa.gov."
       },
       {
         q: "How to renew TSA PreCheck?",
@@ -497,7 +500,7 @@ const categories = [
       },
       {
         q: "Can I bring a tent on a plane as carry-on or checked luggage?",
-        a: "Yes, tents are allowed on planes but must typically be checked due to size. Ultralight backpacking tents that pack small enough (under 22×14×9 inches) can go in carry-on. However, tent poles (if metal and sharp-tipped) must be checked; tent stakes must also be in checked baggage. The tent fabric and body can travel in either bag — it's the sharp metal accessories that must be checked."
+        a: "Yes, tents are allowed on planes but must typically be checked due to size. Ultralight backpacking tents that pack small enough (under 22×14×9 inches) can go in carry-on. Tent stakes must be in checked baggage. TSA generally allows tent poles in either bag, but the officer has the final say, so checking them is safer. The tent fabric and body can travel in either bag."
       },
       {
         q: "Can I bring trekking poles or hiking poles on a plane?",
@@ -651,7 +654,7 @@ const categories = [
       },
       {
         q: "Singapore Airlines: What is the vape and e-cigarette policy?",
-        a: "Singapore Airlines prohibits vaping devices (e-cigarettes, vape pens, electronic nicotine delivery devices) in checked baggage — they must travel in carry-on only, as a lithium battery safety measure. However, note that Singapore has extremely strict laws against vaping: possession, use, or importation of vaping devices in Singapore is illegal and can result in a fine up to SGD 2,000. If you are flying to or through Singapore, you should be aware of this law regardless of what you carry on board."
+        a: "Singapore Airlines prohibits vaping devices (e-cigarettes, vape pens, electronic nicotine delivery devices) in checked baggage — they must travel in carry-on only, as a lithium battery safety measure. However, note that Singapore has extremely strict laws against vaping: possession, use, or importation of vaping devices in Singapore is illegal and can result in a fine up to SGD 10,000. If you are flying to or through Singapore, you should be aware of this law regardless of what you carry on board."
       },
       {
         q: "United Airlines camera policy — can I bring my camera and camera bag on United?",
@@ -688,7 +691,7 @@ const categories = [
       },
       {
         q: "Can I bring a thermometer on a plane — digital or mercury?",
-        a: "Digital thermometers (fever thermometers, oral, ear, or forehead thermometers) are allowed in both carry-on and checked bags with no restrictions. Mercury thermometers are prohibited on commercial flights — mercury is a hazardous material banned from air travel entirely. Glass alcohol thermometers (non-mercury) are generally permitted in checked bags but may be fragile. Always travel with a digital thermometer when flying."
+        a: "Digital thermometers (fever thermometers, oral, ear, or forehead thermometers) are allowed in both carry-on and checked bags with no restrictions. Mercury thermometers are not allowed in carry-on bags: the FAA allows one small medical mercury thermometer per person, in a protective case, in checked bags only. Glass alcohol thermometers (non-mercury) are generally permitted in checked bags but may be fragile. Always travel with a digital thermometer when flying."
       }
     ]
   },
@@ -701,7 +704,7 @@ const categories = [
       },
       {
         q: "How much wine or alcohol can I bring into Australia?",
-        a: "Australian duty-free alcohol allowance: passengers aged 18+ can bring in 2.25 litres of alcoholic beverages duty-free. This equals approximately 3 standard wine bottles. Quantities above 2.25 litres are subject to customs duty and GST. Wine must be in sealed, commercially produced bottles. All alcohol must be declared on the Incoming Passenger Card. Alcohol purchased at duty-free shops in Australian airports does not count toward the 2.25L limit."
+        a: "Australian duty-free alcohol allowance: passengers aged 18+ can bring in 2.25 litres of alcoholic beverages duty-free. This equals approximately 3 standard wine bottles. Wine must be in sealed, commercially produced bottles. All alcohol must be declared on the Incoming Passenger Card. Alcohol bought duty-free counts toward the 2.25 L too, and if you go over the limit, duty and tax apply to all of it, not just the extra."
       },
       {
         q: "Do I need to declare spices or seasonings at customs?",
@@ -725,11 +728,11 @@ const categories = [
       },
       {
         q: "Can I bring an air freshener in checked baggage?",
-        a: "Aerosol air fresheners (spray cans) are permitted in checked baggage. FAA rules limit individual aerosol cans to 18 oz or less, and total aerosols in a checked bag to 70 oz per passenger. Solid air fresheners (gel blocks, plug-in solid) are permitted in both carry-on and checked bags. Liquid spray air fresheners follow the 3-1-1 rule in carry-on (3.4 oz or less). Highly flammable or industrial aerosols are banned from all baggage."
+        a: "It depends on the can. The FAA bans flammable aerosols that are not toiletries or medicine from both checked and carry-on bags, and many air freshener sprays are flammable, so check the label for a flame symbol. A spray marked non-flammable is allowed in checked bags. Solid air fresheners can go in either bag. Gels and liquids over 3.4 oz (100 ml) belong in checked baggage."
       },
       {
         q: "Duty free perfume allowance into the UK — how much can I bring?",
-        a: "UK duty-free allowance for perfume and fragrance: you can bring in up to 50ml of perfume (parfum) or 250ml of eau de toilette duty-free when entering the UK. Larger quantities are subject to customs duty and VAT. Perfume bought at duty-free shops inside UK airports (after security) does not count toward this limit. Perfume in carry-on bags must be 100ml or less per container (standard UK liquid rules for flights departing the UK)."
+        a: "The UK has no separate duty-free allowance for perfume. It counts toward your £390 allowance for other goods when you arrive in Great Britain (£270 by private plane or boat). If you go over it, tax and duty apply to the full value. Perfume bought at duty-free shops inside UK airports (after security) does not count toward this limit. Perfume in carry-on bags must be 100ml or less per container at most UK airports; Heathrow and Gatwick now allow up to 2 liters."
       },
       {
         q: "Can I bring milk powder or baby formula powder into Canada?",
@@ -745,6 +748,14 @@ const categories = [
 
 // Build the flat FAQ list for JSON-LD (native localized core FAQs on non-EN routes)
 const allFaqs = categories.flatMap(cat => cat.faqs);
+const nativeFaqs = lang !== 'en' && NEW_TRANSLATIONS_LIVE ? FAQ_NATIVE[lang] : undefined;
+if (nativeFaqs && nativeFaqs.length !== allFaqs.length) {
+  throw new Error(`faqNative.ts (${lang}) has ${nativeFaqs.length} questions, faq.astro has ${allFaqs.length}`);
+}
+let faqPos = 0;
+const shownCategories = nativeFaqs
+  ? categories.map(cat => ({ ...cat, faqs: cat.faqs.map(() => { const [q, a] = nativeFaqs[faqPos++]; return { q, a }; }) }))
+  : categories;
 const schemaFaqs = getLocalizedGeneralFaqs(lang, allFaqs);
 const nonEnCoreFaqs = lang === 'en' ? [] : schemaFaqs;
 
@@ -882,7 +893,7 @@ const faqSchema = {
         </section>
       )}
 
-      {categories.map((cat, catIdx) => (
+      {shownCategories.map((cat, catIdx) => (
         <section id={`cat-${cat.id}`} class="scroll-mt-20">
           <!-- Category header -->
           <div class="flex items-center gap-3 mb-6">

@@ -9,7 +9,7 @@ image: "/images/discover/why-peanut-butter-is-liquid-tsa.webp"
 imageAlt: "Peanut butter jar in TSA security bin at airport checkpoint"
 ---
 
-# Why TSA Considers Peanut Butter a Liquid
+## Why TSA Considers Peanut Butter a Liquid
 
 Few things ignite more airport checkpoint outrage than watching a TSA officer pull a brand-new, unopened 16-ounce jar of creamy peanut butter from your carry-on bag and deposit it into the hazardous disposal bin.
 
@@ -25,7 +25,6 @@ Here is the science, the exact aviation regulations, the infamous "sandwich loop
 
 In March 2023, the TSA posted a viral statement across its official social media channels that sparked national debate:
 
-> [!NOTE]
 > **Official TSA Ruling:**  
 > *"You may not be chewing on this, but a liquid has no definite shape and takes a shape to dictate its container. Peanut butter is a liquid! Packing a full jar? Place it in your checked bag."*
 

@@ -9,7 +9,7 @@ image: "/images/discover/secret-tsa-exemptions-travelers-dont-know.webp"
 imageAlt: "Airport checkpoint inspection tray with medically necessary travel supplies and formula"
 ---
 
-# 7 Secret TSA Checkpoint Exemptions Most Passengers Don't Know About
+## 7 Secret TSA Checkpoint Exemptions Most Passengers Don't Know About
 
 Nearly every flyer knows the basic drill: take off your jacket, remove your laptop, and pack all liquids into 3.4-ounce (100 ml) bottles inside a single quart-sized clear zip-top bag.
 

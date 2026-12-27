@@ -68,7 +68,7 @@ When you shop, check:
 A bag that's fine on IndiGo may be too big or too heavy elsewhere:
 
 - **US airlines** (Delta, United, American): 22 x 14 x 9 in (about 56 x 36 x 23 cm), usually with no weight limit. A 55 x 35 x 25 cm bag is about 2 cm deeper than the US limit: soft-sided bags usually pass, a full hard-shell may not.
-- **Emirates and Qatar Airways:** 7 kg in economy. Emirates: 55 x 38 x 20 cm. Qatar Airways: 50 x 37 x 25 cm, so a 55 cm bag can be too long.
+- **Emirates and Qatar Airways:** 7 kg in economy. Emirates: 55 x 38 x 22 cm. Qatar Airways: 50 x 37 x 25 cm, so a 55 cm bag can be too long.
 - **Europe:** Ryanair, Wizz Air and Vueling fares often include only a small under-seat bag (40 x 30 x 20 cm). A 55 cm trolley needs a paid add-on.
 - **Lufthansa, SWISS and Turkish Airlines:** 55 x 40 x 23 cm and 8 kg.
 

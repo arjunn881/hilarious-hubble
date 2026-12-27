@@ -48,6 +48,10 @@ import {
 import { categorySlug } from "../../../../i18n/categories";
 import { getDisplayAliases } from "../../../../lib/itemAliases";
 import { getItemDates } from "../../../../lib/contentDates";
+import { FOOD_SOURCES, getFoodEntryNote, getFoodEntryStatus } from "../../../../data/foodEntryRules";
+import { getComboReviewed } from "../../../../data/comboRules";
+import { AUTHOR_SCHEMA, authorByline } from "../../../../lib/author";
+import { isPluralItem, itemPronoun, itemVerb } from "../../../../lib/itemVerb";
 import { COUNTRIES, COMBO_RULES_REVIEWED, classifyItem, getCountryContent, getEntryBan } from "../../../../data/comboRules";
 
 export async function getStaticPaths() {
@@ -95,10 +99,16 @@ const countryProfile = COUNTRIES[country.slug];
 const itemFlags = classifyItem(item.slug, item.category);
 /** Content date: the later of the item's last change and the country rules review. */
 const itemDates = getItemDates(item.slug);
-const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED].filter(Boolean).sort().pop();
+const pairChecked = getComboReviewed("country", item, country.slug);
+const comboModified = [itemDates?.modified, COMBO_RULES_REVIEWED, pairChecked].filter(Boolean).sort().pop();
 const screeningProcedure = getScreeningProcedure(item);
 const regulatoryDetails = getRegulatoryDetails(item);
-const internationalConsiderations = getInternationalConsiderations(item);
+/** Entry rule for this food, when an official source answers it. */
+const foodNote = getFoodEntryNote(item.slug, country.slug, countryInText);
+const securityLine = `At airport security, ${item.name.toLowerCase()} ${itemVerb(item.name)} ${item.carryOn.status === 'ALLOWED' ? 'allowed' : item.carryOn.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in carry-on bags and ${item.checkedBag.status === 'ALLOWED' ? 'allowed' : item.checkedBag.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in checked bags.`;
+const internationalConsiderations = countryProfile
+  ? `Two different checks apply to ${item.name.toLowerCase()} on this trip. Security at the airport you leave from decides what goes on the plane, and ${countryProfile.customsAgency} decides what comes into ${countryInText}. ${countryProfile.passport}`
+  : getInternationalConsiderations(item);
 const stepByStepPacking = getStepByStepPackingGuide(item);
 
 const currentUrl = new URL(Astro.url.pathname, "https://bringonplane.com").toString();
@@ -149,40 +159,56 @@ const carryOnStatus = statusConfig[item.carryOn.status] || statusConfig.UNKNOWN;
 const checkedStatus = statusConfig[item.checkedBag.status] || statusConfig.UNKNOWN;
 
 const carryOnVerdict = item.carryOn.status === 'ALLOWED' ? 'YES' : item.carryOn.status === 'NOT_ALLOWED' ? 'NO' : 'RESTRICTED';
-const seoTitle = `Can You Bring ${item.name} to ${country.name}? [${entryBan ? 'NO, Banned on Arrival' : `${carryOnVerdict} Carry-On`}] (${currentYear} Customs Rules)`;
+const foodStatus = getFoodEntryStatus(item.slug, country.slug);
+const seoTitle = `Can You Bring ${item.name} to ${country.name}? [${entryBan ? 'NO, Banned on Arrival' : foodStatus ? `Carry-On ${carryOnVerdict}, ${foodStatus}` : `${carryOnVerdict} Carry-On`}] (${currentYear} Customs Rules)`;
 const seoDescriptionFull = `Can you bring ${item.name.toLowerCase()} to ${country.name}? Learn ${country.name} (${country.agency}) customs rules, declaration requirements, carry-on status & checked baggage limits.`;
 /** Keeps every keyword phrase but drops filler words when the full sentence runs past ~160 characters. */
 const seoDescription = seoDescriptionFull.length <= 160
   ? seoDescriptionFull
   : `Can you bring ${item.name.toLowerCase()} to ${country.name}? ${country.name} (${country.agency}) customs rules, declaration, carry-on & checked baggage limits.`;
 
+/** The country rule that fits this item best, instead of one general line for every item. */
+const topRule = combo?.notes[0]?.body ?? country.declarationLimit;
 const featuredSnippetAnswer = entryBan
   ? `No — ${entryBan} TSA lets ${item.name.toLowerCase()} through airport security, but that doesn't make it legal to bring into ${countryInText}.`
+  : foodNote
+  ? `${securityLine} Bringing ${itemPronoun(item.name)} into ${countryInText} is a separate question. ${foodNote.body}`
   : item.carryOn.status === 'ALLOWED'
-  ? `Yes — ${item.name} is allowed when traveling to ${country.name}. ${country.declarationLimit} ${item.carryOn.reason || ''}`
+  ? `Yes — ${item.name} ${itemVerb(item.name)} allowed when traveling to ${country.name}. ${topRule} ${item.carryOn.reason || ''}`
   : item.carryOn.status === 'NOT_ALLOWED'
-  ? `No — ${item.name} is prohibited in carry-on luggage when flying to ${country.name}. ${item.carryOn.reason || ''}`
-  : `${item.name} is restricted when bringing it to ${country.name}. ${country.declarationLimit} ${item.carryOn.reason || ''}`;
+  ? `No — ${item.name} ${itemVerb(item.name)} prohibited in carry-on luggage when flying to ${country.name}. ${item.carryOn.reason || ''}`
+  : `${item.name} ${itemVerb(item.name)} restricted when bringing ${itemPronoun(item.name)} to ${country.name}. ${topRule} ${item.carryOn.reason || ''}`;
 
 // 8 Unique Detailed FAQs
 const faqs = [
   {
     q: `Can I bring ${item.name.toLowerCase()} to ${country.name}?`,
-    a: entryBan ? `No. ${entryBan}` : `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'Not on the plane.' : 'Yes, subject to local customs rules.'} Under TSA rules ${item.name.toLowerCase()} is ${item.carryOn.status === 'ALLOWED' ? 'allowed' : item.carryOn.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in carry-on bags and ${item.checkedBag.status === 'ALLOWED' ? 'allowed' : item.checkedBag.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in checked bags; on arrival, ${country.agency} applies ${country.name}'s customs rules.`
+    a: entryBan ? `No. ${entryBan}` : foodNote ? `${securityLine} At ${country.name} customs: ${foodNote.body}` : `${item.carryOn.status === 'NOT_ALLOWED' && item.checkedBag.status === 'NOT_ALLOWED' ? 'Not on the plane.' : 'Yes, subject to local customs rules.'} Under TSA rules ${item.name.toLowerCase()} ${itemVerb(item.name)} ${item.carryOn.status === 'ALLOWED' ? 'allowed' : item.carryOn.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in carry-on bags and ${item.checkedBag.status === 'ALLOWED' ? 'allowed' : item.checkedBag.status === 'NOT_ALLOWED' ? 'not allowed' : 'restricted'} in checked bags; on arrival, ${country.agency} applies ${country.name}'s customs rules.`
   },
   {
     q: `Do I need to declare ${item.name.toLowerCase()} at ${country.name} customs?`,
-    a: `For most personal items, routine declaration isn't required. However, ${country.declarationLimit}${combo?.notes[0] ? ` For ${item.name.toLowerCase()} specifically: ${combo.notes[0].body}` : ''}`
+    a: foodNote ? `${countryProfile?.food ?? country.declarationLimit} ${foodNote.body}` : `For most personal items, routine declaration isn't required. However, ${country.declarationLimit}${combo?.notes[0] ? ` For ${item.name.toLowerCase()} specifically: ${combo.notes[0].body}` : ''}`
   },
   {
-    q: `Is ${item.name.toLowerCase()} prohibited in checked bags when flying to ${country.name}?`,
+    q: `${isPluralItem(item.name) ? "Are" : "Is"} ${item.name.toLowerCase()} prohibited in checked bags when flying to ${country.name}?`,
     a: item.checkedBag.status === 'ALLOWED' 
-      ? `No, ${country.name} permits packing it in your checked holds.`
+      ? `No, ${country.name} permits packing ${itemPronoun(item.name)} in your checked holds.`
       : `Aviation and customs rules restrict or prohibit packing ${item.name.toLowerCase()} in checked holds.`
   },
   {
     q: `What happens if I fail to declare restricted ${item.name.toLowerCase()} in ${country.name}?`,
-    a: `Customs agents will confiscate the item, and you could face significant delays, fines, or loss of duty-free entry privileges.`
+    a: foodNote && country.slug === 'usa' ? `Customs and Border Protection takes the item, and you can be fined. There is no penalty if you declare it, even when it turns out not to be allowed.`
+      : foodNote && country.slug === 'australia' ? `Biosecurity officers can take the item, fine you on the spot or, in serious cases, your visa can be cancelled. Declaring it is never penalised.`
+      : ({
+        usa: 'Customs and Border Protection can seize the item and fine you. Declaring it first is the safe choice, because a declared item carries no penalty for food and plants.',
+        canada: 'The CBSA can seize undeclared goods and charge you a penalty to get them back, or keep them if they are banned.',
+        uk: 'Border Force can seize the goods and any vehicle used to carry them, and you may be fined or prosecuted. You can declare online from 5 days before you arrive.',
+        germany: 'German Customs can keep the item and fine you, and you still owe the duty. Going through the green channel counts as declaring that you have nothing to report.',
+        france: 'French Customs can keep the item and fine you, on top of any duty owed.',
+        japan: 'Japan Customs can stop the item at the counter. Use the red channel if you are unsure, and the green one only when nothing is restricted or taxable.',
+        australia: 'Officers can take the item, fine you on the spot or, in serious cases, cancel your visa. Declaring something is never penalised.',
+        singapore: 'Singapore can take the item, fine you or prosecute you, so use the red channel when in doubt.',
+      } as Record<string, string>)[country.slug] ?? `Customs agents will confiscate the item, and you could face fines.`
   },
   {
     q: itemFlags.has('medicine') ? `Can I travel with ${item.name.toLowerCase()} as medication to ${country.name}?` : `Can I bring medication along with ${item.name.toLowerCase()} to ${country.name}?`,
@@ -194,11 +220,11 @@ const faqs = [
   },
   {
     q: `How does ${country.name} airport security screen my ${item.name.toLowerCase()}?`,
-    a: `Security checkpoints utilize X-ray screening and manual baggage checks. Be prepared to remove it from your bag if requested.`
+    a: `Your bags go through X-ray before the flight there and again on the way home, where screening in ${countryInText} comes under ${country.slug === 'singapore' ? 'Changi Airport security' : countryProfile?.screeningAuthority ?? 'local rules'}. Your ${item.name.toLowerCase()} ${itemVerb(item.name)} X-rayed with your bag, and an officer may ask you to take ${itemPronoun(item.name)} out.`
   },
   {
     q: `Are liquid rules for ${item.name.toLowerCase()} different in ${country.name}?`,
-    a: `Not much. ${countryProfile?.liquids ?? 'Most airports enforce a 100 ml (3.4 oz) limit per container in carry-on bags.'}`
+    a: `${country.slug === 'uk' ? 'At some airports, yes.' : 'Not much.'} ${countryProfile?.liquids ?? 'Most airports enforce a 100 ml (3.4 oz) limit per container in carry-on bags.'}`
   },
   ...(combo?.faqs ?? [])
 ];
@@ -241,11 +267,7 @@ const articleSchema = {
     "@type": "SpeakableSpecification",
     "cssSelector": [".speakable-summary", "h1"]
   },
-  "author": {
-    "@type": "Organization",
-    "name": "BringOnPlane",
-    "url": "https://bringonplane.com/about/"
-  },
+  "author": AUTHOR_SCHEMA,
   "publisher": {
     "@type": "Organization",
     "name": "BringOnPlane",
@@ -507,7 +529,7 @@ const articleSchema = {
           ))}
         </div>
         <p class="text-xs text-mute mt-5">
-          Checked against official {country.name} customs guidance on {COMBO_RULES_REVIEWED}. Allowances change, so confirm with
+          Checked against official {country.name} customs guidance on {pairChecked}.{foodNote && (<> Food rule: <a href={FOOD_SOURCES[country.slug]} class="underline text-link-deep" rel="noopener" target="_blank">official source</a>.</>)} Allowances change, so confirm with
           <a href={countryProfile?.officialUrl} class="underline text-link-deep" rel="noopener" target="_blank">{countryProfile?.customsAgency}</a> before you travel.
         </p>
       </section>
@@ -527,7 +549,7 @@ const articleSchema = {
 
     <!-- "What is [item]?" Detailed Description matching reference image -->
     <section class="mt-8 mb-10">
-      <h2 class="text-xl font-semibold text-ink mb-3 tracking-tight">What is {item.name.toLowerCase()}?</h2>
+      <h2 class="text-xl font-semibold text-ink mb-3 tracking-tight">What {itemVerb(item.name)} {item.name.toLowerCase()}?</h2>
       <p class="text-sm text-body leading-[1.7] text-pretty">{whatIsThisItem}</p>
     </section>
 
@@ -592,7 +614,7 @@ const articleSchema = {
     </section>
 
     <!-- E-E-A-T Editorial Banner -->
-    <EEATBanner lastUpdated={comboModified ?? itemSummary.lastReviewed} />
+    <EEATBanner authorName={authorByline()} lastUpdated={comboModified ?? itemSummary.lastReviewed} />
 
     <!-- Related Links Widget -->
     <RelatedLinksWidget groups={relatedWidgetGroups} />

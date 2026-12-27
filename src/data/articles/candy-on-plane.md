@@ -48,8 +48,7 @@ This includes:
 - Licorice
 - Caramels
 
-> [!IMPORTANT]
-> While TSA permits all solid candy, X-ray machines can sometimes flag dense, layered items (like a large box of chocolates or a bulk bag of mixed sweets) for additional screening. This doesn't mean confiscation — just a secondary check. Keep candy in original packaging for easier screening.
+> **Important:** While TSA permits all solid candy, X-ray machines can sometimes flag dense, layered items (like a large box of chocolates or a bulk bag of mixed sweets) for additional screening. This doesn't mean confiscation — just a secondary check. Keep candy in original packaging for easier screening.
 
 ### Liquid or Gel-Filled Candy
 

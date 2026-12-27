@@ -34,8 +34,7 @@ Mouthwash — including antiseptic rinses like [Listerine](/items/mouthwash/), [
 
 A standard bottle of Listerine is 8.5 oz, 16.9 oz, or larger — all of these are **too large for carry-on** and will be confiscated if found at the security checkpoint.
 
-> [!IMPORTANT]
-> A half-full large bottle of mouthwash is still not allowed in carry-on. TSA measures the container size, not the amount of liquid inside. A 16 oz bottle with only 2 oz of mouthwash remaining still violates the rule.
+> **Important:** A half-full large bottle of mouthwash is still not allowed in carry-on. TSA measures the container size, not the amount of liquid inside. A 16 oz bottle with only 2 oz of mouthwash remaining still violates the rule.
 
 ### Travel-Sized Mouthwash for Carry-On
 

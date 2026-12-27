@@ -9,7 +9,7 @@ image: "/images/discover/viral-tsa-travel-hacks-tested.webp"
 imageAlt: "Frozen solid water bottle on airport security scanner tray"
 ---
 
-# 5 Viral Airport Security 'Hacks' Put to the Test
+## 5 Viral Airport Security 'Hacks' Put to the Test
 
 Social media platforms like TikTok, Instagram Reels, and YouTube Shorts are filled with influencers claiming to have found genius loopholes in airport security rules.
 
@@ -27,7 +27,6 @@ We analyzed official FAA regulations, Title 49 CFR security mandates, and airlin
 **Technically YES — but practically HIGH RISK.**
 
 According to official TSA checkpoint guidelines:
-> [!NOTE]
 > **Official TSA Liquid Rule on Frozen Items:**  
 > *"Frozen liquid items are allowed through the checkpoint as long as they are frozen solid when presented for screening. If frozen liquid items are partially melted, slushy, or have any liquid at the bottom of the container, they must meet 3-1-1 requirements."*
 

@@ -1,4 +1,5 @@
 import type { GuideMetaMap } from './index';
+import { NEW_TRANSLATIONS_LIVE } from '../newTranslations';
 
 export const de: GuideMetaMap = {
   'apple-airtag-on-plane': {
@@ -167,7 +168,9 @@ export const de: GuideMetaMap = {
   },
   'tent-stakes-on-plane': {
     title: 'Dürfen Zeltheringe mit ins Flugzeug? TSA-Regeln für Campinggepäck',
-    description: 'Campingurlaub mit dem Flugzeug geplant? Warum Metall-Zeltheringe und Zeltstangen nicht ins Handgepäck dürfen und in den Koffer gehören.',
+    description: NEW_TRANSLATIONS_LIVE
+      ? 'Campingurlaub mit dem Flugzeug geplant? Warum Metall-Zeltheringe nicht ins Handgepäck dürfen und Zeltstangen im Koffer am sichersten aufgehoben sind.'
+      : 'Campingurlaub mit dem Flugzeug geplant? Warum Metall-Zeltheringe und Zeltstangen nicht ins Handgepäck dürfen und in den Koffer gehören.',
   },
   'the-12-most-confiscated-items-at-tsa': {
     title: '12 Alltagsgegenstände, die die TSA täglich beschlagnahmt (obwohl viele sie für erlaubt halten)',

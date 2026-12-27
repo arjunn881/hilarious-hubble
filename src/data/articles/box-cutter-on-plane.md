@@ -42,8 +42,7 @@ The TSA's prohibited items list explicitly names:
 - [Razor blades](/items/razor-blades/) (not in a cartridge)
 - Any [knife](/items/knife/) with a retractable blade
 
-> [!IMPORTANT]
-> Box cutters were used as weapons in the September 11, 2001 terrorist attacks. As a result, they became one of the first items to be permanently and unconditionally banned from aircraft cabins. This rule will not change, and there are zero exceptions regardless of profession, employer, or intended use.
+> **Important:** Box cutters were used as weapons in the September 11, 2001 terrorist attacks. As a result, they became one of the first items to be permanently and unconditionally banned from aircraft cabins. This rule will not change, and there are zero exceptions regardless of profession, employer, or intended use.
 
 If a TSA officer finds a box cutter in your carry-on bag at the security checkpoint, it **will be confiscated immediately**. You will not be allowed to check it at the gate. You will either need to surrender it or go back and check your bag — and even that may not be possible at every airport.
 

@@ -254,7 +254,7 @@ export const de = {
   // ── Airline-/Länder-Auswahl ────────────────────────────────────────────────
   'selector.eyebrow': 'Interaktive Hilfe',
   'selector.heading': 'Gepäck-Check nach Airline und Land',
-  'selector.subtitle': 'Wähle deine Airline oder dein Reiseziel, um die Grenzwerte für {item} zu sehen.',
+  'selector.subtitle': "Wählen Sie Ihre Airline oder Ihr Reiseziel. Dann sehen Sie die Grenzwerte für {item}.",
   'selector.tabAirlines': 'Airlines',
   'selector.tabCountries': 'Länder',
   'selector.selectAirline': 'Airline auswählen:',
@@ -335,11 +335,11 @@ export const de = {
 
   // ── Traveler tip templates ────────────────────────────────────────────────
   'tip.prohibited':
-    'Packen Sie {item} gut geschützt in den aufgegebenen Koffer, bevor Sie zum Check-in gehen — so wird es an der Sicherheitskontrolle nicht einbehalten.',
+    "{item}: rechtzeitig in den Koffer packen, noch bevor Sie zum Flughafen fahren. An der Kontrolle bliebe sonst nur die Tonne.",
   'tip.restricted':
-    'Legen Sie {item} in einen durchsichtigen Beutel obenauf ins Handgepäck. Kontrollpersonal bittet häufig darum, eingeschränkte Gegenstände für eine separate Durchleuchtung herauszunehmen.',
+    "{item}: im Handgepäck nach oben legen. Bei Dingen mit Einschränkungen schaut das Personal oft genauer hin.",
   'tip.allowed':
-    'Nehmen Sie {item} im Handgepäck mit — so bleibt es geschützt und während des Flugs in Reichweite. Wertvolle persönliche Dinge nicht aufgeben.',
+    "{item}: im Handgepäck gut aufgehoben und unterwegs griffbereit. Was wertvoll ist, gehört ohnehin nicht in den Koffer.",
 
   // ── Language picker ───────────────────────────────────────────────────────
   'lang.label': 'Sprache',
@@ -428,7 +428,7 @@ export const de = {
   'home.faqQ9': 'Darf ich Melatonin ins Flugzeug nach Großbritannien, Frankreich oder Singapur mitnehmen?',
   'home.faqA9': '<strong>Ja.</strong> Melatonin-Tabletten und -Gummis kommen im Handgepäck und im aufgegebenen Gepäck durch die TSA-Kontrolle. UK Border Force und MHRA erlauben Einreisenden einen Eigenbedarf von bis zu drei Monaten, Frankreich lässt frei verkäufliche Präparate unter 1,9 mg zu, und die HSA in Singapur führt es als zugelassenes Nahrungsergänzungsmittel.',
   'home.faqQ10': 'Darf ich Nikotinbeutel (ZYN) ins Flugzeug oder nach Singapur mitnehmen?',
-  'home.faqA10': 'Nikotinbeutel sind auf US-Inlandsflügen und in ganz Europa im Handgepäck und im aufgegebenen Gepäck erlaubt. <strong>In Singapur sind sie jedoch strikt verboten</strong>, mit Bußgeldern von bis zu 2.000 SGD am Flughafen Changi.',
+  'home.faqA10': 'Nikotinbeutel sind auf US-Inlandsflügen und in den meisten Ländern Europas im Handgepäck und im aufgegebenen Gepäck erlaubt. <strong>In Singapur sind sie jedoch strikt verboten</strong>, mit Bußgeldern von bis zu 10.000 SGD. Auch nach Frankreich und Australien dürfen Reisende sie nicht mitbringen.',
   'home.seoEyebrow': 'Offizieller Leitfaden {year}',
   'home.seoHeading': 'Was darf man ins Flugzeug mitnehmen? Der komplette TSA-Leitfaden für {year}',
   'home.seoLead': 'Eine der häufigsten Fragen vor dem Abflug lautet <strong>„darf ich das ins Flugzeug mitnehmen?“</strong> und die Antwort hängt davon ab, ob der Gegenstand ins Handgepäck oder ins aufgegebene Gepäck kommt und ob die TSA-Flüssigkeitsregeln, die FAA-Sicherheitsvorgaben oder der Zoll des Ziellands greifen. BringOnPlane beantwortet jede dieser Fragen sofort.',
@@ -936,7 +936,7 @@ export const de = {
   'tsaRules.prohib2': 'Sprengkörper, Feuerwerk, Signalfackeln, Sprengkapseln',
   'tsaRules.prohib3': 'Entzündbare Flüssigkeiten wie Benzin, Farbe und Terpentin',
   'tsaRules.prohib4': 'Druckgase (entzündbar oder giftig)',
-  'tsaRules.prohib5': 'Powerbanks über 160 Wh',
+  'tsaRules.prohib5': "Powerbanks über 100 Wh (ab 1. Januar 2027 nach IATA-Regeln, bis dahin über 160 Wh)",
   'tsaRules.prohib6': 'Samsung Galaxy Note 7 (dauerhaft auf allen US-Flügen verboten)',
   'tsaRules.prohib7': 'Chlor, Bleiche und starke Oxidationsmittel',
   'tsaRules.prohib8': 'Radioaktive Stoffe (außer zugelassene Medizinprodukte)',
@@ -1104,7 +1104,7 @@ export const de = {
   'dutyFree.linkCustoms': 'Zollbestimmungen',
   'airlineChecker.eyebrow': 'Live-Gate-Prüfung',
   'airlineChecker.heading': 'Handgepäck-Maß- & Gewichtsrechner',
-  'airlineChecker.subtitle': 'Wähle deine Airline und gib optional Maße oder Gewicht ein, um Kabinengrenzen und Powerbank-Regeln sofort zu prüfen.',
+  'airlineChecker.subtitle': "Wählen Sie Ihre Airline und geben Sie auf Wunsch Maße oder Gewicht ein. Sie sehen sofort, ob die Tasche passt und welche Powerbank-Regeln gelten.",
   'airlineChecker.viewAllLink': 'Alle Airline-Regeln',
   'airlineChecker.selectCarrier': 'Airline wählen:',
   'airlineChecker.dimLabel': 'Gepäckmaße (L × B × T)',

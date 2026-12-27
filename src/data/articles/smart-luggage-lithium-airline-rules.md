@@ -20,7 +20,7 @@ affiliateLinks:
     why: "A separate power bank under 100 Wh, for bags without one."
 ---
 
-# Why Smart Luggage Is Getting Banned at Boarding Gates
+## Why Smart Luggage Is Getting Banned at Boarding Gates
 
 High-tech suitcases with integrated USB charging ports, motorized ride-on wheels, digital scale handles, and GPS location tracking were marketed as the future of effortless travel.
 
@@ -36,7 +36,6 @@ Here is what makes a smart bag illegal to fly with, the essential rules for carr
 
 Under joint regulations issued by the **FAA (Federal Aviation Administration)**, **EASA (European Union Aviation Safety Agency)**, and **IATA (International Air Transport Association)**:
 
-> [!IMPORTANT]
 > **Global Airline Smart Luggage Policy:**  
 > Smart bags powered by lithium-ion batteries are **only permitted if the battery is completely removable by the passenger**. 
 > If the battery is permanently built-in and cannot be disconnected without specialized workshop tools, the bag is **strictly prohibited** from both checked baggage AND cabin luggage.

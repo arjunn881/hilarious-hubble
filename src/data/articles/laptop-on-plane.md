@@ -55,8 +55,7 @@ TSA's rule covers every personal electronic device larger than a cell phone. Som
 - Laptop chargers
 - Cables and accessories
 
-> [!IMPORTANT]
-> TSA PreCheck members do not need to remove laptops, [shoes](/items/shoes/), or liquids at the checkpoint. If you travel frequently with a laptop, TSA PreCheck ($78 for 5 years) pays for itself in convenience within a few trips.
+> **Important:** TSA PreCheck members do not need to remove laptops, [shoes](/items/shoes/), or liquids at the checkpoint. If you travel frequently with a laptop, TSA PreCheck ($78 for 5 years) pays for itself in convenience within a few trips.
 
 ### Laptops in Checked Baggage
 

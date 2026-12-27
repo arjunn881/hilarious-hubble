@@ -34,8 +34,7 @@ Hot sauce — whether it's a thin vinegar-based sauce or a thick chunky salsa-st
 
 A standard Tabasco bottle is 2 oz (60ml) — actually within the carry-on limit. However, the large format Tabasco bottles (5 oz, 12 oz) are too big for carry-on. And most artisan or restaurant-style hot sauce bottles are 5–12 oz — way over the limit.
 
-> [!IMPORTANT]
-> Mini Tabasco bottles (2 oz / 60ml) and other travel-sized hot sauce products are fine in carry-on. Full-size bottles from any brand typically exceed the 3.4 oz limit.
+> **Important:** Mini Tabasco bottles (2 oz / 60ml) and other travel-sized hot sauce products are fine in carry-on. Full-size bottles from any brand typically exceed the 3.4 oz limit.
 
 ### Common Hot Sauce Bottle Sizes vs. TSA Rules
 
@@ -84,8 +83,7 @@ Hot sauce is generally considered a commercially processed food product and is a
 - **UK / EU:** Commercial condiments generally permitted.
 - **Japan:** Commercial condiments generally permitted.
 
-> [!IMPORTANT]
-> Always declare food items (including hot sauce) on your international arrival customs form, even if you expect it to be allowed. Non-declaration carries risk; declaration rarely results in confiscation for standard commercial condiments.
+> **Important:** Always declare food items (including hot sauce) on your international arrival customs form, even if you expect it to be allowed. Non-declaration carries risk; declaration rarely results in confiscation for standard commercial condiments.
 
 ---
 

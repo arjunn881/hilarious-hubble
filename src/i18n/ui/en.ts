@@ -426,7 +426,7 @@ export const en = {
   'home.faqQ9': 'Can I bring melatonin on a plane into the UK, France or Singapore?',
   'home.faqA9': '<strong>Yes.</strong> Melatonin tablets and gummies clear TSA checkpoints in carry-on and checked baggage. UK Border Force and the MHRA let arriving visitors bring up to a three-month personal supply, France allows over-the-counter supplements under 1.9 mg, and Singapore’s HSA classifies it as a permitted health supplement.',
   'home.faqQ10': 'Can I bring nicotine pouches (ZYN) on a plane or to Singapore?',
-  'home.faqA10': 'Nicotine pouches are fully allowed on US domestic flights and across Europe in carry-on and checked baggage. However, <strong>they are strictly banned in Singapore</strong>, with fines up to 2,000 SGD at Changi Airport.',
+  'home.faqA10': 'Nicotine pouches are fully allowed on US domestic flights and across most of Europe in carry-on and checked baggage. However, <strong>they are strictly banned in Singapore</strong>, with fines up to 10,000 SGD, and travellers can’t bring them into France or Australia either.',
   'home.seoEyebrow': 'Official guide {year}',
   'home.seoHeading': 'What can you bring on a plane? The complete TSA guide for {year}',
   'home.seoLead': 'One of the most common questions travelers type before a flight is <strong>“can I bring this on a plane?”</strong> — and the answer depends on whether the item goes in your carry-on or your checked bag, and whether it falls under TSA liquid rules, FAA safety regulations or the customs rules of your destination. BringOnPlane answers each of those questions instantly.',

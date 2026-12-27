@@ -9,7 +9,7 @@ isMedical: false
 isLegal: true
 ---
 
-# TSA Food Rules: Flying with [Snacks](/items/chips/) and Meals
+## TSA Food Rules: Flying with [Snacks](/items/chips/) and Meals
 
 Bringing your own food on a flight is smart. Airport food is expensive, options are limited, and TSA allows most solid food without restriction. The line to know is the one between solid and liquid food, because TSA's liquid rules apply to things like jam, hummus, and soup just as much as they apply to shampoo.
 

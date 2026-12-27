@@ -30,7 +30,6 @@ isLegal: false
 
 Power banks contain lithium-ion batteries. The FAA prohibits [lithium battery](/items/camera-battery/) devices in checked baggage because if a battery malfunctions and catches fire in the cargo hold, it cannot be quickly detected or suppressed by crew. In the cabin, a fire can be spotted and extinguished immediately.
 
-> [!IMPORTANT]
 > **Power banks are never allowed in checked baggage** — regardless of their size or capacity. This is a strict FAA rule with no exceptions. If a gate agent asks you to check your bag at the last minute, remove your power bank first.
 
 ### Understanding Watt-Hours (Wh)

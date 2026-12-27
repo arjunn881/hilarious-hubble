@@ -16,9 +16,11 @@ import type { Lang } from "../i18n/utils";
 import { useTranslatedPath } from "../i18n/utils";
 import { TRIP_CHECK, TRIP_DEFAULT_AIRLINE, CASH_LIMIT, type DestHint, type BanKey } from "../i18n/tripCheck";
 import type { LiquidExempt } from "../i18n/tripCheck";
+import { getBannedTip } from "../i18n/bannedItems";
 import { CARRY_ON_SPECS, type CarryOnSpec } from "../data/carryOnSizes";
 import { AIRLINES, COUNTRIES, classifyItem } from "../data/comboRules";
 import { LIQUID_SLUGS } from "../lib/checklistStore";
+import { isPluralItem, itemPronoun, itemVerb } from "../lib/itemVerb";
 
 interface Props {
   lang: Lang;
@@ -47,7 +49,8 @@ const LIQUID_EXEMPT: Record<string, LiquidExempt> = {
 };
 const exempt = LIQUID_EXEMPT[slug];
 /** Wipes carry the "liquid" flag for other pages, but the liquids limit doesn't apply to them. */
-const liquid = slug !== "baby-wipes" && (LIQUID_SLUGS.has(slug) || flags.has("liquid"));
+const NOT_LIQUID = new Set(["baby-wipes", "thermos", "water-bottle", "glass-bottle", "lipstick", "lip-balm"]);
+const liquid = !NOT_LIQUID.has(slug) && (LIQUID_SLUGS.has(slug) || flags.has("liquid"));
 const cabinOnly = checked === "NOT_ALLOWED" && carryOn !== "NOT_ALLOWED";
 
 function hintFor(): DestHint {
@@ -70,6 +73,7 @@ const bans: Record<string, BanKey> = {};
 if (flags.has("vape")) bans.singapore = "vapeSG";
 if (flags.has("cbd")) { bans.singapore = "cbdSG"; bans.canada = "cbdCA"; }
 if (slug === "gum") bans.singapore = "gumSG";
+if (slug === "nicotine-pouches") { bans.singapore = "pouchSG"; bans.australia = "pouchAU"; bans.france = "pouchFR"; }
 
 // ── Airlines: every carrier in the size checker that still flies ──
 const specs = CARRY_ON_SPECS.filter((s) => s.slug !== "spirit").sort((a, b) => a.name.localeCompare(b.name));
@@ -77,6 +81,8 @@ const defaultAirline = specs.some((s) => s.slug === TRIP_DEFAULT_AIRLINE[lang]) 
 const countrySlugs = Object.keys(COUNTRIES).sort((a, b) => d.countries[a].localeCompare(d.countries[b], lang));
 
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+/** English only: other languages have no {verb}, {them} or {They} in their text. */
+const grammar = { verb: itemVerb(itemName), them: itemPronoun(itemName), They: isPluralItem(itemName) ? "They" : "It" };
 const fmtDims = (c: [number, number, number]) => `${c.map((n) => (Number.isInteger(n) ? n : n.toFixed(1))).join(" × ")} cm`;
 
 function airlineLink(s: CarryOnSpec): { href: string; text: string } {
@@ -97,11 +103,12 @@ for (const s of specs) {
 }
 
 function itemLine(bag: "cabin" | "checked"): string {
+  if (carryOn === "NOT_ALLOWED" && checked === "NOT_ALLOWED") return getBannedTip(lang === "en" ? itemName.toLowerCase() : itemName, lang);
   const table = bag === "cabin" ? d.cabin : d.checked;
   const status = (bag === "cabin" ? carryOn : checked) as keyof typeof table;
-  const parts = [fill(table[status] ?? table.UNKNOWN, { item: itemName })];
+  const parts = [fill(table[status] ?? table.UNKNOWN, { item: itemName, ...grammar })];
   if (bag === "cabin" && liquid && carryOn !== "NOT_ALLOWED") parts.push(exempt ? d.liquidExempt[exempt] : d.liquid);
-  if (bag === "cabin" && cabinOnly) parts.push(d.cabinOnly);
+  if (bag === "cabin" && cabinOnly) parts.push(fill(d.cabinOnly, grammar));
   return parts.join(" ");
 }
 function airlineLine(a: string, bag: "cabin" | "checked"): string {

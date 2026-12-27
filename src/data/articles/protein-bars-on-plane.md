@@ -31,8 +31,7 @@ Protein bars, [energy bars](/items/protein-bars/), [granola bars](/items/protein
 
 Whether you're packing 2 bars for a short flight or 20 bars for a week-long trip — TSA has no issue with the quantity of solid snacks in your carry-on or checked bags.
 
-> [!IMPORTANT]
-> Some protein bars contain gels, caramel, or liquid-filled components. If the bar is clearly solid in its wrapper, it's fine. Bars with very soft gel filling *may* occasionally be flagged by particularly cautious officers, but this is extremely rare.
+> **Important:** Some protein bars contain gels, caramel, or liquid-filled components. If the bar is clearly solid in its wrapper, it's fine. Bars with very soft gel filling *may* occasionally be flagged by particularly cautious officers, but this is extremely rare.
 
 ### What About [Protein Powders](/items/protein-powder/)?
 

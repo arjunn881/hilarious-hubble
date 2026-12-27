@@ -37,7 +37,7 @@ itemList:
 | Compagnia | Bagaglio a mano | Bagaglio in stiva (secondo tariffa) |
 |---|---|---|
 | ITA Airways | 8 kg (Economy) | di solito 23 kg |
-| Ryanair | 10 kg (Priority) | a pagamento, 10 o 20 kg |
+| Ryanair | 10 kg (Priority) | a pagamento, 10, 20 o 23 kg |
 | Wizz Air | 10 kg (Wizz Priority) | a pagamento, secondo la tariffa |
 | easyJet | 15 kg | a pagamento, secondo la tariffa |
 

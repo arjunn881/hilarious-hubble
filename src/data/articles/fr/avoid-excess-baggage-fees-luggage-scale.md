@@ -38,7 +38,7 @@ itemList:
 |---|---|---|
 | Air France | 12 kg (Économie) | en général 23 kg |
 | Transavia | 10 kg au total | payant, selon le tarif |
-| Ryanair | 10 kg (Priority) | payant, 10 ou 20 kg |
+| Ryanair | 10 kg (Priority) | payant, 10, 20 ou 23 kg |
 | easyJet | 15 kg | payant, selon le tarif |
 
 ---

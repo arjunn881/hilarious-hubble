@@ -33,8 +33,7 @@ Sunscreen is a liquid. That's the thing people keep forgetting. The stick versio
 | **Mineral powder sunscreen** | ❌ No — powder/solid | ✅ Any size |
 | **Tinted SPF [moisturizer](/items/lotion/)** | ✅ Yes — liquid | ⚠️ 3.4 oz (100ml) max |
 
-> [!IMPORTANT]
-> A standard full-size sunscreen bottle is 6–8 oz — too large for carry-on. Either buy a travel-size 3 oz version or decant into a reusable travel bottle before the airport.
+> **Important:** A standard full-size sunscreen bottle is 6–8 oz — too large for carry-on. Either buy a travel-size 3 oz version or decant into a reusable travel bottle before the airport.
 
 ---
 
@@ -91,8 +90,7 @@ Aerosol sunscreen sprays follow the TSA liquids rule in carry-on AND have an add
 - Allowed in any quantity up to 18 oz per container and 70 oz total per passenger
 - This limit applies to ALL aerosol products combined (hairspray + deodorant + sunscreen + dry shampoo)
 
-> [!NOTE]
-> The 70 oz checked bag aerosol limit applies to all aerosols combined, not just sunscreen. If you're packing multiple aerosol products, count them all toward that limit.
+> **Note:** The 70 oz checked bag aerosol limit applies to all aerosols combined, not just sunscreen. If you're packing multiple aerosol products, count them all toward that limit.
 
 ---
 

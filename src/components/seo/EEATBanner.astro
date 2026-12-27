@@ -45,7 +45,7 @@ const reviewerName = reviewerNameProp ?? "";
     <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs text-body mb-2">
       <span class="inline-flex items-center gap-1.5">
         <User class="w-3.5 h-3.5 text-mute" />
-        <span class="font-medium text-ink">{t("eeat.author")}</span> {authorName}
+        <span class="font-medium text-ink">{t("eeat.author")}</span> {authorNameProp ? <a href={`${translatePath("/about/")}#founder`} rel="author" class="text-link hover:underline">{authorName}</a> : authorName}
       </span>
       {reviewerName && (
         <>

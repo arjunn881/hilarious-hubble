@@ -335,11 +335,11 @@ export const it = {
 
   // ── Traveler tip templates ────────────────────────────────────────────────
   'tip.prohibited':
-    'Riponi {item} in modo sicuro nel bagaglio da stiva prima di arrivare al banco dell’aeroporto, così non verrà confiscato alla fila dei controlli.',
+    "{item}: in valigia prima di partire per l’aeroporto. Ai controlli potresti solo lasciarlo lì.",
   'tip.restricted':
-    'Metti {item} in una busta trasparente, in cima al bagaglio a mano. Gli addetti chiedono spesso di estrarre gli oggetti con limitazioni per un controllo ai raggi X separato.',
+    "{item}: mettilo in cima al bagaglio a mano. Gli oggetti con dei limiti vengono spesso guardati meglio.",
   'tip.allowed':
-    'Tieni {item} nel bagaglio a mano per proteggerlo e averlo a portata di mano durante il volo. Evita di imbarcare oggetti di valore.',
+    "{item}: in cabina resta protetto e a portata di mano. Le cose di valore è meglio non imbarcarle.",
 
   // ── Language picker ───────────────────────────────────────────────────────
   'lang.label': 'Lingua',
@@ -428,7 +428,7 @@ export const it = {
   'home.faqQ9': 'Posso portare la melatonina in aereo verso Regno Unito, Francia o Singapore?',
   'home.faqA9': '<strong>Sì.</strong> Compresse e caramelle gommose di melatonina passano il controllo TSA nel bagaglio a mano e in stiva. La UK Border Force e la MHRA consentono ai visitatori di entrare con una scorta personale di massimo tre mesi, la Francia ammette gli integratori da banco sotto 1,9 mg e la HSA di Singapore la classifica come integratore consentito.',
   'home.faqQ10': 'Posso portare le bustine di nicotina (ZYN) in aereo o a Singapore?',
-  'home.faqA10': 'Le bustine di nicotina sono pienamente ammesse sui voli interni statunitensi e in tutta Europa, sia nel bagaglio a mano sia in stiva. Tuttavia <strong>sono severamente vietate a Singapore</strong>, con multe fino a 2.000 SGD all’aeroporto di Changi.',
+  'home.faqA10': 'Le bustine di nicotina sono pienamente ammesse sui voli interni statunitensi e nella maggior parte d’Europa, sia nel bagaglio a mano sia in stiva. Tuttavia <strong>sono severamente vietate a Singapore</strong>, con multe fino a 10.000 SGD, e non si possono portare nemmeno in Francia o in Australia.',
   'home.seoEyebrow': 'Guida ufficiale {year}',
   'home.seoHeading': 'Che cosa si può portare in aereo? La guida TSA completa per il {year}',
   'home.seoLead': 'Una delle domande più cercate prima di volare è <strong>«posso portare questo in aereo?»</strong> e la risposta dipende dal fatto che l’articolo vada nel bagaglio a mano o in quello da stiva, e dalla norma applicabile: regole TSA sui liquidi, prescrizioni di sicurezza della FAA o dogana del paese di arrivo. BringOnPlane risponde subito a ognuna di queste domande.',
@@ -936,7 +936,7 @@ export const it = {
   'tsaRules.prohib2': 'Esplosivi, fuochi d’artificio, razzi di segnalazione, detonatori',
   'tsaRules.prohib3': 'Liquidi infiammabili come benzina, vernice e trementina',
   'tsaRules.prohib4': 'Gas compressi (infiammabili o tossici)',
-  'tsaRules.prohib5': 'Power bank oltre 160 Wh',
+  'tsaRules.prohib5': "Power bank oltre 100 Wh (dal 1º gennaio 2027 secondo la IATA; fino ad allora oltre 160 Wh)",
   'tsaRules.prohib6': 'Samsung Galaxy Note 7 (vietato in modo permanente su tutti i voli statunitensi)',
   'tsaRules.prohib7': 'Cloro, candeggina e ossidanti forti',
   'tsaRules.prohib8': 'Materiali radioattivi (tranne i dispositivi medici approvati)',

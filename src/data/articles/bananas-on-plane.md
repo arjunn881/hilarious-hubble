@@ -30,8 +30,7 @@ The TSA's job is security screening — not food inspection. [Bananas](/items/fr
 
 The TSA explicitly states that **solid food items are generally permitted** in carry-on and checked baggage. Bananas, being solid [fruit](/items/fruit/), are treated exactly like any other solid snack.
 
-> [!IMPORTANT]
-> Bananas are NOT classified as a liquid by the TSA. The 3-1-1 liquids rule does not apply to whole bananas. You do not need to put a banana in your quart-sized liquid bag.
+> **Important:** Bananas are NOT classified as a liquid by the TSA. The 3-1-1 liquids rule does not apply to whole bananas. You do not need to put a banana in your quart-sized liquid bag.
 
 ### International Flights: Customs Rules Apply
 

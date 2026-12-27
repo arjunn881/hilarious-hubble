@@ -70,7 +70,7 @@ export const CARRY_ON_SPECS: CarryOnSpec[] = [
   { slug: "turkish-airlines", name: "Turkish Airlines", iata: "TK", region: "eu", cabin: [55, 40, 23], cabinKg: 8, personal: null, source: "https://www.turkishairlines.com/en-int/any-questions/carry-on-baggage/", checked: "2026-12-12" },
 
   // ── Middle East ────────────────────────────────────────────────
-  { slug: "emirates", name: "Emirates", iata: "EK", region: "me", cabin: [55, 38, 20], cabinKg: 7, personal: null, flightsPage: true, checked: "2026-12-12" },
+  { slug: "emirates", name: "Emirates", iata: "EK", region: "me", cabin: [55, 38, 22], cabinKg: 7, personal: null, flightsPage: true, checked: "2026-12-27" },
   { slug: "qatar-airways", name: "Qatar Airways", iata: "QR", region: "me", cabin: [50, 37, 25], cabinKg: 7, personal: null, flightsPage: true, checked: "2026-12-12" },
 
   // ── Asia ───────────────────────────────────────────────────────

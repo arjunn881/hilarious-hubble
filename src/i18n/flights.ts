@@ -131,7 +131,7 @@ const CARRIER_DIMS = {
   jal: { name: "JAL (Japan Airlines)", tag: "JP · oneworld", personal: "Fits under seat", carryOn: "55×40×25 cm, 10 kg" },
   "korean-air": { name: "Korean Air", tag: "KR · SkyTeam", personal: "40×30×15 cm", carryOn: "55×40×20 cm, 10 kg" },
   "ita-airways": { name: "ITA Airways", tag: "IT · SkyTeam", personal: "45×36×20 cm", carryOn: "55×35×25 cm, 8 kg" },
-  emirates: { name: "Emirates", tag: "AE · Global Long-Haul", personal: "1 cabin piece (Economy)", carryOn: "55×38×20 cm, 7 kg (Economy)" },
+  emirates: { name: "Emirates", tag: "AE · Global Long-Haul", personal: "1 cabin piece (Economy)", carryOn: "55×38×22 cm, 7 kg (Economy)" },
 } as const;
 
 export const flightsI18n: Record<Lang, FlightsDictionary> = {

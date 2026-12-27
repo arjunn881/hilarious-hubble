@@ -38,8 +38,7 @@ This is where most travelers get confused. Trimmers with built-in [rechargeable 
 
 Most major airlines — Delta, United, American, Ryanair, British Airways — follow this same rule. The device itself is fine; it's the battery location that matters.
 
-> [!IMPORTANT]
-> If your trimmer has a lithium battery, pack it in your carry-on whenever possible. If you must check it, ensure the device is completely powered off and, if possible, remove the battery and pack it separately in your carry-on.
+> **Important:** If your trimmer has a lithium battery, pack it in your carry-on whenever possible. If you must check it, ensure the device is completely powered off and, if possible, remove the battery and pack it separately in your carry-on.
 
 ### Electric Shavers
 Electric shavers (rotary or foil type) follow the identical rules as beard trimmers. Whether it's a Braun, Philips, Panasonic, or Gillette electric shaver — **allowed in carry-on and checked baggage**.

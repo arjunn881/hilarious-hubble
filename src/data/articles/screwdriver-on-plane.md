@@ -37,8 +37,7 @@ The TSA has a specific rule for screwdrivers: screwdrivers **7 inches or shorter
 
 This 7-inch measurement is the total length of the tool — handle plus shaft — not just the [blade](/items/knife/) length.
 
-> [!IMPORTANT]
-> Measure your screwdriver before packing. A standard household Phillips-head screwdriver is typically 8–10 inches total — longer than the 7-inch carry-on limit. Most pocket/precision screwdrivers (like Wiha, Klein, or iFixit precision sets) fall under 7 inches.
+> **Important:** Measure your screwdriver before packing. A standard household Phillips-head screwdriver is typically 8–10 inches total — longer than the 7-inch carry-on limit. Most pocket/precision screwdrivers (like Wiha, Klein, or iFixit precision sets) fall under 7 inches.
 
 ### What Counts as Under 7 Inches?
 

@@ -39,8 +39,7 @@ answerCheck:
 
 **Strike-anywhere matches** can ignite on any rough surface — the side of your shoe, a wall, sandpaper, etc. These are the classic "kitchen matches" or "farmer matches" — typically wooden with a red and white tip. They are significantly more dangerous for air travel.
 
-> [!IMPORTANT]
-> Strike-anywhere matches are **prohibited on aircraft in both carry-on AND checked baggage** with no exceptions. This is an FAA regulation under 49 CFR 175.10.
+> **Important:** Strike-anywhere matches are **prohibited on aircraft in both carry-on AND checked baggage** with no exceptions. This is an FAA regulation under 49 CFR 175.10.
 
 ### Safety Matches: The One-Book Rule
 
