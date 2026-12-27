@@ -298,6 +298,8 @@ export const de = {
   'footer.topAirlines': 'Top-Airlines',
   'footer.popularGuides': 'Beliebte Ratgeber',
   'footer.followInstagram': 'BringOnPlane auf Instagram folgen',
+  'footer.followTelegram': 'BringOnPlane-Kanal auf Telegram abonnieren',
+  'footer.followPinterest': 'BringOnPlane auf Pinterest folgen',
   'footer.disclaimerLabel': 'Haftungsausschluss:',
   'footer.disclaimerBody':
     'BringOnPlane ist ein unabhängiges Informationsangebot und steht in keiner Verbindung zur TSA, zur FAA oder zu einer Airline. Die Daten stammen aus offiziellen Veröffentlichungen und werden regelmäßig aktualisiert, doch die Regeln ändern sich häufig. An jeder Kontrollstelle entscheidet die TSA endgültig. Prüfen Sie vor der Reise immer',

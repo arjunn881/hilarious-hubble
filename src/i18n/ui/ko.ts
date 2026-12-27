@@ -296,6 +296,8 @@ export const ko = {
   'footer.topAirlines': '주요 항공사',
   'footer.popularGuides': '인기 가이드',
   'footer.followInstagram': 'BringOnPlane 인스타그램 팔로우',
+  'footer.followTelegram': 'BringOnPlane 텔레그램 채널 참여하기',
+  'footer.followPinterest': 'BringOnPlane 핀터레스트 팔로우',
   'footer.disclaimerLabel': '면책 조항:',
   'footer.disclaimerBody':
     'BringOnPlane은 독립적인 정보 제공 도구이며 TSA, FAA 또는 어떤 항공사와도 제휴 관계가 없습니다. 저희 데이터는 공식 자료를 기반으로 정기적으로 업데이트되지만 규정은 자주 바뀝니다. 각 검색대에서의 최종 권한은 TSA 담당자에게 있습니다. 여행 전에 반드시',

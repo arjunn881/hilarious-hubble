@@ -296,6 +296,8 @@ export const ja = {
   'footer.topAirlines': '主要航空会社',
   'footer.popularGuides': '人気のガイド',
   'footer.followInstagram': 'BringOnPlaneをInstagramでフォロー',
+  'footer.followTelegram': 'BringOnPlaneのTelegramチャンネルに参加',
+  'footer.followPinterest': 'BringOnPlaneをPinterestでフォロー',
   'footer.disclaimerLabel': '免責事項:',
   'footer.disclaimerBody':
     'BringOnPlaneは独立した情報提供ツールであり、TSA、FAA、いかなる航空会社とも提携していません。データは公式資料に基づき定期的に更新していますが、ルールは頻繁に変わります。各検査場での最終的な権限はTSA職員にあります。ご旅行前に必ず',

@@ -2,7 +2,9 @@
 import { Plane, Sun, Moon, Menu, X, Search, ChevronRight, ChevronDown } from "@lucide/astro";
 import LanguagePicker from "./LanguagePicker.astro";
 import SupportButton from "./SupportButton.astro";
+import TelegramIcon from "./TelegramIcon.astro";
 import { DONATION_URL } from "../data/support";
+import { TELEGRAM_URL } from "../data/social";
 import { getLangFromUrl, useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
 import { getCategoryName } from "../i18n/categories";
 import metadata from "../data/metadata-summary.json";
@@ -208,6 +210,19 @@ const policyLinks = [
         </button>
       )}
 
+      <!-- Telegram channel: phones and tablets. Narrower phones have no room for it (the menu has the link);
+           from lg up it sits in the category bar, so the main menu keeps its full width. -->
+      <a
+        href={TELEGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={t("footer.followTelegram")}
+        aria-label={t("footer.followTelegram")}
+        class={`hidden min-[380px]:inline-flex lg:hidden items-center justify-center w-9 h-9 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 select-none flex-shrink-0 ${transparent ? 'text-white hover:bg-white/20 border border-white/20 dark:border-white/15' : 'text-sky-500 dark:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-800'}`}
+      >
+        <TelegramIcon class="w-4 h-4" />
+      </a>
+
       <!-- Dark mode toggle -->
       <button
         type="button"
@@ -297,6 +312,16 @@ const policyLinks = [
         </div>
       </div>
       <a
+        href={TELEGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={t("footer.followTelegram")}
+        class={`hidden lg:inline-flex items-center gap-1 text-[11px] font-bold flex-shrink-0 ${transparent ? 'text-sky-300 hover:text-white drop-shadow-xs' : 'text-sky-700 dark:text-sky-400 hover:underline'}`}
+      >
+        <TelegramIcon class="w-3.5 h-3.5" />
+        Telegram
+      </a>
+      <a
         href={translatePath("/items/page/1/")}
         class={`text-[10px] uppercase font-bold flex-shrink-0 ${transparent ? 'text-sky-300 hover:text-white drop-shadow-xs' : 'text-blue-600 dark:text-blue-400 hover:underline'}`}
       >
@@ -353,6 +378,17 @@ const policyLinks = [
         id="mobile-nav-slot"
         class="border-t border-b border-slate-200 dark:border-slate-800/80 py-4 empty:hidden"
       ></div>
+
+      <!-- Telegram channel -->
+      <a
+        href={TELEGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-nav-link flex items-center gap-3 px-4 py-3 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-sky-500 transition-all"
+      >
+        <TelegramIcon class="w-4 h-4 text-sky-500 flex-shrink-0" />
+        <span>{t("footer.followTelegram")}</span>
+      </a>
 
       <!-- Category Quick Links slot (populated from #header-categories-host on open) -->
       <div>

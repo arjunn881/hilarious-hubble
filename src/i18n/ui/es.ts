@@ -299,6 +299,8 @@ export const es = {
   'footer.topAirlines': 'Aerolíneas principales',
   'footer.popularGuides': 'Guías populares',
   'footer.followInstagram': 'Sigue a BringOnPlane en Instagram',
+  'footer.followTelegram': 'Únete al canal de BringOnPlane en Telegram',
+  'footer.followPinterest': 'Sigue a BringOnPlane en Pinterest',
   'footer.disclaimerLabel': 'Aviso legal:',
   'footer.disclaimerBody':
     'BringOnPlane es una herramienta informativa independiente y no está afiliada a la TSA, la FAA ni ninguna aerolínea. Los datos provienen de publicaciones oficiales y se actualizan con regularidad, pero las normas cambian a menudo. Los agentes de la TSA tienen la autoridad final en cada control. Verifica siempre con',

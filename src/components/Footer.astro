@@ -1,10 +1,13 @@
 ---
 import { Plane } from "@lucide/astro";
 import InstagramIcon from "./InstagramIcon.astro";
+import PinterestIcon from "./PinterestIcon.astro";
+import TelegramIcon from "./TelegramIcon.astro";
 import LanguagePicker from "./LanguagePicker.astro";
 import { CATEGORIES, POPULAR_AIRLINES, GUIDES } from "../lib/relatedEngine";
 import SupportButton from "./SupportButton.astro";
 import { DONATION_URL } from "../data/support";
+import { PINTEREST_URL, TELEGRAM_URL } from "../data/social";
 import { getLangFromUrl, isEnglishOnlyPath, useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
 import { localizeCategories } from "../i18n/categories";
 import { useToolStrings } from "../i18n/tools";
@@ -44,7 +47,7 @@ const topGuides = GUIDES.slice(0, 5);
         <p class="text-xs text-slate-600 dark:text-slate-400 max-w-[220px] leading-[1.7]">
           {t("site.blurb")}
         </p>
-        <div class="flex items-center gap-2 pt-1">
+        <div class="flex flex-wrap items-center gap-2 pt-1">
           <a
             href="https://www.instagram.com/bringonplane/"
             target="_blank"
@@ -54,6 +57,26 @@ const topGuides = GUIDES.slice(0, 5);
           >
             <InstagramIcon class="w-3.5 h-3.5 text-pink-500 group-hover:scale-110 transition-transform" />
             <span class="font-mono text-[11px]">@bringonplane</span>
+          </a>
+          <a
+            href={TELEGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-[26px] h-[26px] rounded-md bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition-all group shadow-xs"
+            aria-label={t("footer.followTelegram")}
+            title={t("footer.followTelegram")}
+          >
+            <TelegramIcon class="w-3.5 h-3.5 text-sky-500 group-hover:scale-110 transition-transform" />
+          </a>
+          <a
+            href={PINTEREST_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-[26px] h-[26px] rounded-md bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition-all group shadow-xs"
+            aria-label={t("footer.followPinterest")}
+            title={t("footer.followPinterest")}
+          >
+            <PinterestIcon class="w-3.5 h-3.5 text-red-600 dark:text-red-500 group-hover:scale-110 transition-transform" />
           </a>
         </div>
         <p class="text-[11px] text-slate-600 dark:text-slate-500 font-mono">
@@ -120,6 +143,28 @@ const topGuides = GUIDES.slice(0, 5);
             >
               <InstagramIcon class="w-3.5 h-3.5 text-pink-500" />
               Instagram ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus-visible:underline inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400"
+            >
+              <TelegramIcon class="w-3.5 h-3.5 text-sky-500" />
+              Telegram ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={PINTEREST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-red-600 dark:hover:text-red-400 transition-colors focus-visible:underline inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400"
+            >
+              <PinterestIcon class="w-3.5 h-3.5 text-red-600 dark:text-red-500" />
+              Pinterest ↗
             </a>
           </li>
         </ul>
