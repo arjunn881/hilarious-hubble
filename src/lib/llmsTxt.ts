@@ -43,7 +43,7 @@ const NOTES: Record<string, string> = {
   "lighter": "one common lighter; torch lighters are not allowed",
   "lithium-batteries": "spares in carry-on only",
   "massage-gun": "spare batteries in carry-on only",
-  "matchbox": "one box of safety matches; strike-anywhere matches are not allowed",
+  "matchbox": "one book of safety matches; strike-anywhere matches are not allowed",
   "matches": "one book of safety matches; strike-anywhere matches are not allowed",
   "rechargeable-batteries": "spare lithium batteries in carry-on only",
   "selfie-stick": "spare lithium batteries in carry-on only",
