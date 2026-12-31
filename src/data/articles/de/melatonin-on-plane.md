@@ -1,6 +1,6 @@
 ---
 title: "Darf man Melatonin mit ins Flugzeug nehmen? TSA, UK, Frankreich & Singapur"
-description: "Umfassender Ratgeber für Melatonin-Tabletten und Gummies: TSA-Regeln, Rezeptpflicht in Großbritannien, Vorschriften in Frankreich und Verbot in Singapur."
+description: "Umfassender Ratgeber für Melatonin-Tabletten und Gummies: TSA-Regeln, Rezeptpflicht in Großbritannien, Vorschriften in Frankreich und Rezept für Singapur."
 lastUpdated: "2026-12-19"
 category: "Medicine & Health"
 isMedical: true

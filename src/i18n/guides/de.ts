@@ -104,7 +104,7 @@ export const de: GuideMetaMap = {
   },
   'melatonin-on-plane': {
     title: 'Darf man Melatonin mit ins Flugzeug nehmen? TSA, UK, Frankreich & Singapur',
-    description: 'Umfassender Ratgeber für Melatonin-Tabletten und Gummies: TSA-Regeln, Rezeptpflicht in Großbritannien, Vorschriften in Frankreich und Verbot in Singapur.',
+    description: 'Umfassender Ratgeber für Melatonin-Tabletten und Gummies: TSA-Regeln, Rezeptpflicht in Großbritannien, Vorschriften in Frankreich und Rezept für Singapur.',
   },
   'mia-tsa-wait-times': {
     title: 'TSA-Wartezeiten in MIA: Sicherheitskontrollen am Flughafen Miami (2026)',

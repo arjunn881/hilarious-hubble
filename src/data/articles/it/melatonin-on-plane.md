@@ -1,6 +1,6 @@
 ---
 title: "Si può portare la melatonina in aereo? Regole USA, UK, Francia e Singapore"
-description: "Guida completa per viaggiare con compresse o gommose di melatonina: regole TSA, ricetta nel Regno Unito, Francia e divieti a Singapore."
+description: "Guida completa per viaggiare con compresse o gommose di melatonina: regole TSA, ricetta nel Regno Unito, Francia e ricetta per Singapore."
 lastUpdated: "2026-12-19"
 category: "Medicine & Health"
 isMedical: true

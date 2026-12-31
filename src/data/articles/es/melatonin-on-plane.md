@@ -1,6 +1,6 @@
 ---
 title: "¿Se puede llevar melatonina en el avión? Normas de TSA, Reino Unido, Francia y Singapur"
-description: "Guía completa sobre viajar con pastillas o gominolas de melatonina: reglas TSA, receta en Reino Unido, límites en Francia y prohibiciones en Singapur."
+description: "Guía completa sobre viajar con pastillas o gominolas de melatonina: reglas TSA, receta en Reino Unido, límites en Francia y receta para Singapur."
 lastUpdated: "2026-12-19"
 category: "Medicine & Health"
 isMedical: true
