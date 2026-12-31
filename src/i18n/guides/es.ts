@@ -103,7 +103,7 @@ export const es: GuideMetaMap = {
   },
   'melatonin-on-plane': {
     title: '¿Se puede llevar melatonina en el avión? Normas de TSA, Reino Unido, Francia y Singapur',
-    description: 'Guía completa sobre viajar con pastillas o gominolas de melatonina: reglas TSA, receta en Reino Unido, límites en Francia y receta para Singapur.',
+    description: 'Guía completa sobre viajar con pastillas o gominolas de melatonina: reglas TSA, receta en Reino Unido, límites en Francia y copia de la receta para Singapur.',
   },
   'mia-tsa-wait-times': {
     title: 'Tiempos de espera TSA en MIA: controles y terminales en Miami (2026)',

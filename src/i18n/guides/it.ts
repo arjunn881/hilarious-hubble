@@ -103,7 +103,7 @@ export const it: GuideMetaMap = {
   },
   'melatonin-on-plane': {
     title: 'Si può portare la melatonina in aereo? Regole USA, UK, Francia e Singapore',
-    description: 'Guida completa per viaggiare con compresse o gommose di melatonina: regole TSA, ricetta nel Regno Unito, Francia e ricetta per Singapore.',
+    description: 'Guida completa per viaggiare con compresse o gommose di melatonina: regole TSA, ricetta nel Regno Unito, Francia e copia della ricetta per Singapore.',
   },
   'mia-tsa-wait-times': {
     title: 'Tempi di attesa TSA a MIA: varchi dell’aeroporto di Miami (2026)',
