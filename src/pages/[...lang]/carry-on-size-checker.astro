@@ -147,7 +147,7 @@ const runtime = {
 
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 items-stretch">
       <!-- ── Form ── -->
-      <form id="sz-form" class="bg-canvas border border-hairline rounded-md p-5 space-y-5" onsubmit="return false">
+      <form id="sz-form" class="scroll-mt-20 bg-canvas border border-hairline rounded-md p-5 space-y-5" onsubmit="return false">
         <fieldset>
           <legend class="block text-xs font-mono font-semibold uppercase tracking-wider text-mute mb-2">{g("sz.bagType")}</legend>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -189,15 +189,23 @@ const runtime = {
         <p id="sz-summary" class="text-base font-semibold text-ink" role="status" aria-live="polite">
           {g("sz.summary", { fit: defaultFit, total: specs.length })}
         </p>
+
+        <!-- The visitor's airline, when a link opened the checker on one (#airline=emirates&bag=personal) -->
+        <div id="sz-focus" class="border border-link/25 bg-link-bg-soft rounded-md p-4 text-sm" hidden>
+          <p id="sz-focus-name" class="font-semibold text-ink notranslate"></p>
+          <p id="sz-focus-limit" class="mt-1 text-body"></p>
+          <p id="sz-focus-note" class="mt-1 text-xs text-mute"></p>
+          <p id="sz-focus-result" class="mt-2 text-base font-semibold" role="status" aria-live="polite"></p>
+        </div>
       </form>
 
       <!-- ── 3D comparison ── -->
       <section class="bg-canvas border border-hairline rounded-md p-5 flex flex-col" aria-labelledby="sz-3d-title">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
           <h2 id="sz-3d-title" class="text-xs font-mono font-semibold uppercase tracking-wider text-mute">{g("sz.view3d")}</h2>
-          <label class="flex items-center gap-2 text-xs text-mute">
+          <label class="flex items-center gap-2 text-xs text-mute min-w-0 max-w-full">
             {g("sz.compareWith")}
-            <select id="sz-compare" class="h-9 px-2 bg-canvas border border-hairline rounded-sm text-sm text-ink">
+            <select id="sz-compare" class="min-w-0 flex-1 h-9 px-2 bg-canvas border border-hairline rounded-sm text-sm text-ink">
               {specs.map((s) => <option value={s.slug} selected={s.slug === compareDefault}>{s.name}</option>)}
             </select>
           </label>
@@ -326,6 +334,12 @@ const runtime = {
   import { cmToIn, LB_PER_KG, CM_PER_IN, type CarryOnSpec } from "../../data/carryOnSizes";
 
   type Spec = CarryOnSpec & { href: string };
+
+  /** Runs on every visit: after an in-site navigation Astro swaps the page but doesn't re-run this module. */
+  function initSizeChecker() {
+  const root = document.getElementById("sz-form");
+  if (!root || root.dataset.bopBound === "true") return;
+  root.dataset.bopBound = "true";
   const runtime: { strings: Record<string, string>; specs: Spec[]; both?: boolean } = JSON.parse(
     document.getElementById("sz-runtime")?.textContent || "{}",
   );
@@ -348,6 +362,25 @@ const runtime = {
       card?.querySelector("[data-your-airline]")?.classList.remove("hidden");
     }
   } catch {}
+  // A link can open the checker on one airline: #airline=emirates or #airline=ryanair&bag=personal.
+  const wanted = new URLSearchParams(location.hash.slice(1));
+  const linkedAirline = wanted.get("airline");
+  const focusBox = document.getElementById("sz-focus");
+  const hasFocus = Boolean(linkedAirline && runtime.specs.some((s) => s.slug === linkedAirline));
+  if (hasFocus && compare) {
+    compare.value = linkedAirline!;
+    if (wanted.get("bag") === "personal") {
+      const personal = form?.querySelector<HTMLInputElement>('input[name="kind"][value="personal"]');
+      if (personal) personal.checked = true;
+    }
+    // On a phone the form starts below the intro, so bring it into view.
+    if (window.innerWidth < 640 && window.scrollY === 0) form?.scrollIntoView({ block: "start" });
+  }
+  /** True once the visitor has typed a size, so the example bag is never judged as theirs. */
+  let sizeTyped = false;
+  const track = (name: string, params: Record<string, unknown>) => {
+    if (typeof (window as any).gtag === "function") (window as any).gtag("event", name, params);
+  };
   const stage = document.getElementById("sz-stage");
   const scene = document.getElementById("sz-scene");
   const rotate = document.getElementById("sz-rotate") as HTMLInputElement | null;
@@ -439,7 +472,38 @@ const runtime = {
       cell.textContent = resultText(r);
     }
     if (summary) summary.textContent = anyEntered ? S("sz.summary", { fit, total }) : S("sz.summaryNone");
+    drawFocus();
     draw();
+  }
+
+  /** The chosen airline's limit, and its answer for the visitor's bag, right under the form. */
+  function drawFocus() {
+    if (!hasFocus || !focusBox) return;
+    const spec = runtime.specs.find((s) => s.slug === compare?.value);
+    if (!spec) return;
+    const cabin = lastBag.kind === "cabin";
+    const limit = cabin ? spec.cabin : spec.personal;
+    const parts = [limit ? dimsIn(limit, imperial) : S("sz.notPublished")];
+    if (cabin) parts.push(spec.cabinKg ? fmtW(spec.cabinKg) : S("sz.noWeight"));
+    const notes: string[] = [];
+    if (cabin && spec.cabinFare === "paid") notes.push(S("sz.note.paid"));
+    if (cabin && spec.cabinFare === "basic") notes.push(S("sz.note.basic"));
+    if (cabin && spec.combinedKg) notes.push(S("sz.note.combined"));
+    if (cabin && spec.linearCm) notes.push(S("sz.note.linear", { n: spec.linearCm }));
+    const r = checkFit(spec, lastBag);
+    const put = (id: string, text: string) => {
+      const el = document.getElementById(id)!;
+      el.textContent = text;
+      el.hidden = !text;
+      return el;
+    };
+    put("sz-focus-name", spec.name);
+    put("sz-focus-limit", `${S(cabin ? "sz.col.cabin" : "sz.col.personal")}: ${parts.join(" · ")}`);
+    put("sz-focus-note", notes.join(" · "));
+    const showResult = sizeTyped && r.status !== "empty" && r.status !== "notPublished";
+    put("sz-focus-result", showResult ? resultText(r) : "").className =
+      `mt-2 text-base font-semibold ${badge[r.status]}`;
+    focusBox.hidden = false;
   }
 
   // ── CSS 3D boxes ──
@@ -491,9 +555,21 @@ const runtime = {
       }
     }, { capture: true }),
   );
-  form?.addEventListener("input", update);
-  form?.addEventListener("change", update);
-  compare?.addEventListener("change", draw);
+  form?.addEventListener("input", (e) => {
+    const name = (e.target as HTMLInputElement | null)?.name ?? "";
+    if (["l", "w", "h", "kg"].includes(name)) sizeTyped = true;
+    update();
+  });
+  form?.addEventListener("change", (e) => {
+    update();
+    // One event per visit, once the visitor's own measurements give an answer.
+    const name = (e.target as HTMLInputElement | null)?.name ?? "";
+    if (sizeChecked || !["l", "w", "h", "kg"].includes(name) || !lastBag.dims.every((n) => n > 0)) return;
+    sizeChecked = true;
+    track("size_check", { airline: compare?.value, bag: lastBag.kind, opened_from_link: hasFocus });
+  });
+  let sizeChecked = false;
+  compare?.addEventListener("change", () => { drawFocus(); draw(); });
   rotate?.addEventListener("input", draw);
 
   // Drag to rotate
@@ -512,6 +588,10 @@ const runtime = {
   update();
   // US visitors measure in inches and pounds: start there (the switch still works both ways).
   if (runtime.both && navigator.language === "en-US") form?.querySelector<HTMLInputElement>('input[name="units"][value="imperial"]')?.click();
+  }
+
+  initSizeChecker();
+  document.addEventListener("astro:page-load", initSizeChecker);
 </script>
 
 <style is:global>
