@@ -22,6 +22,12 @@ affiliateLinks:
   - title: "AirTag Luggage Tag Holder"
     search: "airtag luggage tag holder"
     why: "Hides the tracker in a luggage tag so it's not obvious."
+answerCheck:
+  answer: "Yes. You can put an AirTag in checked luggage or carry-on. The FAA allows trackers in checked bags when the battery holds no more than 0.3 grams of lithium, and an AirTag's CR2032 coin cell holds about 0.1 grams."
+  checked: "2026-12-31"
+  sources:
+    - name: "FAA: Airline passengers and batteries"
+      url: "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
 ---
 
 [AirTags](/items/airtag/) changed the game for anxious travelers. There's something genuinely reassuring about watching your suitcase move through baggage sorting on your phone, especially when you're on a tight connection and can't get to the baggage claim to check yourself.

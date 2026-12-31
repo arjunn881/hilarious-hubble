@@ -188,5 +188,19 @@
   "restrictionType": "Electronic",
   "customNote": "",
   "seoTitle": "Can You Bring AirPods on a Plane? Carry-On vs Checked ({year} TSA)",
-  "seoDescription": "Yes, AirPods are allowed in carry-on. In checked bags the lithium charging case is the catch: what TSA and the FAA say, and how to use them in flight."
+  "seoDescription": "Yes, AirPods are allowed in carry-on. In checked bags the lithium charging case is the catch: what TSA and the FAA say, and how to use them in flight.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows headphones in carry-on and checked bags, and that covers AirPods. The charging case holds a lithium battery, so carry-on is the better place for it.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Headphones",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/headphones"
+      },
+      {
+        "name": "FAA: Airline passengers and batteries",
+        "url": "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
+      }
+    ]
+  }
 }

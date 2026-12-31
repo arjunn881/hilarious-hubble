@@ -7,6 +7,14 @@ category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. TSA allows extension cords and surge protectors in both carry-on and checked bags. Coil and tie the cord so the bag is easy to screen."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Extension cord"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/extension-cord"
+    - name: "TSA: Surge protector"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/surge-protector"
 ---
 
 [Extension cords](/items/extension-cord/) get more scrutiny at security checkpoints than you might expect. Not because they're dangerous, but because power-related items attract attention. Whether you're packing a [power strip](/items/extension-cord/) for a hotel conference setup or a simple extension for a rental, here's what TSA actually allows.

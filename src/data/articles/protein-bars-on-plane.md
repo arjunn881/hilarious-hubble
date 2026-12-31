@@ -7,6 +7,14 @@ category: "Food & Snacks"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. Protein bars are a solid food, so TSA allows them in both carry-on and checked bags."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Snack bar"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/snack-bar"
+    - name: "TSA: Solid foods"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods"
 ---
 
 [Protein bars](/items/protein-bar/), [energy bars](/items/protein-bar/), and [granola bars](/items/protein-bar/) are basically the easiest items in the world to travel with. They're solid, they're dry, and TSA has zero restrictions on them. Pack as many as you want.

@@ -190,5 +190,23 @@
     }
   ],
   "restrictionType": "Electronic",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes, in carry-on only. TSA bans power banks from checked bags. Each one may be up to 100 Wh, and under IATA airline rules bigger power banks are not allowed at all from January 1, 2027.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Power banks",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-banks"
+      },
+      {
+        "name": "FAA: Lithium batteries",
+        "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
+      },
+      {
+        "name": "IATA: 2027 dangerous goods changes",
+        "url": "https://www.iata.org/contentassets/9dece0d6bb3c41d2bd95456b18215908/dgr-68-en-significant-changes.pdf"
+      }
+    ]
+  }
 }

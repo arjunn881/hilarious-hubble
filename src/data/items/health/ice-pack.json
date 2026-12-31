@@ -118,5 +118,19 @@
     }
   ],
   "restrictionType": "Liquid / Medical Exemption",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes, if it is frozen solid at the checkpoint. A slushy or melted gel pack must follow the 3.4 oz (100 ml) liquids limit, unless you need it for medical reasons; then tell the TSA officer. Any ice pack can go in checked bags.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Gel ice packs",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/gel-ice-packs"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

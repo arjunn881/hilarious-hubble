@@ -5,6 +5,14 @@ category: "Liquids"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes, in bottles of 3.4 oz (100 ml) or less in carry-on, inside your quart-size liquids bag. In checked bags, the FAA limit is 17 fl oz (500 ml) per bottle and 68 fl oz (2 liters) of toiletries per person."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Perfume"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/perfume"
+    - name: "FAA: Medicinal and toiletry articles"
+      url: "https://www.faa.gov/hazmat/packsafe/medicinal-toiletry-articles"
 ---
 
 [Perfume](/items/cologne/) gets confiscated at airport security more than almost any other personal care item. Not because it's restricted, but because standard [fragrance](/items/cologne/) bottles are well over the 3.4 oz (100 ml) carry-on liquid limit. Here's exactly how to fly with your fragrance without losing it.

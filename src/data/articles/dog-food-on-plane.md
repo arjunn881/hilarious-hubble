@@ -7,6 +7,14 @@ category: "Food & Snacks"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. Dry dog food can go in carry-on and checked bags. Wet food in carry-on must be in containers of 3.4 oz (100 ml) or less, with no exemption for prescription food; bigger cans go in checked bags."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Pet food (solid)"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/pet-food-solid"
+    - name: "TSA: Pet food (wet)"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/pet-food-wet"
 ---
 
 Bringing [dog food](/items/dog-food/) or [pet treats](/items/dog-food/) on a flight is totally doable, but wet and dry food are treated differently by TSA. That distinction matters when you're deciding what goes in your carry-on versus your checked bag.

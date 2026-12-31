@@ -207,5 +207,15 @@
   "restrictionType": "Electronic",
   "customNote": "",
   "seoTitle": "AirTags in Checked Luggage: FAA & Airline Rules (2026)",
-  "seoDescription": "Yes, Apple AirTags (CR2032 battery) are 100% approved for checked bags and carry-ons by the FAA, TSA, and all airlines in 2026. View carrier exceptions."
+  "seoDescription": "Yes, Apple AirTags (CR2032 battery) are 100% approved for checked bags and carry-ons by the FAA, TSA, and all airlines in 2026. View carrier exceptions.",
+  "answerCheck": {
+    "answer": "Yes. An AirTag can go in both carry-on and checked bags. The FAA allows trackers in checked bags when the battery holds no more than 0.3 grams of lithium, and an AirTag's CR2032 coin cell holds about 0.1 grams.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "FAA: Airline passengers and batteries",
+        "url": "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
+      }
+    ]
+  }
 }

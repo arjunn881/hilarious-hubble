@@ -5,6 +5,14 @@ category: "Electronics"
 lastUpdated: "2026-12-03"
 isMedical: false
 isLegal: true
+answerCheck:
+  answer: "Spare lithium batteries and power banks go in carry-on only, never in checked bags. Lithium-ion batteries may be up to 100 Wh each. With airline approval you can bring two spares of 101 to 160 Wh. Protect the terminals from short circuits."
+  checked: "2026-12-31"
+  sources:
+    - name: "FAA: Lithium batteries"
+      url: "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
+    - name: "FAA: Airline passengers and batteries"
+      url: "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
 ---
 
 ## [Lithium Battery](/items/camera-battery/) Safety Rules for Air Travel

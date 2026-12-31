@@ -78,5 +78,19 @@
     }
   ],
   "restrictionType": "Sharp Object",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "It depends on the razor. Disposable razors can go in carry-on and checked bags. A safety razor can go in carry-on only without its blade, and the blades must be checked.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Disposable razor",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/disposable-razor"
+      },
+      {
+        "name": "TSA: Safety razor with blades",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/safety-razor-blades-allowed-without-blade"
+      }
+    ]
+  }
 }

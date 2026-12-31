@@ -95,5 +95,15 @@
     }
   ],
   "restrictionType": "Electronic",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes, in carry-on or on your person only. The FAA bans vapes and e-cigarettes from checked bags. If your carry-on is checked at the gate, take the vape out first.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Electronic cigarettes and vaping devices",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electronic-cigarettes-and-vaping-devices"
+      }
+    ]
+  }
 }

@@ -136,6 +136,17 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
+# Anthropic: Claude search results, and pages a user asks Claude to open
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity: pages opened to answer a user question
+User-agent: Perplexity-User
+Allow: /
+
 # Amazon Alexa / Rufus AI shopping assistant
 User-agent: Amazonbot
 Allow: /

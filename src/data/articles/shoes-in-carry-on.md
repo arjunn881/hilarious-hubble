@@ -5,6 +5,12 @@ category: "Clothing & Accessories"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. TSA allows shoes in both carry-on and checked bags. The only real limit is your airline's bag size."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Belts, clothes and shoes"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/belts-clothes-and-shoes"
 ---
 
 TSA has no restrictions on [shoes](/items/shoes/) in carry-on bags. None. You can pack as many pairs as fit, any style, any heel height. The challenge is purely about space, not security rules.

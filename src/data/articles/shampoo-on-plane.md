@@ -7,6 +7,14 @@ category: "Liquids"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes, in bottles of 3.4 oz (100 ml) or less in carry-on, inside your quart-size liquids bag. Bigger bottles of shampoo go in checked bags."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Shampoo"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/shampoo"
+    - name: "TSA liquids rule"
+      url: "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
 ---
 
 Standard shampoo bottles are one of the most confiscated items at airport security, and the reason is always the same: they're too big. The 3.4 oz carry-on limit applies to shampoo the same way it applies to everything else. Here's how to handle it.

@@ -439,14 +439,14 @@ export const UI_NATIVE_PAGES: Record<string, string[]> = {
     "生の青果と肉には制限があります。個人用の包装食品は、SFAの基準の範囲で持ち込めます。",
     "신선 농산물과 육류는 제한됩니다. 개인용 포장 식품은 SFA 기준 안에서 가져갈 수 있습니다.",
   ],
-  "Melatonin and standard vitamins are classified as health supplements and permitted for personal use (up to 3 months). Controlled narcotics/tranquilizers require prior HSA approval.": [
-    "Melatonin und Vitamine sind für den Eigenbedarf bis zu drei Monate erlaubt. Betäubungs- und Beruhigungsmittel müssen vorab von der HSA genehmigt werden.",
-    "La melatonina y las vitaminas se admiten para uso propio hasta tres meses. Los narcóticos y tranquilizantes necesitan permiso previo de la HSA.",
-    "Mélatonine et vitamines admises pour trois mois d’usage personnel. Stupéfiants et tranquillisants : accord préalable de la HSA.",
-    "Melatonina e vitamine sono ammesse per uso personale fino a tre mesi. Per narcotici e tranquillanti serve il permesso HSA.",
-    "Melatonina e vitaminas são aceitas para uso próprio por até três meses. Narcóticos e calmantes exigem aprovação prévia da HSA.",
-    "メラトニンとビタミン剤は、個人用で3か月分まで持ち込めます。麻薬成分や鎮静剤を含む薬は、HSAの事前承認が必要です。",
-    "멜라토닌과 비타민은 개인용으로 3개월 치까지 됩니다. 마약성 약과 진정제는 HSA의 사전 승인이 필요합니다.",
+  "Melatonin is a prescription medicine: bring up to 3 months' supply with a copy of your prescription or a doctor's letter. Vitamins for personal use are fine. Controlled narcotics/tranquilizers require prior HSA approval.": [
+    "Melatonin ist verschreibungspflichtig: bis zu drei Monatsmengen mit Rezeptkopie oder Arztbrief. Vitamine für den Eigenbedarf sind erlaubt. Betäubungs- und Beruhigungsmittel müssen vorab von der HSA genehmigt werden.",
+    "La melatonina es un medicamento con receta: puedes llevar hasta tres meses con una copia de la receta o una carta del médico. Las vitaminas para uso propio se admiten. Los narcóticos y tranquilizantes necesitan permiso previo de la HSA.",
+    "La mélatonine est soumise à ordonnance : trois mois au maximum, avec copie de l’ordonnance ou lettre du médecin. Vitamines admises pour votre usage. Stupéfiants et tranquillisants : accord préalable de la HSA.",
+    "La melatonina è un farmaco con ricetta: fino a tre mesi, con copia della ricetta o lettera del medico. Le vitamine per uso personale sono ammesse. Per narcotici e tranquillanti serve il permesso HSA.",
+    "A melatonina é vendida só com receita: leve no máximo três meses, com cópia da receita ou carta do médico. Vitaminas para uso próprio são aceitas. Narcóticos e calmantes exigem aprovação prévia da HSA.",
+    "メラトニンは処方薬です。処方箋の写しか医師の手紙を添えて、3か月分まで持ち込めます。個人用のビタミン剤は問題ありません。麻薬成分や鎮静剤を含む薬は、HSAの事前承認が必要です。",
+    "멜라토닌은 처방약이라 처방전 사본이나 의사 소견서와 함께 3개월 치까지 가져갈 수 있습니다. 개인용 비타민은 괜찮습니다. 마약성 약과 진정제는 HSA의 사전 승인이 필요합니다.",
   ],
   "SGD $500 for stays ≥ 48 hours; SGD $100 for shorter stays. Chewing gum is prohibited.": [
     "500 SGD ab 48 Stunden Aufenthalt außerhalb, sonst 100 SGD. Kaugummi ist verboten.",

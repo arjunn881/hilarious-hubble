@@ -22,6 +22,14 @@ affiliateLinks:
   - title: "Shampoo Bar With Travel Tin"
     search: "shampoo bar travel tin case"
     why: "Solid, so it doesn't take up space in your liquids bag."
+answerCheck:
+  answer: "Each liquid, gel, cream, paste or aerosol in your carry-on must be in a container of 3.4 oz (100 ml) or less, and all of them must fit in one quart-size bag. Bigger containers go in checked bags. Medically necessary liquids can be larger if you declare them."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA liquids rule"
+      url: "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+    - name: "TSA: Medications (liquid)"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-liquid"
 ---
 
 ## TSA 3-1-1 Liquids Rule Explained

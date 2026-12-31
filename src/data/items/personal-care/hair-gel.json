@@ -90,5 +90,19 @@
   "restrictionType": "Liquid/Solid",
   "customNote": "",
   "seoTitle": "Can You Bring Hair Gel or Pomade on a Plane? 3.4 oz Carry-On ({year} TSA Rules)",
-  "seoDescription": "Yes, in carry-on containers of 3.4 oz (100 ml) or less. Hair gel, pomade and styling wax all follow the TSA liquids rule. Full-size jars go in checked bags."
+  "seoDescription": "Yes, in carry-on containers of 3.4 oz (100 ml) or less. Hair gel, pomade and styling wax all follow the TSA liquids rule. Full-size jars go in checked bags.",
+  "answerCheck": {
+    "answer": "Yes, in containers of 3.4 oz (100 ml) or less in carry-on, inside your quart-size liquids bag. Bigger tubs of hair gel go in checked bags.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Hair gel",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/hair-gel"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

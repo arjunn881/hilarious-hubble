@@ -5,6 +5,12 @@ category: "Electronics"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes. TSA allows electric toothbrushes in carry-on and checked bags. If yours has a lithium battery, TSA says it should travel in your carry-on."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Electronic toothbrush"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/electronic-toothbrush"
 ---
 
 Electric toothbrushes are genuinely easy to travel with. TSA has no restrictions on the device itself, the battery rules are simple, and the only real decision is whether you want it in your carry-on or checked bag.

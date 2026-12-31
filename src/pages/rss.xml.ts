@@ -51,7 +51,7 @@ export const GET: APIRoute = async () => {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${pubDate}</pubDate>
-      <dc:creator>BringOnPlane Aviation &amp; Security Desk</dc:creator>
+      <dc:creator>BringOnPlane</dc:creator>
       <category>${category}</category>
       <description>${description}</description>
       <media:content url="${imageUrl}" medium="image" width="${imgWidth}" height="${imgHeight}" />

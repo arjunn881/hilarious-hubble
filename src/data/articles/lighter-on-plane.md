@@ -5,6 +5,14 @@ category: "Fire & Hazardous"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes, one disposable or Zippo-style lighter in carry-on or on your person. Lighters with fuel can be checked only in a DOT-approved case, two at most. Torch lighters are banned from the cabin and from checked bags."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Lighters (disposable and Zippo)"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters-disposable-and-zippo"
+    - name: "FAA: Lighters"
+      url: "https://www.faa.gov/hazmat/packsafe/lighters"
 ---
 
 Most [lighters](/items/lighter/) are actually allowed on planes, which surprises a lot of people. But the rules split entirely based on lighter type, and getting it wrong means losing it at the checkpoint. Here's the full breakdown.
@@ -14,7 +22,7 @@ Most [lighters](/items/lighter/) are actually allowed on planes, which surprises
 ## TSA Rules Summary
 
 - **[Disposable Lighters](/items/lighter/) (Bic-style) in Carry-On:** ✅ One allowed
-- **Disposable Lighters in Checked Baggage:** ✅ One allowed (in DOT-approved case)
+- **Disposable Lighters in Checked Baggage:** ✅ Up to two allowed (in a DOT-approved case)
 - **Torch / [Jet Lighters](/items/torch-lighter/) in Carry-On:** ❌ Prohibited
 - **Torch / Jet Lighters in Checked Baggage:** ❌ Prohibited
 - **Lighter Fluid in Any Baggage:** ❌ Prohibited
@@ -30,7 +38,7 @@ Most [lighters](/items/lighter/) are actually allowed on planes, which surprises
 These are standard lighters like Bic, Clipper, or generic disposable lighters with a simple flame. They use butane fuel in a sealed reservoir.
 
 - **Carry-on:** ✅ One disposable lighter is permitted on your person or in carry-on baggage
-- **Checked baggage:** ✅ One lighter allowed, but only when placed in a DOT-approved (Department of Transportation) lighter case
+- **Checked baggage:** ✅ Up to two lighters allowed, but only when placed in a DOT-approved (Department of Transportation) lighter case
 - No fuel leaks, no open flames
 
 **Type 2: [Torch Lighters](/items/lighter/) / Jet Flame Lighters**
@@ -108,7 +116,7 @@ A: No. Torch/jet flame lighters are banned from both carry-on and checked baggag
 A: One lighter is permitted in carry-on for flights into Singapore, but be aware of Singapore's strict smoking regulations once you arrive.
 
 **Q: Can I bring a lighter in my checked bag?**
-A: One disposable lighter is allowed in checked baggage when stored in a DOT-approved lighter case. Torch lighters remain prohibited.
+A: Up to two fueled lighters are allowed in checked baggage when stored in a DOT-approved lighter case. An empty lighter without fuel needs no case. Torch lighters remain prohibited.
 
 **Q: How many lighters can I bring on a plane?**
 A: TSA limits you to one lighter total per passenger.

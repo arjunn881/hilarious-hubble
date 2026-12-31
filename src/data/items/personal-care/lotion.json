@@ -90,5 +90,19 @@
   "restrictionType": "Liquid/Solid",
   "customNote": "",
   "seoTitle": "Can You Bring Lotion on a Plane? 3.4 oz Carry-On Limit ({year} TSA Rules)",
-  "seoDescription": "Yes. Lotion is considered a liquid when flying, so carry-on tubes must be 3.4 oz (100 ml) or less. Larger bottles go in checked bags."
+  "seoDescription": "Yes. Lotion is considered a liquid when flying, so carry-on tubes must be 3.4 oz (100 ml) or less. Larger bottles go in checked bags.",
+  "answerCheck": {
+    "answer": "Yes, in containers of 3.4 oz (100 ml) or less in carry-on, inside your quart-size liquids bag. Bigger bottles of lotion go in checked bags.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Lotion",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lotion"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

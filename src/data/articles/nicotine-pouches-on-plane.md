@@ -5,6 +5,12 @@ category: "Personal Care"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: true
+answerCheck:
+  answer: "Yes, on US flights. TSA has no separate entry for nicotine pouches; it allows tobacco in both carry-on and checked bags. Some countries ban pouches on arrival, including Singapore, so check your destination."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Tobacco"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tobacco"
 ---
 
 ZYN, Velo, On!, Rogue — [nicotine pouches](/items/nicotine-pouches/) have become the go-to travel companion for anyone trying to stay nicotine-satisfied on a long flight without dealing with cravings at 35,000 feet. No smoke, no vapor, no smell. They're discreet, they're solid, and for much of the world, they're unrestricted.

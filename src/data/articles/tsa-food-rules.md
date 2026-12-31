@@ -7,6 +7,14 @@ category: "Food"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: true
+answerCheck:
+  answer: "Yes. Solid food can go in both carry-on and checked bags. Liquid or spreadable food over 3.4 oz (100 ml), such as sauces, soups and dips, must go in checked bags."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Solid foods"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods"
+    - name: "TSA: Salsa and sauces"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/salsa-and-sauces"
 ---
 
 ## TSA Food Rules: Flying with [Snacks](/items/chips/) and Meals

@@ -148,5 +148,15 @@
   "restrictionType": "Solid Food",
   "customNote": "",
   "seoTitle": "Can You Bring Nuts on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
-  "seoDescription": "Yes. Almonds, cashews, pistachios and peanuts are allowed in carry-on and checked bags with no TSA limit. Nut butters follow the 3.4 oz liquids rule."
+  "seoDescription": "Yes. Almonds, cashews, pistachios and peanuts are allowed in carry-on and checked bags with no TSA limit. Nut butters follow the 3.4 oz liquids rule.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows nuts in both carry-on and checked bags. Officers may ask you to take food out of your bag so the X-ray image is clear.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Nuts",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/nuts"
+      }
+    ]
+  }
 }

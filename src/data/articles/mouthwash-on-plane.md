@@ -7,6 +7,12 @@ category: "Liquids"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes, in bottles of 3.4 oz (100 ml) or less in carry-on, inside your quart-size liquids bag. Bigger bottles of mouthwash go in checked bags."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA liquids rule"
+      url: "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
 ---
 
 [Mouthwash](/items/mouthwash/) in a carry-on is fine, as long as the bottle is 3.4 oz (100 ml) or smaller. That's the whole rule. The problem is that standard mouthwash bottles are usually 16 oz or 33 oz, so travelers who grab a bottle from home almost always have one that gets confiscated.

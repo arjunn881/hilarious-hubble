@@ -108,5 +108,15 @@
     }
   ],
   "restrictionType": "Medical",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes. Bottles of 3.4 oz (100 ml) or less go in your quart-size liquids bag. You can bring a bigger bottle in carry-on if you need it for your trip, but you must declare it to the TSA officer. Any normal size can be checked.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Medications (liquid)",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-liquid"
+      }
+    ]
+  }
 }

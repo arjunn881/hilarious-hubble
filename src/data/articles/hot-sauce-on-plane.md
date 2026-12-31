@@ -7,6 +7,14 @@ category: "Food & Snacks"
 lastUpdated: "2026-11-14"
 isMedical: false
 isLegal: false
+answerCheck:
+  answer: "Yes, in bottles of 3.4 oz (100 ml) or less in carry-on. TSA treats sauces as liquids, so bigger bottles of hot sauce go in checked bags."
+  checked: "2026-12-31"
+  sources:
+    - name: "TSA: Salsa and sauces"
+      url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/salsa-and-sauces"
+    - name: "TSA liquids rule"
+      url: "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
 ---
 
 [Hot sauce](/items/hot-sauce/) is one of those things that should be easy to travel with, but consistently trips people up. The problem isn't that TSA has anything against hot sauce. The problem is that it's a liquid, and the 3.4 oz limit applies the same way it applies to shampoo and [mouthwash](/items/mouthwash/). Here's how to handle it.

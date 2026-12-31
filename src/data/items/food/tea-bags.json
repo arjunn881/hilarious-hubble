@@ -98,5 +98,19 @@
   "restrictionType": "Solid Food",
   "customNote": "",
   "seoTitle": "Can You Bring Tea Bags on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
-  "seoDescription": "Yes, tea bags and loose leaf tea are allowed in carry-on and checked bags in any amount. Declare tea when you enter the US; some herbal teas are restricted."
+  "seoDescription": "Yes, tea bags and loose leaf tea are allowed in carry-on and checked bags in any amount. Declare tea when you enter the US; some herbal teas are restricted.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows dry tea bags and loose tea in both carry-on and checked bags. Brewed tea is a liquid, so over 3.4 oz (100 ml) it can't go through security.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Tea (dry tea bags or loose tea leaves)",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tea-dry-tea-bags-or-loose-tea-leaves"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

@@ -101,5 +101,19 @@
   "restrictionType": "Liquid/Solid",
   "customNote": "",
   "seoTitle": "Can You Bring Face Wash on a Plane? 3.4 oz Carry-On Limit ({year} TSA Rules)",
-  "seoDescription": "Yes. Face wash counts as a liquid, so carry-on bottles must be 3.4 oz (100 ml) or less. That includes gel, foam and cream cleansers; bigger bottles go in checked bags."
+  "seoDescription": "Yes. Face wash counts as a liquid, so carry-on bottles must be 3.4 oz (100 ml) or less. That includes gel, foam and cream cleansers; bigger bottles go in checked bags.",
+  "answerCheck": {
+    "answer": "Yes, in containers of 3.4 oz (100 ml) or less in carry-on, inside your quart-size liquids bag. Bigger bottles of liquid or gel face wash go in checked bags.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Soap (liquid)",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/soap-liquid"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

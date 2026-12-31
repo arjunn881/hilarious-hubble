@@ -184,5 +184,15 @@
     }
   ],
   "restrictionType": "Electronic",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes. TSA allows laptops in both carry-on and checked bags. In standard screening, take the laptop out and put it in its own bin; TSA PreCheck travelers can leave it in the bag.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Laptops",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/laptops"
+      }
+    ]
+  }
 }

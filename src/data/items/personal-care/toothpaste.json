@@ -108,5 +108,19 @@
     }
   ],
   "restrictionType": "Liquid/Solid",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes, in tubes of 3.4 oz (100 ml) or less in carry-on, inside your quart-size liquids bag. Bigger tubes of toothpaste go in checked bags.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Toothpaste",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/toothpaste"
+      },
+      {
+        "name": "TSA liquids rule",
+        "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule"
+      }
+    ]
+  }
 }

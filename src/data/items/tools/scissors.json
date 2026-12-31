@@ -95,5 +95,15 @@
     }
   ],
   "restrictionType": "Sharp Object",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes, in carry-on if the blades are less than 4 inches from the pivot point. Longer scissors go in checked bags, wrapped so they can't injure anyone.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Scissors",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/scissors"
+      }
+    ]
+  }
 }

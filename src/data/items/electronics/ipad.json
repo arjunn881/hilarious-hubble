@@ -113,5 +113,19 @@
   "restrictionType": "Electronic",
   "customNote": "",
   "seoTitle": "Can You Bring an iPad on a Plane? Yes, Carry-On & Checked ({year} TSA Rules)",
-  "seoDescription": "Yes. Keep your iPad in carry-on if you can. In a checked bag, the FAA says it must be fully powered off and protected from damage. Tablet screening rules too."
+  "seoDescription": "Yes. Keep your iPad in carry-on if you can. In a checked bag, the FAA says it must be fully powered off and protected from damage. Tablet screening rules too.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows tablets in both carry-on and checked bags. Carry-on is safer for an iPad because of theft and damage. If you do check it, turn it off completely.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Tablets",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/tablets"
+      },
+      {
+        "name": "FAA: Airline passengers and batteries",
+        "url": "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
+      }
+    ]
+  }
 }

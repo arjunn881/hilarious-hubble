@@ -176,5 +176,15 @@
     }
   ],
   "restrictionType": "Apparel / Footwear",
-  "customNote": ""
+  "customNote": "",
+  "answerCheck": {
+    "answer": "Yes. TSA allows shoes in both carry-on and checked bags.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Belts, clothes and shoes",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/belts-clothes-and-shoes"
+      }
+    ]
+  }
 }

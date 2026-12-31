@@ -182,5 +182,15 @@
   "restrictionType": "Lighters / Matches",
   "customNote": "",
   "seoTitle": "Can You Bring a Matchbox or Matchbook on a Plane? One, Carry-On ({year} TSA Rules)",
-  "seoDescription": "Yes, one matchbox or matchbook of safety matches, in carry-on or your pocket. No matches in checked bags, and strike-anywhere matches are banned everywhere."
+  "seoDescription": "Yes, one matchbox or matchbook of safety matches, in carry-on or your pocket. No matches in checked bags, and strike-anywhere matches are banned everywhere.",
+  "answerCheck": {
+    "answer": "Yes, one book of safety matches in carry-on. All matches are banned from checked bags, and strike-anywhere matches are not allowed at all.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Matches (safety matches)",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches-safety-matches"
+      }
+    ]
+  }
 }

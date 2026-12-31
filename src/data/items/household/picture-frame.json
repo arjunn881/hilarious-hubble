@@ -93,5 +93,15 @@
   "restrictionType": "Home Decor / Fragile",
   "customNote": "",
   "seoTitle": "Can You Bring a Picture Frame on a Plane? Yes, Carry-On ({year} TSA Rules)",
-  "seoDescription": "Yes, picture frames are allowed in carry-on and checked bags, glass included. The frame must fit your airline's carry-on size. How to pack glass safely."
+  "seoDescription": "Yes, picture frames are allowed in carry-on and checked bags, glass included. The frame must fit your airline's carry-on size. How to pack glass safely.",
+  "answerCheck": {
+    "answer": "Yes. TSA allows picture frames, including ones with glass, in both carry-on and checked bags. In the cabin, the frame still has to fit your airline's carry-on size limit.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Glass picture frame",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/glass-picture-frame"
+      }
+    ]
+  }
 }

@@ -185,5 +185,15 @@
     }
   ],
   "seoTitle": "Can You Bring Instant Noodles on a Plane? Yes, Carry-On ({year} TSA)",
-  "seoDescription": "Dry ramen and cup noodles are allowed in carry-on and checked bags. The catch is customs: meat-flavoured seasoning packets may need declaring abroad."
+  "seoDescription": "Dry ramen and cup noodles are allowed in carry-on and checked bags. The catch is customs: meat-flavoured seasoning packets may need declaring abroad.",
+  "answerCheck": {
+    "answer": "Yes. Dry instant noodles are a solid food, so TSA allows them in both carry-on and checked bags. Add the hot water after security.",
+    "checked": "2026-12-31",
+    "sources": [
+      {
+        "name": "TSA: Solid foods",
+        "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-foods"
+      }
+    ]
+  }
 }
