@@ -35,7 +35,7 @@ Before taking the Dolphin Expressway (SR 836) or Metrorail to MIA, monitor real-
 Visit the official MIA security tracker at [miami-airport.com](https://www.miami-airport.com). MIA provides real-time estimated checkpoint wait times color-coded across all concourses.
 
 ### 2. The Official MyTSA App
-The **MyTSA app** (iOS/Android) gives travelers up-to-the-minute crowd estimates and historical wait trends for Miami International Airport.
+The **MyTSA app** (iOS/Android) shows wait times reported by passengers at Miami International Airport, plus how busy it's likely to be based on historical data. TSA can't guarantee that passenger reports are accurate.
 
 ### 3. MIA Airport Mobile App (MIA Airport Official)
 Available on iOS and [Android](/items/smartphone/), the official MIA app features interactive maps and live wait time displays for each concourse checkpoint.

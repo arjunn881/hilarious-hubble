@@ -426,7 +426,7 @@ export const en = {
   'home.faqQ8': 'Are Apple AirTags allowed in checked bags?',
   'home.faqA8': '<strong>Yes.</strong> The FAA, TSA, EASA and airlines worldwide — Air France, Emirates and Lufthansa among them — officially approve Apple AirTags and CR2032 button-cell luggage trackers inside checked baggage.',
   'home.faqQ9': 'Can I bring melatonin on a plane into the UK, France or Singapore?',
-  'home.faqA9': '<strong>Yes.</strong> Melatonin tablets and gummies clear TSA checkpoints in carry-on and checked baggage. UK Border Force and the MHRA let arriving visitors bring up to a three-month personal supply, France allows over-the-counter supplements under 1.9 mg, and Singapore’s HSA classifies it as a permitted health supplement.',
+  'home.faqA9': '<strong>Yes.</strong> Melatonin tablets and gummies clear TSA checkpoints in carry-on and checked baggage. UK Border Force and the MHRA let arriving visitors bring up to a three-month personal supply, France allows over-the-counter supplements under 1.9 mg, and Singapore allows up to three months of personal medicine that doesn’t need approval, with a copy of your prescription or a doctor’s letter.',
   'home.faqQ10': 'Can I bring nicotine pouches (ZYN) on a plane or to Singapore?',
   'home.faqA10': 'Nicotine pouches are fully allowed on US domestic flights and across most of Europe in carry-on and checked baggage. However, <strong>they are strictly banned in Singapore</strong>, with fines up to 10,000 SGD, and travellers can’t bring them into France or Australia either.',
   'home.seoEyebrow': 'Official guide {year}',

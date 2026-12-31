@@ -429,7 +429,7 @@ export const pt = {
   'home.faqQ8': 'Os Apple AirTag são permitidos na bagagem despachada?',
   'home.faqA8': '<strong>Sim.</strong> A FAA, a TSA, a EASA e companhias aéreas do mundo inteiro — entre elas Air France, Emirates e Lufthansa — aprovam oficialmente os Apple AirTag e os rastreadores de bagagem com bateria de botão CR2032 na bagagem despachada.',
   'home.faqQ9': 'Posso levar melatonina no avião para o Reino Unido, a França ou Singapura?',
-  'home.faqA9': '<strong>Sim.</strong> Comprimidos e gomas de melatonina passam pela inspeção da TSA na bagagem de mão e na despachada. A UK Border Force e a MHRA permitem que visitantes entrem com até três meses de uso pessoal, a França aceita suplementos de venda livre abaixo de 1,9 mg e a HSA de Singapura classifica a substância como suplemento de saúde permitido.',
+  'home.faqA9': '<strong>Sim.</strong> Comprimidos e gomas de melatonina passam pela inspeção da TSA na bagagem de mão e na despachada. A UK Border Force e a MHRA permitem que visitantes entrem com até três meses de uso pessoal, a França aceita suplementos de venda livre abaixo de 1,9 mg e em Singapura você pode entrar com até três meses de remédios próprios que não exigem autorização, com cópia da receita ou carta do médico.',
   'home.faqQ10': 'Posso levar sachês de nicotina (ZYN) no avião ou para Singapura?',
   'home.faqA10': 'Os sachês de nicotina são totalmente permitidos em voos domésticos dos EUA e na maior parte da Europa, na bagagem de mão e na despachada. No entanto, <strong>são terminantemente proibidos em Singapura</strong>, com multas de até 10.000 SGD, e também não podem ser levados para a França nem para a Austrália.',
   'home.seoEyebrow': 'Guia oficial {year}',

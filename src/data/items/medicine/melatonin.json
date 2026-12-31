@@ -251,7 +251,7 @@
     {
       "name": "Korean Air",
       "status": "ALLOWED",
-      "notes": "Melatonin sleep supplements are permitted in carry-on and checked baggage on Korean Air flights. South Korea does not restrict melatonin for personal use."
+      "notes": "Melatonin sleep supplements are permitted in carry-on and checked baggage on Korean Air flights. South Korean customs rules still apply when you land: melatonin is a prescription medicine there."
     },
     {
       "name": "ANA (All Nippon Airways)",
@@ -265,8 +265,8 @@
       "reason": "Japan's health ministry lists melatonin as an ingredient used only in medicines, so melatonin supplements and gummies count as medicines there. You can bring medicines for your own use without an import certificate (yakkan shoumei, now called yunyu kakunin-sho) up to a 2-month supply, or 1 month for prescription medicines. One month's supply is the safe choice. Keep it in the original packaging, and don't give or sell it to anyone else in Japan."
     },
     "South Korea": {
-      "status": "ALLOWED",
-      "reason": "Melatonin is permitted into South Korea for personal use. It is not classified as a narcotic or psychotropic substance under Korean pharmaceutical law. Travelers may bring a reasonable personal supply (up to 6 weeks) without a permit. Incheon Airport customs does not typically restrict melatonin."
+      "status": "RESTRICTED",
+      "reason": "Melatonin is a prescription medicine in South Korea, not a food supplement, and customs may hold melatonin supplements and gummies. Since 12 November 2026, travelers can carry in licensed medicine for their own treatment that was properly prescribed or bought: up to 6 bottles, or up to a 3-month course above that. Bring your prescription or a doctor's note to be safe."
     },
     "UK": {
       "status": "ALLOWED",
@@ -278,7 +278,7 @@
     },
     "Singapore": {
       "status": "ALLOWED",
-      "reason": "Classified as a health supplement by the Singapore Health Sciences Authority (HSA). Permitted up to 3 months for personal use without a special permit."
+      "reason": "The melatonin medicine registered in Singapore (Circadin 2 mg) is prescription-only. Under Health Sciences Authority (HSA) rules you can bring up to 3 months' supply of personal medicine if it doesn't need approval. Carry a copy of your prescription or a doctor's letter, and keep it in its original labeled packaging."
     },
     "Australia": {
       "status": "ALLOWED",
@@ -289,7 +289,7 @@
     "Keep melatonin in its original labeled bottle to avoid questions at security",
     "Great for adjusting to new time zones after long flights",
     "For Japan: melatonin is not commonly sold in Japanese pharmacies — bring your supply from home",
-    "For South Korea: available in some health food stores but bring your preferred brand to be safe"
+    "For South Korea: melatonin is a prescription medicine there, so carry your prescription or a doctor's note"
   ],
   "relatedItems": [
     "vitamins",
@@ -311,7 +311,7 @@
     },
     {
       "question": "Can I bring melatonin to South Korea?",
-      "answer": "Yes. Melatonin is permitted into South Korea for personal use and is not classified as a narcotic under Korean law. You can carry it in your carry-on through Incheon Airport without a prescription or import declaration for personal quantities (up to approximately 6 weeks supply)."
+      "answer": "It depends on the product. Melatonin is a prescription medicine in South Korea, so customs may hold supplements and gummies. Licensed medicine that was properly prescribed or bought for your own treatment is allowed: up to 6 bottles, or up to a 3-month course above that. Carry your prescription or a doctor's note to be safe."
     },
     {
       "question": "Can I bring melatonin on a plane to the UK?",
@@ -327,7 +327,7 @@
     },
     {
       "question": "Can you bring melatonin into Singapore through Changi Airport?",
-      "answer": "Yes. Melatonin is categorized as a health supplement by the Singapore HSA. Travelers can bring up to a 3-month personal supply without prior approval."
+      "answer": "Yes, for your own use. The melatonin medicine registered in Singapore is prescription-only, so carry a copy of your prescription or a doctor's letter. HSA rules allow up to a 3-month supply of personal medicine that doesn't need approval, in its original labeled packaging."
     },
     {
       "question": "Can you bring melatonin on a plane in a Ziploc bag?",

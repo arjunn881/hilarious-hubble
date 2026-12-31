@@ -428,7 +428,7 @@ export const de = {
   'home.faqQ8': 'Sind Apple AirTags im aufgegebenen Gepäck erlaubt?',
   'home.faqA8': '<strong>Ja.</strong> FAA, TSA, EASA und Airlines weltweit – darunter Air France, Emirates und Lufthansa – erlauben Apple AirTags und Gepäcktracker mit CR2032-Knopfzelle offiziell im aufgegebenen Gepäck.',
   'home.faqQ9': 'Darf ich Melatonin ins Flugzeug nach Großbritannien, Frankreich oder Singapur mitnehmen?',
-  'home.faqA9': '<strong>Ja.</strong> Melatonin-Tabletten und -Gummis kommen im Handgepäck und im aufgegebenen Gepäck durch die TSA-Kontrolle. UK Border Force und MHRA erlauben Einreisenden einen Eigenbedarf von bis zu drei Monaten, Frankreich lässt frei verkäufliche Präparate unter 1,9 mg zu, und die HSA in Singapur führt es als zugelassenes Nahrungsergänzungsmittel.',
+  'home.faqA9': '<strong>Ja.</strong> Melatonin-Tabletten und -Gummis kommen im Handgepäck und im aufgegebenen Gepäck durch die TSA-Kontrolle. UK Border Force und MHRA erlauben Einreisenden einen Eigenbedarf von bis zu drei Monaten, Frankreich lässt frei verkäufliche Präparate unter 1,9 mg zu, und nach Singapur dürfen Sie genehmigungsfreie Medikamente für bis zu drei Monate mitnehmen, mit einer Kopie des Rezepts oder einem ärztlichen Schreiben.',
   'home.faqQ10': 'Darf ich Nikotinbeutel (ZYN) ins Flugzeug oder nach Singapur mitnehmen?',
   'home.faqA10': 'Nikotinbeutel sind auf US-Inlandsflügen und in den meisten Ländern Europas im Handgepäck und im aufgegebenen Gepäck erlaubt. <strong>In Singapur sind sie jedoch strikt verboten</strong>, mit Bußgeldern von bis zu 10.000 SGD. Auch nach Frankreich und Australien dürfen Reisende sie nicht mitbringen.',
   'home.seoEyebrow': 'Offizieller Leitfaden {year}',

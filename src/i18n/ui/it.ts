@@ -428,7 +428,7 @@ export const it = {
   'home.faqQ8': 'Gli Apple AirTag sono ammessi nel bagaglio da stiva?',
   'home.faqA8': '<strong>Sì.</strong> FAA, TSA, EASA e compagnie aeree di tutto il mondo — tra cui Air France, Emirates e Lufthansa — approvano ufficialmente gli Apple AirTag e i localizzatori per bagagli con pila a bottone CR2032 nel bagaglio imbarcato.',
   'home.faqQ9': 'Posso portare la melatonina in aereo verso Regno Unito, Francia o Singapore?',
-  'home.faqA9': '<strong>Sì.</strong> Compresse e caramelle gommose di melatonina passano il controllo TSA nel bagaglio a mano e in stiva. La UK Border Force e la MHRA consentono ai visitatori di entrare con una scorta personale di massimo tre mesi, la Francia ammette gli integratori da banco sotto 1,9 mg e la HSA di Singapore la classifica come integratore consentito.',
+  'home.faqA9': '<strong>Sì.</strong> Compresse e caramelle gommose di melatonina passano il controllo TSA nel bagaglio a mano e in stiva. La UK Border Force e la MHRA consentono ai visitatori di entrare con una scorta personale di massimo tre mesi, la Francia ammette gli integratori da banco sotto 1,9 mg e a Singapore puoi portare fino a tre mesi di medicinali personali che non richiedono autorizzazione, con una copia della ricetta o una lettera del medico.',
   'home.faqQ10': 'Posso portare le bustine di nicotina (ZYN) in aereo o a Singapore?',
   'home.faqA10': 'Le bustine di nicotina sono pienamente ammesse sui voli interni statunitensi e nella maggior parte d’Europa, sia nel bagaglio a mano sia in stiva. Tuttavia <strong>sono severamente vietate a Singapore</strong>, con multe fino a 10.000 SGD, e non si possono portare nemmeno in Francia o in Australia.',
   'home.seoEyebrow': 'Guida ufficiale {year}',

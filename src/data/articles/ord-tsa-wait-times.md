@@ -36,7 +36,7 @@ Before heading out to O'Hare on I-90 or via the CTA Blue Line, monitor real-time
 The Chicago Department of Aviation runs O'Hare's official website, [FlyChicago.com/ohare](https://www.flychicago.com/ohare/). It has TSA and security information and terminal maps, but it doesn't list ORD TSA wait times.
 
 ### 2. The Official MyTSA App
-Download the free **MyTSA app** (iOS/Android). It shows how busy O'Hare is likely to be on your day and time of travel, based on historical data, plus airport delay information.
+Download the free **MyTSA app** (iOS/Android). It shows how busy O'Hare is likely to be on your day and time of travel, based on historical data, plus passenger-reported wait times and airport delay information.
 
 ### 3. Google Live Security Status
 Searching `"ORD TSA wait times"` or `"O'Hare security wait times"` in Google pulls live wait time graph cards directly into your search results.

@@ -36,7 +36,7 @@ Check real-time security line conditions at Atlanta before leaving for College P
 Visit the official Hartsfield-Jackson airport tracker at [ATL.com](https://www.atl.com/times/). The portal updates estimated wait times across the Main, North, South, and International checkpoints using advanced automated queue-monitoring sensors.
 
 ### 2. MyTSA Mobile Application
-The official **MyTSA app** (iOS and Android) provides crowd-sourced live wait updates and historical wait graphs for each checkpoint at ATL.
+The official **MyTSA app** (iOS and Android) shows wait times reported by passengers at ATL, plus how busy the airport is likely to be based on historical data. TSA can't guarantee that passenger reports are accurate.
 
 ### 3. Google Live Wait Cards
 Typing `"ATL TSA wait times"` or `"Atlanta airport security line"` directly into Google surfaces live queue duration estimates pulled from real-time airport telemetry.

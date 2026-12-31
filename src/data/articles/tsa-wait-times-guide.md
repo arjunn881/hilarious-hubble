@@ -19,6 +19,7 @@ TSA's old wait times page is no longer on tsa.gov. The **TSA official website** 
 ### 2. MyTSA App (Official TSA Mobile App)
 The **MyTSA app** (free, iOS and Android) shows:
 - How busy your airport is likely to be on your day and time of travel, based on historical data
+- Wait times reported by other passengers, which TSA can't guarantee are accurate
 - Delay information for airports nationwide
 - What you can and can't bring through security
 - Prohibited items checker
@@ -272,7 +273,7 @@ ATL has two main security checkpoints that feed into the same underground concou
 
 ## Conclusion
 
-TSA wait times at major U.S. airports — LAX, JFK, DFW, IAH, ORD, ATL, and MIA — fluctuate dramatically based on time, day, terminal, and season. The single most reliable way to cut your security wait is [TSA PreCheck](/guide/tsa-precheck-guide/) (see [what TSA PreCheck is](/guide/what-is-tsa-precheck/)), which keeps 99% of members under 10 minutes. Use live tools like the MyTSA app and airport dashboards to check conditions before you leave, and plan to arrive early at high-volume airports.
+TSA wait times at major U.S. airports — LAX, JFK, DFW, IAH, ORD, ATL, and MIA — fluctuate dramatically based on time, day, terminal, and season. The single most reliable way to cut your security wait is [TSA PreCheck](/guide/tsa-precheck-guide/) (see [what TSA PreCheck is](/guide/what-is-tsa-precheck/)), which keeps 99% of members under 10 minutes. Use the MyTSA app and airport dashboards to check conditions before you leave, and plan to arrive early at high-volume airports.
 
 ---
 

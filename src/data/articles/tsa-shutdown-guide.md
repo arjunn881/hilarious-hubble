@@ -83,7 +83,7 @@ After the shutdown ends, Congress typically passes back pay for all federal work
 1. **Continue traveling normally** — flights operate and airports stay open
 2. **Arrive earlier than usual** — staffing may be reduced at some checkpoints
 3. **Have TSA PreCheck** — PreCheck lanes often have better staffing ratios
-4. **Check the MyTSA app** for real-time wait times at your airport
+4. **Check the MyTSA app** for passenger-reported wait times, and your airport's website for current ones
 5. **Monitor news** — check TSA.gov for official advisories
 
 ---

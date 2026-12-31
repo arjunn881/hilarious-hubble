@@ -587,6 +587,12 @@ const SECURITY_NOTES: { [key: string]: { banner: string; quick: string; whatIs: 
     whatIs: "Melatonin is a hormone that helps control sleep. US shops sell it as a supplement, and TSA allows it in carry-on bags. In the UK it is a medicine available on prescription only.",
     checked: CHECKED,
   },
+  "melatonin:singapore": {
+    banner: "Melatonin tablets and gummies can go through security in carry-on bags. The melatonin medicine registered in Singapore is prescription-only, so carry a copy of your prescription or a doctor's letter.",
+    quick: "At airport security, melatonin tablets and gummies are fine in carry-on bags. For Singapore, carry a copy of your prescription or a doctor's letter and keep the original labeled packaging.",
+    whatIs: "Melatonin is a hormone that helps control sleep. US shops sell it as a supplement, and TSA allows it in carry-on bags. In Singapore the registered melatonin medicine, Circadin 2 mg, is available on prescription only.",
+    checked: "2026-12-31",
+  },
 };
 
 export function getSecurityNote(itemSlug: string, countrySlug: string) {

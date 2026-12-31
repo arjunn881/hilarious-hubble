@@ -484,14 +484,14 @@ export const UI_NATIVE_PAGES: Record<string, string[]> = {
     "マレーシアから入国する場合、個人用の食用油は5kgまたは5リットルまで許可なしで持ち込めます。",
     "말레이시아에서 입국할 때 개인용 식용유는 5kg 또는 5리터까지 허가 없이 가져올 수 있습니다.",
   ],
-  "Melatonin is OTC and legal to bring into Singapore for personal use (up to 3 months supply).": [
-    "Melatonin ist rezeptfrei und für bis zu drei Monate Eigenbedarf erlaubt.",
-    "La melatonina no necesita receta y se admite para tres meses de uso propio.",
-    "La mélatonine est en vente libre et admise pour trois mois d’usage personnel.",
-    "La melatonina è libera e ammessa per tre mesi di uso personale.",
-    "A melatonina é vendida sem receita e aceita para três meses de uso próprio.",
-    "メラトニンは処方箋なしで買え、個人用に3か月分まで持ち込めます。",
-    "멜라토닌은 처방전 없이 살 수 있고 개인용으로 3개월 치까지 됩니다.",
+  "Bring up to 3 months' supply of melatonin into Singapore for personal use, with a copy of your prescription or a doctor's letter.": [
+    "Melatonin für bis zu drei Monate Eigenbedarf ist erlaubt. Nehmen Sie eine Kopie des Rezepts oder ein ärztliches Schreiben mit.",
+    "Puedes llevar melatonina para tres meses de uso propio, con una copia de la receta o una carta del médico.",
+    "La mélatonine est admise pour trois mois d’usage personnel, avec une copie de l’ordonnance ou une lettre du médecin.",
+    "La melatonina è ammessa per tre mesi di uso personale, con una copia della ricetta o una lettera del medico.",
+    "A melatonina é aceita para três meses de uso próprio, com cópia da receita ou carta do médico.",
+    "メラトニンは個人用に3か月分まで持ち込めます。処方箋の写しか医師の手紙を携帯してください。",
+    "멜라토닌은 개인용으로 3개월 치까지 가져갈 수 있습니다. 처방전 사본이나 의사 소견서를 함께 챙기세요.",
   ],
   "Strict prohibitions on bringing meat, milk, and plant products from non-EU countries into the UK.": [
     "Fleisch, Milch und Pflanzen aus Ländern außerhalb der EU dürfen nur sehr eingeschränkt nach Großbritannien.",
