@@ -154,11 +154,11 @@
   },
   "airpods": {
    "published": "2026-09-02",
-   "modified": "2026-12-19"
+   "modified": "2026-12-31"
   },
   "airtag": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-31"
   },
   "battery-pack": {
    "published": "2026-07-29",
@@ -246,7 +246,7 @@
   },
   "ipad": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "kindle": {
    "published": "2026-07-29",
@@ -258,7 +258,7 @@
   },
   "laptop": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-31"
   },
   "lithium-batteries": {
    "published": "2026-07-29",
@@ -278,7 +278,7 @@
   },
   "power-bank": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "rechargeable-batteries": {
    "published": "2026-07-29",
@@ -306,7 +306,7 @@
   },
   "vape": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-31"
   },
   "wifi-router": {
    "published": "2026-12-13",
@@ -346,7 +346,7 @@
   },
   "matchbox": {
    "published": "2026-08-01",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "matches": {
    "published": "2026-07-29",
@@ -366,7 +366,7 @@
   },
   "apples": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "baby-food": {
    "published": "2026-07-29",
@@ -378,7 +378,7 @@
   },
   "beef-jerky": {
    "published": "2026-09-02",
-   "modified": "2026-12-19"
+   "modified": "2026-12-31"
   },
   "bread": {
    "published": "2026-12-13",
@@ -406,7 +406,7 @@
   },
   "chips": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "chocolate-bar": {
    "published": "2026-07-29",
@@ -438,7 +438,7 @@
   },
   "fresh-fruits": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-31"
   },
   "fruit": {
    "published": "2026-07-29",
@@ -466,7 +466,7 @@
   },
   "instant-noodles": {
    "published": "2026-08-01",
-   "modified": "2026-12-19"
+   "modified": "2026-12-31"
   },
   "jam": {
    "published": "2026-12-13",
@@ -482,7 +482,7 @@
   },
   "nuts": {
    "published": "2026-08-01",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "peanut-butter": {
    "published": "2026-07-29",
@@ -518,7 +518,7 @@
   },
   "tea-bags": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "vegetables": {
    "published": "2026-12-13",
@@ -550,7 +550,7 @@
   },
   "ice-pack": {
    "published": "2026-09-02",
-   "modified": "2026-12-15"
+   "modified": "2026-12-31"
   },
   "wheelchair": {
    "published": "2026-12-13",
@@ -586,7 +586,7 @@
   },
   "picture-frame": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "pillow": {
    "published": "2026-12-13",
@@ -714,7 +714,7 @@
   },
   "acetaminophen": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "cbd-oil": {
    "published": "2026-09-02",
@@ -730,7 +730,7 @@
   },
   "cough-syrup": {
    "published": "2026-07-29",
-   "modified": "2026-12-23"
+   "modified": "2026-12-31"
   },
   "cpap-machine": {
    "published": "2026-12-13",
@@ -750,7 +750,7 @@
   },
   "ibuprofen": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "inhaler": {
    "published": "2026-07-29",
@@ -866,7 +866,7 @@
   },
   "face-wash": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "hair-dryer": {
    "published": "2026-07-29",
@@ -874,7 +874,7 @@
   },
   "hair-gel": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "hair-spray": {
    "published": "2026-07-29",
@@ -898,7 +898,7 @@
   },
   "lotion": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "makeup": {
    "published": "2026-07-29",
@@ -926,7 +926,7 @@
   },
   "perfume": {
    "published": "2026-07-29",
-   "modified": "2026-10-29"
+   "modified": "2026-12-31"
   },
   "razor-blades": {
    "published": "2026-08-01",
@@ -946,7 +946,7 @@
   },
   "shoes": {
    "published": "2026-07-29",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "sneakers": {
    "published": "2026-09-02",
@@ -966,7 +966,7 @@
   },
   "toothpaste": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-31"
   },
   "tweezers": {
    "published": "2026-07-29",
@@ -1110,11 +1110,11 @@
   },
   "razor": {
    "published": "2026-07-29",
-   "modified": "2026-12-19"
+   "modified": "2026-12-31"
   },
   "scissors": {
    "published": "2026-07-29",
-   "modified": "2026-11-18"
+   "modified": "2026-12-31"
   },
   "screwdriver": {
    "published": "2026-07-29",
@@ -1144,7 +1144,7 @@
   },
   "apple-airtag-on-plane": {
    "published": "2026-08-30",
-   "modified": "2026-12-16"
+   "modified": "2026-12-31"
   },
   "atl-tsa-wait-times": {
    "published": "2026-08-17",
@@ -1212,7 +1212,7 @@
   },
   "extension-cord-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-31"
   },
   "flying-with-medication-guidelines": {
    "published": "2026-07-29",
@@ -1260,7 +1260,7 @@
   },
   "lithium-battery-rules": {
    "published": "2026-08-22",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "matches-on-plane": {
    "published": "2026-08-10",
@@ -1276,11 +1276,11 @@
   },
   "mouthwash-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-31"
   },
   "nicotine-pouches-on-plane": {
    "published": "2026-08-30",
-   "modified": "2026-12-27"
+   "modified": "2026-12-31"
   },
   "ord-tsa-wait-times": {
    "published": "2026-08-17",
@@ -1292,7 +1292,7 @@
   },
   "perfume-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-09-28"
+   "modified": "2026-12-31"
   },
   "personal-item-bag-size-by-airline": {
    "published": "2026-12-16",
@@ -1328,11 +1328,11 @@
   },
   "shampoo-on-plane": {
    "published": "2026-08-10",
-   "modified": "2026-12-15"
+   "modified": "2026-12-31"
   },
   "shoes-in-carry-on": {
    "published": "2026-08-10",
-   "modified": "2026-12-24"
+   "modified": "2026-12-31"
   },
   "smart-luggage-lithium-airline-rules": {
    "published": "2026-10-09",
@@ -1364,11 +1364,11 @@
   },
   "tsa-food-rules": {
    "published": "2026-08-22",
-   "modified": "2026-12-15"
+   "modified": "2026-12-31"
   },
   "tsa-liquids-rule-explained": {
    "published": "2026-08-22",
-   "modified": "2026-12-16"
+   "modified": "2026-12-31"
   },
   "tsa-luggage-locks": {
    "published": "2026-12-16",
