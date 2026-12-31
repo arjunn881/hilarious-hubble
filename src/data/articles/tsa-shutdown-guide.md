@@ -171,4 +171,4 @@ TSA — the Transportation Security Administration — is a foundational part of
 - [TSA Official Website](https://www.tsa.gov)
 - [TSA About Us](https://www.tsa.gov/about)
 - [Department of Homeland Security](https://www.dhs.gov)
-- [TSA Pay and Benefits](https://www.tsa.gov/about/tsa-careers)
+- [TSA Pay and Benefits](https://www.tsa.gov/about/careers/benefits)

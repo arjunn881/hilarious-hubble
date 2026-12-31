@@ -139,5 +139,5 @@ Protein powder is fully allowed on planes — it is not prohibited by TSA. For c
 
 ## Official References
 
-- [TSA — What Can I Bring: Powder](https://www.tsa.gov/travel/security-screening/whatcanibring/items/powder-like-substances)
+- [TSA — What Can I Bring: Powder](https://www.tsa.gov/travel/security-screening/whatcanibring/items/protein-or-energy-powders)
 - [TSA Liquids Rule](https://www.tsa.gov/travel/security-screening/liquids-rule)

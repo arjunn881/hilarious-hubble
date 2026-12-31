@@ -1131,7 +1131,7 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     firearms: "Arms and ammunition need a licence from the Singapore Police Force before they can be brought into Singapore.",
     passport: "Submit the SG Arrival Card online through ICA, free of charge, within three days before you arrive, using the passport you will travel on.",
     driving: "",
-    officialUrl: "https://www.customs.gov.sg/individuals/",
+    officialUrl: "https://www.customs.gov.sg/at-customs/",
   },
 };
 

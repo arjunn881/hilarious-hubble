@@ -143,5 +143,5 @@ Solid wax candles — the most common type — are carry-on friendly and can be 
 
 ## Official References
 
-- [TSA What Can I Bring — Candles](https://www.tsa.gov/travel/security-screening/whatcanibring/items/candles)
+- [TSA What Can I Bring — Candles](https://www.tsa.gov/travel/security-screening/whatcanibring/items/solid-candles)
 - [TSA Liquids Rule](https://www.tsa.gov/travel/security-screening/liquids-rule)

@@ -32,11 +32,11 @@ This complete guide details real-time wait time tracking tools, security checkpo
 
 Before heading out to O'Hare on I-90 or via the CTA Blue Line, monitor real-time checkpoint data using these verified platforms:
 
-### 1. FlyChicago Official Live Wait Times
-The Chicago Department of Aviation operates [FlyChicago.com/ohare](https://www.flychicago.com/ohare/myflight/waittimes/pages/default.aspx). It publishes live wait times sensor-tracked by checkpoint across all four active terminals with 5-minute refresh cycles.
+### 1. FlyChicago, O'Hare's Official Website
+The Chicago Department of Aviation runs O'Hare's official website, [FlyChicago.com/ohare](https://www.flychicago.com/ohare/). It has TSA and security information and terminal maps, but it doesn't list ORD TSA wait times.
 
 ### 2. The Official MyTSA App
-Download the free **MyTSA app** (iOS/Android). It provides crowd-sourced, real-time wait time reports as well as historical hourly wait patterns for every checkpoint at ORD.
+Download the free **MyTSA app** (iOS/Android). It shows how busy O'Hare is likely to be on your day and time of travel, based on historical data, plus airport delay information.
 
 ### 3. Google Live Security Status
 Searching `"ORD TSA wait times"` or `"O'Hare security wait times"` in Google pulls live wait time graph cards directly into your search results.
@@ -145,7 +145,7 @@ ORD wait times are comparable to other giant hub airports like [ATL](/guide/atl-
 
 ## Sources
 
-- Chicago Department of Aviation, [FlyChicago O'Hare](https://www.flychicago.com/ohare/): live wait times, airline directory and terminal maps.
+- Chicago Department of Aviation, [FlyChicago O'Hare](https://www.flychicago.com/ohare/): security information, airline directory and terminal maps.
 - [O'Hare International Airport](https://en.wikipedia.org/wiki/O%27Hare_International_Airport): 2025 passenger count, terminal assignments, Concourse D and O'Hare Global Terminal timeline.
 - NPR, [TSA will no longer require travelers to remove shoes](https://www.npr.org/2025/07/08/nx-s1-5460978/tsa-shoes-stay-on-airport-security-screening) (8 July 2025).
 

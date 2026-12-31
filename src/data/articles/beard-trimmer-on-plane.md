@@ -118,5 +118,5 @@ Beard trimmers and electric shavers are one of the most travel-friendly grooming
 
 ## Official References
 
-- [TSA What Can I Bring — Electric Razors](https://www.tsa.gov/travel/security-screening/whatcanibring/items/electric-razors-and-shavers)
+- [TSA What Can I Bring — Electric Razors](https://www.tsa.gov/travel/security-screening/whatcanibring/items/electric-razors)
 - [FAA Lithium Battery Safety](https://www.faa.gov/hazmat/packsafe/more_info/?hazmat=7)

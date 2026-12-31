@@ -246,7 +246,7 @@
     {
       "name": "Japan Airlines (JAL)",
       "status": "ALLOWED",
-      "notes": "Melatonin is permitted in cabin baggage on JAL flights. Japan classifies melatonin as a health supplement, not a controlled drug, so no import permit is required for personal quantities."
+      "notes": "Melatonin is permitted in cabin baggage on JAL flights. Japan treats melatonin as a medicine, so bring only a supply for your own use. No import certificate is needed for up to 2 months' supply, or 1 month if it is prescription medicine."
     },
     {
       "name": "Korean Air",
@@ -256,13 +256,13 @@
     {
       "name": "ANA (All Nippon Airways)",
       "status": "ALLOWED",
-      "notes": "Melatonin supplements permitted in carry-on and checked bags. No declaration required for personal quantities at Japanese customs."
+      "notes": "Melatonin supplements permitted in carry-on and checked bags. Japan treats melatonin as a medicine, so keep to a personal supply; one month's supply is the safe choice."
     }
   ],
   "international": {
     "Japan": {
       "status": "ALLOWED",
-      "reason": "Melatonin is not classified as a controlled substance or designated pharmaceutical in Japan. It is sold as a health food supplement domestically and travelers may bring a personal supply for their stay. Japan Customs does not require a yakkan shoumei import certificate for melatonin. Recommended limit: up to a 1-month supply for personal use. Note: melatonin is not widely sold in Japanese pharmacies, so bring your supply from home."
+      "reason": "Japan's health ministry lists melatonin as an ingredient used only in medicines, so melatonin supplements and gummies count as medicines there. You can bring medicines for your own use without an import certificate (yakkan shoumei, now called yunyu kakunin-sho) up to a 2-month supply, or 1 month for prescription medicines. One month's supply is the safe choice. Keep it in the original packaging, and don't give or sell it to anyone else in Japan."
     },
     "South Korea": {
       "status": "ALLOWED",
@@ -307,7 +307,7 @@
     },
     {
       "question": "Can I bring melatonin to Japan?",
-      "answer": "Yes. Melatonin is not a controlled substance in Japan and does not require a yakkan shoumei import certificate. You can bring a personal supply (up to about 1 month) in your carry-on or checked bag through Narita or Haneda Airport without special permits. Note: melatonin is not commonly sold in Japanese pharmacies, so bring your supply from home."
+      "answer": "Yes, for your own use. Japan treats melatonin as a medicine, including gummies. You can bring up to a 2-month supply without a yakkan shoumei import certificate, or 1 month if it is prescription medicine, in your carry-on or checked bag through Narita or Haneda Airport. One month's supply is the safe choice. Keep it in the original packaging, and don't give or sell it to others in Japan."
     },
     {
       "question": "Can I bring melatonin to South Korea?",
@@ -350,7 +350,7 @@
     {
       "effectiveDate": "2026-09-28",
       "change": "Added Japan and South Korea international rules, JAL/ANA/Korean Air airline entries, and Japan/Korea FAQ entries targeting ranking GSC queries.",
-      "source": "https://www.customs.go.jp/english/c-answer_e/keitai/7106_e.htm"
+      "source": "https://www.customs.go.jp/english/c-answer_e/imtsukan/1806_e.htm"
     }
   ],
   "restrictionType": "Medical",

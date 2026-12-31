@@ -35,7 +35,7 @@ export function getFlightsSources(lang: Lang): FlightsSourceLink[] {
     { id: "icaoPowerBank", publisher: "ICAO", url: "https://www.icao.int/news/new-power-bank-restrictions-will-safeguard-international-aviation" },
     { id: "carryOnSize", publisher: "United Airlines", url: "https://www.united.com/en/us/fly/baggage/carry-on-bags.html" },
     { id: "eu261", publisher: "European Union (Your Europe)", url: `https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_${euLang}.htm` },
-    { id: "usRefund", publisher: "U.S. Department of Transportation", url: "https://www.transportation.gov/airconsumer/refunds" },
+    { id: "usRefund", publisher: "U.S. Department of Transportation", url: "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds" },
     { id: "realId", publisher: "TSA", url: "https://www.tsa.gov/real-id" },
   ];
 }

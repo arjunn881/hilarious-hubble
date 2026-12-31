@@ -14,12 +14,12 @@ TSA wait times can swing from 8 minutes to 90 minutes at the same airport depend
 ## How to Check TSA Wait Times (Live)
 
 ### 1. TSA's Official Wait Time Tool
-The **TSA official website** at [tsa.gov/what-to-expect/wait-times](https://www.tsa.gov/what-to-expect/wait-times) shows crowd-sourced, self-reported wait times submitted by travelers at each checkpoint. These are updated throughout the day.
+TSA's old wait times page is no longer on tsa.gov. The **TSA official website** now points travelers to the [MyTSA app](https://www.tsa.gov/mobile), which shows how busy an airport is likely to be on your day and time of travel. That estimate comes from historical data, so check your airport's own website for current waits.
 
 ### 2. MyTSA App (Official TSA Mobile App)
 The **MyTSA app** (free, iOS and Android) shows:
-- Current estimated wait times by airport and terminal
-- Historical wait time patterns by hour and day
+- How busy your airport is likely to be on your day and time of travel, based on historical data
+- Delay information for airports nationwide
 - What you can and can't bring through security
 - Prohibited items checker
 
@@ -173,7 +173,7 @@ Several variables consistently drive longer or shorter security lines:
 ## Frequently Asked Questions
 
 **Q: What are TSA wait times right now?**
-A: Check tsa.gov, the MyTSA app, or your specific airport's website for live, crowd-sourced wait time estimates.
+A: Check your airport's website for current wait times. The MyTSA app shows how busy the airport is likely to be, based on historical data.
 
 **Q: What are IAH TSA wait times?**
 A: At IAH (Houston Bush Intercontinental), typical peak-hour wait times range from 20–60 minutes by terminal. TSA PreCheck members average under 10 minutes.
@@ -197,7 +197,7 @@ A: Hartsfield-Jackson Atlanta (ATL) security wait times typically range from 20�
 A: Miami International (MIA) security wait times range from 20–60 minutes at peak, with Terminal J (international) often busiest. TSA PreCheck significantly reduces waits across all concourses.
 
 **Q: How do I check TSA wait times at my airport?**
-A: Use the free MyTSA app, visit tsa.gov/what-to-expect/wait-times, or check your airport's official website for live security data.
+A: Use the free MyTSA app, which shows how busy an airport is likely to be based on historical data, and check your airport's official website for current security waits.
 
 ---
 
@@ -218,7 +218,7 @@ A: Use the free MyTSA app, visit tsa.gov/what-to-expect/wait-times, or check you
 - For a complete terminal checkpoint layout and flight bank strategy, read our dedicated [ORD TSA Wait Times Guide](/guide/ord-tsa-wait-times/)
 - Terminal 1 (United Hub) has excellent TSA PreCheck coverage
 - Terminal 5 international departures can have the longest waits — arrive 3 hours early
-- Check [flychicago.com](https://www.flychicago.com/) for live ORD wait times
+- Check [flychicago.com](https://www.flychicago.com/) for ORD security and terminal information
 - Rush hour flights (7–9am, 4–7pm) on weekdays have the highest wait times
 
 ---
@@ -289,8 +289,7 @@ TSA wait times at major U.S. airports — LAX, JFK, DFW, IAH, ORD, ATL, and MIA 
 
 ## Official References
 
-- [TSA Wait Times Tool](https://www.tsa.gov/what-to-expect/wait-times)
-- [MyTSA App](https://www.tsa.gov/travel/travel-tips/mytsa-app)
+- [MyTSA App: TSA's tool for checking how busy an airport is likely to be](https://www.tsa.gov/mobile)
 - [IAH Airport - Fly2Houston](https://www.fly2houston.com/)
 - [LAX Airport Wait Times](https://www.flylax.com/)
 - [DFW Airport](https://www.dfwairport.com/)

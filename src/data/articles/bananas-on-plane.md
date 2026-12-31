@@ -112,6 +112,6 @@ Bananas are perfectly fine to bring through TSA on domestic US flights — pack 
 
 ## Official References
 
-- [TSA Food and Snacks Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/items/food)
-- [USDA Bringing Food into the US](https://www.aphis.usda.gov/aphis/ourfocus/importexport/traveler-information)
+- [TSA Food and Snacks Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/food)
+- [USDA Bringing Food into the US](https://www.aphis.usda.gov/traveling-with-ag-products)
 - [Australian Border Force Biosecurity](https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in)

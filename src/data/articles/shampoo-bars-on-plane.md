@@ -153,4 +153,4 @@ Shampoo bars are the ultimate carry-on travel hack. As solid products, they bypa
 ## Official References
 
 - [TSA Liquids Rule Overview](https://www.tsa.gov/travel/security-screening/liquids-rule)
-- [TSA What Can I Bring — Bar Soap](https://www.tsa.gov/travel/security-screening/whatcanibring/items/bar-soap)
+- [TSA What Can I Bring — Bar Soap](https://www.tsa.gov/travel/security-screening/whatcanibring/items/soap-bar)

@@ -158,6 +158,6 @@ For domestic US travel, the rules are simple: dry pet food and solid treats are 
 
 ## Official References
 
-- [TSA Food and Beverage Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/items/food)
-- [USDA Animal Product Import Rules](https://www.aphis.usda.gov/aphis/ourfocus/importexport/traveler-information)
+- [TSA Food and Beverage Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/food)
+- [USDA Animal Product Import Rules](https://www.aphis.usda.gov/traveling-with-ag-products)
 - [Australian Border Force — Animal Products](https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in)

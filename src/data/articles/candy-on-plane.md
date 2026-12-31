@@ -166,6 +166,6 @@ Candy is one of the most carry-on-friendly items you can pack. Solid candy of an
 
 ## Official References
 
-- [TSA Food and Beverage Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/items/food)
-- [USDA International Traveler Food Restrictions](https://www.aphis.usda.gov/aphis/ourfocus/importexport/traveler-information)
+- [TSA Food and Beverage Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/food)
+- [USDA International Traveler Food Restrictions](https://www.aphis.usda.gov/traveling-with-ag-products)
 - [Australian Border Force — Food Items](https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in)

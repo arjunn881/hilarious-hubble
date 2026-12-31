@@ -123,6 +123,6 @@ The lighter rule is simpler than it seems: **one disposable lighter in carry-on 
 
 ## Official References
 
-- [TSA What Can I Bring — Lighters](https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters)
+- [TSA What Can I Bring — Lighters](https://www.tsa.gov/travel/security-screening/whatcanibring/items/lighters-disposable-and-zippo)
 - [FAA Hazardous Materials — Lighters](https://www.faa.gov/hazmat/packsafe/more_info/?hazmat=7)
 - [DOT Lighter Regulations](https://www.phmsa.dot.gov/)

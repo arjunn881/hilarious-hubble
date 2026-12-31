@@ -148,5 +148,5 @@ Screwdrivers follow a straightforward 7-inch rule: under 7 inches = carry-on OK,
 
 ## Official References
 
-- [TSA What Can I Bring — Tools](https://www.tsa.gov/travel/security-screening/whatcanibring/items/screwdrivers)
+- [TSA What Can I Bring — Tools](https://www.tsa.gov/travel/security-screening/whatcanibring/items/screwdrivers-shorter-7-inches)
 - [TSA Prohibited Items List](https://www.tsa.gov/travel/security-screening/whatcanibring/all)

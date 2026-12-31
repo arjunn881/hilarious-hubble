@@ -161,5 +161,5 @@ Alkaline batteries (AA, AAA, C, D, 9V) are the simplest case — they go anywher
 ## Official References
 
 - [FAA Lithium Battery Safety](https://www.faa.gov/hazmat/packsafe/more_info/?hazmat=7)
-- [TSA Batteries Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/items/batteries)
+- [TSA Batteries Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-batteries-aa-aaa-c-and-d)
 - [IATA Lithium Battery Guidance](https://www.iata.org/en/programs/cargo/dgr/lithium-batteries/)

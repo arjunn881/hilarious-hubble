@@ -132,4 +132,4 @@ Hot sauce follows the same rule as all liquids: 3.4 oz or less in carry-on, unli
 ## Official References
 
 - [TSA Liquids Rule](https://www.tsa.gov/travel/security-screening/liquids-rule)
-- [TSA Food Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/items/food)
+- [TSA Food Guidelines](https://www.tsa.gov/travel/security-screening/whatcanibring/food)

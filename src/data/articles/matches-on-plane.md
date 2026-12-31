@@ -142,6 +142,6 @@ Matches are among the most restricted common items in aviation. Remember the two
 
 ## Official References
 
-- [TSA What Can I Bring — Matches](https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches)
+- [TSA What Can I Bring — Matches](https://www.tsa.gov/travel/security-screening/whatcanibring/items/matches-safety-matches)
 - [FAA Hazardous Materials — 49 CFR 175.10](https://www.faa.gov/hazmat/packsafe/)
 - [ICAO Dangerous Goods Regulations](https://www.icao.int/safety/dangerousgoods/Pages/default.aspx)

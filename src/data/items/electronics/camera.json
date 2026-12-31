@@ -85,7 +85,7 @@
     "pageTitle": "Can I bring camera on a plane?"
   },
   "faa": {
-    "officialUrl": "https://www.faa.gov/hazmat/packsafe/cameras-and-camera-equipment",
+    "officialUrl": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
     "applicable": true
   },
   "sources": [
@@ -97,7 +97,7 @@
     },
     {
       "name": "FAA PackSafe",
-      "url": "https://www.faa.gov/hazmat/packsafe/cameras-and-camera-equipment",
+      "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
       "verified": "2026-09-28",
       "priority": 2
     }
@@ -187,7 +187,7 @@
     {
       "effectiveDate": "2026-09-28",
       "change": "Added Korean Air, Asiana, JAL airline rules, spare battery safety rules, and film scanner guidance.",
-      "source": "https://www.faa.gov/hazmat/packsafe/cameras-and-camera-equipment"
+      "source": "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
     }
   ],
   "restrictionType": "Electronic",

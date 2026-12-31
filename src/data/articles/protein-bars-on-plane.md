@@ -136,5 +136,5 @@ Protein bars are one of the most travel-friendly foods you can pack — no liqui
 
 ## Official References
 
-- [TSA Food and Snacks — What Can I Bring](https://www.tsa.gov/travel/security-screening/whatcanibring/items/food)
-- [USDA Traveler Information — Food and Plant Products](https://www.aphis.usda.gov/aphis/ourfocus/importexport/traveler-information)
+- [TSA Food and Snacks — What Can I Bring](https://www.tsa.gov/travel/security-screening/whatcanibring/food)
+- [USDA Traveler Information — Food and Plant Products](https://www.aphis.usda.gov/traveling-with-ag-products)

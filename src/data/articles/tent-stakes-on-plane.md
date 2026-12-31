@@ -107,4 +107,4 @@ The rule is simple: **tent stakes go in your checked bag**. There is zero ambigu
 ## Official References
 
 - [TSA What Can I Bring](https://www.tsa.gov/travel/security-screening/whatcanibring/all)
-- [TSA Sharp Objects Policy](https://www.tsa.gov/travel/security-screening/whatcanibring/items/sharp-objects)
+- [TSA Sharp Objects Policy](https://www.tsa.gov/travel/security-screening/whatcanibring/sharp-objects)

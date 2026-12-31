@@ -134,5 +134,5 @@ The simplest advice for traveling fitness enthusiasts: leave your dumbbells at h
 
 ## Official References
 
-- [TSA What Can I Bring — Sports Equipment](https://www.tsa.gov/travel/security-screening/whatcanibring/sport)
+- [TSA What Can I Bring — Sports Equipment](https://www.tsa.gov/travel/security-screening/whatcanibring/sporting-and-camping)
 - [FAA Checked Baggage Guidelines](https://www.faa.gov/)

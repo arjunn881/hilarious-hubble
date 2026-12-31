@@ -146,5 +146,5 @@ Electric toothbrushes are among the most hassle-free devices to bring on a plane
 
 ## Official References
 
-- [TSA — Electric Toothbrush](https://www.tsa.gov/travel/security-screening/whatcanibring/items/electric-toothbrush)
+- [TSA — Electric Toothbrush](https://www.tsa.gov/travel/security-screening/whatcanibring/items/electronic-toothbrush)
 - [FAA — Lithium Batteries in Baggage](https://www.faa.gov/hazmat/packsafe/more_info/?hazmat=7)

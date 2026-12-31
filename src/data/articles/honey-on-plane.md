@@ -170,4 +170,4 @@ Flying with honey comes down to two separate sets of rules: TSA's liquids rule (
 - [TSA Liquids Rule](https://www.tsa.gov/travel/security-screening/liquids-rule)
 - [Canada Border Services Agency — Food Declaration](https://www.cbsa-asfc.gc.ca/travel-voyage/declare-eng.html)
 - [Australian Border Force — Biosecurity](https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in)
-- [USDA Bringing Food into the US](https://www.aphis.usda.gov/aphis/ourfocus/importexport/traveler-information)
+- [USDA Bringing Food into the US](https://www.aphis.usda.gov/traveling-with-ag-products)

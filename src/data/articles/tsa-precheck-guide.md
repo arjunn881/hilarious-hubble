@@ -58,7 +58,7 @@ Renewal is cheaper than a new application and can be completed fully online with
 Getting TSA PreCheck involves a straightforward process:
 
 ### Step 1: Apply Online
-Visit [TSA PreCheck enrollment](https://www.tsa.gov/precheck/apply) and complete the online application. You'll provide:
+Visit [TSA PreCheck enrollment](https://www.tsa.gov/precheck) and complete the online application. You'll provide:
 - Full legal name (as it appears on your ID)
 - Date of birth
 - Address
