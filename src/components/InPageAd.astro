@@ -6,7 +6,7 @@
  * (owner's decision, 1 Jan 2027). Not on any other page type.
  *
  * Policy safeguards (scripts/spam-guard.mjs fails the build if they go):
- *   - In the page flow: not sticky, covers nothing, no close button, and 24px
+ *   - In the page flow: not sticky, covers nothing, no close button, and 32px
  *     clear of the content above and below (AdSense accidental-click rules).
  *   - The ad code runs on ads.bringonplane.com (source in ads-host/), never on
  *     this page, so it cannot read or change the page. The iframe is also
@@ -36,7 +36,7 @@ const LABELS: Record<string, string> = {
 const label = LABELS[lang] ?? LABELS.en;
 ---
 
-<aside id="bop-inpage-ad" class="bop-inpage-ad no-print" aria-label={label}>
+<aside id="bop-inpage-ad" class="bop-inpage-ad no-print" data-nosnippet aria-label={label}>
   <div class="bop-inpage-ad-label">{label}</div>
   <div id="bop-inpage-ad-slot" class="bop-inpage-ad-slot"></div>
 </aside>
@@ -44,7 +44,7 @@ const label = LABELS[lang] ?? LABELS.en;
 <style is:global>
   .bop-inpage-ad { display: none; }
   @media (max-width: 768px) {
-    .bop-inpage-ad { display: block; margin: 24px 0; visibility: hidden; }
+    .bop-inpage-ad { display: block; margin: 32px 0; visibility: hidden; }
     .bop-inpage-ad[data-filled="true"] { visibility: visible; }
     .bop-inpage-ad[data-off="true"] { display: none; }
   }
@@ -106,8 +106,19 @@ const label = LABELS[lang] ?? LABELS.en;
         },
         { rootMargin: "300px 0px" },
       );
-      io.observe(box);
+      // Wait for the page itself: the ad must never compete with the content.
+      if (document.readyState === "complete") io.observe(box);
+      else window.addEventListener("load", function () { io.observe(box); }, { once: true });
     }
+
+    // The block sits above the question, so remove it before the first paint for
+    // visitors who never get the ad; removing it later would make the page jump.
+    function dropEarly() {
+      var box = document.getElementById("bop-inpage-ad");
+      if (box && inEurope()) box.dataset.off = "true";
+    }
+    dropEarly();
+    document.addEventListener("astro:after-swap", dropEarly);
 
     // Fires on the first load and after every client-side navigation.
     document.addEventListener("astro:page-load", setup);
