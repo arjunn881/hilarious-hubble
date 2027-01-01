@@ -346,6 +346,9 @@ const articleSchema = {
     <!-- Breadcrumbs matching reference image format -->
     <Breadcrumbs items={breadcrumbItems} />
 
+    <!-- Phone-only Adsterra banner, above the question (owner's decision, 1 Jan 2027) -->
+    <InPageAd />
+
     <!-- Item & Airline Metadata Header -->
     <header class="mb-10">
       <div class="flex flex-wrap items-center gap-3 mb-3">
@@ -552,9 +555,6 @@ const articleSchema = {
       </div>
 
     </div>
-
-    <!-- Phone-only Adsterra banner, below the verdict cards and clear of buttons -->
-    <InPageAd />
 
     {combo && (
       <section class="my-10" aria-labelledby="airline-rules-heading">

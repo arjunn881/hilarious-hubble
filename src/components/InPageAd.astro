@@ -1,20 +1,20 @@
 ---
 /**
  * InPageAd.astro
- * One Adsterra 320x50 banner, phones only, directly below the carry-on and
- * checked-bag verdict cards on item, item x airline and item x country pages.
- * Never above the verdict, and not on any other page type.
+ * One Adsterra 320x50 banner, phones only, between the breadcrumbs and the
+ * question at the top of item, item x airline and item x country pages
+ * (owner's decision, 1 Jan 2027). Not on any other page type.
  *
  * Policy safeguards (scripts/spam-guard.mjs fails the build if they go):
- *   - In the page flow: not sticky, covers nothing, no close button, and 48px
+ *   - In the page flow: not sticky, covers nothing, no close button, and 24px
  *     clear of the content above and below (AdSense accidental-click rules).
  *   - The ad code runs on ads.bringonplane.com (source in ads-host/), never on
  *     this page, so it cannot read or change the page. The iframe is also
  *     sandboxed without allow-top-navigation, so an ad cannot redirect visitors.
  *     allow-same-origin is safe only because that address is a different origin:
  *     never use it with srcdoc or a bringonplane.com URL.
- *   - Requested only when the visitor scrolls near it, so it cannot affect
- *     page speed, and never on screens wider than 768px.
+ *   - Requested only after the page has loaded, and never on screens wider
+ *     than 768px.
  *   - Its space is reserved and is kept when no ad fills, so nothing shifts.
  *   - Not requested for European time zones: the consent message on the site
  *     covers Google's ads, not Adsterra's cookies.
@@ -44,7 +44,7 @@ const label = LABELS[lang] ?? LABELS.en;
 <style is:global>
   .bop-inpage-ad { display: none; }
   @media (max-width: 768px) {
-    .bop-inpage-ad { display: block; margin: 48px 0; visibility: hidden; }
+    .bop-inpage-ad { display: block; margin: 24px 0; visibility: hidden; }
     .bop-inpage-ad[data-filled="true"] { visibility: visible; }
     .bop-inpage-ad[data-off="true"] { display: none; }
   }
