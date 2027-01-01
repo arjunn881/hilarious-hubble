@@ -35,6 +35,7 @@ import DestinationEssentials from "../../../../components/DestinationEssentials.
 import AffiliateRecommendationCard from "../../../../components/monetization/AffiliateRecommendationCard.astro";
 import FlightSearchWidget from "../../../../components/FlightSearchWidget.astro";
 import AdSenseVerdictUnit from "../../../../components/monetization/AdSenseVerdictUnit.astro";
+import InPageAd from "../../../../components/InPageAd.astro";
 import DutyFreeReminderCard from "../../../../components/DutyFreeReminderCard.astro";
 import Breadcrumbs from "../../../../components/seo/Breadcrumbs.astro";
 import RelatedLinksWidget from "../../../../components/seo/RelatedLinksWidget.astro";
@@ -507,6 +508,9 @@ const articleSchema = {
       </div>
 
     </div>
+
+    <!-- Phone-only Adsterra banner, below the verdict cards and clear of buttons -->
+    <InPageAd />
 
     {combo && (
       <section class="my-10" aria-labelledby="country-rules-heading">

@@ -32,6 +32,7 @@ import BuyingGuideBox from "../../../components/monetization/BuyingGuideBox.astr
 import ChecklistAddon from "../../../components/monetization/ChecklistAddon.astro";
 import DestinationEssentials from "../../../components/DestinationEssentials.astro";
 import AdSenseVerdictUnit from "../../../components/monetization/AdSenseVerdictUnit.astro";
+import InPageAd from "../../../components/InPageAd.astro";
 import VerdictActionCallout from "../../../components/VerdictActionCallout.astro";
 import DutyFreeReminderCard from "../../../components/DutyFreeReminderCard.astro";
 import { getPopularGuides, getRelatedCategories, POPULAR_AIRLINES, POPULAR_COUNTRIES } from "../../../lib/relatedEngine";
@@ -674,6 +675,9 @@ const i18n = {
         </p>
       </div>
     </div>
+
+    <!-- Phone-only Adsterra banner, below the verdict cards and clear of buttons -->
+    <InPageAd lang={lang} />
 
     <!-- 3. Zero-JS Destination Essentials card (32px vertical clearance) -->
     <DestinationEssentials lang={lang} />

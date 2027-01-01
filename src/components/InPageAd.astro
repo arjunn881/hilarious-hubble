@@ -1,64 +1,124 @@
 ---
 /**
  * InPageAd.astro
- * In-page (non-sticky) Adsterra 320x50 banner, shown once per page between the
- * main content and the footer. Replaces the old StickyBottomAd sticky bar
- * (kept in the repo but no longer rendered).
+ * One Adsterra 320x50 banner, phones only, directly below the carry-on and
+ * checked-bag verdict cards on item, item x airline and item x country pages.
+ * Never above the verdict, and not on any other page type.
  *
- * - Not fixed/sticky, no close button, nothing overlays content.
- * - Clear "Advertisement" label and spacing, away from buttons and AdSense units.
- * - Space is reserved (label + 50px) so the page does not shift when the ad loads.
- * - The ad script is loaded by the deferred loader in Layout.astro
- *   (window.__bopInitInPageAd), after first interaction or 1.5 s after load.
- * - If no ad fills within 8 s the block collapses (it sits at the bottom of the
- *   page, so this does not move content the reader is looking at).
+ * Policy safeguards (scripts/spam-guard.mjs fails the build if they go):
+ *   - In the page flow: not sticky, covers nothing, no close button, and 48px
+ *     clear of the content above and below (AdSense accidental-click rules).
+ *   - Runs in a sandboxed iframe without allow-top-navigation (no redirects)
+ *     and without allow-same-origin (an srcdoc frame with it could reach into
+ *     our page and remove its own sandbox).
+ *   - Requested only when the visitor scrolls near it, so it cannot affect
+ *     page speed, and never on screens wider than 768px.
+ *   - Its space is reserved and is kept when no ad fills, so nothing shifts.
+ *   - Not requested for European time zones: the consent message on the site
+ *     covers Google's ads, not Adsterra's cookies.
  */
-const isDev = import.meta.env.DEV;
+interface Props {
+  lang?: string;
+}
+const { lang = "en" } = Astro.props;
+const LABELS: Record<string, string> = {
+  en: "Advertisement",
+  de: "Anzeige",
+  es: "Publicidad",
+  fr: "Publicité",
+  it: "Pubblicità",
+  ja: "広告",
+  ko: "광고",
+  pt: "Publicidade",
+};
+const label = LABELS[lang] ?? LABELS.en;
 ---
 
-<aside
-  id="bop-inpage-ad"
-  class="no-print"
-  aria-label="Advertisement"
-  data-bop-dev={isDev ? "true" : "false"}
-  style="display: block; width: 100%; margin: 32px 0 24px 0; padding: 0 16px; box-sizing: border-box;"
->
-  <div style="width: 320px; max-width: 100%; margin: 0 auto;">
-    <div style="font-size: 10px; line-height: 14px; height: 14px; margin-bottom: 4px; font-weight: 600; color: #94a3b8; letter-spacing: 0.05em; text-transform: uppercase; text-align: center; user-select: none;">
-      Advertisement
-    </div>
-    <div
-      id="adsterra-inpage-slot"
-      style={
-        isDev
-          ? "width: 320px; max-width: 100%; height: 50px; overflow: hidden; border: 1px dashed #cbd5e1; box-sizing: border-box; display: flex; align-items: center; justify-content: center;"
-          : "width: 320px; max-width: 100%; height: 50px; overflow: hidden;"
-      }
-    >
-      {isDev && (
-        <span
-          data-bop-dev-label
-          style="font-size: 10px; font-family: monospace; color: #94a3b8; pointer-events: none; user-select: none;"
-        >
-          Adsterra 320&times;50 in-page (localhost preview)
-        </span>
-      )}
-    </div>
-  </div>
+<aside id="bop-inpage-ad" class="bop-inpage-ad no-print" aria-label={label}>
+  <div class="bop-inpage-ad-label">{label}</div>
+  <div id="bop-inpage-ad-slot" class="bop-inpage-ad-slot"></div>
 </aside>
+
+<style is:global>
+  .bop-inpage-ad { display: none; }
+  @media (max-width: 768px) {
+    .bop-inpage-ad { display: block; margin: 48px 0; visibility: hidden; }
+    .bop-inpage-ad[data-filled="true"] { visibility: visible; }
+    .bop-inpage-ad[data-off="true"] { display: none; }
+  }
+  .bop-inpage-ad-label {
+    height: 14px; margin-bottom: 4px; text-align: center;
+    font-size: 11px; line-height: 14px; color: #64748b;
+  }
+  .bop-inpage-ad-slot { width: 320px; max-width: 100%; height: 50px; margin: 0 auto; overflow: hidden; }
+</style>
 
 <script is:inline>
   (function () {
-    if (window.__bopInPageNavBound) return;
-    window.__bopInPageNavBound = true;
-    // Re-run on client-side navigations (Astro ClientRouter swaps the page body).
-    document.addEventListener("astro:page-load", function () {
-      if (
-        window.__bopAdsInitialized &&
-        typeof window.__bopInitInPageAd === "function"
-      ) {
-        window.__bopInitInPageAd();
+    if (window.__bopInPageAdBound) return;
+    window.__bopInPageAdBound = true;
+
+    function inEurope() {
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|Arctic\/)/.test(tz);
+      } catch (e) {
+        return true;
       }
-    });
+    }
+
+    function load(box, slot) {
+      if (slot.firstChild) return;
+      var frame = document.createElement("iframe");
+      frame.title = box.getAttribute("aria-label") || "Advertisement";
+      frame.width = "320";
+      frame.height = "50";
+      frame.setAttribute("scrolling", "no");
+      frame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox");
+      frame.style.cssText = "border:0;width:320px;max-width:100%;height:50px;display:block;overflow:hidden";
+      // The frame reports back once an ad is in place; until then the block stays invisible.
+      frame.srcdoc =
+        '<!doctype html><html><head><meta charset="utf-8"><base target="_blank">' +
+        "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>" +
+        // Cookies and storage throw in a locked frame; give the ad empty ones so it can still run.
+        '<script>(function(){function d(o,k,v){try{Object.defineProperty(o,k,v)}catch(e){}}' +
+        'd(document,"cookie",{get:function(){return ""},set:function(){}});' +
+        '["localStorage","sessionStorage"].forEach(function(k){var m={};d(window,k,{value:{getItem:function(x){return x in m?m[x]:null},' +
+        'setItem:function(x,v){m[x]=String(v)},removeItem:function(x){delete m[x]},clear:function(){m={}},key:function(){return null},length:0}})})})();<\/script>' +
+        '<script>atOptions={"key":"f32928dccb7828141d330c2a45375a29","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
+        '<script data-cfasync="false" src="https://bauval.org/22/f32928dccb7828141d330c2a45375a29"><\/script>' +
+        '<script>var n=0,t=setInterval(function(){if(document.querySelector("iframe,img,a[href]")){clearInterval(t);parent.postMessage("bop-ad-filled","*")}else if(++n>40)clearInterval(t)},250);<\/script>' +
+        "</body></html>";
+      window.addEventListener("message", function onMsg(ev) {
+        if (ev.source !== frame.contentWindow || ev.data !== "bop-ad-filled") return;
+        box.dataset.filled = "true";
+        window.removeEventListener("message", onMsg);
+      });
+      slot.appendChild(frame);
+    }
+
+    function setup() {
+      var box = document.getElementById("bop-inpage-ad");
+      var slot = document.getElementById("bop-inpage-ad-slot");
+      if (!box || !slot || box.dataset.bound) return;
+      if (!window.matchMedia("(max-width: 768px)").matches) return;
+      if (inEurope() || !("IntersectionObserver" in window)) {
+        box.dataset.off = "true";
+        return;
+      }
+      box.dataset.bound = "true";
+      var io = new IntersectionObserver(
+        function (entries) {
+          if (!entries.some(function (e) { return e.isIntersecting; })) return;
+          io.disconnect();
+          load(box, slot);
+        },
+        { rootMargin: "300px 0px" },
+      );
+      io.observe(box);
+    }
+
+    // Fires on the first load and after every client-side navigation.
+    document.addEventListener("astro:page-load", setup);
   })();
 </script>

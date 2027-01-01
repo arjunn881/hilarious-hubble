@@ -8,7 +8,7 @@
 //   - user-agent cloaking (showing crawlers something different)
 //   - sneaky redirects (scripts or meta refresh sending visitors off-site)
 //   - affiliate links without rel="sponsored"
-//   - Adsterra (removed 17 Dec 2026) or any other ad network coming back
+//   - any ad network other than AdSense and the one sandboxed Adsterra banner
 //   - core-update quality checks: keyword-list "Also known as" lines and
 //     contradictory allowance wording ("weight limit of 22 x 14 x 9 in")
 //   - bylines or schema authors that are not real people we know
@@ -39,16 +39,17 @@ const ALLOWED_RESOURCE_HOSTS = new Set([
 ]);
 
 // Approved third-party ad hosts other than AdSense, loaded only inside a
-// sandboxed iframe. Empty since the Adsterra sticky was removed on 17 Dec 2026
-// (user's decision: AdSense only). Do not add networks back here.
-const APPROVED_AD_HOSTS = [];
+// sandboxed iframe. bauval.org serves the phone-only Adsterra 320x50 banner in
+// src/components/InPageAd.astro (owner's decision, 1 Jan 2027). No other
+// Adsterra format (popunder, social bar, smartlink) is approved.
+const APPROVED_AD_HOSTS = ['bauval.org'];
 
 // Ad, pop-under, push and redirect networks. Any mention fails the build.
 const BANNED_NETWORKS = [
   'monetag', '5gvci', 'abscloud.org', 'highperformanceformat', 'profitablecpmrate',
   'effectivegatecpm', 'propellerads', 'popads', 'popcash', 'onclickads', 'adcash',
   'hilltopads', 'exoclick', 'juicyads', 'clickadu', 'galaksion', 'richads',
-  'pushground', 'evadav', 'adsterra.com', 'bauval.org', 'f32928dc', 'admaven', 'ad-maven', 'popunder',
+  'pushground', 'evadav', 'adsterra.com', 'admaven', 'ad-maven', 'popunder',
   'pushnami', 'onesignal-push-ad', 'zeroredirect', 'clickaine',
 ];
 
@@ -163,6 +164,9 @@ for (const file of htmlFiles) {
       const sandbox = body.match(/setAttribute\(\s*["']sandbox["']\s*,\s*["']([^"']*)["']/);
       if (sandbox && /allow-top-navigation/.test(sandbox[1])) {
         errors.push(`${rel}: ad iframe sandbox allows top navigation (ads could redirect visitors)`);
+      }
+      if (sandbox && /allow-same-origin/.test(sandbox[1])) {
+        errors.push(`${rel}: ad iframe sandbox allows same origin (the ad could reach into our page)`);
       }
     }
   }
