@@ -38,18 +38,17 @@ const ALLOWED_RESOURCE_HOSTS = new Set([
   'www.youtube-nocookie.com',
 ]);
 
-// Approved third-party ad hosts other than AdSense, loaded only inside a
-// sandboxed iframe. bauval.org serves the phone-only Adsterra 320x50 banner in
-// src/components/InPageAd.astro (owner's decision, 1 Jan 2027). No other
-// Adsterra format (popunder, social bar, smartlink) is approved.
-const APPROVED_AD_HOSTS = ['bauval.org'];
+// The one Adsterra banner (phones only, owner's decision 1 Jan 2027) runs on its
+// own address, built from ads-host/. Our pages may only load it as a sandboxed
+// iframe; the ad network's own host must never appear in our pages.
+const AD_FRAME_HOST = 'ads.bringonplane.com';
 
 // Ad, pop-under, push and redirect networks. Any mention fails the build.
 const BANNED_NETWORKS = [
   'monetag', '5gvci', 'abscloud.org', 'highperformanceformat', 'profitablecpmrate',
   'effectivegatecpm', 'propellerads', 'popads', 'popcash', 'onclickads', 'adcash',
   'hilltopads', 'exoclick', 'juicyads', 'clickadu', 'galaksion', 'richads',
-  'pushground', 'evadav', 'adsterra.com', 'admaven', 'ad-maven', 'popunder',
+  'pushground', 'evadav', 'adsterra.com', 'bauval.org', 'f32928dc', 'admaven', 'ad-maven', 'popunder',
   'pushnami', 'onesignal-push-ad', 'zeroredirect', 'clickaine',
 ];
 
@@ -156,18 +155,13 @@ for (const file of htmlFiles) {
       const h = hostOf(target);
       if (h && !isOwnHost(h)) errors.push(`${rel}: script redirects visitors to ${h} (sneaky redirect)`);
     }
-    if (APPROVED_AD_HOSTS.length && APPROVED_AD_HOSTS.some((h) => body.includes(h))) {
-      // The approved ad host may only be loaded inside the sandboxed iframe.
-      if (!/srcdoc/.test(body) || !/setAttribute\(\s*["']sandbox["']/.test(body)) {
-        errors.push(`${rel}: ${APPROVED_AD_HOSTS.join('/')} is loaded outside the sandboxed ad iframe`);
-      }
+    if (body.includes(AD_FRAME_HOST)) {
       const sandbox = body.match(/setAttribute\(\s*["']sandbox["']\s*,\s*["']([^"']*)["']/);
-      if (sandbox && /allow-top-navigation/.test(sandbox[1])) {
+      if (!sandbox) errors.push(`${rel}: ${AD_FRAME_HOST} is loaded without a sandbox`);
+      else if (/allow-top-navigation/.test(sandbox[1])) {
         errors.push(`${rel}: ad iframe sandbox allows top navigation (ads could redirect visitors)`);
       }
-      if (sandbox && /allow-same-origin/.test(sandbox[1])) {
-        errors.push(`${rel}: ad iframe sandbox allows same origin (the ad could reach into our page)`);
-      }
+      if (/srcdoc/.test(body)) errors.push(`${rel}: ad frame uses srcdoc, which would run the ad code on our own origin`);
     }
   }
 
@@ -178,6 +172,7 @@ for (const file of htmlFiles) {
   for (const [, tag, url] of markup.matchAll(/<(script|iframe)\b[^>]*?\bsrc=["']([^"']+)["']/gi)) {
     if (!/^(https?:)?\/\//i.test(url)) continue;
     const h = hostOf(url);
+    if (h === AD_FRAME_HOST) errors.push(`${rel}: loads <${tag}> from ${AD_FRAME_HOST} outside the sandboxed ad loader`);
     if (!isOwnHost(h) && !ALLOWED_RESOURCE_HOSTS.has(h)) {
       errors.push(`${rel}: loads <${tag}> from unapproved host ${h}`);
     }

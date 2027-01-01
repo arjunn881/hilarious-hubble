@@ -1,0 +1,10 @@
+{
+  // Serves the one Adsterra banner page on its own address, so the ad code
+  // never runs on bringonplane.com itself. Deploy: npx wrangler deploy -c ads-host/wrangler.jsonc
+  "name": "bringonplane-ads",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ads.bringonplane.com", "custom_domain": true }],
+  "assets": { "directory": "./public", "html_handling": "none", "not_found_handling": "none" }
+}

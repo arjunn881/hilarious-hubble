@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Advertisement</title>
+<base target="_blank">
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>
+</head>
+<body>
+<script>
+  atOptions = {
+    'key' : 'f32928dccb7828141d330c2a45375a29',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/f32928dccb7828141d330c2a45375a29"></script>
+<script>
+  // Tell the page once an ad is in place, so it can show the label.
+  (function () {
+    var n = 0, t = setInterval(function () {
+      // Cloudflare adds its own hidden 1x1 iframe to this page; it is not an ad.
+      if ([].some.call(document.querySelectorAll('iframe,img,a[href]'), function (e) { return e.offsetWidth > 1 && e.offsetHeight > 1; })) {
+        clearInterval(t);
+        parent.postMessage('bop-ad-filled', 'https://bringonplane.com');
+      } else if (++n > 80) clearInterval(t);
+    }, 250);
+  })();
+</script>
+</body>
+</html>

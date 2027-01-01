@@ -8,9 +8,11 @@
  * Policy safeguards (scripts/spam-guard.mjs fails the build if they go):
  *   - In the page flow: not sticky, covers nothing, no close button, and 48px
  *     clear of the content above and below (AdSense accidental-click rules).
- *   - Runs in a sandboxed iframe without allow-top-navigation (no redirects)
- *     and without allow-same-origin (an srcdoc frame with it could reach into
- *     our page and remove its own sandbox).
+ *   - The ad code runs on ads.bringonplane.com (source in ads-host/), never on
+ *     this page, so it cannot read or change the page. The iframe is also
+ *     sandboxed without allow-top-navigation, so an ad cannot redirect visitors.
+ *     allow-same-origin is safe only because that address is a different origin:
+ *     never use it with srcdoc or a bringonplane.com URL.
  *   - Requested only when the visitor scrolls near it, so it cannot affect
  *     page speed, and never on screens wider than 768px.
  *   - Its space is reserved and is kept when no ad fills, so nothing shifts.
@@ -74,23 +76,12 @@ const label = LABELS[lang] ?? LABELS.en;
       frame.width = "320";
       frame.height = "50";
       frame.setAttribute("scrolling", "no");
-      frame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox");
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
       frame.style.cssText = "border:0;width:320px;max-width:100%;height:50px;display:block;overflow:hidden";
       // The frame reports back once an ad is in place; until then the block stays invisible.
-      frame.srcdoc =
-        '<!doctype html><html><head><meta charset="utf-8"><base target="_blank">' +
-        "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>" +
-        // Cookies and storage throw in a locked frame; give the ad empty ones so it can still run.
-        '<script>(function(){function d(o,k,v){try{Object.defineProperty(o,k,v)}catch(e){}}' +
-        'd(document,"cookie",{get:function(){return ""},set:function(){}});' +
-        '["localStorage","sessionStorage"].forEach(function(k){var m={};d(window,k,{value:{getItem:function(x){return x in m?m[x]:null},' +
-        'setItem:function(x,v){m[x]=String(v)},removeItem:function(x){delete m[x]},clear:function(){m={}},key:function(){return null},length:0}})})})();<\/script>' +
-        '<script>atOptions={"key":"f32928dccb7828141d330c2a45375a29","format":"iframe","height":50,"width":320,"params":{}};<\/script>' +
-        '<script data-cfasync="false" src="https://bauval.org/22/f32928dccb7828141d330c2a45375a29"><\/script>' +
-        '<script>var n=0,t=setInterval(function(){if(document.querySelector("iframe,img,a[href]")){clearInterval(t);parent.postMessage("bop-ad-filled","*")}else if(++n>40)clearInterval(t)},250);<\/script>' +
-        "</body></html>";
+      frame.src = "https://ads.bringonplane.com/banner-320x50.html";
       window.addEventListener("message", function onMsg(ev) {
-        if (ev.source !== frame.contentWindow || ev.data !== "bop-ad-filled") return;
+        if (ev.origin !== "https://ads.bringonplane.com" || ev.source !== frame.contentWindow || ev.data !== "bop-ad-filled") return;
         box.dataset.filled = "true";
         window.removeEventListener("message", onMsg);
       });
