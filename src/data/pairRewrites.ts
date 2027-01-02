@@ -25,6 +25,8 @@ export interface PairRewrite {
   notes?: { [title: string]: Note };
   /** Line under the green verdict banner, when the generated one is wrong for this country. */
   bannerNote?: string;
+  /** Line in the checked-bag card, when the shared one leaves out a limit that applies here. */
+  checkedNote?: string;
   sources: { label: string; url: string }[];
   checked: string;
 }
@@ -37,9 +39,174 @@ const SG_CONCESSION = { label: "Singapore Customs: duty-free concession and GST 
 const SG_PENALTIES = { label: "Singapore Customs: travel rules and penalties", url: "https://www.customs.gov.sg/at-customs/travel-rules-and-penalties/" };
 const SG_CHANNELS = { label: "Singapore Customs: Red and Green Channels", url: "https://www.customs.gov.sg/at-customs/arriving-in-singapore/declaration-payment-of-taxes/red-green-channels/" };
 const RYANAIR_BAGS = { label: "Ryanair: bag policy", url: "https://help.ryanair.com/hc/en-gb/articles/12888036565521-Ryanair-s-Bag-Policy" };
+const CATSA_LIQUIDS = { label: "CATSA: liquids and personal items", url: "https://www.catsa-acsta.gc.ca/en/what-can-bring/liquids-non-solid-food-personal-items" };
+const TSA_DEO_SOLID = { label: "TSA: solid deodorant", url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/deodorant-solid" };
+const TSA_DEO_SPRAY = { label: "TSA: aerosol deodorant", url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/deodorant-aerosol" };
+const TSA_SHAVE = { label: "TSA: aerosol shaving cream", url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/shaving-cream-aerosol" };
+const TSA_UMBRELLA = { label: "TSA: umbrellas", url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/umbrellas" };
+const TSA_XBOX = { label: "TSA: Xbox", url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/xbox" };
+const TSA_PLAYSTATION = { label: "TSA: PlayStation", url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/playstation" };
+const TSA_PILLS = { label: "TSA: pills", url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/medications-pills" };
+const TSA_VITAMINS = { label: "TSA: vitamins", url: "https://www.tsa.gov/travel/security-screening/whatcanibring/items/vitamins" };
+const TSA_SCREENING = { label: "TSA: security screening", url: "https://www.tsa.gov/travel/security-screening" };
+const TSA_MEDICAL = { label: "TSA: medical conditions and medication", url: "https://www.tsa.gov/travel/tsa-cares/disabilities-and-medical-conditions" };
+const FAA_TOILETRY = { label: "FAA: medicinal and toiletry articles", url: "https://www.faa.gov/hazmat/packsafe/medicinal-toiletry-articles" };
+const FAA_DEVICES = { label: "FAA: portable electronic devices with batteries", url: "https://www.faa.gov/hazmat/packsafe/portable-electronic-devices-with-batteries" };
+const AA_RESTRICTED = { label: "American Airlines: restricted items", url: "https://www.aa.com/web/i18n/travel-info/baggage/restricted-items.html" };
+const NIH_MELATONIN = { label: "US National Institutes of Health: melatonin", url: "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know" };
+const NHS_MELATONIN = { label: "NHS: melatonin", url: "https://www.nhs.uk/medicines/melatonin/" };
+const TSA_CT = { label: "TSA: CT scanners", url: "https://www.tsa.gov/computed-tomography" };
+const CBSA_DECLARE = { label: "CBSA: what to declare in Canada", url: "https://www.cbsa-asfc.gc.ca/travel-voyage/declare-eng.html" };
+const CBP_DUTY = { label: "CBP: customs duty information", url: "https://www.cbp.gov/travel/international-visitors/know-before-you-visit/customs-duty-information" };
 const CHECKED = "2026-12-27";
 
 const REWRITES: { [key: string]: PairRewrite } = {
+  "country:deodorant:canada": {
+    quickAnswer: "Yes. A solid stick can go in your carry-on at any size. Spray, gel and roll-on deodorant must be in containers of 100 ml (3.4 oz) or less, inside your liquids bag. Bigger ones go in checked baggage, where each aerosol can hold up to 500 ml.",
+    whatIs: "For airport security, deodorant is two different things. A solid stick is not a liquid, so it has no size limit. CATSA, which screens bags at Canadian airports, lists aerosol deodorant and gel deodorant by name among the liquids, aerosols and gels that have to fit the 100 ml rule.",
+    policy: "The rule depends on where you board. Flying to Canada from the US, TSA screens your bag. Flying home or onward from a Canadian airport, CATSA does. Both use the same 100 ml (3.4 oz) limit for spray and gel, so a deodorant that passed on the way out should pass on the way back.",
+    screening: "At a Canadian checkpoint, take the clear bag with your spray or gel deodorant out of your carry-on and place it in a bin. CATSA allows one resealable bag of up to 1 litre per passenger, and all your small containers have to fit in it. A solid stick can stay in your luggage.",
+    steps: [
+      "Check what kind you have: solid stick, gel, roll-on or spray.",
+      "Read the size printed on the container. A half-empty 150 ml can still counts as 150 ml.",
+      "Put spray, gel and roll-on of 100 ml or less in your 1-litre clear bag. Leave a solid stick outside it to save room.",
+      "Pack bigger cans in checked baggage with the cap on, so the button can't be pressed.",
+    ],
+    faqAnswers: [
+      "Yes. Solid stick deodorant is fine in carry-on and checked bags. Spray, gel and roll-on deodorant can go in your carry-on in containers of up to 100 ml (3.4 oz), and bigger ones in checked baggage.",
+      undefined,
+      "No. Solid and roll-on deodorant can go in checked bags. Aerosol deodorant can too, within limits: CATSA allows up to 500 ml or 500 g per container and 2 litres or 2 kg in total, with a cap over the nozzle.",
+      undefined, undefined, undefined,
+      "Spray and gel deodorant come out of your carry-on in the clear liquids bag and go through the X-ray in a bin. A solid stick is screened inside your bag.",
+      "No, they match the US rules in practice. CATSA sets 100 ml (3.4 oz) per container and one clear bag of up to 1 litre. Aerosol and gel deodorant count towards it, and solid sticks don't.",
+    ],
+    notes: {
+      "Liquids at Canada airports": { title: "Stick, gel or spray: what counts as a liquid in Canada", body: "CATSA names aerosol deodorant and gel-based deodorant in its list of liquids, aerosols and gels. Each container can hold up to 100 ml (3.4 oz) in your carry-on, and they share one clear 1-litre bag with your toothpaste and shampoo." },
+      "Deodorant on flights home from Canada": { title: "Spray deodorant in checked bags from Canada", body: "CATSA limits toiletry aerosols in checked baggage to 500 ml or 500 g per can, and 2 litres or 2 kg in total. A cap has to protect the release valve." },
+    },
+    bannerNote: "Solid stick deodorant is allowed in carry-on at any size. Spray, gel and roll-on deodorant must be 100 ml (3.4 oz) or less.",
+    checkedNote: "Solid and roll-on deodorant can go in checked baggage. Aerosol cans can too, up to 500 ml (500 g) each and 2 litres (2 kg) in total, with a cap on the nozzle.",
+    sources: [CATSA_LIQUIDS, TSA_DEO_SOLID, TSA_DEO_SPRAY, CBSA_DECLARE],
+    checked: "2027-01-02",
+  },
+
+  "airline:shaving-cream:american": {
+    quickAnswer: "Yes, in both bags, with a size limit. In your carry-on, each can or tube must be 3.4 oz (100 ml) or less and fit in your quart-size bag. In a checked bag, American Airlines allows containers of up to 16 fl oz and 70 oz of personal care items in total.",
+    whatIs: "Shaving cream, foam and gel all count as liquids, gels or aerosols at the checkpoint, so the brand or the type of can makes no difference. A typical 7 oz or 10 oz can is too big for a carry-on, even when it is almost empty, but it is well inside American's limit for a checked bag.",
+    policy: "American's limit for checked bags is a little tighter than the federal one. The FAA lets each toiletry container hold up to 17 fl oz (500 ml), while American's own page says 16 fl oz. The total is 70 oz for each passenger under both. That total covers all your personal care items together, including hair spray, perfume and nail polish.",
+    screening: "Put travel-size shaving cream in your clear quart-size bag with your other liquids. A can over 3.4 oz won't pass the checkpoint in your carry-on, so move it to your checked bag before you go through security.",
+    steps: [
+      "Find the net weight or volume on the can. 3.4 oz (100 ml) is the most for your carry-on.",
+      "Put a travel-size can in your quart-size liquids bag.",
+      "Put a full-size can in your checked bag, with the cap on so the button can't be pressed. Keep each container to 16 fl oz or less.",
+      "Flying with only a carry-on? Bring a small tube, or buy shaving cream after you land.",
+    ],
+    faqAnswers: [
+      "Yes. A can or tube of up to 3.4 oz (100 ml) can go in your carry-on, inside your quart-size bag. Full-size cans go in your checked bag.",
+      "Yes. American allows personal care items in checked bags when each container has no more than 16 fl oz and you have no more than 70 oz in total. TSA also wants a cap or other cover over the button of an aerosol can.",
+      "Only in a travel size. The container must be 3.4 oz (100 ml) or smaller and fit in one clear quart-size bag with your other liquids. A 7 oz can doesn't pass, even if it is nearly empty.",
+      undefined,
+      undefined,
+      "Slightly, for checked bags. TSA and the FAA allow up to 17 fl oz (500 ml) in each toiletry container. American's page says 16 fl oz. In the carry-on, American uses the same 3.4 oz limit as TSA.",
+      undefined,
+      "Keep the cap on an aerosol can, so it can't spray inside your bag. Put the can in a sealed plastic bag in case it leaks.",
+    ],
+    notes: {
+      "Liquids in your American Airlines cabin bag": { title: "Shaving cream in your American Airlines carry-on", body: "American says personal care items can go in your carry-on if they are in containers of 3.4 ounces or smaller, inside a clear one-quart zip-top bag. That covers foam, gel and cream." },
+      "How much shaving cream you can check on American Airlines": { title: "Full-size cans in checked bags", body: "American allows up to 70 ounces of personal care items in your checked bags, with no more than 16 fluid ounces in each container. A 7 oz or 10 oz can fits that limit." },
+    },
+    checkedNote: "Full-size shaving cream can go in checked bags. American Airlines allows up to 16 fl oz per container and 70 oz of personal care items in total.",
+    sources: [AA_RESTRICTED, TSA_SHAVE, FAA_TOILETRY],
+    checked: "2027-01-02",
+  },
+
+  "country:umbrella:usa": {
+    quickAnswer: "Yes. TSA allows umbrellas in carry-on and checked bags. A folding umbrella fits inside almost any bag. For a long or golf umbrella, check your airline's size limit first, because TSA leaves that to the airline.",
+    whatIs: "TSA has one rule for every umbrella: it can go through the checkpoint. It doesn't separate folding, full-length or golf umbrellas. What decides whether a long one can come into the cabin is your airline's limit for size and number of bags.",
+    policy: "An umbrella you brought for your own use isn't a restricted import. If you bought one on your trip, or carry one as a gift, treat it like any other purchase and include it when you declare what you bought.",
+    screening: "TSA lists umbrellas as allowed in carry-on bags with one instruction: check with your airline for any size or weight restrictions. Fold it, fasten the strap and send it through the X-ray with your bag. The officer at the checkpoint makes the final decision.",
+    steps: [
+      "Fold a compact umbrella and put it inside your carry-on or personal item, so it isn't a loose extra piece.",
+      "Measure a long umbrella and compare it with your airline's carry-on size before you leave home.",
+      "If it is too long, put it in your checked bag. TSA allows that too.",
+      "Dry a wet umbrella or put it in a plastic bag, so it doesn't soak the things around it.",
+    ],
+    faqAnswers: [
+      "Yes. TSA allows umbrellas in carry-on and checked bags, and an umbrella for your own use is not a restricted import.",
+      "Not if it is your own and you are using it on the trip. If you bought it abroad or it is a gift, count it with the other goods you declare to CBP.",
+      "No. TSA allows umbrellas in checked bags as well as in carry-on bags.",
+      undefined, undefined, undefined,
+      "It goes through the X-ray like the rest of your things. TSA has no extra step for umbrellas, but an officer can always ask to look at an item and makes the final decision.",
+      "An umbrella isn't a liquid, so the 3-1-1 rule doesn't apply to it.",
+      "Customs treats it as one of your own belongings. Only an umbrella you bought on the trip or carry as a gift counts with the goods you declare.",
+    ],
+    bannerNote: "TSA allows umbrellas in carry-on bags. Check your airline's size limit for a long one.",
+    sources: [TSA_UMBRELLA, CBP_DUTY],
+    checked: "2027-01-02",
+  },
+
+  "country:gaming-console:usa": {
+    quickAnswer: "Yes. TSA allows an Xbox, a PlayStation and other consoles in carry-on and checked bags, and recommends the carry-on because they are fragile. Keep a handheld with a lithium battery, such as a Nintendo Switch or Steam Deck, in the cabin.",
+    whatIs: "There are two kinds of console for a flight. An Xbox or PlayStation plugs into the wall, so the questions are size and breakage. A Nintendo Switch or Steam Deck has a lithium battery inside, so the FAA's battery advice applies as well: carry it in the cabin.",
+    policy: "A console you already own and take on the trip is part of your own belongings. One you bought abroad counts as a purchase, so declare it to CBP and keep the receipt. A returning US resident can normally bring back up to $800 of goods duty-free, once every 31 days.",
+    screening: "TSA asks you to take electronics larger than a cell phone out of your carry-on and put them in a bin with nothing on top or underneath. It names handheld game consoles as an example. In TSA PreCheck and in many lanes with CT scanners it can stay in the bag, so follow what the officer says.",
+    steps: [
+      "Measure an Xbox or PlayStation and check that it fits your airline's carry-on size. TSA says it has to fit in the overhead bin or under the seat.",
+      "Wrap each cord and pack it beside the console. TSA asks for this.",
+      "Put the console where you can lift it out quickly at the checkpoint.",
+      "If you check a handheld, switch it off completely and protect it from damage and from turning on. Spare lithium batteries and power banks must stay in your carry-on.",
+    ],
+    faqAnswers: [
+      "Yes. Xbox and PlayStation consoles are on TSA's list as allowed in both carry-on and checked bags. Handhelds such as the Nintendo Switch are best kept in the cabin because of the lithium battery.",
+      "Not if it is the console you left home with. Declare one that you bought abroad. Returning US residents can normally bring back up to $800 of goods duty-free, once every 31 days.",
+      "No. TSA allows consoles in checked bags but recommends the carry-on for expensive, fragile electronics. A handheld with a lithium battery must be completely off and protected if you check it.",
+      undefined, undefined,
+      undefined,
+      "In a standard lane you take it out. TSA wants electronics larger than a cell phone, handheld game consoles included, in a bin with nothing on top or underneath. In TSA PreCheck and many CT scanner lanes it can stay in the bag.",
+      "A console isn't a liquid, so the 3-1-1 rule doesn't apply to it.",
+      undefined,
+      "Your own console isn't a new purchase. If you bought one abroad, keep the receipt and declare it to CBP.",
+    ],
+    notes: {
+      "New gaming console: the duty-free limit": { title: "Xbox and PlayStation in a carry-on", body: "TSA allows both, and recommends packing fragile electronics in your carry-on instead of a checked bag. It leaves the size to the airline: the console has to fit in the overhead bin or under the seat in front of you." },
+      "Plugs and voltage in the United States": { title: "Nintendo Switch, Steam Deck and other handhelds", body: "The FAA says devices with lithium batteries should travel in carry-on baggage. If a handheld has to go in a checked bag, it must be completely powered off and protected from damage and from switching on by accident. For charging, the US uses Type A/B plugs at 120 V." },
+    },
+    bannerNote: "TSA allows Xbox, PlayStation and other consoles in carry-on bags. Keep handhelds with lithium batteries, such as a Nintendo Switch, in the cabin.",
+    sources: [TSA_XBOX, TSA_PLAYSTATION, TSA_SCREENING, TSA_CT, FAA_DEVICES, CBP_DUTY],
+    checked: "2027-01-02",
+  },
+
+  "airline:melatonin:american": {
+    quickAnswer: "Yes. Melatonin tablets and gummies can go in your carry-on and your checked bag on American Airlines. TSA allows pills and vitamins in both and gives no limit on the amount. Liquid melatonin over 3.4 oz (100 ml) belongs in your checked bag.",
+    whatIs: "US shops sell melatonin as a supplement, in tablets, capsules, gummies and liquid drops. At the checkpoint the form is what matters. Tablets, capsules and gummies are solid, so the liquids rule doesn't apply. Drops and syrups are liquids.",
+    policy: "American's list of restricted items doesn't mention melatonin, vitamins or pills, so the TSA rules are the ones to follow on a US flight. On an international trip, the country you land in decides. Melatonin needs a prescription in some countries, including the UK, so check the rules there before you pack it.",
+    screening: "TSA screens pills like everything else in your bag, by X-ray or by looking at them. It recommends clear labels because they make screening easier, and its pages for pills and vitamins don't ask for a prescription.",
+    steps: [
+      "Put melatonin in your carry-on if you want it during the flight or if your checked bag is late.",
+      "Leave the bottle or pouch labelled. TSA recommends it, and it helps if anyone asks what the gummies are.",
+      "Put liquid melatonin of 3.4 oz or less in your quart-size bag, and a bigger bottle in your checked bag.",
+      "Flying abroad? Look up the melatonin rule of the country you are going to.",
+    ],
+    faqAnswers: [
+      "Yes. Melatonin tablets, capsules and gummies are allowed in carry-on and checked bags. American has no rule of its own against them.",
+      "Yes. TSA allows pills and vitamins in checked bags. Keep what you need on the flight in your carry-on, because you can't reach your checked bag.",
+      "Yes, and a full bottle is fine. TSA gives no limit for pills in a carry-on. Gummies are solid, so they don't have to go in your liquids bag.",
+      undefined,
+      "They may. Pills go through the X-ray with your bag, and TSA can also look at them or test them for traces of explosives. A clear label makes that quicker.",
+      "No rule that we found. American's restricted items page doesn't list melatonin, vitamins or pills, so TSA's rules apply.",
+      "Melatonin isn't restricted in checked bags on US flights. The thing to check is the law of the country you land in, because some treat it as a prescription medicine.",
+      "Keep it in its labelled bottle or pouch with the lid closed tightly. Keep gummies out of the heat, because they can melt and stick together.",
+      "In the US melatonin is sold as a dietary supplement, not a prescription medicine, so there is no prescription to show on a US flight. Keep it in your carry-on if you want it on board.",
+      "Tablets and gummies need no special handling. Only liquid melatonin has to follow the 3.4 oz rule in your carry-on.",
+    ],
+    notes: {
+      "Carrying medicine on American Airlines": { title: "Melatonin gummies, tablets and drops", body: "Gummies, tablets and capsules are solid, so you can bring a full bottle in your carry-on. Melatonin drops are a liquid: up to 3.4 oz (100 ml) goes in your quart-size bag, and a bigger bottle goes in your checked bag." },
+      "Medicines and medical devices on American Airlines": { title: "International flights with melatonin", body: "TSA rules cover the flight out of the US, not the border at the other end. Some countries sell melatonin only on prescription, so check the country you are visiting, and keep the product in its labelled packaging." },
+    },
+    sources: [TSA_PILLS, TSA_VITAMINS, TSA_MEDICAL, AA_RESTRICTED, NIH_MELATONIN, NHS_MELATONIN],
+    checked: "2027-01-02",
+  },
+
   "country:vape:japan": {
     whatIs: "For a trip to Japan, a vape is two things with two sets of rules: a battery device, which aviation rules keep in the cabin, and a liquid, which Japan treats as a medicine when it contains nicotine. A nicotine-free liquid is not in that group. Heated tobacco sticks are different again: Japan Customs counts them as tobacco, with a duty-free limit of 10 packs for an adult.",
     policy: "Japan Customs lists allowances for cigarettes, cigars, heated tobacco and other tobacco, but none for vape liquid. Nicotine liquid falls under the health ministry (MHLW) rules for medicines you bring for yourself. Its guidance gives 120 ml of liquid or 60 cartridges as a guide to one month's supply, which is the most you can bring for yourself without an import confirmation.",

@@ -542,7 +542,7 @@ const articleSchema = {
           <p class="text-lg font-semibold text-ink mb-2">
             {item.checkedBag.status === 'ALLOWED' ? 'Allowed In Hold' : item.checkedBag.status === 'NOT_ALLOWED' ? 'Prohibited In Hold' : 'Restricted In Hold'}
           </p>
-          <p class="text-xs text-body leading-relaxed mb-4">{item.checkedBag.reason}</p>
+          <p class="text-xs text-body leading-relaxed mb-4">{rewrite?.checkedNote ?? item.checkedBag.reason}</p>
         </div>
         <div class="pt-3 border-t border-hairline flex items-center justify-between text-xs font-mono">
           <span class="text-mute">{airline.name} Checked Limit:</span>
