@@ -59,10 +59,10 @@ Perfume, [cologne](/items/perfume/), eau de toilette, eau de parfum, and body sp
 
 Perfume and cologne can go in checked luggage, but with an important caveat: perfumes contain high percentages of alcohol, which classifies them as **flammable liquids** under DOT/FAA regulations.
 
-FAA rules for alcohol-based products in checked baggage:
-- **Up to 70% alcohol:** Limited to **68 oz (2 liters) total** per passenger
-- **Above 70% alcohol:** Prohibited in checked baggage
-- Most perfumes are 15–30% alcohol — well within the safe range
+FAA rules for perfume and other toiletries in checked baggage:
+- **Each bottle:** up to **17 fl oz (500 ml)**
+- **All toiletries together:** up to **68 fl oz (2 liters)** per passenger
+- The 70% alcohol limit is for alcoholic drinks, not for perfume
 - Standard perfume collections (several bottles) are typically under the 2-liter total limit
 
 ---

@@ -324,7 +324,7 @@ const CURATED_ITEM_FAQS: Record<string, SeoFaqItem[]> = {
     {
       question: 'Can you pack full-size cans of dry shampoo in checked bags?',
       answer:
-        'Yes, full-size aerosol dry shampoo cans are allowed in checked hold baggage within FAA toiletry limits: up to 16 oz (500 ml) per container and 70 oz (2 liters) total across all medicinal and toiletry aerosols, with nozzle caps firmly snapped shut to stop accidental spraying.',
+        'Yes, full-size aerosol dry shampoo cans are allowed in checked hold baggage within FAA toiletry limits: up to 18 oz (500 ml) per container and 70 oz (2 liters) total across all medicinal and toiletry aerosols, with nozzle caps firmly snapped shut to stop accidental spraying.',
     },
     {
       question: 'Are Batiste and Living Proof dry shampoo bottles TSA approved?',
@@ -683,6 +683,8 @@ export function getEnSeoItemFaqs(item: any): SeoFaqItem[] {
         ? `Yes, you can safely pack ${lower} in your checked luggage.${/500 ?ml/.test(checkedReason + checkedCond) ? '' : ' The FAA limit for sprays and flammable toiletries is 18 oz (500 ml) per container and 70 oz (2 litres) per person.'}`
         : slug === 'makeup' || slug === 'mascara'
         ? `Yes, you can safely pack ${lower} in your checked luggage. Spray and flammable cosmetics can hold up to 18 oz (500 ml) each.`
+        : slug === "vape-juice"
+        ? `Yes, you can safely pack ${lower} in your checked luggage.`
         : `Yes, you can safely pack ${lower} in your checked luggage without TSA quantity limits.`
       : checkedStatus === 'RESTRICTED'
       ? `Yes, ${lower} can travel in checked baggage if you follow mandatory safety packaging rules.`

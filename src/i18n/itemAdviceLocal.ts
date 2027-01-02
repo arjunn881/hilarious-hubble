@@ -331,8 +331,20 @@ export function getLocalTip(slug: string | undefined, lang: Lang): string | null
   return k ? TEXT[k][lang][0] : null;
 }
 
+/** TSA names handheld game consoles among the devices that are screened separately, so no CT-lane exception here. */
+const CONSOLE_SCREENING: Partial<Record<Lang, string>> = {
+  es: "En los controles habituales de EE. UU., los aparatos más grandes que un móvil van en una bandeja aparte. La TSA cita las consolas portátiles como ejemplo.",
+  de: "An üblichen Kontrollen in den USA kommen Geräte, die größer als ein Handy sind, in eine eigene Wanne. Die TSA nennt tragbare Spielkonsolen als Beispiel.",
+  fr: "Aux contrôles classiques aux États-Unis, les appareils plus grands qu’un téléphone vont dans un bac à part. La TSA cite les consoles portables en exemple.",
+  it: "Ai controlli tradizionali negli Stati Uniti, i dispositivi più grandi di un telefono vanno in una vaschetta a parte. La TSA cita come esempio le console portatili.",
+  pt: "Nas inspeções comuns dos EUA, aparelhos maiores que um celular vão em bandeja separada. A TSA cita os consoles portáteis como exemplo.",
+  ja: "米国の通常の検査場では、スマートフォンより大きい電子機器を別のトレイに出します。TSAは携帯型ゲーム機を例に挙げています。",
+  ko: "미국의 일반 검색대에서는 휴대폰보다 큰 전자기기를 따로 바구니에 담습니다. TSA는 휴대용 게임기를 예로 들고 있습니다.",
+};
+
 export function getLocalScreening(slug: string | undefined, lang: Lang): string | null {
   if (lang !== "en" && !NEW_TRANSLATIONS_LIVE) return null;
+  if (slug === "gaming-console" && CONSOLE_SCREENING[lang]) return CONSOLE_SCREENING[lang];
   const k = localKind(slug);
   return k ? TEXT[k][lang][1] : null;
 }

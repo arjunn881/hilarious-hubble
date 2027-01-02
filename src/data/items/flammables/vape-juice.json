@@ -31,7 +31,7 @@
   },
   "checkedBag": {
     "status": "ALLOWED",
-    "reason": "E-liquid bottles of any size are allowed in checked bags. Pack them in a sealed bag in case of leaks caused by pressure changes.",
+    "reason": "E-liquid bottles are allowed in checked bags. Pack them in a sealed bag in case of leaks caused by pressure changes.",
     "conditions": [],
     "exceptions": [
       "The vape device and its batteries cannot be checked."
@@ -76,7 +76,7 @@
     },
     {
       "question": "Can you pack vape juice in checked baggage?",
-      "answer": "Yes. E-liquid bottles of any size are allowed in checked bags. Pack them in a sealed bag in case of leaks caused by pressure changes."
+      "answer": "Yes. E-liquid bottles are allowed in checked bags. Pack them in a sealed bag in case of leaks caused by pressure changes."
     },
     {
       "question": "Can I put vape juice in checked luggage?",
