@@ -923,7 +923,7 @@ export const pt = {
   'tsaRules.notLiquidQ': 'O que não conta como líquido?',
   'tsaRules.notLiquidA': 'Desodorante em bastão, sabonete em barra, xampu em barra, pó seco, protetor solar em bastão sólido e maquiagem em pó não são classificados como líquidos e não têm limite de tamanho na bagagem de mão.',
   'tsaRules.checkedLabel': 'Bagagem despachada:',
-  'tsaRules.checkedBody': 'Não há limite de líquidos na bagagem despachada. Você pode levar xampu, condicionador e todos os líquidos em tamanho grande dentro da mala.',
+  'tsaRules.checkedBody': 'Xampu, condicionador e outros líquidos não inflamáveis não têm limite na bagagem despachada e podem ir em tamanho grande dentro da mala. Já aerossóis, perfumes e esmaltes têm limite: 500 ml por embalagem e 2 litros por pessoa.',
   'tsaRules.batteryIntro': 'As baterias de lítio são um dos pontos mais confusos das regras da TSA. Veja o resumo completo:',
   'tsaRules.bat1': 'Power bank / carregador portátil (≤100 Wh)',
   'tsaRules.bat2': 'Power bank (100–160 Wh; não aceito pela IATA a partir de 1º de janeiro de 2027)',

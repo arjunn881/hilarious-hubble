@@ -20,7 +20,7 @@ Understanding how to pack these items before you arrive at the airport checkpoin
 When passing through airport security, you must adhere strictly to the capacity limits for any non-solid substance.
 
 - **Carry-On Baggage (Cabin):** Restricted to 3.4 oz (100ml) containers
-- **Checked Baggage (Hold):** Allowed (Unlimited)
+- **Checked Baggage (Hold):** Allowed in full size (aerosols and flammable toiletries: up to 18 oz / 500 ml each, 70 oz / 2 liters in total)
 - **TSA Declaration Required:** No (Unless exempt)
 
 ---

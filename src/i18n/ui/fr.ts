@@ -923,7 +923,7 @@ export const fr = {
   'tsaRules.notLiquidQ': 'Qu’est-ce qui n’est pas un liquide ?',
   'tsaRules.notLiquidA': 'Le déodorant stick solide, le savon en pain, le shampooing solide, les poudres sèches, la crème solaire en stick solide et le maquillage en poudre ne sont pas considérés comme des liquides et n’ont aucune limite de contenance en cabine.',
   'tsaRules.checkedLabel': 'Bagage en soute :',
-  'tsaRules.checkedBody': 'Aucune limite de liquides ne s’applique en soute. Vous pouvez emporter shampooing, après-shampooing et tous vos liquides en format classique dans votre valise.',
+  'tsaRules.checkedBody': 'Shampooing, après-shampooing et autres liquides non inflammables voyagent en soute sans limite, en format classique dans votre valise. En revanche, les aérosols, les parfums et les vernis à ongles sont limités à 500 ml par flacon et à 2 litres par personne.',
   'tsaRules.batteryIntro': 'Les batteries au lithium comptent parmi les points les plus confus des règles de la TSA. Voici le récapitulatif complet :',
   'tsaRules.bat1': 'Batterie externe / chargeur portable (≤100 Wh)',
   'tsaRules.bat2': 'Batterie externe (100–160 Wh ; plus acceptée par l’IATA à partir du 1er janvier 2027)',

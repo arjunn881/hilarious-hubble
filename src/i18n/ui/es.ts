@@ -923,7 +923,7 @@ export const es = {
   'tsaRules.notLiquidQ': '¿Qué no cuenta como líquido?',
   'tsaRules.notLiquidA': 'El desodorante en barra, el jabón en pastilla, el champú sólido, los polvos secos, el protector solar en stick y el maquillaje en polvo no se consideran líquidos y no tienen límite de tamaño en el equipaje de mano.',
   'tsaRules.checkedLabel': 'Equipaje facturado:',
-  'tsaRules.checkedBody': 'No hay límite de líquidos en el equipaje facturado. Puedes llevar champú, acondicionador y cualquier líquido en tamaño grande dentro de la maleta.',
+  'tsaRules.checkedBody': 'No hay límite en el equipaje facturado para champú, acondicionador y otros líquidos no inflamables: puedes llevarlos en tamaño grande dentro de la maleta. Los aerosoles, los perfumes y los esmaltes de uñas sí tienen límite: 500 ml por envase y 2 litros por persona.',
   'tsaRules.batteryIntro': 'Las baterías de litio son uno de los puntos más confusos de las normas de la TSA. Este es el resumen completo:',
   'tsaRules.bat1': 'Batería externa / cargador portátil (≤100 Wh)',
   'tsaRules.bat2': 'Batería externa (100–160 Wh; la IATA no la admite desde el 1 de enero de 2027)',

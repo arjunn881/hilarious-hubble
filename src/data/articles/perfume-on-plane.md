@@ -127,7 +127,7 @@ Perfume is generally not subject to customs restrictions for personal use quanti
 ## Frequently Asked Questions
 
 **Q: Can you bring perfume on a plane?**
-A: Yes — in bottles of 3.4 oz (100ml) or less in carry-on. Any size in checked bags.
+A: Yes — in bottles of 3.4 oz (100ml) or less in carry-on. In checked bags, up to 17 fl oz (500 ml) per bottle and 68 fl oz (2 liters) of toiletries per person.
 
 **Q: Can I take perfume in hand luggage?**
 A: Yes, if each bottle is 100ml or less and fits in your quart-sized liquid bag.
@@ -139,7 +139,7 @@ A: Up to a total of 68 oz (2 liters) of alcohol-based products per passenger. Mo
 A: Yes. 100ml is exactly the TSA limit — it is allowed in carry-on.
 
 **Q: Can I bring cologne on a plane?**
-A: Same rules as perfume — 3.4 oz (100ml) or less in carry-on, any size in checked bags.
+A: Same rules as perfume — 3.4 oz (100ml) or less in carry-on, and up to 17 fl oz (500 ml) per bottle in checked bags.
 
 **Q: How many perfumes are allowed in Emirates checked baggage?**
 A: Emirates follows FAA/IATA rules — up to 2 liters of alcohol-based products total in checked bags. Personal use quantities are generally accepted.
@@ -148,7 +148,7 @@ A: Emirates follows FAA/IATA rules — up to 2 liters of alcohol-based products 
 
 ## Conclusion
 
-Perfume follows the TSA 3-1-1 rule: 100ml or less per bottle in carry-on, any size in checked bags. For your favorite fragrance in carry-on, a travel atomizer is the most flexible solution. For full bottles, check your bag and pack them carefully. Avoid the frustration of having an expensive perfume confiscated — check the bottle size before you leave home.
+Perfume follows the TSA 3-1-1 rule: 100ml or less per bottle in carry-on. In checked bags, each bottle can hold up to 17 fl oz (500 ml). For your favorite fragrance in carry-on, a travel atomizer is the most flexible solution. For full bottles, check your bag and pack them carefully. Avoid the frustration of having an expensive perfume confiscated — check the bottle size before you leave home.
 
 ---
 

@@ -137,7 +137,7 @@ const KINDS: Record<string, { slugs: string[]; build: Build }> = {
     slugs: ["laptop", "tablet", "ipad", "gaming-console", "e-reader", "kindle", "camera"],
     build: (n, are) => ({
       title: "Electronics with a battery", code: BATTERY_CODE,
-      screening: `In standard US lanes, electronics larger than a phone come out of the bag and go in a bin with nothing on top. In TSA PreCheck and many lanes with CT scanners, ${n} can stay in the bag. Follow what the officer says.`,
+      screening: `In standard US lanes, electronics larger than a phone come out of the bag and go in a bin with nothing on top. ${n.includes("console") ? "TSA names handheld game consoles as an example." : `In TSA PreCheck and many lanes with CT scanners, ${n} can stay in the bag.`} Follow what the officer says.`,
       regulatory: `${n.charAt(0).toUpperCase() + n.slice(1)} with the battery installed ${are} allowed in both bags, but the FAA asks you to carry battery devices in the cabin when you can. In a checked bag, the device has to be fully off, not asleep, and protected from damage. Spare lithium batteries go in the cabin only.`,
       steps: [
         "Charge it before you leave, in case an officer asks you to switch it on.",

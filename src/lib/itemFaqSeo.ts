@@ -6,6 +6,8 @@
  * and major airline regulations for rich-snippet eligibility.
  */
 
+import { FAA_LIMITED_TOILETRIES } from "./contentGenerator";
+
 export interface SeoFaqItem {
   question: string;
   answer: string;
@@ -388,7 +390,7 @@ const CURATED_ITEM_FAQS: Record<string, SeoFaqItem[]> = {
     {
       question: 'Do I have to take my PS5 or Xbox out at TSA security?',
       answer:
-        'Usually yes in standard airport lanes without TSA PreCheck or new 3D CT scanners. Consoles are classified alongside full-size laptops because dense circuit boards and heat sinks clutter X-ray screens, so place your PS5 or Xbox in a separate checkpoint bin unless officers wave bags through.',
+        'Usually yes in standard airport lanes. Consoles are classified alongside full-size laptops because dense circuit boards and heat sinks clutter X-ray screens, so place your PS5 or Xbox in a separate checkpoint bin unless officers wave bags through.',
     },
     {
       question: 'Are DualSense or Xbox wireless controllers allowed in checked bags?',
@@ -677,7 +679,11 @@ export function getEnSeoItemFaqs(item: any): SeoFaqItem[] {
   // Q3: High-impression checked luggage query
   const q3Verdict =
     checkedStatus === 'ALLOWED'
-      ? `Yes, you can safely pack ${lower} in your checked luggage without TSA quantity limits.`
+      ? FAA_LIMITED_TOILETRIES.has(slug)
+        ? `Yes, you can safely pack ${lower} in your checked luggage.${/500 ?ml/.test(checkedReason + checkedCond) ? '' : ' The FAA limit for sprays and flammable toiletries is 18 oz (500 ml) per container and 70 oz (2 litres) per person.'}`
+        : slug === 'makeup' || slug === 'mascara'
+        ? `Yes, you can safely pack ${lower} in your checked luggage. Spray and flammable cosmetics can hold up to 18 oz (500 ml) each.`
+        : `Yes, you can safely pack ${lower} in your checked luggage without TSA quantity limits.`
       : checkedStatus === 'RESTRICTED'
       ? `Yes, ${lower} can travel in checked baggage if you follow mandatory safety packaging rules.`
       : `No, ${lower} is strictly prohibited in checked luggage by federal aviation safety rules.`;

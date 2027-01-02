@@ -1,6 +1,12 @@
 import { getItemAdvice } from "../data/itemAdvice";
 import { getBannedSteps, isBannedInBothBags } from "../i18n/bannedItems";
 import { isPluralItem, itemVerb } from './itemVerb';
+// Spray and flammable toiletries: the FAA limits them in checked bags too (49 CFR 175.10(a)(1)).
+export const FAA_LIMITED_TOILETRIES = new Set([
+  "deodorant", "shaving-cream", "hair-spray", "dry-shampoo", "perfume", "cologne", "sunscreen",
+  "nail-polish", "nail-polish-remover", "hand-sanitizer", "bug-spray", "aerosol-insect-repellent",
+]);
+
 /**
  * Quick Answer Compiler Engine — Semantic Tokenization Edition
  *
@@ -153,7 +159,9 @@ export function getWhatIsThisItem(item: any): string {
 
   // Append a hold hint only if the cabin reason hasn't already addressed it.
   if (holdStatus === "ALLOWED" && !cabinReason.toLowerCase().includes("checked")) {
-    segments.push(`Larger quantities may be stored in checked luggage without the size restriction.`);
+    segments.push(FAA_LIMITED_TOILETRIES.has(item.slug)
+      ? `Larger containers can go in checked luggage, where the FAA limit is 18 oz (500 ml) each and 70 oz (2 litres) of toiletries per person.`
+      : `Larger quantities may be stored in checked luggage without the size restriction.`);
   }
 
   return buildOutput(segments);

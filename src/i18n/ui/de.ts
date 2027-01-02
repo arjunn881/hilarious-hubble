@@ -922,7 +922,7 @@ export const de = {
   'tsaRules.notLiquidQ': 'Was gilt nicht als Flüssigkeit?',
   'tsaRules.notLiquidA': 'Deosticks, Seifenstücke, festes Shampoo, trockene Pulver, feste Sonnenschutzsticks und Puder-Make-up gelten nicht als Flüssigkeit und haben im Handgepäck keine Mengenbegrenzung.',
   'tsaRules.checkedLabel': 'Aufgegebenes Gepäck:',
-  'tsaRules.checkedBody': 'Im aufgegebenen Gepäck gibt es keine Mengenbegrenzung für Flüssigkeiten. Shampoo, Spülung und alle anderen Flüssigkeiten dürfen dort in normaler Größe mitreisen.',
+  'tsaRules.checkedBody': 'Im aufgegebenen Gepäck gibt es für Shampoo, Spülung und andere nicht brennbare Flüssigkeiten keine Mengenbegrenzung, sie dürfen dort in normaler Größe mitreisen. Für Sprays, Parfum und Nagellack gilt aber eine Grenze: höchstens 500 ml pro Behälter und 2 Liter pro Person.',
   'tsaRules.batteryIntro': 'Lithiumbatterien gehören zu den unklarsten Punkten der TSA-Regeln. Hier die vollständige Übersicht:',
   'tsaRules.bat1': 'Powerbank / mobiles Ladegerät (≤100 Wh)',
   'tsaRules.bat2': 'Powerbank (100–160 Wh; ab 1. Januar 2027 laut IATA nicht mehr erlaubt)',

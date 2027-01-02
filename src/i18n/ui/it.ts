@@ -922,7 +922,7 @@ export const it = {
   'tsaRules.notLiquidQ': 'Che cosa non è un liquido?',
   'tsaRules.notLiquidA': 'Il deodorante stick solido, la saponetta, lo shampoo solido, le polveri asciutte, la protezione solare in stick solido e il make-up in polvere non sono considerati liquidi e non hanno limiti di formato nel bagaglio a mano.',
   'tsaRules.checkedLabel': 'Bagaglio da stiva:',
-  'tsaRules.checkedBody': 'In stiva non esiste alcun limite per i liquidi. Puoi mettere in valigia shampoo, balsamo e qualsiasi liquido in formato normale.',
+  'tsaRules.checkedBody': 'In stiva non esiste alcun limite per shampoo, balsamo e altri liquidi non infiammabili: puoi metterli in valigia in formato normale. Per spray, profumi e smalti il limite invece c’è: 500 ml per confezione e 2 litri in tutto a persona.',
   'tsaRules.batteryIntro': 'Le batterie al litio sono uno dei punti più confusi delle regole TSA. Ecco il quadro completo:',
   'tsaRules.bat1': 'Power bank / caricatore portatile (≤100 Wh)',
   'tsaRules.bat2': 'Power bank (100–160 Wh; non più ammesso dalla IATA dal 1º gennaio 2027)',

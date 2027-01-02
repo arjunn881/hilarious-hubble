@@ -14,7 +14,7 @@ Sunscreen is a liquid. That's the thing people keep forgetting. The stick versio
 ## TSA Sunscreen Rules Summary
 
 - **Carry-On (Cabin):** ⚠️ Allowed — but 3.4 oz (100ml) per container maximum; must fit in quart-sized bag
-- **Checked Baggage:** ✅ Allowed in any size
+- **Checked Baggage:** ✅ Allowed in full size (spray cans: up to 18 oz / 500 ml each)
 - **TSA Declaration Required:** No (unless container is over 3.4 oz — then it must go in checked bag)
 - **Sunscreen Sticks:** ✅ Exempt from liquid rule — any size allowed in carry-on
 
@@ -71,7 +71,7 @@ Most major brands sell 1–3 oz travel sizes:
 Buy a 3 oz silicone travel bottle and fill it from your full-size sunscreen at home. These are reusable, leak-proof, and TSA-compliant.
 
 ### Option 4: Check Your Bag
-If you're going to a sunny destination and need a large supply, pack full-size sunscreen in your checked bag with no restrictions.
+If you're going to a sunny destination and need a large supply, pack full-size sunscreen in your checked bag. Spray cans are limited to 18 oz (500 ml) each.
 
 ### Option 5: Buy at Destination
 For beach or resort destinations, buying sunscreen locally is often cheaper than paying for checked baggage. Major chains (CVS, Walgreens, Walmart, international pharmacies) carry sunscreen at every resort area.

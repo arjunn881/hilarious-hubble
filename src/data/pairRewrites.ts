@@ -55,7 +55,6 @@ const FAA_DEVICES = { label: "FAA: portable electronic devices with batteries", 
 const AA_RESTRICTED = { label: "American Airlines: restricted items", url: "https://www.aa.com/web/i18n/travel-info/baggage/restricted-items.html" };
 const NIH_MELATONIN = { label: "US National Institutes of Health: melatonin", url: "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know" };
 const NHS_MELATONIN = { label: "NHS: melatonin", url: "https://www.nhs.uk/medicines/melatonin/" };
-const TSA_CT = { label: "TSA: CT scanners", url: "https://www.tsa.gov/computed-tomography" };
 const CBSA_DECLARE = { label: "CBSA: what to declare in Canada", url: "https://www.cbsa-asfc.gc.ca/travel-voyage/declare-eng.html" };
 const CBP_DUTY = { label: "CBP: customs duty information", url: "https://www.cbp.gov/travel/international-visitors/know-before-you-visit/customs-duty-information" };
 const CHECKED = "2026-12-27";
@@ -149,7 +148,7 @@ const REWRITES: { [key: string]: PairRewrite } = {
     quickAnswer: "Yes. TSA allows an Xbox, a PlayStation and other consoles in carry-on and checked bags, and recommends the carry-on because they are fragile. Keep a handheld with a lithium battery, such as a Nintendo Switch or Steam Deck, in the cabin.",
     whatIs: "There are two kinds of console for a flight. An Xbox or PlayStation plugs into the wall, so the questions are size and breakage. A Nintendo Switch or Steam Deck has a lithium battery inside, so the FAA's battery advice applies as well: carry it in the cabin.",
     policy: "A console you already own and take on the trip is part of your own belongings. One you bought abroad counts as a purchase, so declare it to CBP and keep the receipt. A returning US resident can normally bring back up to $800 of goods duty-free, once every 31 days.",
-    screening: "TSA asks you to take electronics larger than a cell phone out of your carry-on and put them in a bin with nothing on top or underneath. It names handheld game consoles as an example. In TSA PreCheck and in many lanes with CT scanners it can stay in the bag, so follow what the officer says.",
+    screening: "TSA asks you to take electronics larger than a cell phone out of your carry-on and put them in a bin with nothing on top or underneath. It names handheld game consoles as an example. Wrap the cords first, and follow what the officer says.",
     steps: [
       "Measure an Xbox or PlayStation and check that it fits your airline's carry-on size. TSA says it has to fit in the overhead bin or under the seat.",
       "Wrap each cord and pack it beside the console. TSA asks for this.",
@@ -162,7 +161,7 @@ const REWRITES: { [key: string]: PairRewrite } = {
       "No. TSA allows consoles in checked bags but recommends the carry-on for expensive, fragile electronics. A handheld with a lithium battery must be completely off and protected if you check it.",
       undefined, undefined,
       undefined,
-      "In a standard lane you take it out. TSA wants electronics larger than a cell phone, handheld game consoles included, in a bin with nothing on top or underneath. In TSA PreCheck and many CT scanner lanes it can stay in the bag.",
+      "In a standard lane you take it out. TSA wants electronics larger than a cell phone, handheld game consoles included, in a bin with nothing on top or underneath. Follow what the officer says.",
       "A console isn't a liquid, so the 3-1-1 rule doesn't apply to it.",
       undefined,
       "Your own console isn't a new purchase. If you bought one abroad, keep the receipt and declare it to CBP.",
@@ -172,7 +171,7 @@ const REWRITES: { [key: string]: PairRewrite } = {
       "Plugs and voltage in the United States": { title: "Nintendo Switch, Steam Deck and other handhelds", body: "The FAA says devices with lithium batteries should travel in carry-on baggage. If a handheld has to go in a checked bag, it must be completely powered off and protected from damage and from switching on by accident. For charging, the US uses Type A/B plugs at 120 V." },
     },
     bannerNote: "TSA allows Xbox, PlayStation and other consoles in carry-on bags. Keep handhelds with lithium batteries, such as a Nintendo Switch, in the cabin.",
-    sources: [TSA_XBOX, TSA_PLAYSTATION, TSA_SCREENING, TSA_CT, FAA_DEVICES, CBP_DUTY],
+    sources: [TSA_XBOX, TSA_PLAYSTATION, TSA_SCREENING, FAA_DEVICES, CBP_DUTY],
     checked: "2027-01-02",
   },
 

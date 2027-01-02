@@ -47,7 +47,7 @@
   },
   "checkedBag": {
     "status": "ALLOWED",
-    "reason": "Mascara and all makeup cosmetics are fully allowed in checked baggage without size or quantity restrictions.",
+    "reason": "Mascara is fully allowed in checked baggage without size or quantity restrictions. Perfume and spray cosmetics can hold up to 17 fl oz (500 ml) each.",
     "conditions": [
       "Ensure caps are tightened to avoid leaks from aircraft cargo hold pressure changes."
     ],
@@ -104,7 +104,7 @@
     },
     {
       "question": "Can I pack full-size makeup in my checked bag?",
-      "answer": "Yes! All makeup, liquids, foundations, perfumes, and mascaras are 100% permitted in checked suitcases in any quantity or container size."
+      "answer": "Yes! Makeup, foundations and mascaras are permitted in checked suitcases in any container size. Perfumes and spray cosmetics are permitted too, up to 17 fl oz (500 ml) each and 68 fl oz (2 litres) of toiletries per person."
     }
   ],
   "metadata": {

@@ -919,7 +919,7 @@ export const en = {
   'tsaRules.notLiquidQ': 'What is NOT a liquid?',
   'tsaRules.notLiquidA': 'Solid stick deodorant, bar soap, solid shampoo bars, dry powder, solid sunscreen sticks, and powder makeup are NOT classified as liquids and have no carry-on size restriction.',
   'tsaRules.checkedLabel': 'Checked baggage:',
-  'tsaRules.checkedBody': 'There is no liquid limit in checked bags. You can bring full-size shampoo, conditioner, and all liquids in your checked suitcase.',
+  'tsaRules.checkedBody': 'There is no liquid limit in checked bags for shampoo, conditioner and other non-flammable liquids, so full-size bottles can go in your checked suitcase. Aerosols and flammable toiletries, such as hairspray, perfume and nail polish, can hold up to 17 fl oz (500 ml) each, with no more than 68 fl oz (2 litres) per person.',
   'tsaRules.batteryIntro': 'Lithium batteries are one of the most confusing areas of TSA rules. Here’s the complete breakdown:',
   'tsaRules.bat1': 'Power bank / portable charger (≤100Wh)',
   'tsaRules.bat2': 'Power bank (100–160Wh; not allowed under IATA airline rules from January 1, 2027)',

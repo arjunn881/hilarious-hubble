@@ -28,7 +28,7 @@
   },
   "checkedBag": {
     "status": "ALLOWED",
-    "reason": "Cologne is allowed in checked baggage in any size. Wrap glass bottles carefully.",
+    "reason": "Cologne is allowed in checked baggage in bottles of up to 17 fl oz (500 ml), with no more than 68 fl oz (2 litres) of toiletries per person. Wrap glass bottles carefully.",
     "conditions": [],
     "exceptions": []
   },
@@ -62,7 +62,7 @@
     },
     {
       "question": "Can you pack cologne in checked baggage?",
-      "answer": "Yes, Cologne is allowed in checked bags. Cologne is allowed in checked baggage in any size. Wrap glass bottles carefully."
+      "answer": "Yes, Cologne is allowed in checked bags. Cologne is allowed in checked baggage in bottles of up to 17 fl oz (500 ml), with no more than 68 fl oz (2 litres) of toiletries per person. Wrap glass bottles carefully."
     }
   ],
   "metadata": {
